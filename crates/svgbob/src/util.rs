@@ -219,9 +219,15 @@ pub mod parser {
         list(class_and_value(), new_line())
     }
 
-    /// `red` or `red/mistyrose`: a stroke color with an optional fill color
+    /// `red` or `red/mistyrose`: a stroke color with an optional fill color. Inside
+    /// parentheses a token may have spaces and `/`: `rgb(0 0 0 / 1)`, `blue(90%)`.
     fn color_shorthand<'a>() -> Parser<'a, char, LegendValue> {
-        let token = || none_of(" \t\r\n{}/").repeat(1..).map(String::from_iter);
+        let plain = || none_of(" \t\r\n{}/()").repeat(1..).map(String::from_iter);
+        let group = || {
+            (sym('(') * none_of("(){}\r\n").repeat(0..) - sym(')'))
+                .map(|inner| format!("({})", String::from_iter(inner)))
+        };
+        let token = || (plain() | group()).repeat(1..).map(|parts| parts.concat());
         (token() + (sym('/') * token()).opt())
             .map(|(stroke, fill)| LegendValue::Color { stroke, fill })
     }
@@ -396,6 +402,30 @@ pub mod parser {
                 ]
             );
         }
+        #[test]
+        fn test_legend_color_functions_keep_spaces_and_slashes() {
+            let input = "# Legend:\n\
+                    a = blue/blue(95%)\n\
+                    b = rgb(0 128 128 / 1)/oklch(95% 0.02 200)\n\
+                    c = steelblue\n";
+            let input_chars: Vec<char> = input.chars().collect();
+            let css = css_legend_with_padding()
+                .parse(&input_chars)
+                .expect("should parse");
+            let color = |stroke: &str, fill: Option<&str>| LegendValue::Color {
+                stroke: stroke.into(),
+                fill: fill.map(Into::into),
+            };
+            assert_eq!(
+                css,
+                vec![
+                    ("a".to_string(), color("blue", Some("blue(95%)"))),
+                    ("b".to_string(), color("rgb(0 128 128 / 1)", Some("oklch(95% 0.02 200)"))),
+                    ("c".to_string(), color("steelblue", None)),
+                ]
+            );
+        }
+
         #[test]
         fn test_legend_color_shorthand() {
             let input = "# Legend:\n\

@@ -3,6 +3,7 @@
 #![deny(clippy::all)]
 
 pub mod buffer;
+mod css_color;
 pub mod map;
 mod merge;
 mod point;
