@@ -849,15 +849,30 @@ pub static HALF_ARC_SPAN: Lazy<BTreeMap<i32, ArcSpans>> = Lazy::new(|| {
             let bottom_half_start = bounds_bottom_half.0.localize_point(p3);
             let bottom_half_end = bounds_bottom_half.0.localize_point(p1);
 
-            let right_half_start = bounds_right_half.0.localize_point(p4);
-            let right_half_end = bounds_right_half.0.localize_point(p2);
+            // A left or right half is the end cap of a pill, ellipse or
+            // cylinder and meets the straight top and bottom edges drawn by
+            // the `-` or `_` there. Those are often off the circle, so the cap
+            // is squashed into an ellipse that ends on them and still reaches
+            // the `(` or `)` column the side walls of a cylinder hang from.
+            let top_y = edge_stroke_y(&span, top_left.y, center.x).unwrap_or(p2.y);
+            let bottom_y =
+                edge_stroke_y(&span, bottom_left.y, center.x).unwrap_or(p4.y);
+            let side_radius = (bottom_y - top_y) / 2.0;
+            let side_top = Point::new(center.x, top_y);
+            let side_bottom = Point::new(center.x, bottom_y);
+
+            let right_half_start =
+                bounds_right_half.0.localize_point(side_bottom);
+            let right_half_end = bounds_right_half.0.localize_point(side_top);
 
             let arc_top_half = Arc::new(p1, p3, radius);
             let arc_bottom_half =
                 Arc::new(bottom_half_start, bottom_half_end, radius);
-            let arc_left_half = Arc::new(p2, p4, radius);
+            let arc_left_half =
+                Arc::new(side_top, side_bottom, radius).with_ry(side_radius);
             let arc_right_half =
-                Arc::new(right_half_start, right_half_end, radius);
+                Arc::new(right_half_start, right_half_end, radius)
+                    .with_ry(side_radius);
 
             let diameter = circle_art.diameter();
             (
@@ -875,6 +890,18 @@ pub static HALF_ARC_SPAN: Lazy<BTreeMap<i32, ArcSpans>> = Lazy::new(|| {
         },
     ))
 });
+
+/// y of the horizontal stroke drawn by the character at `row`, next to x
+fn edge_stroke_y(span: &Span, row: i32, x: f32) -> Option<f32> {
+    let cols = [x.ceil() as i32 - 1, x.floor() as i32];
+    span.iter()
+        .filter(|(cell, _)| cell.y == row && cols.contains(&cell.x))
+        .find_map(|(_, ch)| match ch {
+            '-' => Some((row as f32 + 0.5) * Cell::height()),
+            '_' => Some((row as f32 + 1.0) * Cell::height()),
+            _ => None,
+        })
+}
 
 pub static THREE_QUARTERS_ARC_SPAN: Lazy<BTreeMap<i32, ArcSpans>> =
     Lazy::new(|| {
@@ -1137,6 +1164,83 @@ pub fn endorse_half_arc_span(search: &Span) -> Option<(&Arc, Span)> {
         })
 }
 
+/// Find the left or right half of a circle anywhere in `search`, not only at
+/// its top left like the other endorsements. These are the end caps of
+/// shapes wider than any circle art, like a pill, an ellipse or the top of a
+/// cylinder, which are rarely at the top left of their span. The arc is
+/// relative to the top left of `search`.
+pub fn endorse_cap_span(search: &Span) -> Option<(Arc, Span)> {
+    let search_localized = search.clone().localize();
+    FLATTENED_HALF_ARC_SPAN
+        .iter()
+        .rev()
+        .filter(|(diameter_arc, _)| {
+            diameter_arc.arc == HALF_ARC_LEFT
+                || diameter_arc.arc == HALF_ARC_RIGHT
+        })
+        .find_map(|(diameter_arc, (arc, span))| {
+            let inward = if diameter_arc.arc == HALF_ARC_LEFT { 1 } else { -1 };
+            placements(span, &search_localized)
+                .into_iter()
+                .find_map(|offset| {
+                    let placed = Span(vec![]).paste_at(offset, span);
+                    let (matched, unmatched) =
+                        is_subset_of(&placed, &search_localized);
+                    (matched && edges_go_on(&placed, &search_localized, inward)).then(|| {
+                        let rest = search
+                            .iter()
+                            .enumerate()
+                            .filter(|(i, _)| unmatched.contains(i))
+                            .map(|(_, cell_char)| *cell_char)
+                            .collect::<Vec<_>>();
+                        (arc.absolute_position(offset), Span::from(rest))
+                    })
+                })
+        })
+}
+
+/// Whether the top and bottom rows of a cap placed in `search` go on as straight edges,
+/// towards `inward` on x. Without it a cap is also cut from any rounded corners that
+/// happen to face each other, as in `.-/` over `( *` over `'-.`, and leaves the
+/// characters next to it without the neighbours they are drawn from.
+fn edges_go_on(placed: &Span, search: &Span, inward: i32) -> bool {
+    let (Some(top), Some(bottom)) = (
+        placed.iter().map(|(cell, _)| cell.y).min(),
+        placed.iter().map(|(cell, _)| cell.y).max(),
+    ) else {
+        return false;
+    };
+    [top, bottom].into_iter().all(|row| {
+        let xs = placed.iter().filter(|(cell, _)| cell.y == row).map(|(cell, _)| cell.x);
+        let inner = if inward > 0 { xs.max() } else { xs.min() };
+        inner.map_or(false, |x| {
+            search.iter().any(|(cell, ch)| {
+                *cell == Cell::new(x + inward, row) && matches!(ch, '-' | '_')
+            })
+        })
+    })
+}
+
+/// index of the left and right half in each entry of `HALF_ARC_SPAN`
+const HALF_ARC_LEFT: usize = 2;
+const HALF_ARC_RIGHT: usize = 3;
+
+/// offsets that put the first cell of `template` on a cell of `search`
+fn placements(template: &Span, search: &Span) -> Vec<Cell> {
+    let Some((first, ch)) = template.iter().min() else {
+        return vec![];
+    };
+    let mut offsets: Vec<Cell> = search
+        .iter()
+        .filter(|(_, sch)| corner_char(*sch) == corner_char(*ch))
+        .map(|(cell, _)| *cell - *first)
+        .filter(|offset| offset.x >= 0 && offset.y >= 0)
+        .collect();
+    offsets.sort();
+    offsets.dedup();
+    offsets
+}
+
 pub fn endorse_three_quarters_arc_span(search: &Span) -> Option<(&Arc, Span)> {
     let search_localized = search.clone().localize();
     FLATTENED_THREE_QUARTERS_ARC_SPAN.iter().rev().find_map(
@@ -1164,22 +1268,40 @@ pub fn endorse_three_quarters_arc_span(search: &Span) -> Option<(&Arc, Span)> {
 
 /// returns true if all the contacts in subset is in big_set
 /// This also returns the indices of big_set that are not found in the subset
-fn is_subset_of<T: PartialEq>(
-    subset: &[T],
-    big_set: &[T],
+fn is_subset_of(
+    subset: &[(Cell, char)],
+    big_set: &[(Cell, char)],
 ) -> (bool, Vec<usize>) {
+    let contains = |set: &[(Cell, char)], item: &(Cell, char)| {
+        set.iter().any(|(cell, ch)| {
+            *cell == item.0 && corner_char(*ch) == corner_char(item.1)
+        })
+    };
     let mut unmatched = vec![];
     for set in subset {
-        if !big_set.contains(set) {
+        if !contains(big_set, set) {
             return (false, unmatched);
         }
     }
     for (bi, bset) in big_set.iter().enumerate() {
-        if !subset.contains(bset) {
+        if !contains(subset, bset) {
             unmatched.push(bi);
         }
     }
     (true, unmatched)
+}
+
+/// People draw the same rounded corner with either character of each pair
+/// (`.-.` or `,-.` on top, `'-'` or `` `-' `` at the bottom), while the circle
+/// art spells out only one. Without this a circle drawn with the other
+/// character misses its template and falls apart into a partial arc and
+/// loose corner characters.
+fn corner_char(ch: char) -> char {
+    match ch {
+        ',' => '.',
+        '`' => '\'',
+        _ => ch,
+    }
 }
 
 #[cfg(test)]

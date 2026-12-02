@@ -24,6 +24,7 @@ use std::{
     cell::RefCell,
     rc::Rc,
     collections::{BTreeMap, BTreeSet, HashMap, VecDeque},
+    f32::consts::{PI, TAU},
 };
 
 const HORIZONTAL_LINE_CHARS: &[char] =
@@ -263,7 +264,10 @@ enum Kind {
 /// The per-cell drawing fragments of the whole diagram, in absolute cell units
 struct Canvas {
     fragments: BTreeMap<Cell, Vec<Fragment>>,
-    /// the drawn fragments of each wall cell, text left out
+    /// The drawn fragments of each wall cell, text left out. Where endorsing an arc
+    /// changed the drawing, these are what is drawn there instead: the arc in the cells
+    /// it was drawn for, and the characters around it as they are drawn without those
+    /// cells. Regions, strokes and fill edges then follow the plain drawing.
     walls: HashMap<Cell, Vec<Fragment>>,
     shapes: Vec<Fragment>,
     lo: Cell,
@@ -279,18 +283,11 @@ struct Canvas {
 impl Canvas {
     fn new(cb: &CellBuffer) -> Self {
         let mut fragments = BTreeMap::new();
+        let mut redrawn = HashMap::new();
         let spans: Vec<Span> = cb.into();
         for span in spans {
-            let fb = FragmentBuffer::from(span);
-            for (cell, frag_spans) in fb.iter() {
-                let mut frags: Vec<Fragment> = frag_spans
-                    .iter()
-                    .map(|fs| fs.fragment.absolute_position(*cell))
-                    .collect();
-                frags.sort();
-                frags.dedup();
-                fragments.insert(*cell, frags);
-            }
+            fragments.extend(drawn_per_cell(span.clone()));
+            redrawn.extend(redrawn_around_arcs(span));
         }
         let shapes = cb
             .into_shapes_fragment()
@@ -298,7 +295,7 @@ impl Canvas {
             .map(|fs| fs.fragment)
             .collect();
         let (lo, hi) = cb.bounds().unwrap_or((Cell::new(0, 0), Cell::new(0, 0)));
-        let walls = fragments
+        let mut walls: HashMap<Cell, Vec<Fragment>> = fragments
             .iter()
             .filter(|(_, frags)| frags.iter().any(|f| f.as_cell_text().is_none()))
             .map(|(cell, frags)| {
@@ -306,6 +303,7 @@ impl Canvas {
                 (*cell, drawn)
             })
             .collect();
+        walls.extend(redrawn);
         // one cell of margin so an open region can be detected by reaching it
         Self {
             fragments,
@@ -622,6 +620,7 @@ impl Canvas {
                 ends(f).map_or(false, |(a, b)| ((a.1 - b.1).abs() < EPSILON) == *horizontal)
             }));
         }
+        dedup_arcs(&mut outline);
         let mut pieces = interior_runs(&inside);
         pieces.extend(wall_pieces.into_values().flatten());
         Geometry { inside, walls, open_holes, outline, pieces }
@@ -799,6 +798,7 @@ impl Canvas {
                 }
             }
         }
+        dedup_arcs(&mut frags);
         Ok(frags)
     }
 
@@ -1015,6 +1015,61 @@ impl ColorLayer {
     }
 }
 
+/// the fragments each cell of `span` draws, in absolute cell units
+fn drawn_per_cell(span: Span) -> Vec<(Cell, Vec<Fragment>)> {
+    let fb = FragmentBuffer::from(span);
+    fb.iter()
+        .map(|(cell, frag_spans)| {
+            let mut frags: Vec<Fragment> =
+                frag_spans.iter().map(|fs| fs.fragment.absolute_position(*cell)).collect();
+            frags.sort();
+            frags.dedup();
+            (*cell, frags)
+        })
+        .collect()
+}
+
+/// What the cells of `span` draw where endorsing an arc changed them, see `Canvas::walls`.
+/// Empty when no arc was endorsed in it.
+fn redrawn_around_arcs(span: Span) -> HashMap<Cell, Vec<Fragment>> {
+    let endorsed = span.endorse();
+    let arcs: Vec<_> = endorsed.accepted.iter().filter(|fs| fs.fragment.as_arc().is_some()).collect();
+    if arcs.is_empty() {
+        return HashMap::new();
+    }
+    let mut redrawn: HashMap<Cell, Vec<Fragment>> = HashMap::new();
+    for reject in endorsed.rejects {
+        for (cell, frags) in drawn_per_cell(reject) {
+            let drawn: Vec<Fragment> = frags.into_iter().filter(|f| f.as_cell_text().is_none()).collect();
+            if !drawn.is_empty() {
+                redrawn.insert(cell, drawn);
+            }
+        }
+    }
+    for arc in arcs {
+        for cell in arc.cells() {
+            let frags = redrawn.entry(cell).or_default();
+            if !frags.contains(&arc.fragment) {
+                frags.push(arc.fragment.clone());
+            }
+        }
+    }
+    redrawn
+}
+
+/// an arc is drawn for several cells, so it comes up once for each of them
+fn dedup_arcs(frags: &mut Vec<Fragment>) {
+    let mut arcs: Vec<Fragment> = vec![];
+    frags.retain(|f| {
+        if f.as_arc().is_none() || !arcs.contains(f) {
+            arcs.extend(f.as_arc().map(|_| f.clone()));
+            true
+        } else {
+            false
+        }
+    });
+}
+
 fn tag_name(classes: &[String]) -> String {
     format!("tag `{{{}}}`", classes.join(","))
 }
@@ -1177,7 +1232,10 @@ fn arc_outline(arc: &crate::fragment::Arc) -> Option<(f32, Vec<(f32, f32)>)> {
     if arc.major_flag {
         return None;
     }
+    // an elliptical arc is a circular one with y scaled by `y_scale`
+    let y_scale = arc.ry.map_or(1.0, |ry| ry / arc.radius);
     let (a, b) = (pt(&arc.start), pt(&arc.end));
+    let (a, b) = ((a.0, a.1 / y_scale), (b.0, b.1 / y_scale));
     let chord = distance(a, b);
     if chord < 1e-4 {
         return None;
@@ -1191,13 +1249,26 @@ fn arc_outline(arc: &crate::fragment::Arc) -> Option<(f32, Vec<(f32, f32)>)> {
     let mid = lerp(a, b, 0.5);
     let depth = (r * r - half * half).sqrt();
     let center = (mid.0 - normal.0 * depth, mid.1 - normal.1 * depth);
-    let points = (0..=8)
-        .map(|i| {
-            let q = lerp(a, b, i as f32 / 8.0);
-            let len = distance(q, center);
-            (center.0 + (q.0 - center.0) / len * r, center.1 + (q.1 - center.1) / len * r)
-        })
-        .collect();
+    let points: Vec<(f32, f32)> = if depth * 2.0 < half {
+        // Projecting the chord onto the arc puts every point on its two ends when the
+        // center is on the chord, as for the end cap of a pill, so step the angle instead.
+        let from = (a.1 - center.1).atan2(a.0 - center.0);
+        let to_middle = normal.1.atan2(normal.0) - from;
+        let to_middle = (to_middle + PI).rem_euclid(TAU) - PI;
+        (0..=8)
+            .map(|i| from + to_middle * 2.0 * i as f32 / 8.0)
+            .map(|angle| (center.0 + r * angle.cos(), center.1 + r * angle.sin()))
+            .collect()
+    } else {
+        (0..=8)
+            .map(|i| {
+                let q = lerp(a, b, i as f32 / 8.0);
+                let len = distance(q, center);
+                (center.0 + (q.0 - center.0) / len * r, center.1 + (q.1 - center.1) / len * r)
+            })
+            .collect()
+    };
+    let points = points.into_iter().map(|(x, y)| (x, y * y_scale)).collect();
     Some((side, points))
 }
 
@@ -1431,6 +1502,46 @@ mod tests {
         let art = "+-------------+\n|     _       |\n|   .' '.     |\n|  ( {r} )    |\n|   `._.'     |\n+-------------+\n";
         let (_, layer) = layer(art);
         assert!(matches!(&layer.fills[0].1, Fill::Shape(f) if f.as_circle().is_some()));
+    }
+
+    /// the plain arcs of the drawing, which stay visible as uncolored caps unless a colored
+    /// stroke draws each of them exactly
+    fn uncolored_arcs(art: &str) -> Vec<Fragment> {
+        let (cb, layer) = layer(art);
+        assert!(layer.warnings.is_empty(), "{:?}", layer.warnings);
+        let arcs: Vec<Fragment> = cb
+            .endorse_to_fragment_spans()
+            .accepted
+            .into_iter()
+            .map(|fs| fs.fragment)
+            .filter(|f| f.as_arc().is_some())
+            .collect();
+        assert!(!arcs.is_empty());
+        arcs.into_iter().filter(|f| !layer.covers(f)).collect()
+    }
+
+    #[test]
+    fn tagged_pill_has_no_uncolored_cap() {
+        let art = " .------.\n(  {c}   )\n '------'\n";
+        assert_eq!(uncolored_arcs(art), vec![]);
+    }
+
+    #[test]
+    fn tagged_pill_outline_has_no_uncolored_cap() {
+        let art = " .--{c}-.\n(        )\n '------'\n";
+        assert_eq!(uncolored_arcs(art), vec![]);
+    }
+
+    #[test]
+    fn tagged_cylinder_top_has_no_uncolored_cap() {
+        let art = "  .-------.\n (   {c}   )\n |`-------'|\n |         |\n  `-------'\n";
+        assert_eq!(uncolored_arcs(art), vec![]);
+    }
+
+    #[test]
+    fn tagged_ellipse_has_no_uncolored_cap() {
+        let art = "    ____\n  ,'    `.\n (  {c}   )\n  `.____.'\n";
+        assert_eq!(uncolored_arcs(art), vec![]);
     }
 
     #[test]
