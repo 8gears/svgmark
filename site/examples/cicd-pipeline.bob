@@ -25,13 +25,13 @@
    manual approval
 
 # Legend:
-s = #475569/#e2e8f0
-b = #2563eb/#dbeafe
-t = #7c3aed/#ede9fe
-g = #ca8a04/#fef9c3
-st = #d97706/#fef3c7
-p = #059669/#d1fae5
-f = #dc2626/#fee2e2
-e = #2563eb
-x = #dc2626
-a = #059669
+s = slategray
+b = royalblue
+t = blueviolet
+g = goldenrod
+st = darkorange
+p = seagreen
+f = crimson
+e = royalblue
+x = crimson
+a = seagreen

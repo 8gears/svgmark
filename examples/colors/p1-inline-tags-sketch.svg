@@ -80,58 +80,58 @@
 
 .svgbob .nofill{ fill: none; }
 .svgbob .bob-stroke{ stroke-width: 2.6; }
-.svgbob .bob-stroke.c, .svgbob .bob-outline.c{ stroke: #2563eb; }
-.svgbob polygon.bob-stroke.c, .svgbob circle.bob-stroke.filled.c{ fill: #2563eb; }
-.svgbob text.c{ fill: #2563eb; }
-.svgbob .bob-fill.c{ fill: #dbeafe; fill-opacity: 1; }
-.svgbob .bob-stroke.g, .svgbob .bob-outline.g{ stroke: #7c3aed; }
-.svgbob polygon.bob-stroke.g, .svgbob circle.bob-stroke.filled.g{ fill: #7c3aed; }
-.svgbob text.g{ fill: #7c3aed; }
-.svgbob .bob-fill.g{ fill: #ede9fe; fill-opacity: 1; }
-.svgbob .bob-stroke.a, .svgbob .bob-outline.a{ stroke: #059669; }
-.svgbob polygon.bob-stroke.a, .svgbob circle.bob-stroke.filled.a{ fill: #059669; }
-.svgbob text.a{ fill: #059669; }
-.svgbob .bob-fill.a{ fill: #d1fae5; fill-opacity: 1; }
-.svgbob .bob-stroke.p, .svgbob .bob-outline.p{ stroke: #b45309; }
-.svgbob polygon.bob-stroke.p, .svgbob circle.bob-stroke.filled.p{ fill: #b45309; }
-.svgbob text.p{ fill: #b45309; }
-.svgbob .bob-fill.p{ fill: #fef3c7; fill-opacity: 1; }
-.svgbob .bob-stroke.q, .svgbob .bob-outline.q{ stroke: #db2777; }
-.svgbob polygon.bob-stroke.q, .svgbob circle.bob-stroke.filled.q{ fill: #db2777; }
-.svgbob text.q{ fill: #db2777; }
-.svgbob .bob-fill.q{ fill: #fce7f3; fill-opacity: 1; }
-.svgbob .bob-stroke.k, .svgbob .bob-outline.k{ stroke: #dc2626; }
-.svgbob polygon.bob-stroke.k, .svgbob circle.bob-stroke.filled.k{ fill: #dc2626; }
-.svgbob text.k{ fill: #dc2626; }
-.svgbob .bob-fill.k{ fill: #fee2e2; fill-opacity: 1; }
-.svgbob .bob-stroke.au, .svgbob .bob-outline.au{ stroke: #0891b2; }
-.svgbob polygon.bob-stroke.au, .svgbob circle.bob-stroke.filled.au{ fill: #0891b2; }
-.svgbob text.au{ fill: #0891b2; }
-.svgbob .bob-fill.au{ fill: #cffafe; fill-opacity: 1; }
-.svgbob .bob-stroke.d, .svgbob .bob-outline.d{ stroke: #ca8a04; }
-.svgbob polygon.bob-stroke.d, .svgbob circle.bob-stroke.filled.d{ fill: #ca8a04; }
-.svgbob text.d{ fill: #ca8a04; }
-.svgbob .bob-fill.d{ fill: #fef9c3; fill-opacity: 1; }
-.svgbob .bob-stroke.e, .svgbob .bob-outline.e{ stroke: #2563eb; }
-.svgbob polygon.bob-stroke.e, .svgbob circle.bob-stroke.filled.e{ fill: #2563eb; }
-.svgbob text.e{ fill: #2563eb; }
-.svgbob .bob-fill.e{ fill: #2563eb; fill-opacity: 0.25; }
-.svgbob .bob-stroke.v, .svgbob .bob-outline.v{ stroke: #7c3aed; }
-.svgbob polygon.bob-stroke.v, .svgbob circle.bob-stroke.filled.v{ fill: #7c3aed; }
-.svgbob text.v{ fill: #7c3aed; }
-.svgbob .bob-fill.v{ fill: #7c3aed; fill-opacity: 0.25; }
-.svgbob .bob-stroke.y, .svgbob .bob-outline.y{ stroke: #16a34a; }
-.svgbob polygon.bob-stroke.y, .svgbob circle.bob-stroke.filled.y{ fill: #16a34a; }
-.svgbob text.y{ fill: #16a34a; }
-.svgbob .bob-fill.y{ fill: #16a34a; fill-opacity: 0.25; }
-.svgbob .bob-stroke.rw, .svgbob .bob-outline.rw{ stroke: #16a34a; }
-.svgbob polygon.bob-stroke.rw, .svgbob circle.bob-stroke.filled.rw{ fill: #16a34a; }
-.svgbob text.rw{ fill: #16a34a; }
-.svgbob .bob-fill.rw{ fill: #16a34a; fill-opacity: 0.25; }
-.svgbob .bob-stroke.ro, .svgbob .bob-outline.ro{ stroke: #f59e0b; }
-.svgbob polygon.bob-stroke.ro, .svgbob circle.bob-stroke.filled.ro{ fill: #f59e0b; }
-.svgbob text.ro{ fill: #f59e0b; }
-.svgbob .bob-fill.ro{ fill: #f59e0b; fill-opacity: 0.25; }</style>
+.svgbob .bob-stroke.c, .svgbob .bob-outline.c{ stroke: #4169e1; }
+.svgbob polygon.bob-stroke.c, .svgbob circle.bob-stroke.filled.c{ fill: #4169e1; }
+.svgbob text.c{ fill: #4169e1; }
+.svgbob .bob-fill.c{ fill: #e2ebff; }
+.svgbob .bob-stroke.g, .svgbob .bob-outline.g{ stroke: #8a2be2; }
+.svgbob polygon.bob-stroke.g, .svgbob circle.bob-stroke.filled.g{ fill: #8a2be2; }
+.svgbob text.g{ fill: #8a2be2; }
+.svgbob .bob-fill.g{ fill: #efe6ff; }
+.svgbob .bob-stroke.a, .svgbob .bob-outline.a{ stroke: #2e8b57; }
+.svgbob polygon.bob-stroke.a, .svgbob circle.bob-stroke.filled.a{ fill: #2e8b57; }
+.svgbob text.a{ fill: #2c8654; }
+.svgbob .bob-fill.a{ fill: #d7f4e0; }
+.svgbob .bob-stroke.p, .svgbob .bob-outline.p{ stroke: #a0522d; }
+.svgbob polygon.bob-stroke.p, .svgbob circle.bob-stroke.filled.p{ fill: #a0522d; }
+.svgbob text.p{ fill: #a0522d; }
+.svgbob .bob-fill.p{ fill: #f5deb3; }
+.svgbob .bob-stroke.q, .svgbob .bob-outline.q{ stroke: #c71585; }
+.svgbob polygon.bob-stroke.q, .svgbob circle.bob-stroke.filled.q{ fill: #c71585; }
+.svgbob text.q{ fill: #c71585; }
+.svgbob .bob-fill.q{ fill: #ffe2ef; }
+.svgbob .bob-stroke.k, .svgbob .bob-outline.k{ stroke: #dc143c; }
+.svgbob polygon.bob-stroke.k, .svgbob circle.bob-stroke.filled.k{ fill: #dc143c; }
+.svgbob text.k{ fill: #dc143c; }
+.svgbob .bob-fill.k{ fill: #ffedec; }
+.svgbob .bob-stroke.au, .svgbob .bob-outline.au{ stroke: #007f95; }
+.svgbob polygon.bob-stroke.au, .svgbob circle.bob-stroke.filled.au{ fill: #007f95; }
+.svgbob text.au{ fill: #007f95; }
+.svgbob .bob-fill.au{ fill: #d3f1f9; }
+.svgbob .bob-stroke.d, .svgbob .bob-outline.d{ stroke: #daa520; }
+.svgbob polygon.bob-stroke.d, .svgbob circle.bob-stroke.filled.d{ fill: #daa520; }
+.svgbob text.d{ fill: #957012; }
+.svgbob .bob-fill.d{ fill: #f8eace; }
+.svgbob .bob-stroke.e, .svgbob .bob-outline.e{ stroke: #4169e1; }
+.svgbob polygon.bob-stroke.e, .svgbob circle.bob-stroke.filled.e{ fill: #4169e1; }
+.svgbob text.e{ fill: #4169e1; }
+.svgbob .bob-fill.e{ fill: #e2ebff; }
+.svgbob .bob-stroke.v, .svgbob .bob-outline.v{ stroke: #8a2be2; }
+.svgbob polygon.bob-stroke.v, .svgbob circle.bob-stroke.filled.v{ fill: #8a2be2; }
+.svgbob text.v{ fill: #8a2be2; }
+.svgbob .bob-fill.v{ fill: #efe6ff; }
+.svgbob .bob-stroke.y, .svgbob .bob-outline.y{ stroke: #228b22; }
+.svgbob polygon.bob-stroke.y, .svgbob circle.bob-stroke.filled.y{ fill: #228b22; }
+.svgbob text.y{ fill: #218921; }
+.svgbob .bob-fill.y{ fill: #dcf3da; }
+.svgbob .bob-stroke.rw, .svgbob .bob-outline.rw{ stroke: #228b22; }
+.svgbob polygon.bob-stroke.rw, .svgbob circle.bob-stroke.filled.rw{ fill: #228b22; }
+.svgbob text.rw{ fill: #218921; }
+.svgbob .bob-fill.rw{ fill: #dcf3da; }
+.svgbob .bob-stroke.ro, .svgbob .bob-outline.ro{ stroke: #ffa500; }
+.svgbob polygon.bob-stroke.ro, .svgbob circle.bob-stroke.filled.ro{ fill: #ffa500; }
+.svgbob text.ro{ fill: #a56900; }
+.svgbob .bob-fill.ro{ fill: #fde7cf; }</style>
   <defs>
     <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <polygon points="0,0 0,4 4,2 0,0"></polygon>

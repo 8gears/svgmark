@@ -22,10 +22,34 @@ so a colored box does not color the arrows attached to it.
 
 ```
 # Legend:
-a = #059669              # outline and text color, fill at 25 %
-b = #2563eb/#dbeafe      # outline color / fill color
-c = { fill: gold; }      # raw css, as before
+a = seagreen               # outline and text color, fill a light tint of it
+b = royalblue/lavender     # outline color / fill color
+c = blue/blue(95%)         # fill: blue at OKLCH lightness 95 %
+d = oklch(55% 0.15 160)    # also #hex, rgb() and hsl()
+e = { fill: gold; }        # raw css, as before
 ```
+
+A color is one of the 148 CSS color names, `#hex`, `rgb()`, `hsl()` or `oklch(L C H)`.
+Every color is converted to OKLCH, the space Campfire builds its palette in, and variants
+are made by changing the lightness, which keeps the hue:
+
+- `COLOR(L%)` sets the lightness and mixes the chroma toward white or black by the same
+  amount, as `color-mix(in oklab, ...)` would: `blue(95%)` is a pale blue. Keeping the full
+  chroma instead gives the most saturated color sRGB has at that lightness, which reads as
+  a different color (`seagreen(98%)` turns mint). A color still outside sRGB loses chroma
+  until it fits; lightness and hue stay.
+- A single color fills with its hue at lightness 94 % and a third of its chroma, at most
+  0.04, about what Tailwind's 100 shades have. With a light `--stroke-color` the fill is
+  dark instead (lightness 30 %), so the diagram's text stays readable on it.
+- Text tagged with the class is drawn in the outline color, darkened (or lightened on a
+  dark `--background`) until it has 4.5:1 contrast against the background.
+- An explicit fill is used as given. If the outline has less than 3:1 contrast against it,
+  or black text less than 4.5:1 (WCAG 2), svgmark warns and suggests a lightness that
+  passes; `--strict` and `--check` exit 3 on it.
+- Text inside a filled shape is not switched to a light color on a dark fill: it is plain
+  diagram text, not tagged, and a light fill is what the shorthand produces by default.
+  The warning catches the dark fill instead.
+- The SVG gets `#rrggbb`: resvg, which renders png, jpeg and webp, does not read `oklch()`.
 
 ## Legend settings
 
@@ -36,7 +60,7 @@ c = { fill: gold; }      # raw css, as before
 style: sketch            # precise, sketch or comic
 font: Virgil, cursive    # letters, digits, spaces and , ' " - _ . only
 animate: draw 4s         # kept for animation
-db = #2563eb/#dbeafe
+db = blue/blue(95%)
 ```
 
 `--style` and `--font-family` on the command line win over these lines, which win over the

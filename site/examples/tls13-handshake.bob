@@ -25,9 +25,9 @@
    "[...]"  encrypted with application keys
 
 # Legend:
-c = #2563eb/#dbeafe
-s = #059669/#d1fae5
-h = #2563eb
-k = #059669
-f = #2563eb
-d = #7c3aed
+c = royalblue
+s = seagreen
+h = royalblue
+k = seagreen
+f = royalblue
+d = blueviolet

@@ -11,11 +11,11 @@
   '------------'        '------------'        '------------'        '------------'
 
 # Legend:
-s = #475569/#e2e8f0
-g = #2563eb/#dbeafe
-f = #7c3aed/#ede9fe
-h = #059669/#d1fae5
-c = #db2777/#fce7f3
-k = #d97706/#fef3c7
-o = #475569/#e2e8f0
-a = #64748b
+s = slategray
+g = royalblue
+f = blueviolet
+h = seagreen
+c = mediumvioletred
+k = darkorange
+o = slategray
+a = slategray

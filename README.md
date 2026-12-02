@@ -26,11 +26,11 @@ It is a fork of [svgbob](https://github.com/ivanceras/svgbob).
                    '---------'
 
 # Legend:
-c = #2563eb/#dbeafe
-a = #059669/#d1fae5
-k = #db2777/#fce7f3
-d = #b45309/#fef3c7
-e = #7c3aed
+c = royalblue
+a = seagreen
+k = mediumvioletred
+d = chocolate
+e = blueviolet
 </pre>
 
 </td>
@@ -89,14 +89,18 @@ Put `{name}` on a line, inside a box or right after a word, and define `name` in
 '-------'         '-------'
 
 # Legend:
-b = #2563eb/#dbeafe
-s = #059669
-ok = #16a34a
+b = royalblue
+s = seagreen
+ok = forestgreen
 ```
 
 ![Two colored boxes, build and ship, joined by a green arrow](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/colors.svg)
 
-`#outline/#fill` sets both colors, a single color fills at 25 %, `{ ... }` takes raw CSS.
+A color is any of the 148 CSS color names, `#hex`, `rgb()`, `hsl()` or `oklch()`. A
+single color outlines in that color and fills with a light tint of its hue, `outline/fill`
+sets both, `blue(95%)` is blue at OKLCH lightness 95 %, and `{ ... }` takes raw CSS. The
+colors are computed in OKLCH, so tints keep the hue, and written to the SVG as hex. An
+outline or text that loses contrast against an explicit fill prints a warning.
 A tag that touches two things colors nothing and prints a warning. All placement rules:
 [examples/colors](https://github.com/container-registry/svgmark/blob/master/examples/colors/README.md).
 

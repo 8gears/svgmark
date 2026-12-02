@@ -22,11 +22,11 @@
  ---{r}--->  "return"
 
 # Legend:
-c = #2563eb/#dbeafe
-p = #7c3aed/#ede9fe
-s = #0891b2/#cffafe
-d = #059669/#d1fae5
-z = #dc2626/#fee2e2
-f = #2563eb
-x = #dc2626
-r = #b45309
+c = royalblue
+p = blueviolet
+s = darkcyan
+d = seagreen
+z = crimson
+f = royalblue
+x = crimson
+r = chocolate

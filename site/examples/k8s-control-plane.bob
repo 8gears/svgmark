@@ -23,10 +23,10 @@
   '-----------------------------'      '-----------------------------'
 
 # Legend:
-cp = #64748b/#f8fafc
-et = #d97706/#fef3c7
-ap = #2563eb/#dbeafe
-sc = #7c3aed/#ede9fe
-cm = #7c3aed/#ede9fe
-n = #059669/#d1fae5
-w = #2563eb
+cp = slategray/slategray(98%)
+et = darkorange
+ap = royalblue
+sc = blueviolet
+cm = blueviolet
+n = seagreen
+w = royalblue

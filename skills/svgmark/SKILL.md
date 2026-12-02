@@ -25,11 +25,14 @@ Read it before your first diagram.
    - a tag on plain text in open space has nothing to color and warns; for a color key,
      tag a sample line `---{e}--->` or a small box
    - define every tag name in the legend, the last block of the file, one per line;
-     comments need a space on both sides of the `#`:
+     comments need a space on both sides of the `#`. A color is a CSS name, `#hex`,
+     `rgb()`, `hsl()` or `oklch()`; one color fills with a light tint of it, `COLOR/FILL`
+     sets the fill, and `blue(95%)` is blue at 95 % lightness:
      ```
      # Legend:
-     db = #b45309/#fef3c7
-     e = #dc2626         # arrows
+     db = chocolate
+     q = blue/blue(95%)
+     e = crimson         # arrows
      ```
 3. **Check, then render**.
    ```sh
@@ -72,10 +75,10 @@ end of [reference.md](reference.md). Worked diagrams: [examples/](examples/).
                        +-----------+
 
 # Legend:
-c = #2563eb/#dbeafe
-a = #7c3aed/#ede9fe
-d = #b45309/#fef3c7
-k = #dc2626/#fee2e2
-h = #2563eb
-q = #64748b
+c = royalblue
+a = blueviolet
+d = chocolate
+k = crimson
+h = royalblue
+q = slategray
 ```

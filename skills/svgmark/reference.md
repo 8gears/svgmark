@@ -200,9 +200,9 @@ colored arrow stops at the box.
                                       v          v
 
 # Legend:
-a = #059669/#d1fae5
-c = #2563eb
-e = #dc2626
+a = seagreen
+c = royalblue
+e = crimson
 ```
 
 ### Coloring a box with an arrow attached
@@ -214,9 +214,9 @@ e = #dc2626
 +-----------+          +-----------+
 
 # Legend:
-c = #2563eb/#dbeafe
-s = #059669/#d1fae5
-e = #dc2626
+c = royalblue
+s = seagreen
+e = crimson
 ```
 
 ### Nested shapes
@@ -236,9 +236,9 @@ background.
 +------------------------------+
 
 # Legend:
-outer = #64748b/#f1f5f9
-a = #2563eb/#dbeafe
-d = #b45309/#fef3c7
+outer = slategray
+a = royalblue
+d = chocolate
 ```
 
 ### Table cells
@@ -251,8 +251,8 @@ A tag against a wall shared by two cells colors its own cell.
 +----------+----------+----------+
 
 # Legend:
-w = #16a34a
-r = #f59e0b/#fef3c7
+w = forestgreen
+r = orange
 ```
 
 ## 7. Legend
@@ -266,22 +266,35 @@ The legend is the last block of the file:
 
 # Legend:
 style: sketch               # hand-drawn
-a = #dc2626                 # errors
+a = crimson                 # errors
 
-b = #2563eb/#dbeafe         # services
+b = royalblue/royalblue(90%) # services
 c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 ```
 
 | Form | Effect |
 |---|---|
-| `a = COLOR` | outline, line and text in COLOR; fill in COLOR at 25 % opacity |
+| `a = COLOR` | outline, line and text in COLOR; fill a light tint of COLOR's hue |
 | `a = STROKE/FILL` | outline, line and text in STROKE; fill in FILL |
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
 | `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
 | `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
 | `animate: VALUE` | stored for animation; the value is kept as written |
 
-- COLOR is any CSS color without spaces or `/`: `#2563eb`, `red`, `rgb(37,99,235)`.
+- COLOR is one of the 148 CSS color names (`steelblue`, `tomato`), `#hex`, `rgb()`,
+  `hsl()` or `oklch(L C H)`: `royalblue`, `#2563eb`, `rgb(37 99 235)`, `oklch(55% 0.2 262)`.
+  Transparency is not supported; use `{ css }` for it.
+- `COLOR(L%)` is COLOR at OKLCH lightness L, the same hue mixed toward white or black:
+  `blue(95%)` is a pale blue, `gold(45%)` a dark gold. `db = blue/blue(95%)` is a typical
+  box.
+- The tint of a single color is its hue at lightness 94 % and low chroma, so black text
+  on it stays readable. Text tagged with the class is drawn in COLOR, darkened as far as
+  needed for 4.5:1 contrast against the background.
+- An explicit FILL is used as given, but warns when the outline has less than 3:1 contrast
+  against it, or black text less than 4.5:1. `a = gold/lightyellow` warns
+  ``legend entry `a`: outline `gold` against its fill has contrast 1.4:1, below 3:1; try `gold(65%)` ``.
+  Text inside a filled shape keeps the diagram's text color: pick a light fill for it.
+- Colors are computed in OKLCH and written to the svg as `#rrggbb`.
 - The header is `# Legend:`. Then one `name = value` or `key: value` per line, in any order.
 - `key: value` lines set the whole diagram. A flag on the command line (`--style`,
   `--font-family`) wins over them. An unknown key or a bad value warns, for example
@@ -432,8 +445,8 @@ branch, tag the branch itself.
 +-------------+
 
 # Legend:
-a = #dc2626
-b = #2563eb
+a = crimson
+b = royalblue
 ```
 
 ### Legend entries lost
@@ -468,10 +481,10 @@ above the arrow. Responses are dashed.
      |                 |
 
 # Legend:
-c = #2563eb/#dbeafe
-s = #059669/#d1fae5
-r = #2563eb
-p = #dc2626
+c = royalblue
+s = seagreen
+r = royalblue
+p = crimson
 ```
 
 ### Arrows between boxes, and a color key
@@ -495,9 +508,9 @@ box. A color key is a tagged sample line or box with a label beside it.
                        +---+
 
 # Legend:
-w = #2563eb/#dbeafe
-a = #7c3aed/#ede9fe
-h = #2563eb
+w = royalblue
+a = blueviolet
+h = royalblue
 ```
 
 ### State machine
@@ -518,6 +531,6 @@ with `'` corners; one tag colors all of it.
                                 return
 
 # Legend:
-f = #2563eb
-b = #b45309
+f = royalblue
+b = chocolate
 ```

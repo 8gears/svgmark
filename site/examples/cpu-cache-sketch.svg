@@ -80,22 +80,22 @@
 
 .svgbob .nofill{ fill: none; }
 .svgbob .bob-stroke{ stroke-width: 2.6; }
-.svgbob .bob-stroke.l1, .svgbob .bob-outline.l1{ stroke: #dc2626; }
-.svgbob polygon.bob-stroke.l1, .svgbob circle.bob-stroke.filled.l1{ fill: #dc2626; }
-.svgbob text.l1{ fill: #dc2626; }
-.svgbob .bob-fill.l1{ fill: #fee2e2; fill-opacity: 1; }
-.svgbob .bob-stroke.l2, .svgbob .bob-outline.l2{ stroke: #d97706; }
-.svgbob polygon.bob-stroke.l2, .svgbob circle.bob-stroke.filled.l2{ fill: #d97706; }
-.svgbob text.l2{ fill: #d97706; }
-.svgbob .bob-fill.l2{ fill: #fef3c7; fill-opacity: 1; }
-.svgbob .bob-stroke.l3, .svgbob .bob-outline.l3{ stroke: #2563eb; }
-.svgbob polygon.bob-stroke.l3, .svgbob circle.bob-stroke.filled.l3{ fill: #2563eb; }
-.svgbob text.l3{ fill: #2563eb; }
-.svgbob .bob-fill.l3{ fill: #dbeafe; fill-opacity: 1; }
-.svgbob .bob-stroke.m, .svgbob .bob-outline.m{ stroke: #475569; }
-.svgbob polygon.bob-stroke.m, .svgbob circle.bob-stroke.filled.m{ fill: #475569; }
-.svgbob text.m{ fill: #475569; }
-.svgbob .bob-fill.m{ fill: #e2e8f0; fill-opacity: 1; }</style>
+.svgbob .bob-stroke.l1, .svgbob .bob-outline.l1{ stroke: #dc143c; }
+.svgbob polygon.bob-stroke.l1, .svgbob circle.bob-stroke.filled.l1{ fill: #dc143c; }
+.svgbob text.l1{ fill: #dc143c; }
+.svgbob .bob-fill.l1{ fill: #ffe4e3; }
+.svgbob .bob-stroke.l2, .svgbob .bob-outline.l2{ stroke: #ff8c00; }
+.svgbob polygon.bob-stroke.l2, .svgbob circle.bob-stroke.filled.l2{ fill: #ff8c00; }
+.svgbob text.l2{ fill: #b36100; }
+.svgbob .bob-fill.l2{ fill: #ffe6d3; }
+.svgbob .bob-stroke.l3, .svgbob .bob-outline.l3{ stroke: #4169e1; }
+.svgbob polygon.bob-stroke.l3, .svgbob circle.bob-stroke.filled.l3{ fill: #4169e1; }
+.svgbob text.l3{ fill: #4169e1; }
+.svgbob .bob-fill.l3{ fill: #e2ebff; }
+.svgbob .bob-stroke.m, .svgbob .bob-outline.m{ stroke: #708090; }
+.svgbob polygon.bob-stroke.m, .svgbob circle.bob-stroke.filled.m{ fill: #708090; }
+.svgbob text.m{ fill: #687786; }
+.svgbob .bob-fill.m{ fill: #e6ecf2; }</style>
   <defs>
     <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <polygon points="0,0 0,4 4,2 0,0"></polygon>

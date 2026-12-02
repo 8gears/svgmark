@@ -20,10 +20,10 @@
    1 "www.example.com A?"  "2-7" iterative queries{q} and referrals{r}  8 answer, cached for its TTL
 
 # Legend:
-b = #475569/#e2e8f0
-rs = #2563eb/#dbeafe
-rt = #7c3aed/#ede9fe
-tl = #d97706/#fef3c7
-au = #059669/#d1fae5
-q = #2563eb
-r = #059669
+b = slategray
+rs = royalblue
+rt = blueviolet
+tl = darkorange
+au = seagreen
+q = royalblue
+r = seagreen

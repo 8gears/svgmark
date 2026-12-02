@@ -51,18 +51,18 @@
 └──────────────────────────────────────────────────────────────────────────────┘
 
 # Legend:
-cl = #2563eb/#f5f9ff
-b = #2563eb/#dbeafe
-po = #7c3aed/#ede9fe
-co = #059669/#f2fcf7
-a = #059669/#d1fae5
-k = #059669
-m = #d97706/#fef3c7
-ct = #0891b2/#cffafe
-dl = #4f46e5/#e0e7ff
-j = #ea580c/#ffedd5
-p = #1d4ed8/#dbeafe
-v = #dc2626/#fee2e2
-d = #0d9488/#ccfbf1
-r = #9333ea/#f3e8ff
-s = #475569/#e2e8f0
+cl = royalblue/royalblue(98%)
+b = royalblue
+po = blueviolet
+co = seagreen/seagreen(98%)
+a = seagreen
+k = seagreen
+m = darkorange
+ct = darkcyan
+dl = slateblue
+j = chocolate
+p = mediumblue
+v = crimson
+d = teal
+r = darkorchid
+s = slategray

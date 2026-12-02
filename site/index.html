@@ -46,12 +46,12 @@
                       &#x27;-------------&#x27;      &#x27;----------&#x27;
 
 # Legend:
-c = #2563eb/#dbeafe
-g = #7c3aed/#ede9fe
-s = #059669/#d1fae5
-a = #d97706/#fef3c7
-q = #db2777/#fce7f3
-e = #2563eb</pre>
+c = royalblue
+g = blueviolet
+s = seagreen
+a = darkorange
+q = mediumvioletred
+e = royalblue</pre>
     </div>
     <div class="pane">
       <div class="pane-label">diagram.svg</div>
@@ -213,10 +213,10 @@ cd svgmark &amp;&amp; cargo build --release
      /
 
 # Legend:
-a = #059669/#d1fae5
-c = #2563eb/#dbeafe
-e = #dc2626
-d = #7c3aed</pre><div class="view-caption"><a href="examples/colors-placements.bob" download>colors-placements.bob</a></div></div><div class="view-panel p-precise" id="v-colors-placements-precise-panel" data-view="precise"><a class="view-frame" href="examples/colors-placements.svg" style="aspect-ratio:792/352;max-width:792px"><img src="examples/colors-placements.svg" width="792" height="352" alt="colors-placements diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark colors-placements.bob</code></div></div><div class="view-panel p-sketch" id="v-colors-placements-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/colors-placements-sketch.svg" style="aspect-ratio:792/352;max-width:792px"><img src="examples/colors-placements-sketch.svg" width="792" height="352" alt="colors-placements diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark colors-placements.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-colors-placements-comic-panel" data-view="comic"><a class="view-frame" href="examples/colors-placements-comic.svg" style="aspect-ratio:792/352;max-width:792px"><img src="examples/colors-placements-comic.svg" width="792" height="352" alt="colors-placements diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark colors-placements.bob --style comic</code></div></div></div></figure>
+a = seagreen
+c = royalblue
+e = crimson
+d = blueviolet</pre><div class="view-caption"><a href="examples/colors-placements.bob" download>colors-placements.bob</a></div></div><div class="view-panel p-precise" id="v-colors-placements-precise-panel" data-view="precise"><a class="view-frame" href="examples/colors-placements.svg" style="aspect-ratio:792/352;max-width:792px"><img src="examples/colors-placements.svg" width="792" height="352" alt="colors-placements diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark colors-placements.bob</code></div></div><div class="view-panel p-sketch" id="v-colors-placements-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/colors-placements-sketch.svg" style="aspect-ratio:792/352;max-width:792px"><img src="examples/colors-placements-sketch.svg" width="792" height="352" alt="colors-placements diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark colors-placements.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-colors-placements-comic-panel" data-view="comic"><a class="view-frame" href="examples/colors-placements-comic.svg" style="aspect-ratio:792/352;max-width:792px"><img src="examples/colors-placements-comic.svg" width="792" height="352" alt="colors-placements diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark colors-placements.bob --style comic</code></div></div></div></figure>
 
   <h3>Legend</h3>
   <p>Classes are defined in a <code># Legend:</code> block after the diagram, one per
@@ -233,9 +233,9 @@ c = { fill: gold; }         # raw css, applied as is to .c</pre>
   Alice{a}           Bob{b}
 
 # Legend:
-a = #059669
-b = #2563eb/#dbeafe
-c = { fill: #fef3c7; stroke: #d97706; stroke-dasharray: 6 3; }</pre><div class="render"><img src="examples/colors-legend.svg" width="440" height="128" alt="colors-legend rendered" loading="lazy"></div></div>
+a = seagreen
+b = royalblue
+c = { fill: cornsilk; stroke: darkorange; stroke-dasharray: 6 3; }</pre><div class="render"><img src="examples/colors-legend.svg" width="440" height="128" alt="colors-legend rendered" loading="lazy"></div></div>
   <p>The shorthand values are any CSS color. Raw css goes to every element with the
   class, lines and text included, so keep it to properties that make sense for all of
   them.</p>
@@ -305,11 +305,11 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
                 |                                     |
 
 # Legend:
-c = #2563eb/#dbeafe
-s = #059669/#d1fae5
-y = #2563eb
-k = #059669
-a = #7c3aed</pre><div class="view-caption"><a href="examples/tcp-handshake.bob" download>tcp-handshake.bob</a></div></div><div class="view-panel p-precise" id="v-tcp-handshake-precise-panel" data-view="precise"><a class="view-frame" href="examples/tcp-handshake.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake.svg" width="560" height="288" alt="tcp-handshake diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob</code></div></div><div class="view-panel p-sketch" id="v-tcp-handshake-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/tcp-handshake-sketch.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake-sketch.svg" width="560" height="288" alt="tcp-handshake diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-tcp-handshake-comic-panel" data-view="comic"><a class="view-frame" href="examples/tcp-handshake-comic.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake-comic.svg" width="560" height="288" alt="tcp-handshake diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob --style comic</code></div></div></div></figure>
+c = royalblue
+s = seagreen
+y = royalblue
+k = seagreen
+a = blueviolet</pre><div class="view-caption"><a href="examples/tcp-handshake.bob" download>tcp-handshake.bob</a></div></div><div class="view-panel p-precise" id="v-tcp-handshake-precise-panel" data-view="precise"><a class="view-frame" href="examples/tcp-handshake.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake.svg" width="560" height="288" alt="tcp-handshake diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob</code></div></div><div class="view-panel p-sketch" id="v-tcp-handshake-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/tcp-handshake-sketch.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake-sketch.svg" width="560" height="288" alt="tcp-handshake diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-tcp-handshake-comic-panel" data-view="comic"><a class="view-frame" href="examples/tcp-handshake-comic.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake-comic.svg" width="560" height="288" alt="tcp-handshake diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -342,12 +342,12 @@ a = #7c3aed</pre><div class="view-caption"><a href="examples/tcp-handshake.bob" 
    &quot;[...]&quot;  encrypted with application keys
 
 # Legend:
-c = #2563eb/#dbeafe
-s = #059669/#d1fae5
-h = #2563eb
-k = #059669
-f = #2563eb
-d = #7c3aed</pre><div class="view-caption"><a href="examples/tls13-handshake.bob" download>tls13-handshake.bob</a></div></div><div class="view-panel p-precise" id="v-tls13-handshake-precise-panel" data-view="precise"><a class="view-frame" href="examples/tls13-handshake.svg" style="aspect-ratio:584/416;max-width:584px"><img src="examples/tls13-handshake.svg" width="584" height="416" alt="tls13-handshake diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark tls13-handshake.bob</code></div></div><div class="view-panel p-sketch" id="v-tls13-handshake-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/tls13-handshake-sketch.svg" style="aspect-ratio:584/416;max-width:584px"><img src="examples/tls13-handshake-sketch.svg" width="584" height="416" alt="tls13-handshake diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark tls13-handshake.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-tls13-handshake-comic-panel" data-view="comic"><a class="view-frame" href="examples/tls13-handshake-comic.svg" style="aspect-ratio:584/416;max-width:584px"><img src="examples/tls13-handshake-comic.svg" width="584" height="416" alt="tls13-handshake diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark tls13-handshake.bob --style comic</code></div></div></div></figure>
+c = royalblue
+s = seagreen
+h = royalblue
+k = seagreen
+f = royalblue
+d = blueviolet</pre><div class="view-caption"><a href="examples/tls13-handshake.bob" download>tls13-handshake.bob</a></div></div><div class="view-panel p-precise" id="v-tls13-handshake-precise-panel" data-view="precise"><a class="view-frame" href="examples/tls13-handshake.svg" style="aspect-ratio:584/416;max-width:584px"><img src="examples/tls13-handshake.svg" width="584" height="416" alt="tls13-handshake diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark tls13-handshake.bob</code></div></div><div class="view-panel p-sketch" id="v-tls13-handshake-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/tls13-handshake-sketch.svg" style="aspect-ratio:584/416;max-width:584px"><img src="examples/tls13-handshake-sketch.svg" width="584" height="416" alt="tls13-handshake diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark tls13-handshake.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-tls13-handshake-comic-panel" data-view="comic"><a class="view-frame" href="examples/tls13-handshake-comic.svg" style="aspect-ratio:584/416;max-width:584px"><img src="examples/tls13-handshake-comic.svg" width="584" height="416" alt="tls13-handshake diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark tls13-handshake.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -371,17 +371,17 @@ d = #7c3aed</pre><div class="view-caption"><a href="examples/tls13-handshake.bob
      +-----------------------+          +-----------------------+
 
 # Legend:
-l7 = #7c3aed/#ede9fe
-l6 = #7c3aed/#ede9fe
-l5 = #7c3aed/#ede9fe
-ap = #7c3aed/#ede9fe
-l4 = #2563eb/#dbeafe
-tr = #2563eb/#dbeafe
-l3 = #059669/#d1fae5
-in = #059669/#d1fae5
-l2 = #d97706/#fef3c7
-li = #d97706/#fef3c7
-l1 = #475569/#e2e8f0</pre><div class="view-caption"><a href="examples/osi-layers.bob" download>osi-layers.bob</a></div></div><div class="view-panel p-precise" id="v-osi-layers-precise-panel" data-view="precise"><a class="view-frame" href="examples/osi-layers.svg" style="aspect-ratio:728/272;max-width:728px"><img src="examples/osi-layers.svg" width="728" height="272" alt="osi-layers diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark osi-layers.bob</code></div></div><div class="view-panel p-sketch" id="v-osi-layers-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/osi-layers-sketch.svg" style="aspect-ratio:728/272;max-width:728px"><img src="examples/osi-layers-sketch.svg" width="728" height="272" alt="osi-layers diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark osi-layers.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-osi-layers-comic-panel" data-view="comic"><a class="view-frame" href="examples/osi-layers-comic.svg" style="aspect-ratio:728/272;max-width:728px"><img src="examples/osi-layers-comic.svg" width="728" height="272" alt="osi-layers diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark osi-layers.bob --style comic</code></div></div></div></figure>
+l7 = blueviolet
+l6 = blueviolet
+l5 = blueviolet
+ap = blueviolet
+l4 = royalblue
+tr = royalblue
+l3 = seagreen
+in = seagreen
+l2 = darkorange
+li = darkorange
+l1 = slategray</pre><div class="view-caption"><a href="examples/osi-layers.bob" download>osi-layers.bob</a></div></div><div class="view-panel p-precise" id="v-osi-layers-precise-panel" data-view="precise"><a class="view-frame" href="examples/osi-layers.svg" style="aspect-ratio:728/272;max-width:728px"><img src="examples/osi-layers.svg" width="728" height="272" alt="osi-layers diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark osi-layers.bob</code></div></div><div class="view-panel p-sketch" id="v-osi-layers-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/osi-layers-sketch.svg" style="aspect-ratio:728/272;max-width:728px"><img src="examples/osi-layers-sketch.svg" width="728" height="272" alt="osi-layers diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark osi-layers.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-osi-layers-comic-panel" data-view="comic"><a class="view-frame" href="examples/osi-layers-comic.svg" style="aspect-ratio:728/272;max-width:728px"><img src="examples/osi-layers-comic.svg" width="728" height="272" alt="osi-layers diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark osi-layers.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -400,8 +400,8 @@ l1 = #475569/#e2e8f0</pre><div class="view-caption"><a href="examples/osi-layers
   &quot;git switch -c feature&quot;       &quot;git commit&quot;         &quot;git merge feature&quot;
 
 # Legend:
-f = #7c3aed
-m = #2563eb</pre><div class="view-caption"><a href="examples/git-branching.bob" download>git-branching.bob</a></div></div><div class="view-panel p-precise" id="v-git-branching-precise-panel" data-view="precise"><a class="view-frame" href="examples/git-branching.svg" style="aspect-ratio:640/192;max-width:640px"><img src="examples/git-branching.svg" width="640" height="192" alt="git-branching diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark git-branching.bob</code></div></div><div class="view-panel p-sketch" id="v-git-branching-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/git-branching-sketch.svg" style="aspect-ratio:640/192;max-width:640px"><img src="examples/git-branching-sketch.svg" width="640" height="192" alt="git-branching diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark git-branching.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-git-branching-comic-panel" data-view="comic"><a class="view-frame" href="examples/git-branching-comic.svg" style="aspect-ratio:640/192;max-width:640px"><img src="examples/git-branching-comic.svg" width="640" height="192" alt="git-branching diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark git-branching.bob --style comic</code></div></div></div></figure>
+f = blueviolet
+m = royalblue</pre><div class="view-caption"><a href="examples/git-branching.bob" download>git-branching.bob</a></div></div><div class="view-panel p-precise" id="v-git-branching-precise-panel" data-view="precise"><a class="view-frame" href="examples/git-branching.svg" style="aspect-ratio:640/192;max-width:640px"><img src="examples/git-branching.svg" width="640" height="192" alt="git-branching diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark git-branching.bob</code></div></div><div class="view-panel p-sketch" id="v-git-branching-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/git-branching-sketch.svg" style="aspect-ratio:640/192;max-width:640px"><img src="examples/git-branching-sketch.svg" width="640" height="192" alt="git-branching diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark git-branching.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-git-branching-comic-panel" data-view="comic"><a class="view-frame" href="examples/git-branching-comic.svg" style="aspect-ratio:640/192;max-width:640px"><img src="examples/git-branching-comic.svg" width="640" height="192" alt="git-branching diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark git-branching.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -432,13 +432,13 @@ m = #2563eb</pre><div class="view-caption"><a href="examples/git-branching.bob" 
   &#x27;-----------------------------&#x27;      &#x27;-----------------------------&#x27;
 
 # Legend:
-cp = #64748b/#f8fafc
-et = #d97706/#fef3c7
-ap = #2563eb/#dbeafe
-sc = #7c3aed/#ede9fe
-cm = #7c3aed/#ede9fe
-n = #059669/#d1fae5
-w = #2563eb</pre><div class="view-caption"><a href="examples/k8s-control-plane.bob" download>k8s-control-plane.bob</a></div></div><div class="view-panel p-precise" id="v-k8s-control-plane-precise-panel" data-view="precise"><a class="view-frame" href="examples/k8s-control-plane.svg" style="aspect-ratio:648/384;max-width:648px"><img src="examples/k8s-control-plane.svg" width="648" height="384" alt="k8s-control-plane diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark k8s-control-plane.bob</code></div></div><div class="view-panel p-sketch" id="v-k8s-control-plane-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/k8s-control-plane-sketch.svg" style="aspect-ratio:648/384;max-width:648px"><img src="examples/k8s-control-plane-sketch.svg" width="648" height="384" alt="k8s-control-plane diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark k8s-control-plane.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-k8s-control-plane-comic-panel" data-view="comic"><a class="view-frame" href="examples/k8s-control-plane-comic.svg" style="aspect-ratio:648/384;max-width:648px"><img src="examples/k8s-control-plane-comic.svg" width="648" height="384" alt="k8s-control-plane diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark k8s-control-plane.bob --style comic</code></div></div></div></figure>
+cp = slategray/slategray(98%)
+et = darkorange
+ap = royalblue
+sc = blueviolet
+cm = blueviolet
+n = seagreen
+w = royalblue</pre><div class="view-caption"><a href="examples/k8s-control-plane.bob" download>k8s-control-plane.bob</a></div></div><div class="view-panel p-precise" id="v-k8s-control-plane-precise-panel" data-view="precise"><a class="view-frame" href="examples/k8s-control-plane.svg" style="aspect-ratio:648/384;max-width:648px"><img src="examples/k8s-control-plane.svg" width="648" height="384" alt="k8s-control-plane diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark k8s-control-plane.bob</code></div></div><div class="view-panel p-sketch" id="v-k8s-control-plane-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/k8s-control-plane-sketch.svg" style="aspect-ratio:648/384;max-width:648px"><img src="examples/k8s-control-plane-sketch.svg" width="648" height="384" alt="k8s-control-plane diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark k8s-control-plane.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-k8s-control-plane-comic-panel" data-view="comic"><a class="view-frame" href="examples/k8s-control-plane-comic.svg" style="aspect-ratio:648/384;max-width:648px"><img src="examples/k8s-control-plane-comic.svg" width="648" height="384" alt="k8s-control-plane diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark k8s-control-plane.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -474,13 +474,13 @@ w = #2563eb</pre><div class="view-caption"><a href="examples/k8s-control-plane.b
    front channel, through the browser{b}       back channel, server to server{k}
 
 # Legend:
-u = #475569/#e2e8f0
-c = #2563eb/#dbeafe
-a = #d97706/#fef3c7
-r = #059669/#d1fae5
-b = #475569
-k = #d97706
-g = #059669</pre><div class="view-caption"><a href="examples/oauth2-code-flow.bob" download>oauth2-code-flow.bob</a></div></div><div class="view-panel p-precise" id="v-oauth2-code-flow-precise-panel" data-view="precise"><a class="view-frame" href="examples/oauth2-code-flow.svg" style="aspect-ratio:688/464;max-width:688px"><img src="examples/oauth2-code-flow.svg" width="688" height="464" alt="oauth2-code-flow diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark oauth2-code-flow.bob</code></div></div><div class="view-panel p-sketch" id="v-oauth2-code-flow-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/oauth2-code-flow-sketch.svg" style="aspect-ratio:688/464;max-width:688px"><img src="examples/oauth2-code-flow-sketch.svg" width="688" height="464" alt="oauth2-code-flow diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark oauth2-code-flow.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-oauth2-code-flow-comic-panel" data-view="comic"><a class="view-frame" href="examples/oauth2-code-flow-comic.svg" style="aspect-ratio:688/464;max-width:688px"><img src="examples/oauth2-code-flow-comic.svg" width="688" height="464" alt="oauth2-code-flow diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark oauth2-code-flow.bob --style comic</code></div></div></div></figure>
+u = slategray
+c = royalblue
+a = darkorange
+r = seagreen
+b = slategray
+k = darkorange
+g = seagreen</pre><div class="view-caption"><a href="examples/oauth2-code-flow.bob" download>oauth2-code-flow.bob</a></div></div><div class="view-panel p-precise" id="v-oauth2-code-flow-precise-panel" data-view="precise"><a class="view-frame" href="examples/oauth2-code-flow.svg" style="aspect-ratio:688/464;max-width:688px"><img src="examples/oauth2-code-flow.svg" width="688" height="464" alt="oauth2-code-flow diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark oauth2-code-flow.bob</code></div></div><div class="view-panel p-sketch" id="v-oauth2-code-flow-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/oauth2-code-flow-sketch.svg" style="aspect-ratio:688/464;max-width:688px"><img src="examples/oauth2-code-flow-sketch.svg" width="688" height="464" alt="oauth2-code-flow diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark oauth2-code-flow.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-oauth2-code-flow-comic-panel" data-view="comic"><a class="view-frame" href="examples/oauth2-code-flow-comic.svg" style="aspect-ratio:688/464;max-width:688px"><img src="examples/oauth2-code-flow-comic.svg" width="688" height="464" alt="oauth2-code-flow diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark oauth2-code-flow.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -518,10 +518,10 @@ g = #059669</pre><div class="view-caption"><a href="examples/oauth2-code-flow.bo
      rough orders of magnitude; real numbers depend on the CPU
 
 # Legend:
-l1 = #dc2626/#fee2e2
-l2 = #d97706/#fef3c7
-l3 = #2563eb/#dbeafe
-m = #475569/#e2e8f0</pre><div class="view-caption"><a href="examples/cpu-cache.bob" download>cpu-cache.bob</a></div></div><div class="view-panel p-precise" id="v-cpu-cache-precise-panel" data-view="precise"><a class="view-frame" href="examples/cpu-cache.svg" style="aspect-ratio:504/496;max-width:504px"><img src="examples/cpu-cache.svg" width="504" height="496" alt="cpu-cache diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark cpu-cache.bob</code></div></div><div class="view-panel p-sketch" id="v-cpu-cache-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/cpu-cache-sketch.svg" style="aspect-ratio:504/496;max-width:504px"><img src="examples/cpu-cache-sketch.svg" width="504" height="496" alt="cpu-cache diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark cpu-cache.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-cpu-cache-comic-panel" data-view="comic"><a class="view-frame" href="examples/cpu-cache-comic.svg" style="aspect-ratio:504/496;max-width:504px"><img src="examples/cpu-cache-comic.svg" width="504" height="496" alt="cpu-cache diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark cpu-cache.bob --style comic</code></div></div></div></figure>
+l1 = crimson
+l2 = darkorange
+l3 = royalblue
+m = slategray</pre><div class="view-caption"><a href="examples/cpu-cache.bob" download>cpu-cache.bob</a></div></div><div class="view-panel p-precise" id="v-cpu-cache-precise-panel" data-view="precise"><a class="view-frame" href="examples/cpu-cache.svg" style="aspect-ratio:504/496;max-width:504px"><img src="examples/cpu-cache.svg" width="504" height="496" alt="cpu-cache diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark cpu-cache.bob</code></div></div><div class="view-panel p-sketch" id="v-cpu-cache-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/cpu-cache-sketch.svg" style="aspect-ratio:504/496;max-width:504px"><img src="examples/cpu-cache-sketch.svg" width="504" height="496" alt="cpu-cache diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark cpu-cache.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-cpu-cache-comic-panel" data-view="comic"><a class="view-frame" href="examples/cpu-cache-comic.svg" style="aspect-ratio:504/496;max-width:504px"><img src="examples/cpu-cache-comic.svg" width="504" height="496" alt="cpu-cache diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark cpu-cache.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -546,13 +546,13 @@ m = #475569/#e2e8f0</pre><div class="view-caption"><a href="examples/cpu-cache.b
        during a network partition, pick consistency or availability
 
 # Legend:
-t = #64748b/#f1f5f9
-c = #2563eb
-a = #059669
-p = #d97706
-cp = #2563eb
-ap = #059669
-ca = #94a3b8</pre><div class="view-caption"><a href="examples/cap-theorem.bob" download>cap-theorem.bob</a></div></div><div class="view-panel p-precise" id="v-cap-theorem-precise-panel" data-view="precise"><a class="view-frame" href="examples/cap-theorem.svg" style="aspect-ratio:544/288;max-width:544px"><img src="examples/cap-theorem.svg" width="544" height="288" alt="cap-theorem diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark cap-theorem.bob</code></div></div><div class="view-panel p-sketch" id="v-cap-theorem-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/cap-theorem-sketch.svg" style="aspect-ratio:544/288;max-width:544px"><img src="examples/cap-theorem-sketch.svg" width="544" height="288" alt="cap-theorem diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark cap-theorem.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-cap-theorem-comic-panel" data-view="comic"><a class="view-frame" href="examples/cap-theorem-comic.svg" style="aspect-ratio:544/288;max-width:544px"><img src="examples/cap-theorem-comic.svg" width="544" height="288" alt="cap-theorem diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark cap-theorem.bob --style comic</code></div></div></div></figure>
+t = slategray
+c = royalblue
+a = seagreen
+p = darkorange
+cp = royalblue
+ap = seagreen
+ca = lightslategray</pre><div class="view-caption"><a href="examples/cap-theorem.bob" download>cap-theorem.bob</a></div></div><div class="view-panel p-precise" id="v-cap-theorem-precise-panel" data-view="precise"><a class="view-frame" href="examples/cap-theorem.svg" style="aspect-ratio:544/288;max-width:544px"><img src="examples/cap-theorem.svg" width="544" height="288" alt="cap-theorem diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark cap-theorem.bob</code></div></div><div class="view-panel p-sketch" id="v-cap-theorem-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/cap-theorem-sketch.svg" style="aspect-ratio:544/288;max-width:544px"><img src="examples/cap-theorem-sketch.svg" width="544" height="288" alt="cap-theorem diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark cap-theorem.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-cap-theorem-comic-panel" data-view="comic"><a class="view-frame" href="examples/cap-theorem-comic.svg" style="aspect-ratio:544/288;max-width:544px"><img src="examples/cap-theorem-comic.svg" width="544" height="288" alt="cap-theorem diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark cap-theorem.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -577,12 +577,12 @@ ca = #94a3b8</pre><div class="view-caption"><a href="examples/cap-theorem.bob" d
                        &#x27;----------------&#x27;
 
 # Legend:
-us = #475569/#e2e8f0
-vw = #2563eb/#dbeafe
-ct = #7c3aed/#ede9fe
-md = #059669/#d1fae5
-s = #2563eb
-i = #7c3aed</pre><div class="view-caption"><a href="examples/mvc.bob" download>mvc.bob</a></div></div><div class="view-panel p-precise" id="v-mvc-precise-panel" data-view="precise"><a class="view-frame" href="examples/mvc.svg" style="aspect-ratio:512/288;max-width:512px"><img src="examples/mvc.svg" width="512" height="288" alt="mvc diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark mvc.bob</code></div></div><div class="view-panel p-sketch" id="v-mvc-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/mvc-sketch.svg" style="aspect-ratio:512/288;max-width:512px"><img src="examples/mvc-sketch.svg" width="512" height="288" alt="mvc diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark mvc.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-mvc-comic-panel" data-view="comic"><a class="view-frame" href="examples/mvc-comic.svg" style="aspect-ratio:512/288;max-width:512px"><img src="examples/mvc-comic.svg" width="512" height="288" alt="mvc diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark mvc.bob --style comic</code></div></div></div></figure>
+us = slategray
+vw = royalblue
+ct = blueviolet
+md = seagreen
+s = royalblue
+i = blueviolet</pre><div class="view-caption"><a href="examples/mvc.bob" download>mvc.bob</a></div></div><div class="view-panel p-precise" id="v-mvc-precise-panel" data-view="precise"><a class="view-frame" href="examples/mvc.svg" style="aspect-ratio:512/288;max-width:512px"><img src="examples/mvc.svg" width="512" height="288" alt="mvc diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark mvc.bob</code></div></div><div class="view-panel p-sketch" id="v-mvc-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/mvc-sketch.svg" style="aspect-ratio:512/288;max-width:512px"><img src="examples/mvc-sketch.svg" width="512" height="288" alt="mvc diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark mvc.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-mvc-comic-panel" data-view="comic"><a class="view-frame" href="examples/mvc-comic.svg" style="aspect-ratio:512/288;max-width:512px"><img src="examples/mvc-comic.svg" width="512" height="288" alt="mvc diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark mvc.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -606,10 +606,10 @@ i = #7c3aed</pre><div class="view-caption"><a href="examples/mvc.bob" download>m
    0 stdin{p}     1 stdout{p}     2 stderr{e}      each process runs concurrently
 
 # Legend:
-c = #059669/#d1fae5
-t = #475569/#f1f5f9
-p = #2563eb
-e = #dc2626</pre><div class="view-caption"><a href="examples/unix-pipeline.bob" download>unix-pipeline.bob</a></div></div><div class="view-panel p-precise" id="v-unix-pipeline-precise-panel" data-view="precise"><a class="view-frame" href="examples/unix-pipeline.svg" style="aspect-ratio:768/256;max-width:768px"><img src="examples/unix-pipeline.svg" width="768" height="256" alt="unix-pipeline diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark unix-pipeline.bob</code></div></div><div class="view-panel p-sketch" id="v-unix-pipeline-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/unix-pipeline-sketch.svg" style="aspect-ratio:768/256;max-width:768px"><img src="examples/unix-pipeline-sketch.svg" width="768" height="256" alt="unix-pipeline diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark unix-pipeline.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-unix-pipeline-comic-panel" data-view="comic"><a class="view-frame" href="examples/unix-pipeline-comic.svg" style="aspect-ratio:768/256;max-width:768px"><img src="examples/unix-pipeline-comic.svg" width="768" height="256" alt="unix-pipeline diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark unix-pipeline.bob --style comic</code></div></div></div></figure>
+c = seagreen
+t = slategray
+p = royalblue
+e = crimson</pre><div class="view-caption"><a href="examples/unix-pipeline.bob" download>unix-pipeline.bob</a></div></div><div class="view-panel p-precise" id="v-unix-pipeline-precise-panel" data-view="precise"><a class="view-frame" href="examples/unix-pipeline.svg" style="aspect-ratio:768/256;max-width:768px"><img src="examples/unix-pipeline.svg" width="768" height="256" alt="unix-pipeline diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark unix-pipeline.bob</code></div></div><div class="view-panel p-sketch" id="v-unix-pipeline-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/unix-pipeline-sketch.svg" style="aspect-ratio:768/256;max-width:768px"><img src="examples/unix-pipeline-sketch.svg" width="768" height="256" alt="unix-pipeline diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark unix-pipeline.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-unix-pipeline-comic-panel" data-view="comic"><a class="view-frame" href="examples/unix-pipeline-comic.svg" style="aspect-ratio:768/256;max-width:768px"><img src="examples/unix-pipeline-comic.svg" width="768" height="256" alt="unix-pipeline diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark unix-pipeline.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -637,13 +637,13 @@ e = #dc2626</pre><div class="view-caption"><a href="examples/unix-pipeline.bob" 
    1 &quot;www.example.com A?&quot;  &quot;2-7&quot; iterative queries{q} and referrals{r}  8 answer, cached for its TTL
 
 # Legend:
-b = #475569/#e2e8f0
-rs = #2563eb/#dbeafe
-rt = #7c3aed/#ede9fe
-tl = #d97706/#fef3c7
-au = #059669/#d1fae5
-q = #2563eb
-r = #059669</pre><div class="view-caption"><a href="examples/dns-resolution.bob" download>dns-resolution.bob</a></div></div><div class="view-panel p-precise" id="v-dns-resolution-precise-panel" data-view="precise"><a class="view-frame" href="examples/dns-resolution.svg" style="aspect-ratio:808/336;max-width:808px"><img src="examples/dns-resolution.svg" width="808" height="336" alt="dns-resolution diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark dns-resolution.bob</code></div></div><div class="view-panel p-sketch" id="v-dns-resolution-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/dns-resolution-sketch.svg" style="aspect-ratio:808/336;max-width:808px"><img src="examples/dns-resolution-sketch.svg" width="808" height="336" alt="dns-resolution diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark dns-resolution.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-dns-resolution-comic-panel" data-view="comic"><a class="view-frame" href="examples/dns-resolution-comic.svg" style="aspect-ratio:808/336;max-width:808px"><img src="examples/dns-resolution-comic.svg" width="808" height="336" alt="dns-resolution diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark dns-resolution.bob --style comic</code></div></div></div></figure>
+b = slategray
+rs = royalblue
+rt = blueviolet
+tl = darkorange
+au = seagreen
+q = royalblue
+r = seagreen</pre><div class="view-caption"><a href="examples/dns-resolution.bob" download>dns-resolution.bob</a></div></div><div class="view-panel p-precise" id="v-dns-resolution-precise-panel" data-view="precise"><a class="view-frame" href="examples/dns-resolution.svg" style="aspect-ratio:808/336;max-width:808px"><img src="examples/dns-resolution.svg" width="808" height="336" alt="dns-resolution diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark dns-resolution.bob</code></div></div><div class="view-panel p-sketch" id="v-dns-resolution-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/dns-resolution-sketch.svg" style="aspect-ratio:808/336;max-width:808px"><img src="examples/dns-resolution-sketch.svg" width="808" height="336" alt="dns-resolution diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark dns-resolution.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-dns-resolution-comic-panel" data-view="comic"><a class="view-frame" href="examples/dns-resolution-comic.svg" style="aspect-ratio:808/336;max-width:808px"><img src="examples/dns-resolution-comic.svg" width="808" height="336" alt="dns-resolution diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark dns-resolution.bob --style comic</code></div></div></div></figure>
   </article>
 
   <article class="card">
@@ -676,16 +676,16 @@ r = #059669</pre><div class="view-caption"><a href="examples/dns-resolution.bob"
    manual approval
 
 # Legend:
-s = #475569/#e2e8f0
-b = #2563eb/#dbeafe
-t = #7c3aed/#ede9fe
-g = #ca8a04/#fef9c3
-st = #d97706/#fef3c7
-p = #059669/#d1fae5
-f = #dc2626/#fee2e2
-e = #2563eb
-x = #dc2626
-a = #059669</pre><div class="view-caption"><a href="examples/cicd-pipeline.bob" download>cicd-pipeline.bob</a></div></div><div class="view-panel p-precise" id="v-cicd-pipeline-precise-panel" data-view="precise"><a class="view-frame" href="examples/cicd-pipeline.svg" style="aspect-ratio:704/416;max-width:704px"><img src="examples/cicd-pipeline.svg" width="704" height="416" alt="cicd-pipeline diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark cicd-pipeline.bob</code></div></div><div class="view-panel p-sketch" id="v-cicd-pipeline-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/cicd-pipeline-sketch.svg" style="aspect-ratio:704/416;max-width:704px"><img src="examples/cicd-pipeline-sketch.svg" width="704" height="416" alt="cicd-pipeline diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark cicd-pipeline.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-cicd-pipeline-comic-panel" data-view="comic"><a class="view-frame" href="examples/cicd-pipeline-comic.svg" style="aspect-ratio:704/416;max-width:704px"><img src="examples/cicd-pipeline-comic.svg" width="704" height="416" alt="cicd-pipeline diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark cicd-pipeline.bob --style comic</code></div></div></div></figure>
+s = slategray
+b = royalblue
+t = blueviolet
+g = goldenrod
+st = darkorange
+p = seagreen
+f = crimson
+e = royalblue
+x = crimson
+a = seagreen</pre><div class="view-caption"><a href="examples/cicd-pipeline.bob" download>cicd-pipeline.bob</a></div></div><div class="view-panel p-precise" id="v-cicd-pipeline-precise-panel" data-view="precise"><a class="view-frame" href="examples/cicd-pipeline.svg" style="aspect-ratio:704/416;max-width:704px"><img src="examples/cicd-pipeline.svg" width="704" height="416" alt="cicd-pipeline diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark cicd-pipeline.bob</code></div></div><div class="view-panel p-sketch" id="v-cicd-pipeline-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/cicd-pipeline-sketch.svg" style="aspect-ratio:704/416;max-width:704px"><img src="examples/cicd-pipeline-sketch.svg" width="704" height="416" alt="cicd-pipeline diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark cicd-pipeline.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-cicd-pipeline-comic-panel" data-view="comic"><a class="view-frame" href="examples/cicd-pipeline-comic.svg" style="aspect-ratio:704/416;max-width:704px"><img src="examples/cicd-pipeline-comic.svg" width="704" height="416" alt="cicd-pipeline diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark cicd-pipeline.bob --style comic</code></div></div></div></figure>
   </article>
 </section>
 </main>
