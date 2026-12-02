@@ -644,10 +644,26 @@ fn find_section(input: &str, header: &str) -> Option<usize> {
     None
 }
 
+/// The legend as the parser takes it: without blank lines and without trailing
+/// `# comments`, which would otherwise end the legend and drop every entry after them.
+/// A comment needs a space after its `#`, so a color such as `#059669` is kept.
+fn legend_source(legend: &str) -> String {
+    legend
+        .lines()
+        .enumerate()
+        .map(|(i, line)| match line.find(" # ").or_else(|| line.find("\t# ")) {
+            Some(at) if i > 0 => line[..at].trim_end(),
+            _ => line.trim_end(),
+        })
+        .filter(|line| !line.trim().is_empty())
+        .collect::<Vec<_>>()
+        .join("\n")
+}
+
 impl From<&str> for CellBuffer {
     fn from(input: &str) -> Self {
         let legend = find_section(input, "# Legend:").and_then(|loc| {
-            parser::parse_css_legend(&input[loc..])
+            parser::parse_css_legend(&legend_source(&input[loc..]))
                 .ok()
                 .map(|css| (loc, css))
         });
@@ -668,7 +684,13 @@ impl From<&str> for CellBuffer {
         if let Some((_, css_styles)) = legend {
             buffer.add_css_styles(css_styles);
         }
+        let defined: Vec<String> = buffer.css_styles.iter().map(|(name, _)| name.clone()).collect();
+        let undefined = color::keep_defined_classes(&mut ops, &defined);
         buffer.color_layer = ColorLayer::build(&mut buffer, ops);
+        // an unstyled class would draw the fill in the default black
+        buffer.color_layer.warnings.extend(undefined.into_iter().map(|name| {
+            format!("tag class `{name}` is not defined in the `# Legend:`; ignored")
+        }));
         buffer
     }
 }
@@ -878,5 +900,27 @@ This is a text
             println!("{}\n\n", span);
         }
         assert_eq!(adjacents.len(), 1);
+    }
+}
+
+#[cfg(test)]
+mod legend_tests {
+    use super::*;
+
+    #[test]
+    fn legend_comments_and_blank_lines_do_not_end_it() {
+        let input = "+--+\n|{b}|\n+--+\n\n# Legend:\na = #059669   # outline\n\nb = #2563eb/#dbeafe\n";
+        let buffer = CellBuffer::from(input);
+        let names: Vec<&str> = buffer.css_styles.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["a", "b"]);
+    }
+
+    #[test]
+    fn tag_with_an_undefined_class_warns_and_draws_nothing() {
+        let input = "  .--.\n (  {z} )\n  `--'\n\n# Legend:\na = #059669\n";
+        let buffer = CellBuffer::from(input);
+        assert_eq!(buffer.warnings().len(), 1, "{:?}", buffer.warnings());
+        assert!(buffer.warnings()[0].contains("`z`"));
+        assert!(buffer.color_layer.is_empty());
     }
 }

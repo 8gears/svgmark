@@ -36,6 +36,23 @@ const EPSILON: f32 = 0.05;
 /// the renderer's anti-aliasing leaves no hairline seams between them.
 const GROW: f32 = 0.04;
 
+/// Removes the classes not in `defined` from the tags, and the tags left without any;
+/// returns the names removed, each once, in the order they appear.
+pub(crate) fn keep_defined_classes(ops: &mut Vec<Op>, defined: &[String]) -> Vec<String> {
+    let mut undefined: Vec<String> = vec![];
+    ops.retain_mut(|op| {
+        let (Op::Free { classes, .. } | Op::Flood { classes, .. }) = op;
+        for name in classes.iter().filter(|c| !defined.contains(c)) {
+            if !undefined.contains(name) {
+                undefined.push(name.clone());
+            }
+        }
+        classes.retain(|c| defined.contains(c));
+        !classes.is_empty()
+    });
+    undefined
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) enum Op {
     /// a tag that is not on a horizontal line, now blank cells `start..=end` of `row`;
@@ -1259,8 +1276,22 @@ mod tests {
         assert!(ops.is_empty());
     }
 
+    /// the layer of `art`, with every tag class defined in a legend unless it has one
     fn layer(art: &str) -> (CellBuffer, ColorLayer) {
-        let cb = CellBuffer::from(art);
+        let mut input = art.to_string();
+        if !art.contains("# Legend:") {
+            let names: std::collections::BTreeSet<&str> = art
+                .split('{')
+                .skip(1)
+                .filter_map(|rest| rest.split_once('}'))
+                .flat_map(|(names, _)| names.split(','))
+                .collect();
+            input.push_str("\n\n# Legend:\n");
+            for name in names {
+                input.push_str(&format!("{name} = #123456\n"));
+            }
+        }
+        let cb = CellBuffer::from(input.as_str());
         let layer = cb.color_layer().clone();
         (cb, layer)
     }
