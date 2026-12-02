@@ -1,0 +1,8 @@
+  ---------   solid             |     :     !     ║     │
+  - - - - -   dashed            |     :     !     ║     │
+  =========   double            |     :     !     ║     │
+  _________   low line          |     :     !     ║     │
+  ~~~~~~~~~   tilde, dashed
+  ─────────   box drawing       \           /    /       \
+  ═════════   box double         \         /    /         \
+                                  \       /    /           \

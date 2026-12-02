@@ -1,0 +1,178 @@
+:root {
+  --ink: #1e293b;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --paper: #ffffff;
+  --tint: #f8fafc;
+  --accent: #2563eb;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font: 16px/1.6 var(--sans);
+}
+
+a { color: var(--accent); }
+
+code {
+  font: 0.9em var(--mono);
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0 0.25em;
+  white-space: nowrap;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.95);
+  border-bottom: 1px solid var(--line);
+}
+
+.top nav {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.6rem 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  align-items: baseline;
+}
+
+.top a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
+.top a:hover { color: var(--accent); }
+.top .brand { font: 700 1.15rem var(--mono); margin-right: auto; }
+
+main, footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+section { padding: 2.5rem 0 1rem; border-bottom: 1px solid var(--line); }
+section:last-child { border-bottom: 0; }
+
+h1 { font-size: 2.2rem; line-height: 1.2; margin: 1rem 0 0.75rem; }
+h2 { font-size: 1.6rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
+
+.lead { font-size: 1.1rem; max-width: 52rem; color: #334155; }
+p, ol { max-width: 52rem; }
+
+pre {
+  font: 13px/1.35 var(--mono);
+  margin: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ascii, .src, .cmd {
+  background: var(--tint);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.9rem 1rem;
+}
+
+.cmd { margin: 1rem 0; background: #0f172a; color: #e2e8f0; border-color: #0f172a; }
+
+.render {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.render img, figure img { display: block; max-width: 100%; height: auto; }
+.render.wide { margin: 1rem 0; }
+
+.before-after {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin: 1.5rem 0;
+}
+
+.pane { min-width: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+.pane .ascii { flex: 0 0 auto; }
+.pane-label { font: 12px var(--mono); color: var(--muted); }
+
+.spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.steps li { margin-bottom: 0.5rem; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 60rem;
+  margin: 1rem 0;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+
+th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.75rem; border-bottom: 1px solid var(--line); }
+th { background: var(--tint); }
+td code { white-space: normal; }
+#cli td:first-child code { white-space: nowrap; }
+
+.card {
+  margin: 2rem 0 2.5rem;
+}
+
+.card h3 { margin-top: 0; }
+.card > p { color: #334155; margin-top: 0; }
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.pair.stack { grid-template-columns: minmax(0, 1fr); }
+
+figure {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+}
+
+figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 0.5rem; }
+
+details { margin: 0.75rem 0; }
+summary { cursor: pointer; font: 13px var(--mono); color: var(--muted); }
+details pre { margin-top: 0.5rem; }
+
+footer { padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: 0.9rem; }
+
+@media (max-width: 900px) {
+  .before-after, .spec, .pair { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: 1.7rem; }
+}
+
+@media (max-width: 480px) {
+  main, footer, .top nav { padding-left: 0.85rem; padding-right: 0.85rem; }
+  pre { font-size: 11px; }
+  .top nav { gap: 0.1rem 0.8rem; }
+}

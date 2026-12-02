@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="496" height="192" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: Iosevka Fixed, monospace;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="496" height="192"></rect>
+  <rect x="20" y="8" width="72" height="32" class="solid nofill" rx="0"></rect>
+  <text x="56" y="28" text-anchor="middle" textLength="32" >rect</text>
+  <rect x="124" y="8" width="80" height="32" class="solid nofill" rx="4"></rect>
+  <text x="164" y="28" text-anchor="middle" textLength="56" >rounded</text>
+  <circle cx="460" cy="40" r="24" class="nofill"></circle>
+  <text x="308" y="140" text-anchor="middle" textLength="56" >capsule</text>
+  <g>
+    <line x1="248" y1="16" x2="288" y2="16" class="solid"></line>
+    <line x1="248" y1="16" x2="232" y2="48" class="solid"></line>
+    <line x1="288" y1="16" x2="304" y2="48" class="solid"></line>
+    <line x1="232" y1="48" x2="248" y2="80" class="solid"></line>
+    <line x1="304" y1="48" x2="288" y2="80" class="solid"></line>
+    <line x1="248" y1="80" x2="288" y2="80" class="solid"></line>
+  </g>
+  <g>
+    <line x1="352" y1="16" x2="384" y2="16" class="solid"></line>
+    <line x1="352" y1="16" x2="336" y2="48" class="solid"></line>
+    <line x1="384" y1="16" x2="400" y2="48" class="solid"></line>
+    <line x1="336" y1="48" x2="352" y2="80" class="solid"></line>
+    <line x1="400" y1="48" x2="384" y2="80" class="solid"></line>
+    <line x1="352" y1="80" x2="384" y2="80" class="solid"></line>
+  </g>
+  <g>
+    <line x1="48" y1="64" x2="32" y2="96" class="solid"></line>
+    <line x1="48" y1="64" x2="64" y2="96" class="solid"></line>
+    <line x1="32" y1="96" x2="48" y2="128" class="solid"></line>
+    <line x1="64" y1="96" x2="48" y2="128" class="solid"></line>
+  </g>
+  <g>
+    <line x1="128" y1="80" x2="192" y2="80" class="solid"></line>
+    <line x1="128" y1="80" x2="136" y2="96" class="solid"></line>
+    <line x1="192" y1="80" x2="200" y2="96" class="solid"></line>
+    <path d="M 136,96 A 16,16 0,0,1 136,112" class="nofill"></path>
+    <path d="M 200,96 A 16,16 0,0,1 200,112" class="nofill"></path>
+    <line x1="136" y1="112" x2="128" y2="128" class="solid"></line>
+    <line x1="128" y1="128" x2="192" y2="128" class="solid"></line>
+    <line x1="200" y1="112" x2="192" y2="128" class="solid"></line>
+  </g>
+  <g>
+    <path d="M 264,104 A 8,8 0,0,0 258,108" class="nofill"></path>
+    <line x1="258" y1="108" x2="248" y2="128" class="solid"></line>
+    <line x1="264" y1="104" x2="352" y2="104" class="solid"></line>
+    <path d="M 352,104 A 8,8 0,0,1 358,108" class="nofill"></path>
+    <line x1="358" y1="108" x2="368" y2="128" class="solid"></line>
+    <path d="M 248,128 A 16,16 0,0,0 248,144" class="nofill"></path>
+    <path d="M 368,128 A 16,16 0,0,1 368,144" class="nofill"></path>
+    <line x1="248" y1="144" x2="258" y2="164" class="solid"></line>
+    <line x1="368" y1="144" x2="358" y2="164" class="solid"></line>
+    <path d="M 258,164 A 8,8 0,0,0 264,168" class="nofill"></path>
+    <line x1="264" y1="168" x2="352" y2="168" class="solid"></line>
+    <path d="M 358,164 A 8,8 0,0,1 352,168" class="nofill"></path>
+  </g>
+  <g>
+    <path d="M 416,104 A 8,8 0,0,0 410,108" class="nofill"></path>
+    <line x1="410" y1="108" x2="398" y2="132" class="solid"></line>
+    <line x1="416" y1="104" x2="472" y2="104" class="solid"></line>
+    <path d="M 472,104 A 3,3 0,0,1 474,108" class="nofill"></path>
+    <line x1="474" y1="108" x2="462" y2="132" class="solid"></line>
+    <path d="M 398,132 A 3,3 0,0,0 400,136" class="nofill"></path>
+    <line x1="400" y1="136" x2="456" y2="136" class="solid"></line>
+    <path d="M 462,132 A 8,8 0,0,1 456,136" class="nofill"></path>
+  </g>
+</svg>
