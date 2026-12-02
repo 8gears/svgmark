@@ -3,7 +3,7 @@
   "pull-request-header": "svgmark release. Merging creates the `vX.Y.Z` tag and GitHub release, then builds the binaries and publishes the crates.",
   "pull-request-footer": "Squash-merge to release. See [RELEASING.md](https://github.com/container-registry/svgmark/blob/master/RELEASING.md).",
   "pull-request-title-pattern": "chore: release ${version}",
-  "release-type": "rust",
+  "release-type": "simple",
   "initial-version": "0.1.0",
   "bootstrap-sha": "6d00ad9b1b091eb08f0a149cc58d1abf24a30859",
   "always-update": true,
@@ -20,7 +20,15 @@
     "llms-full.txt"
   ],
   "packages": {
-    ".": {}
+    ".": {
+      "extra-files": [
+        {"type": "toml", "path": "crates/svgbob/Cargo.toml", "jsonpath": "$.package.version"},
+        {"type": "toml", "path": "crates/svgbob_cli/Cargo.toml", "jsonpath": "$.package.version"},
+        {"type": "toml", "path": "crates/svgbob_cli/Cargo.toml", "jsonpath": "$.dependencies['svgmark-core'].version"},
+        {"type": "toml", "path": "Cargo.lock", "jsonpath": "$.package[?(@.name.value=='svgmark-core')].version"},
+        {"type": "toml", "path": "Cargo.lock", "jsonpath": "$.package[?(@.name.value=='svgmark')].version"}
+      ]
+    }
   },
   "changelog-sections": [
     {"type": "feat", "section": "Features"},
