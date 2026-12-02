@@ -66,9 +66,16 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
 
 1. Pull requests are squash-merged with a conventional title (`feat: ...`, `fix(cli): ...`).
 2. Every push to `master` runs `.github/workflows/release-please.yml`, which opens or updates a
-   `chore: release X.Y.Z` pull request. It bumps the version of every workspace crate, the
-   `svgmark-core` requirement in `crates/svgbob_cli/Cargo.toml` and `Cargo.lock` (release type
-   `rust`), prepends the entry to `Changelog.md` and updates `.release-please/manifest.json`.
+   `chore: release X.Y.Z` pull request. It bumps `svgmark-core` and `svgmark`, the
+   `svgmark-core` requirement in `crates/svgbob_cli/Cargo.toml` and both entries in `Cargo.lock`,
+   prepends the entry to `Changelog.md` and updates `.release-please/manifest.json`.
+
+   The release type is `simple` with TOML `extra-files`, not `rust`: the `rust` strategy also
+   rewrites the root `Cargo.toml` and fails on a virtual workspace ("is not a package
+   manifest"). The `Cargo.lock` paths filter on `@.name.value` because release-please parses TOML
+   into tagged values. If a release-please upgrade breaks that, the release pull request leaves
+   `Cargo.lock` behind and its `cargo build --locked` fails in CI. `svgbob_server` keeps its own
+   version.
 3. Squash-merging that pull request creates the `vX.Y.Z` tag and the GitHub release with the
    changelog entry as notes, then calls `.github/workflows/release.yml` with the tag, which:
    1. checks out the tag, fails if it does not match both crate versions, runs the tests;
