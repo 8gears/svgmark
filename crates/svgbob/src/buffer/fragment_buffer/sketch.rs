@@ -96,14 +96,17 @@ impl Sketch {
 
     fn arc<MSG>(&self, arc: &Arc) -> Node<MSG> {
         let (s, e) = (pt(&arc.start), pt(&arc.end));
-        let Some((center, a0, sweep)) = arc_geometry(s, e, arc.radius, arc.sweep_flag, arc.major_flag)
+        // an elliptical arc is a circular one with y scaled by `y_scale`
+        let y_scale = arc.ry.map_or(1.0, |ry| ry / arc.radius);
+        let (cs, ce) = ((s.0, s.1 / y_scale), (e.0, e.1 / y_scale));
+        let Some((center, a0, sweep)) = arc_geometry(cs, ce, arc.radius, arc.sweep_flag, arc.major_flag)
         else {
             return arc.clone().into();
         };
         let size = 2.0 * arc.radius;
         let mut pen = self.pen(&[s, e], self.roughness_for(size, size));
         let (from, to) = if sweep >= 0.0 { (a0, a0 + sweep) } else { (a0 + sweep, a0) };
-        let dv = pen.arc(center, arc.radius, from, to);
+        let dv = pen.arc(center, arc.radius, from, to, y_scale);
         path([d(dv), attr("style", "fill:none;")], [])
     }
 
@@ -154,7 +157,7 @@ impl Sketch {
                 (x0 + radius, y0 + radius, PI),
             ];
             for (cx, cy, from) in centers {
-                strokes.push(pen.arc((cx, cy), radius, from, from + PI / 2.0));
+                strokes.push(pen.arc((cx, cy), radius, from, from + PI / 2.0, 1.0));
             }
         }
         // the fill must not be stroked and the strokes, which cross at the corners, must
@@ -300,12 +303,13 @@ impl Pen {
     }
 
     /// rough.js `arc`, unclosed: two passes from angle `from` to `to`
-    fn arc(&mut self, c: P, radius: f32, from: f32, to: f32) -> String {
+    fn arc(&mut self, c: P, radius: f32, from: f32, to: f32, y_scale: f32) -> String {
         let (_, increment) = self.steps(radius);
         let fit = 1.0 - CURVE_FITTING;
         let r = radius + self.offset(radius * fit);
-        let first = self.arc_points(increment, c, r, from, to, 1.0);
-        let second = self.arc_points(increment, c, r, from, to, 1.5);
+        let scale_y = |points: Vec<P>| points.into_iter().map(|(x, y)| (x, y * y_scale)).collect::<Vec<_>>();
+        let first = scale_y(self.arc_points(increment, c, r, from, to, 1.0));
+        let second = scale_y(self.arc_points(increment, c, r, from, to, 1.5));
         format!("{} {}", curve(&first), curve(&second))
     }
 

@@ -167,13 +167,30 @@ impl Span {
         let (accepted, rejects): (Vec<Vec<FragmentSpan>>, Vec<Span>) =
             span_rejects
                 .into_iter()
-                .map(|span| span.endorse_to_arcs_and_circles())
+                .map(|span| span.endorse_to_arcs_circles_and_caps())
                 .unzip();
 
         Endorse {
             accepted: accepted.into_iter().flatten().collect(),
             rejects,
         }
+    }
+
+    /// Like `endorse_to_arcs_and_circles`, then takes out every end cap left
+    /// anywhere in the rest. Only done once the rects are out, so a cap is not
+    /// cut from a circle that a box around it kept from matching.
+    fn endorse_to_arcs_circles_and_caps(self) -> (Vec<FragmentSpan>, Span) {
+        let (mut accepted, mut rest) = self.endorse_to_arcs_and_circles();
+        while let Some((top_left, _)) = rest.bounds() {
+            let Some((cap, cap_rest)) = circle_map::endorse_cap_span(&rest)
+            else {
+                break;
+            };
+            let cap = cap.absolute_position(top_left);
+            accepted.push(FragmentSpan::new(rest.without(&cap_rest), cap.into()));
+            rest = cap_rest;
+        }
+        (accepted, rest)
     }
 
     /// endorse this span into circles, half_circle, quarter_circle only
@@ -193,29 +210,42 @@ impl Span {
         {
             let three_quarters_arc =
                 three_quarters_arc.absolute_position(top_left);
-            let three_quarters_arc_frag_span =
-                FragmentSpan::new(self.clone(), three_quarters_arc.into());
+            let three_quarters_arc_frag_span = FragmentSpan::new(
+                self.without(&un_endorsed_span),
+                three_quarters_arc.into(),
+            );
             accepted.push(three_quarters_arc_frag_span);
             un_endorsed_span
         } else if let Some((half_arc, un_endorsed_span)) =
             circle_map::endorse_half_arc_span(&self)
         {
             let half_arc = half_arc.absolute_position(top_left);
-            let half_arc_frag_span =
-                FragmentSpan::new(self.clone(), half_arc.into());
+            let half_arc_frag_span = FragmentSpan::new(
+                self.without(&un_endorsed_span),
+                half_arc.into(),
+            );
             accepted.push(half_arc_frag_span);
             un_endorsed_span
         } else if let Some((arc, un_endorsed_span)) =
             circle_map::endorse_quarter_arc_span(&self)
         {
             let arc = arc.absolute_position(top_left);
-            let arc_frag_span = FragmentSpan::new(self.clone(), arc.into());
+            let arc_frag_span = FragmentSpan::new(
+                self.without(&un_endorsed_span),
+                arc.into(),
+            );
             accepted.push(arc_frag_span);
             un_endorsed_span
         } else {
             self
         };
         (accepted, un_endorsed_span)
+    }
+
+    /// The cells of this span that are not in `rest`. An arc keeps the cells it
+    /// was drawn for, so the color layer can put it in place of their characters.
+    fn without(&self, rest: &Span) -> Span {
+        Span(self.iter().filter(|cell_char| !rest.contains(cell_char)).copied().collect())
     }
 
     /// create a span of the cells that is inside of the start and end bound cells
