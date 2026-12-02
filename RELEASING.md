@@ -5,9 +5,12 @@ Two crates are published to crates.io:
 | Crate | Directory | Content |
 |---|---|---|
 | `svgmark-core` | `crates/svgbob` | the library (Rust import name `svgmark_core`) |
-| `svgmark` | `crates/svgbob_cli` | the `svgmark` binary |
+| `svgmark` | `crates/svgbob_cli` | the `svgmark` binary: CLI and `svgmark --service` |
 
-`svgbob_server` has `publish = false`.
+The HTTP service is a module of the `svgmark` crate, not a crate of its own. The
+container image (`Dockerfile`) is not built by the release workflow. The bundled
+Excalifont is compiled into the binary; its license, `crates/svgbob_cli/fonts/Excalifont-LICENSE.txt`,
+is shipped in every archive.
 
 ## One-time setup
 

@@ -61,6 +61,18 @@ svgmark diagram.bob --strict -o diagram.svg  # write the svg, exit 3 on warnings
 Exit codes: 0 success, 1 input error, 2 usage error or output write failure, 3 warnings
 with `--strict` or `--check`.
 
+Output formats are svg, png, jpeg and webp, picked from the `-o` extension or with
+`--format`; stdout is svg unless `--format` says otherwise. `--raster-scale 2` doubles the
+size of raster images.
+
+```sh
+svgmark diagram.bob --sloppiness 1 -o diagram.png
+svgmark diagram.bob --format webp --raster-scale 2 > diagram.webp
+```
+
+`svgmark --service` runs a kroki-compatible HTTP API with a live editor; see
+[docs/service.md](docs/service.md).
+
 ## Used by:
 
 - [google/comprehensive-rust](https://github.com/google/comprehensive-rust) via [markdown-svgbob](https://github.com/boozook/mdbook-svgbob)

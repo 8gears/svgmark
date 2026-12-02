@@ -35,5 +35,7 @@ class Svgmark < Formula
     (testpath/"box.bob").write "+---+\n| a |\n+---+\n"
     assert_match "<svg", shell_output("#{bin}/svgmark #{testpath}/box.bob")
     assert_match version.to_s, shell_output("#{bin}/svgmark --version")
+    system bin/"svgmark", testpath/"box.bob", "-o", testpath/"box.png"
+    assert_equal "\x89PNG".b, (testpath/"box.png").binread(4)
   end
 end
