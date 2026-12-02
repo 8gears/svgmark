@@ -159,3 +159,19 @@ fn service_conflicts_with_conversion_flags() {
     let port_alone = svgmark(&["--port", "3000"]);
     assert_eq!(port_alone.status.code(), Some(2));
 }
+
+#[test]
+fn strict_writes_the_image_and_prints_each_warning_once() {
+    let out = tmp("strict.png");
+    let bob = "+--+\n|  |{a}+--+\n+--+   |  |\n       +--+\n\n# Legend:\na = red\n";
+    let run = svgmark(&["-s", bob, "--strict", "-o", out.to_str().unwrap()]);
+    assert_eq!(run.status.code(), Some(3));
+    assert!(std::fs::read(&out).unwrap().starts_with(b"\x89PNG"));
+    let stderr = String::from_utf8_lossy(&run.stderr);
+    let warnings: Vec<&str> = stderr
+        .lines()
+        .filter(|l| l.starts_with("svgmark: "))
+        .collect();
+    assert_eq!(warnings.len(), 1, "{stderr}");
+    assert!(warnings[0].contains("touches"), "{stderr}");
+}

@@ -173,8 +173,8 @@ fn convert(args: &ConvertArgs) -> i32 {
         }
     };
 
-    let warned = print_warnings(&bob, None);
     if args.check {
+        let warned = print_warnings(&svgmark_core::color_warnings(&bob), None);
         return if warned { EXIT_WARNINGS } else { 0 };
     }
 
@@ -182,7 +182,8 @@ fn convert(args: &ConvertArgs) -> i32 {
         .format
         .or_else(|| args.output.as_deref().and_then(Format::from_path))
         .unwrap_or(Format::Svg);
-    let svg = svgmark_core::to_svg_with_settings(&bob, &settings);
+    let (svg, warnings) = output::svg(&bob, &settings);
+    let warned = print_warnings(&warnings, None);
     let bytes = match format {
         Format::Svg => svg.into_bytes(),
         _ => match output::rasterize(&svg, &settings, format, args.raster_scale, None) {
@@ -308,9 +309,8 @@ fn settings(args: &ConvertArgs) -> Result<Settings, String> {
     Ok(settings)
 }
 
-fn print_warnings(bob: &str, file: Option<&Path>) -> bool {
-    let warnings = svgmark_core::color_warnings(bob);
-    for warning in &warnings {
+fn print_warnings(warnings: &[String], file: Option<&Path>) -> bool {
+    for warning in warnings {
         match file {
             Some(f) => eprintln!("svgmark: {}: {warning}", f.display()),
             None => eprintln!("svgmark: {warning}"),
@@ -381,8 +381,8 @@ fn build(args: &BuildArgs) -> Result<bool, Box<dyn Error>> {
 
 fn convert_file(input: &Path, output: &Path) -> Result<bool, Box<dyn Error>> {
     let bob = fs::read_to_string(input)?;
-    let warned = print_warnings(&bob, Some(input));
-    let svg = svgmark_core::to_svg_with_settings(&bob, &Settings::default());
+    let (svg, warnings) = output::svg(&bob, &Settings::default());
+    let warned = print_warnings(&warnings, Some(input));
     fs::write(output, &svg)?;
     Ok(warned)
 }
