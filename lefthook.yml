@@ -1,0 +1,31 @@
+# Local git hooks: the cheap half of the CI gates, so a mistake is caught before it costs
+# a CI round trip. Install with `task setup`; skip once with `LEFTHOOK=0 git commit ...`.
+
+pre-commit:
+  parallel: true
+  commands:
+    yamllint:
+      glob: "*.{yml,yaml}"
+      run: yamllint --strict {staged_files}
+    actionlint:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: actionlint {staged_files}
+    zizmor:
+      glob: ".github/**/*.{yml,yaml}"
+      run: zizmor --offline --persona regular .github
+    repo-lint:
+      glob: "*.{yml,yaml,json,toml}"
+      run: python3 .github/scripts/repo_lint.py lint
+    cargo-check:
+      glob: "*.{rs,toml}"
+      run: cargo check --workspace --locked --quiet
+
+commit-msg:
+  commands:
+    conventional-and-signed-off:
+      run: python3 .github/scripts/repo_lint.py commit-msg {1}
+
+pre-push:
+  commands:
+    check:
+      run: task check

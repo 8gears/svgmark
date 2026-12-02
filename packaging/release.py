@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import tempfile
 import tomllib
 import urllib.error
 import urllib.request
@@ -91,6 +92,38 @@ def sums(args):
              if p.is_file() and not p.name.endswith(".sha256") and p.name != "SHA256SUMS"]
     (d / "SHA256SUMS").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
+
+
+def sbom(args):
+    """Write <archive>.spdx.json for every archive, from the binary inside it.
+
+    The binaries are built with cargo-auditable, which embeds the resolved dependency
+    list; syft reads it back. That describes what was shipped, not what the checkout
+    could have built.
+    """
+    d = pathlib.Path(args.dir)
+    archives = sorted(p for p in d.iterdir() if p.name.endswith((".tar.gz", ".zip")))
+    if not archives:
+        sys.exit(f"no archives in {d}")
+    for archive in archives:
+        with tempfile.TemporaryDirectory() as tmp:
+            if archive.name.endswith(".zip"):
+                with zipfile.ZipFile(archive) as z:
+                    z.extractall(tmp)
+            else:
+                with tarfile.open(archive) as t:
+                    t.extractall(tmp, filter="data")
+            binary = next(p for p in pathlib.Path(tmp).rglob("*")
+                          if p.name in (BIN, BIN + ".exe"))
+            out = d / f"{archive.name}.spdx.json"
+            subprocess.run([args.syft, "scan", f"file:{binary}", "-q",
+                            "--source-name", archive.name, "-o", f"spdx-json={out}"], check=True)
+            packages = len(json.loads(out.read_text()).get("packages", []))
+            # One package means syft found only the file itself: the binary was not
+            # built with cargo-auditable and the SBOM would be empty.
+            if packages < 2:
+                sys.exit(f"{out.name}: no dependencies found; build with `cargo auditable build`")
+            print(f"{out} ({packages} packages)")
 
 
 def read_sums(path):
@@ -181,6 +214,11 @@ def main():
     s = sub.add_parser("sums", help="write SHA256SUMS for every archive in a directory")
     s.add_argument("dir")
     s.set_defaults(func=sums)
+
+    s = sub.add_parser("sbom", help="write an SPDX SBOM next to every archive, using syft")
+    s.add_argument("dir")
+    s.add_argument("--syft", default="syft")
+    s.set_defaults(func=sbom)
 
     s = sub.add_parser("formula", help="render the Homebrew formula from SHA256SUMS")
     s.add_argument("version")

@@ -1,0 +1,54 @@
+name: CodeQL
+
+# What: Static analysis of the Rust code, the Python release and CI scripts, and the workflows.
+# Fires on: pull request and push to master, plus a weekly run (new queries find old code).
+# Needs: a public repository, or GitHub Advanced Security.
+#
+# Advanced setup, so the configuration is reviewable here. Do not also enable code
+# scanning default setup: both running duplicates every alert.
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  schedule:
+    - cron: '25 3 * * 2'
+
+permissions: {}
+
+concurrency:
+  group: codeql-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze ${{ matrix.language }}
+    # Not `!github.event.repository.fork`: container-registry/svgmark is itself a GitHub
+    # fork of ivanceras/svgbob, so that guard would switch the analysis off here.
+    if: github.repository == 'container-registry/svgmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      security-events: write
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [actions, python, rust]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none
+
+      - name: Analyze
+        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        with:
+          category: /language:${{ matrix.language }}

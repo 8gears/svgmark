@@ -1,0 +1,19 @@
+name: Question
+description: Ask how to draw or do something
+labels: ["question", "needs-triage"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: The outcome you want, not the error you hit on the way.
+    validations:
+      required: true
+
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      description: The diagram, the command, and what happened.
+    validations:
+      required: true

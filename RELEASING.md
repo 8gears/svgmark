@@ -39,39 +39,104 @@ Two crates are published to crates.io:
    gh secret set HOMEBREW_TAP_TOKEN -R container-registry/svgmark
    ```
 
+4. Release pull requests: GitHub holds every workflow run on a pull request that
+   `github-actions[bot]` pushed at "action required" until a maintainer approves it, so with
+   `GITHUB_TOKEN` the `required-checks` context on a release pull request never passes on its
+   own. Create a GitHub App with **Contents**, **Pull requests** and **Issues** read and write,
+   install it on container-registry/svgmark, and store its ID and key:
+
+   ```sh
+   gh variable set RELEASE_APP_ID -R container-registry/svgmark --body <app id>
+   gh secret set RELEASE_APP_PRIVATE_KEY -R container-registry/svgmark < app.private-key.pem
+   ```
+
+   Without them `release-please.yml` falls back to `GITHUB_TOKEN`; approve the held runs on each
+   release pull request from its checks panel.
+
+5. Settings → Actions → General: allow GitHub Actions to create and approve pull requests, or
+   release-please cannot open its pull request.
+
 Without `CARGO_REGISTRY_TOKEN` or `HOMEBREW_TAP_TOKEN` the respective job logs a notice
 and succeeds without publishing, so binaries can be released before either is set up.
 
-## Cutting a release
+## How a release happens
 
-1. Bump `version` in `crates/svgbob/Cargo.toml` and `crates/svgbob_cli/Cargo.toml`, and
-   the `svgmark-core` dependency version in `crates/svgbob_cli/Cargo.toml`. Run
-   `cargo build` so `Cargo.lock` follows.
-2. Check locally:
+Releases are cut by [release-please](https://github.com/googleapis/release-please) from the
+conventional commits on `master`. Nobody bumps a version, edits the changelog or pushes a tag.
 
-   ```sh
-   cargo test --workspace
-   cargo package -p svgmark-core -p svgmark
-   python3 packaging/release.py check-version v0.2.0
-   ```
+1. Pull requests are squash-merged with a conventional title (`feat: ...`, `fix(cli): ...`).
+2. Every push to `master` runs `.github/workflows/release-please.yml`, which opens or updates a
+   `chore: release X.Y.Z` pull request. It bumps `svgmark-core` and `svgmark`, the
+   `svgmark-core` requirement in `crates/svgbob_cli/Cargo.toml` and both entries in `Cargo.lock`,
+   prepends the entry to `Changelog.md` and updates `.release-please/manifest.json`.
 
-3. Commit, then tag and push the tag:
+   The release type is `simple` with TOML `extra-files`, not `rust`: the `rust` strategy also
+   rewrites the root `Cargo.toml` and fails on a virtual workspace ("is not a package
+   manifest"). The `Cargo.lock` paths filter on `@.name.value` because release-please parses TOML
+   into tagged values. If a release-please upgrade breaks that, the release pull request leaves
+   `Cargo.lock` behind and its `cargo build --locked` fails in CI. `svgbob_server` keeps its own
+   version.
+3. Squash-merging that pull request creates the `vX.Y.Z` tag and the GitHub release with the
+   changelog entry as notes, then calls `.github/workflows/release.yml` with the tag, which:
+   1. checks out the tag, fails if it does not match both crate versions, runs the tests;
+   2. builds `svgmark` with `cargo auditable` for `aarch64-apple-darwin`, `x86_64-apple-darwin`,
+      `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl` and `x86_64-pc-windows-msvc`;
+   3. writes an SPDX SBOM per archive with syft, from the dependency list cargo-auditable embedded
+      in the binary, then `SHA256SUMS` over archives and SBOMs;
+   4. attests build provenance for the archives and SBOMs, and uploads everything to the release;
+   5. publishes `svgmark-core`, then `svgmark`, skipping versions already on crates.io, so a
+      failed run can be re-run;
+   6. renders `packaging/homebrew/svgmark.rb` with the release checksums and pushes it to the tap.
 
-   ```sh
-   git tag -a v0.2.0 -m "svgmark 0.2.0"
-   git push svgmark v0.2.0
-   ```
+release.yml is called rather than triggered by the tag: release-please creates the tag through
+the API, and a tag created with `GITHUB_TOKEN` starts no workflow. A tag pushed by hand releases
+nothing. To re-run a failed release: Actions → Release → Run workflow, with the existing tag.
 
-`.github/workflows/release.yml` then:
+| Commit type | Bump |
+|---|---|
+| `feat:` | minor |
+| `fix:`, `perf:`, `docs:`, `refactor:`, `revert:` | patch |
+| `feat!:`, `fix!:` or a `BREAKING CHANGE:` footer | major, minor while below 1.0 |
+| `build:`, `ci:`, `chore:`, `style:`, `test:` | none on their own (hidden in the changelog) |
 
-1. fails if the tag does not match both crate versions, runs the tests;
-2. builds `svgmark` for `aarch64-apple-darwin`, `x86_64-apple-darwin`,
-   `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl` and `x86_64-pc-windows-msvc`;
-3. creates the GitHub release with the archives, a `.sha256` per archive and `SHA256SUMS`;
-4. publishes `svgmark-core`, then `svgmark`, skipping versions already on crates.io, so a
-   failed run can be re-run;
-5. renders `packaging/homebrew/svgmark.rb` with the release checksums and pushes it to
-   the tap.
+A push of only hidden types releases nothing. A commit whose files are all under `.github`,
+`.release-please`, `site`, `skills` or `llms*.txt` (`exclude-paths`) releases nothing either,
+whatever its type: those do not change what is shipped.
+
+`bootstrap-sha` in `.release-please/config.json` is the svgbob commit svgmark forked from, so the
+first release does not replay svgbob's history. The manifest starts at `0.0.0` and
+`initial-version` is `0.1.0`: the first releasable commit produces `v0.1.0`, which the crates
+already carry. Remove `bootstrap-sha` once a release exists; release-please then starts from the
+newest tag.
+
+Preview the next release pull request without writing anything:
+
+```sh
+npx release-please release-pr --dry-run --token "$(gh auth token)" \
+  --repo-url=container-registry/svgmark --target-branch=master \
+  --config-file=.release-please/config.json --manifest-file=.release-please/manifest.json
+```
+
+Before merging a release pull request, check that the proposed bump matches the commits, and
+that both crate versions, the `svgmark-core` requirement and the manifest show the new version.
+
+## Verifying a release
+
+```sh
+gh release download vX.Y.Z -R container-registry/svgmark
+sha256sum -c SHA256SUMS --ignore-missing
+gh attestation verify svgmark-vX.Y.Z-x86_64-unknown-linux-musl.tar.gz -R container-registry/svgmark
+```
+
+The `.spdx.json` next to each archive lists the crates compiled into that binary.
+
+## Checking the packaging locally
+
+```sh
+task dist                             # host build, packaged as release.yml does
+python3 packaging/release.py check-version v0.1.0
+cargo package -p svgmark-core -p svgmark
+```
 
 ## Testing the formula locally
 

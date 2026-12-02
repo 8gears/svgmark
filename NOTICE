@@ -1,0 +1,10 @@
+svgmark
+Copyright 2026 container-registry contributors
+
+This product is a fork of svgbob (https://github.com/ivanceras/svgbob),
+Copyright Jovansonlee Cesar, licensed under the Apache License, Version 2.0.
+
+The hand-drawn renderer is a port of rough.js (https://github.com/rough-stuff/rough),
+licensed under the MIT License.
+
+Licensed under the Apache License, Version 2.0. See LICENSE for the full text.

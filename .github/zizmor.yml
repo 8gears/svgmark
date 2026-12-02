@@ -1,0 +1,5 @@
+rules:
+  # The `uses: $/...` form it asks for fails actionlint 1.7.12, the newest release.
+  # Re-enable once actionlint understands it.
+  self-repository:
+    disable: true

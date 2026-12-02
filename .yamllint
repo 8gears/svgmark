@@ -1,0 +1,25 @@
+---
+# Lenient on style, strict on YAML that is wrong: workflow lines are wide, and GitHub
+# requires the `on:` key that yamllint would read as the boolean `true`.
+extends: default
+
+ignore: |
+  target/
+  dist/
+  _site/
+  .task/
+
+rules:
+  line-length: disable
+  comments-indentation: disable
+  truthy:
+    allowed-values: ['true', 'false']
+    check-keys: false
+  document-start: disable
+  braces:
+    # `permissions: {}` is how a workflow denies every scope.
+    min-spaces-inside: 0
+    max-spaces-inside: 1
+  indentation:
+    spaces: consistent
+    indent-sequences: consistent

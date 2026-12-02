@@ -1,0 +1,43 @@
+name: DCO
+
+# What: Fails a pull request with a commit that lacks a Developer Certificate of Origin sign-off.
+# Fires on: every pull request.
+# Needs: nothing. The dco2 app is optional UX on top; this is the gate.
+#
+# Reads the commits through the API, so GitHub resolves each author and `type: Bot` cannot
+# be forged with a local user.name. The checker is checked out at the BASE commit: a pull
+# request must not change the rule it is judged by.
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: dco-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  dco:
+    name: dco
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - name: Check every commit is signed off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          TOTAL: ${{ github.event.pull_request.commits }}
+        run: |
+          # The endpoint lists at most 250 commits; a partial read must not pass.
+          if [ "$TOTAL" -gt 250 ]; then echo "::error::$TOTAL commits, the API lists 250. Split the pull request."; exit 1; fi
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/pulls/${PR}/commits" > "${RUNNER_TEMP}/commits.json"
+          python3 .github/scripts/repo_lint.py dco-pr < "${RUNNER_TEMP}/commits.json"
