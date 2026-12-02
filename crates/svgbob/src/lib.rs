@@ -2,6 +2,7 @@
 #![allow(unused)]
 #![deny(clippy::all)]
 
+mod animation;
 pub mod buffer;
 pub mod map;
 mod merge;
@@ -13,6 +14,7 @@ pub use buffer::{
     fragment, fragment::Fragment, Cell, CellBuffer, Direction, FragmentBuffer,
     FragmentSpan, Property, Signal,
 };
+pub use animation::Animation;
 pub use merge::Merge;
 pub use nalgebra;
 pub use point::Point;

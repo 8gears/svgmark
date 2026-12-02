@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::exit;
 use svgmark::output::{self, Format};
 use svgmark::service;
-use svgmark_core::Settings;
+use svgmark_core::{Animation, Settings};
 
 /// Exit code when --strict or --check is set and the input produced warnings.
 const EXIT_WARNINGS: i32 = 3;
@@ -104,6 +104,11 @@ struct ConvertArgs {
     #[arg(long)]
     scale: Option<f32>,
 
+    /// animate the svg: none, draw (strokes draw in reading order, once), draw <N>s (in N
+    /// seconds, default 3s), or flow (dashes run along the arrows); png, jpeg and webp ignore it
+    #[arg(long, value_name = "none|draw|draw Ns|flow")]
+    animate: Option<Animation>,
+
     /// exit with code 3 if the input produced warnings (the svg is still written)
     #[arg(long)]
     strict: bool,
@@ -182,7 +187,7 @@ fn convert(args: &ConvertArgs) -> i32 {
         .format
         .or_else(|| args.output.as_deref().and_then(Format::from_path))
         .unwrap_or(Format::Svg);
-    let (svg, warnings) = output::svg(&bob, &settings);
+    let (svg, warnings) = output::svg(&bob, &output::still(&settings, format));
     let warned = print_warnings(&warnings, None);
     let bytes = match format {
         Format::Svg => svg.into_bytes(),
@@ -305,6 +310,9 @@ fn settings(args: &ConvertArgs) -> Result<Settings, String> {
     }
     if let Some(v) = args.scale {
         settings.scale *= v;
+    }
+    if let Some(v) = args.animate {
+        settings.animation = v;
     }
     Ok(settings)
 }

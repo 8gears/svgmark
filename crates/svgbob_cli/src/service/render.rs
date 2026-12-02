@@ -81,6 +81,9 @@ impl Options {
         if let Some(v) = parse(self, "scale", 0.1, 10.0)? {
             s.scale *= v;
         }
+        if let Some(v) = self.get("animate") {
+            s.animation = v.parse().map_err(|e: String| illegal("animate", &e))?;
+        }
         if let Some(name) = self.get("embed-font") {
             let font = fonts.get(&name.to_ascii_lowercase()).ok_or_else(|| {
                 let names: Vec<&str> = fonts.keys().map(String::as_str).collect();
@@ -264,6 +267,12 @@ mod tests {
     }
 
     #[test]
+    fn animate_parses_like_the_cli() {
+        let s = options(&[("animate", "draw 4s")]).settings(&BTreeMap::new()).unwrap();
+        assert_eq!(s.animation, svgmark_core::Animation::Draw { seconds: 4.0 });
+    }
+
+    #[test]
     fn keys_are_normalised_and_first_wins() {
         let mut o = options(&[("Stroke_Width", "3")]);
         o.add_missing([("stroke-width", "5"), ("nosuch", "1")]);
@@ -279,6 +288,8 @@ mod tests {
             ("scale", "1000"),
             ("stroke-width", "abc"),
             ("embed-font", "/etc/passwd"),
+            ("animate", "bounce"),
+            ("animate", "draw 99s"),
         ];
         for (k, v) in bad {
             let err = options(&[(k, v)]).settings(&BTreeMap::new()).unwrap_err();

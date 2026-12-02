@@ -1,3 +1,5 @@
+use crate::Animation;
+
 #[derive(Debug, Clone)]
 pub struct Settings {
     /// font-size of the text
@@ -27,6 +29,8 @@ pub struct Settings {
     pub include_styles: bool,
     /// flag whether to include the def of markers, etc in the svg
     pub include_defs: bool,
+    /// how the svg animates; needs `include_styles`
+    pub animation: Animation,
 }
 
 impl Default for Settings {
@@ -44,6 +48,7 @@ impl Default for Settings {
             include_backdrop: true,
             include_styles: true,
             include_defs: true,
+            animation: Animation::None,
         }
     }
 }

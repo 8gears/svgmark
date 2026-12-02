@@ -4,8 +4,9 @@
     render_examples.py BINARY           rewrite the committed SVGs
     render_examples.py BINARY --check   fail if any committed SVG differs from a fresh render
 
-Every NAME.bob renders to NAME.svg. A committed NAME-sloppinessN.svg is re-rendered with
---sloppiness N, so adding a variant is a matter of committing its file once.
+Every NAME.bob renders to NAME.svg. A committed variant NAME-OPTION[-OPTION].svg is re-rendered
+with its options: sloppinessN for --sloppiness N, draw or flow for --animate. Adding a variant
+is a matter of committing its file once.
 """
 
 import argparse
@@ -16,15 +17,25 @@ import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-VARIANT = re.compile(r"-sloppiness(\d)\.svg$")
+SLOPPINESS = re.compile(r"sloppiness(\d)$")
+
+
+def options(token):
+    m = SLOPPINESS.match(token)
+    if m:
+        return ["--sloppiness", m.group(1)]
+    if token in ("draw", "flow"):
+        return ["--animate", token]
+    return None
 
 
 def targets(bob):
     yield bob.with_suffix(".svg"), []
-    for svg in sorted(bob.parent.glob(f"{bob.stem}-sloppiness*.svg")):
-        m = VARIANT.search(svg.name)
-        if m:
-            yield svg, ["--sloppiness", m.group(1)]
+    for svg in sorted(bob.parent.glob(f"{bob.stem}-*.svg")):
+        parsed = [options(t) for t in svg.stem[len(bob.stem) + 1:].split("-")]
+        # another example whose name starts with this one's, such as a-b.bob next to a.bob
+        if all(parsed):
+            yield svg, [flag for p in parsed for flag in p]
 
 
 def main():

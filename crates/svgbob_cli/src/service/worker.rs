@@ -27,6 +27,7 @@ struct Header {
     stroke_width: f32,
     scale: f32,
     sloppiness: f32,
+    animation: String,
     font_len: usize,
     format: String,
     raster_scale: f32,
@@ -63,6 +64,7 @@ pub async fn render(
         stroke_width: s.stroke_width,
         scale: s.scale,
         sloppiness: s.sloppiness,
+        animation: s.animation.to_string(),
         font_len: font.len(),
         format: job.format.name().to_string(),
         raster_scale: job.raster_scale,
@@ -133,6 +135,10 @@ pub fn main() -> i32 {
         eprintln!("bad diagram or format");
         return 2;
     };
+    let Ok(animation) = h.animation.parse() else {
+        eprintln!("bad animation");
+        return 2;
+    };
     let settings = Settings {
         font_size: h.font_size,
         font_family: h.font_family,
@@ -142,6 +148,7 @@ pub fn main() -> i32 {
         stroke_width: h.stroke_width,
         scale: h.scale,
         sloppiness: h.sloppiness,
+        animation,
         embedded_font: (!font.is_empty()).then(|| font.to_vec()),
         ..Settings::default()
     };
