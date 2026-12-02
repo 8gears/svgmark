@@ -27,12 +27,14 @@ const CURVE_FITTING: f32 = 0.95;
 #[derive(Debug, Clone, Copy)]
 pub(crate) struct Sketch {
     roughness: f32,
+    font_size: f32,
 }
 
 impl Sketch {
     pub(crate) fn from_settings(settings: &Settings) -> Option<Self> {
         let roughness = settings.sloppiness();
-        (roughness > 0.0).then_some(Sketch { roughness })
+        let font_size = settings.font_size as f32;
+        (roughness > 0.0).then_some(Sketch { roughness, font_size })
     }
 
     /// the fragment drawn by hand, for a fragment that is already scaled
@@ -44,6 +46,8 @@ impl Sketch {
             Fragment::Circle(circle) => self.circle(circle),
             Fragment::Rect(rect) => self.rect(rect),
             Fragment::Polygon(polygon) => self.polygon(polygon),
+            // the hand-drawn styles use proportional fonts, which the grid does not fit
+            Fragment::Text(text) => text.proportional_node(self.font_size),
             other => other.clone().into(),
         }
     }
@@ -432,7 +436,7 @@ mod tests {
 
     #[test]
     fn strokes_stay_near_their_line() {
-        let mut pen = Sketch { roughness: 2.0 }.pen(&[(0.0, 0.0)], 2.0);
+        let mut pen = Sketch { roughness: 2.0, font_size: 14.0 }.pen(&[(0.0, 0.0)], 2.0);
         for _ in 0..50 {
             let d = pen.single_line((0.0, 0.0), (100.0, 0.0), false);
             let ys = d
@@ -445,7 +449,7 @@ mod tests {
 
     #[test]
     fn same_input_same_drawing() {
-        let sketch = Sketch { roughness: 1.0 };
+        let sketch = Sketch { roughness: 1.0, font_size: 14.0 };
         let line = crate::fragment::line(Point::new(0.0, 0.0), Point::new(40.0, 0.0));
         let a: Node<()> = sketch.node(&line);
         let b: Node<()> = sketch.node(&line);

@@ -162,20 +162,20 @@
     <path d="M365.32,119.56 L468.45,119.09 L466.49,181.85 L365.24,184.63 Z" class="solid nofill bob-outline p" style="stroke:none; fill:none;"></path>
     <path d="M363.65,121.24 C398.51,121.05 435.95,122.11 466.46,117.01 M368.40,120.16 C400.41,121.59 433.49,119.43 465.24,118.85 M463.55,119.75 C466.26,140.31 467.86,156.16 469.77,181.01 M469.24,122.46 C467.68,137.02 467.73,147.74 466.66,178.88 M460.18,183.58 C448.58,180.86 425.12,180.59 363.08,180.21 M462.92,184.44 C428.17,184.59 395.72,185.48 367.02,186.02 M359.83,183.70 C367.07,164.80 363.69,148.93 368.51,128.01 M366.25,181.34 C364.81,160.08 363.80,144.03 365.49,121.59 M461.48,118.95 C461.79,118.60 463.79,120.66 464.53,120.96 C465.26,121.26 465.29,120.23 465.88,120.74 C466.47,121.24 467.71,123.46 468.08,124.00 M467.59,118.52 C467.55,118.79 464.20,119.69 463.76,120.17 C463.32,120.65 464.22,120.75 464.94,121.39 C465.66,122.03 467.56,123.57 468.08,124.00 M465.22,179.31 C464.93,180.73 464.06,183.57 464.16,184.41 C464.26,185.26 465.84,184.49 465.81,184.36 C465.78,184.24 464.30,183.79 464.00,183.68 M468.71,181.15 C469.34,181.26 471.18,180.36 470.61,180.19 C470.03,180.02 466.36,179.56 465.26,180.14 C464.16,180.73 464.21,183.09 464.00,183.68 M367.48,181.53 C366.70,181.38 366.56,180.49 366.06,180.23 C365.55,179.98 364.73,180.04 364.47,180.00 M370.35,186.16 C369.13,185.41 363.65,183.03 362.67,182.00 C361.69,180.98 364.17,180.33 364.47,180.00 M365.47,123.57 C364.97,122.26 362.83,121.76 362.93,121.32 C363.03,120.88 365.24,121.21 366.09,120.95 C366.93,120.68 367.68,119.92 368.00,119.72 M363.03,122.41 C362.67,121.63 362.95,120.97 363.28,120.25 C363.60,119.54 364.20,118.19 364.99,118.10 C365.77,118.01 367.50,119.45 368.00,119.72" class="solid nofill bob-outline p" style="fill:none; fill:none;"></path>
   </g>
-  <text x="416" y="156" text-anchor="middle" textLength="64" >Postgres</text>
-  <text x="316" y="28" text-anchor="middle" textLength="24" >GET</text>
-  <text x="48" y="44" text-anchor="middle" textLength="48" >Client</text>
-  <text x="588" y="44" text-anchor="middle" textLength="40" >Queue</text>
-  <text x="300" y="140" text-anchor="middle" textLength="24" >yes</text>
-  <text x="224" y="156" text-anchor="middle" textLength="16" >ok</text>
-  <text x="212" y="44" text-anchor="middle" textLength="56" >Gateway</text>
-  <text x="396" y="44" text-anchor="middle" textLength="24" >API</text>
-  <text x="80" y="156" text-anchor="middle" textLength="32" >Auth</text>
-  <text x="572" y="156" text-anchor="middle" textLength="40" >Cache</text>
-  <text x="160" y="252" text-anchor="middle" textLength="32" >read</text>
-  <text x="256" y="252" text-anchor="middle" textLength="32" >none</text>
-  <text x="148" y="284" text-anchor="middle" textLength="40" >talks</text>
-  <text x="184" y="284" text-anchor="middle" textLength="16" >to</text>
+  <text x="416" y="156" text-anchor="middle" >Postgres</text>
+  <text x="316" y="28" text-anchor="middle" style="font-size:13.62px;" >GET</text>
+  <text x="48" y="44" text-anchor="middle" >Client</text>
+  <text x="588" y="44" text-anchor="middle" >Queue</text>
+  <text x="300" y="140" text-anchor="middle" >yes</text>
+  <text x="224" y="156" text-anchor="middle" >ok</text>
+  <text x="212" y="44" text-anchor="middle" >Gateway</text>
+  <text x="396" y="44" text-anchor="middle" >API</text>
+  <text x="80" y="156" text-anchor="middle" >Auth</text>
+  <text x="572" y="156" text-anchor="middle" >Cache</text>
+  <text x="160" y="252" text-anchor="middle" >read</text>
+  <text x="256" y="252" text-anchor="middle" >none</text>
+  <text x="148" y="284" text-anchor="middle" >talks</text>
+  <text x="184" y="284" text-anchor="middle" >to</text>
   <g></g>
   <g></g>
   <g></g>
@@ -248,7 +248,7 @@
   <path d="M135.02,234.76 C128.51,241.55 133.48,252.58 133.13,260.40 M132.76,234.24 C133.13,244.26 131.58,253.91 133.52,264.93" style="fill:none; fill:none;" class="solid bob-stroke ro"></path>
   <path d="M215.47,229.50 C216.45,245.28 219.75,252.47 216.12,263.77 M222.19,234.42 C222.03,238.98 222.72,246.96 219.35,266.05" style="fill:none; fill:none;" class="solid bob-stroke ro"></path>
   <path d="M128.87,265.07 C151.51,266.82 167.85,261.39 223.96,265.76 M133.52,262.19 C166.37,264.09 197.00,268.02 221.27,263.64" style="fill:none; fill:none;" class="solid bob-stroke ro"></path>
-  <text x="76" y="252" text-anchor="middle" textLength="40" class="bob-text rw">write</text>
-  <text x="76" y="284" text-anchor="middle" textLength="40" class="bob-text c">Alice</text>
-  <text x="212" y="284" text-anchor="middle" textLength="24" class="bob-text a">Bob</text>
+  <text x="76" y="252" text-anchor="middle" class="bob-text rw">write</text>
+  <text x="76" y="284" text-anchor="middle" class="bob-text c">Alice</text>
+  <text x="212" y="284" text-anchor="middle" class="bob-text a">Bob</text>
 </svg>

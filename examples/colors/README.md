@@ -27,23 +27,45 @@ b = #2563eb/#dbeafe      # outline color / fill color
 c = { fill: gold; }      # raw css, as before
 ```
 
+## Legend settings
+
+`key: value` lines set the whole diagram and can sit anywhere between the entries:
+
+```
+# Legend:
+style: sketch            # precise, sketch or comic
+font: Virgil, cursive    # letters, digits, spaces and , ' " - _ . only
+animate: draw 4s         # kept for animation
+db = #2563eb/#dbeafe
+```
+
+`--style` and `--font-family` on the command line win over these lines, which win over the
+style's defaults. An unknown key or a bad value warns (exit 3 with `--strict` or `--check`)
+and is ignored.
+
 ## Hand-drawn
 
 ```
-svgmark diagram.bob --sloppiness 1 --stroke-width 2
+svgmark diagram.bob --style sketch --stroke-width 2
+svgmark diagram.bob --style comic
 ```
 
-`--sloppiness` 0 is exact, 1 artist, 2 cartoonist, as in Excalidraw. Strokes are drawn with
-a port of rough.js and seeded from the shape's coordinates, so output is reproducible.
+`precise` draws exact lines, `sketch` like Excalidraw's artist and `comic` looser still.
+Strokes are drawn with a port of rough.js and seeded from the shape's coordinates, so
+output is reproducible. Each example here has a `-sketch.svg` and a `-comic.svg` render.
 
-With `--sloppiness` and no `--font-family`, text uses Excalidraw's fonts where installed:
-`Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive`. A viewer without them sees
-the fallback. To make the svg look the same everywhere, embed the font (about 250 KB for
-Excalifont):
+| Style | Default font |
+|---|---|
+| `precise` | `Iosevka Fixed, monospace` |
+| `sketch` | `Excalifont, Virgil, cursive`, with the bundled Excalifont (25 KB) embedded |
+| `comic` | `'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive` |
+
+A `--font-family` or a legend `font:` replaces the style's font and turns the embedding
+off. To embed a font of your own:
 
 ```
-svgmark diagram.bob --sloppiness 1 --embed-font Excalifont-Regular.ttf
+svgmark diagram.bob --style comic --embed-font ComicNeue-Regular.ttf
 ```
 
-`--embed-font` takes ttf, otf, woff or woff2 and works without `--sloppiness` too.
-Text is fitted to its cells, so any font keeps the alignment.
+`--embed-font` takes ttf, otf, woff or woff2, or `excalifont` for the bundled one, and
+works with any style. Text is fitted to its cells, so any font keeps the alignment.

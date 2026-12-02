@@ -129,12 +129,12 @@
   </g>
   <path d="M223.78,32.92 C224.84,37.92 222.36,44.50 215.69,49.35 M223.74,33.09 C222.01,38.47 220.20,39.19 217.07,47.13" style="fill:none;" class="solid"></path>
   <path d="M232.97,33.63 C235.30,32.46 238.01,42.72 238.58,52.41 M230.94,33.44 C235.56,35.60 236.44,39.57 241.34,49.87" style="fill:none;" class="solid"></path>
-  <text x="100" y="76" text-anchor="middle" textLength="24" >Bob</text>
-  <text x="156" y="108" text-anchor="middle" textLength="40" >hello</text>
-  <text x="128" y="156" text-anchor="middle" textLength="16" >Is</text>
-  <text x="100" y="204" text-anchor="middle" textLength="24" >Bob</text>
-  <text x="152" y="156" text-anchor="middle" textLength="16" >it</text>
-  <text x="180" y="156" text-anchor="middle" textLength="24" >ok?</text>
+  <text x="100" y="76" text-anchor="middle" >Bob</text>
+  <text x="156" y="108" text-anchor="middle" >hello</text>
+  <text x="128" y="156" text-anchor="middle" >Is</text>
+  <text x="100" y="204" text-anchor="middle" >Bob</text>
+  <text x="152" y="156" text-anchor="middle" >it</text>
+  <text x="180" y="156" text-anchor="middle" >ok?</text>
   <path d="M226.74,220.01 C222.56,229.33 223.16,228.77 220.22,241.11 M222.84,223.07 C223.36,226.70 219.78,234.32 217.57,240.43" style="fill:none;" class="solid"></path>
   <path d="M230.60,221.15 C238.98,233.43 240.90,238.76 241.38,241.14 M231.10,224.86 C232.38,225.98 234.04,230.71 239.21,240.91" style="fill:none;" class="solid"></path>
   <g>
@@ -176,6 +176,6 @@
   <path d="M88.27,215.98 C87.48,216.13 86.84,216.48 86.25,215.99 C85.65,215.51 85.10,213.73 84.71,213.07 C84.31,212.40 84.02,212.18 83.88,212.00 M86.74,216.28 C85.73,215.95 85.51,214.64 85.15,214.00 C84.80,213.35 84.84,212.74 84.63,212.41 C84.41,212.07 84.01,212.07 83.88,212.00" style="fill:none; fill:none;" class="bob-stroke b"></path>
   <path d="M90.05,216.27 C97.61,215.89 96.46,218.75 114.08,218.62 M90.09,216.13 C94.41,217.03 101.42,216.14 111.14,215.23" style="fill:none; fill:none;" class="solid bob-stroke b"></path>
   <path d="M116.50,212.64 C116.62,213.24 116.45,213.35 115.81,213.98 C115.16,214.60 113.26,216.06 112.63,216.41 C111.99,216.75 112.10,216.10 112.00,216.04 M115.44,212.32 C115.44,213.14 114.44,213.69 114.09,214.11 C113.75,214.52 113.73,214.48 113.38,214.80 C113.03,215.12 112.23,215.83 112.00,216.04" style="fill:none; fill:none;" class="bob-stroke b"></path>
-  <text x="228" y="92" text-anchor="middle" textLength="40" class="bob-text m">Alice</text>
-  <text x="228" y="188" text-anchor="middle" textLength="40" class="bob-text m">Alice</text>
+  <text x="228" y="92" text-anchor="middle" class="bob-text m">Alice</text>
+  <text x="228" y="188" text-anchor="middle" class="bob-text m">Alice</text>
 </svg>

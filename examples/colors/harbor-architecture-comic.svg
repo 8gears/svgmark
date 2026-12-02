@@ -187,67 +187,67 @@
     <path d="M6.38,170.41 L156.53,170.42 L156.12,249.01 L2.28,249.76 Z" class="solid nofill bob-outline po" style="stroke:none; fill:none;"></path>
     <path d="M6.59,164.91 C62.38,167.73 122.40,164.33 154.97,172.70 M2.84,167.75 C53.95,171.79 109.51,168.02 156.44,166.09 M157.34,167.09 C157.93,184.63 152.27,208.48 158.87,252.82 M153.52,166.42 C156.79,189.08 157.96,212.26 155.97,248.15 M152.86,244.39 C102.07,250.81 44.44,242.07 8.96,249.44 M157.75,249.35 C98.74,249.44 35.45,250.10 6.05,246.01 M3.40,248.37 C1.64,224.64 2.34,201.62 7.30,170.99 M3.34,247.24 C2.74,217.36 1.87,191.35 4.15,166.83" class="solid nofill bob-outline po" style="fill:none; fill:none;"></path>
   </g>
-  <text x="80" y="188" text-anchor="middle" textLength="80" >Portal :80</text>
-  <text x="76" y="220" text-anchor="middle" textLength="40" >nginx</text>
-  <text x="80" y="236" text-anchor="middle" textLength="48" >static</text>
+  <text x="80" y="188" text-anchor="middle" >Portal :80</text>
+  <text x="76" y="220" text-anchor="middle" >nginx</text>
+  <text x="80" y="236" text-anchor="middle" >static</text>
   <g>
     <path d="M189.12,201.62 L396.50,200.67 L396.08,229.50 L189.90,230.02 Z" class="solid nofill bob-outline a" style="stroke:none; fill:none;"></path>
     <path d="M184.03,200.96 C231.08,200.48 273.64,203.59 400.39,203.44 M187.90,198.29 C252.96,200.90 312.35,199.20 395.59,199.36 M397.23,202.10 C400.98,211.04 394.24,224.04 394.92,230.35 M393.55,200.31 C397.59,210.61 396.22,227.04 395.76,232.32 M393.20,230.19 C334.70,233.79 281.16,227.04 187.24,231.03 M393.94,229.95 C327.70,234.64 263.39,237.99 186.98,230.77 M192.63,235.98 C190.18,223.70 188.92,215.19 190.68,202.53 M186.57,230.06 C189.62,221.99 186.16,209.37 189.39,202.37" class="solid nofill bob-outline a" style="fill:none; fill:none;"></path>
   </g>
-  <text x="288" y="220" text-anchor="middle" textLength="160" >REST API /api/v2.0/*</text>
+  <text x="288" y="220" text-anchor="middle" >REST API /api/v2.0/*</text>
   <g>
     <path d="M414.14,200.39 L622.31,198.48 L618.20,232.42 L410.88,232.20 Z" class="solid nofill bob-outline a" style="stroke:none; fill:none;"></path>
     <path d="M408.87,195.69 C473.28,207.61 535.30,200.16 619.14,198.28 M410.56,198.60 C467.94,197.60 524.69,199.06 622.20,201.49 M620.50,196.47 C615.78,212.77 623.30,218.55 616.94,232.72 M620.27,200.65 C621.64,214.65 620.74,224.15 621.25,231.65 M620.18,232.21 C535.61,231.77 457.20,234.45 415.74,236.23 M618.77,233.14 C578.48,233.82 534.53,235.52 410.44,231.38 M410.02,233.59 C413.99,222.56 414.48,213.70 407.35,204.29 M409.69,233.63 C410.82,221.42 411.43,214.19 409.79,199.03" class="solid nofill bob-outline a" style="fill:none; fill:none;"></path>
   </g>
-  <text x="512" y="220" text-anchor="middle" textLength="160" >OCI Dist. v1.1 /v2/*</text>
+  <text x="512" y="220" text-anchor="middle" >OCI Dist. v1.1 /v2/*</text>
   <g>
     <path d="M186.13,278.82 L617.55,277.76 L617.66,311.11 L187.46,310.13 Z" class="solid nofill bob-outline m" style="stroke:none; fill:none;"></path>
     <path d="M190.26,277.62 C355.62,273.93 517.91,275.60 619.51,280.77 M187.11,279.51 C333.45,274.20 478.65,274.17 621.03,280.23 M622.17,284.36 C618.60,291.77 619.73,300.48 616.21,313.94 M620.16,279.66 C620.37,292.92 623.10,301.72 620.22,313.72 M618.31,312.05 C517.85,311.77 421.18,308.40 186.40,312.09 M621.19,312.01 C450.29,316.95 281.43,317.26 187.85,313.14 M188.73,307.53 C183.07,302.11 185.75,293.12 188.73,279.61 M190.22,309.88 C189.82,303.14 189.89,294.53 189.68,277.71" class="solid nofill bob-outline m" style="fill:none; fill:none;"></path>
   </g>
-  <text x="404" y="300" text-anchor="middle" textLength="360" >Middleware: Auth, RBAC, Quota, Readonly, CSRF</text>
+  <text x="404" y="300" text-anchor="middle" >Middleware: Auth, RBAC, Quota, Readonly, CSRF</text>
   <g>
     <path d="M186.53,360.04 L621.57,357.51 L617.62,392.86 L188.90,390.89 Z" class="solid nofill bob-outline ct" style="stroke:none; fill:none;"></path>
     <path d="M187.80,359.72 C313.35,358.47 434.65,359.66 619.99,357.57 M189.05,360.94 C324.10,357.73 460.79,357.11 620.62,359.79 M619.63,356.83 C625.15,365.52 624.69,375.01 617.07,396.51 M621.38,360.61 C619.38,365.95 618.97,374.00 622.17,390.28 M617.50,393.95 C478.06,385.79 340.69,384.17 189.41,391.66 M620.64,391.02 C517.49,389.37 416.56,388.99 187.52,392.53 M186.35,389.79 C189.81,383.31 184.84,380.58 191.77,356.88 M189.69,392.12 C187.81,383.30 190.27,369.84 190.02,359.78" class="solid nofill bob-outline ct" style="fill:none; fill:none;"></path>
   </g>
-  <text x="404" y="380" text-anchor="middle" textLength="88" >Controllers</text>
+  <text x="404" y="380" text-anchor="middle" >Controllers</text>
   <g>
     <path d="M185.66,438.41 L620.07,441.55 L618.36,472.86 L188.53,470.00 Z" class="solid nofill bob-outline dl" style="stroke:none; fill:none;"></path>
     <path d="M187.39,439.64 C315.62,442.10 438.18,446.02 620.98,437.84 M188.43,440.31 C326.53,441.87 463.17,440.14 619.41,440.08 M619.48,437.77 C614.94,455.68 617.95,461.37 621.88,476.69 M620.75,438.31 C621.20,454.44 621.18,466.59 621.12,470.86 M622.23,473.13 C446.98,472.46 276.39,472.10 186.89,472.75 M620.43,471.83 C526.17,473.87 432.13,472.89 188.26,471.97 M188.90,473.96 C186.84,457.81 187.15,454.27 190.74,438.07 M187.64,470.33 C190.13,459.42 189.75,448.39 186.84,442.06" class="solid nofill bob-outline dl" style="fill:none; fill:none;"></path>
   </g>
-  <text x="404" y="460" text-anchor="middle" textLength="136" >Data Access Layer</text>
+  <text x="404" y="460" text-anchor="middle" >Data Access Layer</text>
   <g>
     <path d="M258.28,536.78 L371.90,533.97 L372.34,582.65 L261.92,585.55 Z" class="solid nofill bob-outline p" style="stroke:none; fill:none;"></path>
     <path d="M264.03,538.80 C296.30,537.49 338.12,535.68 367.14,537.02 M258.54,536.90 C284.79,536.55 308.72,538.21 372.50,535.10 M369.01,540.30 C373.05,555.29 371.70,562.50 367.80,587.79 M371.61,534.86 C371.14,552.49 371.27,568.10 369.63,581.96 M371.97,580.32 C345.66,587.81 308.24,580.24 257.33,588.16 M374.23,583.57 C333.84,587.91 299.53,583.78 260.14,585.77 M264.16,585.77 C263.91,572.60 260.96,556.21 264.24,539.97 M259.98,582.40 C262.28,573.13 261.53,561.36 260.63,533.58" class="solid nofill bob-outline p" style="fill:none; fill:none;"></path>
   </g>
-  <text x="312" y="556" text-anchor="middle" textLength="80" >PostgreSQL</text>
-  <text x="316" y="572" text-anchor="middle" textLength="40" >:5432</text>
+  <text x="312" y="556" text-anchor="middle" >PostgreSQL</text>
+  <text x="316" y="572" text-anchor="middle" >:5432</text>
   <g>
     <path d="M388.16,537.98 L499.14,535.99 L501.79,582.93 L385.94,586.31 Z" class="solid nofill bob-outline v" style="stroke:none; fill:none;"></path>
     <path d="M386.51,533.96 C427.98,535.70 476.60,537.04 501.31,537.63 M386.32,534.40 C422.14,535.44 458.59,537.24 500.81,537.75 M495.33,536.98 C502.81,547.05 502.82,567.18 495.74,583.74 M499.96,537.69 C502.80,547.33 501.96,565.10 500.66,584.86 M504.18,580.20 C452.74,581.57 409.52,589.63 388.79,581.57 M497.66,583.46 C475.03,585.78 448.94,584.00 390.13,584.57 M389.33,582.04 C388.39,571.84 385.81,563.31 389.38,539.46 M387.79,586.32 C385.11,571.76 385.70,555.79 389.56,534.44" class="solid nofill bob-outline v" style="fill:none; fill:none;"></path>
   </g>
-  <text x="440" y="556" text-anchor="middle" textLength="48" >Valkey</text>
-  <text x="444" y="572" text-anchor="middle" textLength="40" >:6379</text>
+  <text x="440" y="556" text-anchor="middle" >Valkey</text>
+  <text x="444" y="572" text-anchor="middle" >:6379</text>
   <g>
     <path d="M3.15,760.59 L637.45,761.40 L635.28,806.98 L2.54,808.99 Z" class="solid nofill bob-outline s" style="stroke:none; fill:none;"></path>
     <path d="M4.72,761.51 C218.76,765.26 438.39,762.13 634.76,759.86 M4.54,759.07 C251.04,755.91 497.37,757.15 637.00,760.53 M639.21,762.42 C634.17,774.61 639.08,790.24 632.01,810.21 M636.24,760.93 C633.87,774.06 636.04,792.99 638.40,808.37 M637.54,807.17 C467.53,808.55 298.61,811.64 4.70,809.59 M635.51,808.34 C469.52,806.42 301.26,806.18 3.32,808.82 M5.59,803.01 C8.04,790.95 7.34,767.39 0.67,757.76 M3.36,807.23 C4.43,796.09 3.43,789.35 4.71,759.30" class="solid nofill bob-outline s" style="fill:none; fill:none;"></path>
   </g>
-  <text x="284" y="780" text-anchor="middle" textLength="120" >STORAGE BACKEND</text>
-  <text x="320" y="796" text-anchor="middle" textLength="416" >Filesystem, S3, GCS, Azure Blob (inmemory for tests)</text>
+  <text x="284" y="780" text-anchor="middle" style="font-size:11.93px;" >STORAGE BACKEND</text>
+  <text x="320" y="796" text-anchor="middle" >Filesystem, S3, GCS, Azure Blob (inmemory for tests)</text>
   <polygon points="312.9877,603.89343 316.7474,592.5002 320.5132,604.75964" class="filled"></polygon>
   <polygon points="440.75345,603.47754 443.78378,592.543 447.4169,604.96735" class="filled"></polygon>
   <polygon points="399.5903,259.05728 407.4241,259.30328 403.4917,272.24524" class="filled"></polygon>
-  <text x="284" y="28" text-anchor="middle" textLength="56" >CLIENTS</text>
-  <text x="116" y="60" text-anchor="middle" textLength="104" >Browser / CLI</text>
-  <text x="464" y="60" text-anchor="middle" textLength="144" >Docker, OCI Client</text>
-  <text x="108" y="76" text-anchor="middle" textLength="88" >Angular app</text>
-  <text x="472" y="76" text-anchor="middle" textLength="224" >docker push, pull, helm, etc</text>
-  <text x="400" y="188" text-anchor="middle" textLength="80" >CORE :8080</text>
-  <text x="184" y="556" text-anchor="middle" textLength="80" >JobService</text>
-  <text x="572" y="556" text-anchor="middle" textLength="88" >Distrib. V3</text>
-  <text x="188" y="572" text-anchor="middle" textLength="40" >:8888</text>
-  <text x="572" y="572" text-anchor="middle" textLength="40" >:5000</text>
-  <text x="188" y="684" text-anchor="middle" textLength="88" >RegistryCtl</text>
-  <text x="188" y="700" text-anchor="middle" textLength="40" >:8080</text>
+  <text x="284" y="28" text-anchor="middle" style="font-size:13.36px;" >CLIENTS</text>
+  <text x="116" y="60" text-anchor="middle" >Browser / CLI</text>
+  <text x="464" y="60" text-anchor="middle" >Docker, OCI Client</text>
+  <text x="108" y="76" text-anchor="middle" >Angular app</text>
+  <text x="472" y="76" text-anchor="middle" >docker push, pull, helm, etc</text>
+  <text x="400" y="188" text-anchor="middle" >CORE :8080</text>
+  <text x="184" y="556" text-anchor="middle" >JobService</text>
+  <text x="572" y="556" text-anchor="middle" >Distrib. V3</text>
+  <text x="188" y="572" text-anchor="middle" >:8888</text>
+  <text x="572" y="572" text-anchor="middle" >:5000</text>
+  <text x="188" y="684" text-anchor="middle" >RegistryCtl</text>
+  <text x="188" y="700" text-anchor="middle" >:8080</text>
   <g></g>
   <g>
     <path d="M111.11,89.49 C118.20,95.46 110.86,100.03 113.24,118.57 M115.67,89.73 C115.98,95.33 114.21,105.04 116.89,121.49" style="fill:none;" class="solid"></path>
