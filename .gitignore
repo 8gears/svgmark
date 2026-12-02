@@ -10,3 +10,5 @@ snap/
 stage/
 *.snap*
 *.tar*
+dist/
+__pycache__/

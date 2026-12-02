@@ -8,9 +8,10 @@ documentation = "https://docs.rs/svgbob"
 keywords = ["ascii", "svg", "convert", "bob"]
 license = "Apache-2.0"
 edition = "2021"
+publish = false
 
 
 [dependencies]
-svgbob = { path = "../svgbob", version = "0.7" }
+svgbob = { package = "svgmark-core", path = "../svgbob" }
 axum = "0.6.19"
 tokio = { version = "1.0", features = ["full"] }

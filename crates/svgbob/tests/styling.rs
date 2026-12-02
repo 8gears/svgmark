@@ -20,7 +20,7 @@ w = {
 }
 "#;
 
-    let svg = svgbob::to_svg_string_compressed(bob);
+    let svg = svgmark_core::to_svg_string_compressed(bob);
 
     println!("{}", &svg);
 

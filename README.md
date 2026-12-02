@@ -19,6 +19,48 @@ Svgbob provides a cli which takes text as an input and creates an svg image as a
 
 <a href="https://liberapay.com/ivanceras/donate"><img alt="Donate using Liberapay" src="https://liberapay.com/assets/widgets/donate.svg"></a>
 
+## Install svgmark
+
+svgmark is this fork's CLI: svgbob plus inline color tags and hand-drawn rendering.
+
+Homebrew (macOS, Linux):
+
+```sh
+brew install container-registry/tap/svgmark
+```
+
+Cargo:
+
+```sh
+cargo install svgmark
+```
+
+Prebuilt binaries for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and
+Windows (x86_64) are attached to each
+[GitHub release](https://github.com/container-registry/svgmark/releases), with a
+`SHA256SUMS` file:
+
+```sh
+base=https://github.com/container-registry/svgmark/releases/download/v0.1.0
+curl -LO $base/SHA256SUMS
+curl -LO $base/svgmark-v0.1.0-x86_64-unknown-linux-musl.tar.gz
+sha256sum --ignore-missing -c SHA256SUMS
+tar xzf svgmark-v0.1.0-x86_64-unknown-linux-musl.tar.gz
+```
+
+Usage:
+
+```sh
+svgmark diagram.bob -o diagram.svg
+svgmark diagram.bob --sloppiness 1 > diagram.svg
+svgmark build -i 'docs/*.bob' -o docs/svg
+svgmark diagram.bob --check    # report tag warnings only, exit 3 if any
+svgmark diagram.bob --strict -o diagram.svg  # write the svg, exit 3 on warnings
+```
+
+Exit codes: 0 success, 1 input error, 2 usage error or output write failure, 3 warnings
+with `--strict` or `--check`.
+
 ## Used by:
 
 - [google/comprehensive-rust](https://github.com/google/comprehensive-rust) via [markdown-svgbob](https://github.com/boozook/mdbook-svgbob)
