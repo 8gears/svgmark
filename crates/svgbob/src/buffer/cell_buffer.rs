@@ -85,10 +85,17 @@ impl CellBuffer {
 
     pub fn bounds(&self) -> Option<(Cell, Cell)> {
         // colored words are taken out of the map, but still take up room
+        // so is quoted text, quotes included
+        let quoted = || {
+            self.escaped_text.iter().flat_map(|(cell, text)| {
+                [Cell::new(cell.x - 1, cell.y), Cell::new(cell.x + text.width() as i32, cell.y)]
+            })
+        };
         let cells = || {
             self.keys()
                 .copied()
                 .chain(self.color_layer.text_cells())
+                .chain(quoted())
         };
         let xlimits = cells().map(|cell| cell.x).minmax().into_option();
         let ylimits = cells().map(|cell| cell.y).minmax().into_option();
@@ -594,7 +601,8 @@ impl CellBuffer {
                     },
                 );
                 let escaped_unicode_width = escaped.width();
-                let cell = Cell::new(*start as i32, line as i32);
+                // the text starts after the opening quote
+                let cell = Cell::new(*start as i32 + 1, line as i32);
                 escaped_text.push((cell, escaped));
                 no_escaped_text += &input_chars[index..*start].iter().fold(
                     String::new(),
@@ -745,9 +753,9 @@ mod tests {
         println!("unescaped: {}", unescaped);
         assert_eq!(
             vec![
-                (Cell::new(4, 0), "qu/i/ck".to_string()),
-                (Cell::new(20, 0), r#"fox\"s"#.to_string()),
-                (Cell::new(49, 0), "do|g".to_string())
+                (Cell::new(5, 0), "qu/i/ck".to_string()),
+                (Cell::new(21, 0), r#"fox\"s"#.to_string()),
+                (Cell::new(50, 0), "do|g".to_string())
             ],
             escaped
         );
@@ -761,7 +769,7 @@ mod tests {
         let (escaped, unescaped) = CellBuffer::escape_line(0, raw);
         println!("escaped: {:#?}", escaped);
         println!("unescaped: {}", unescaped);
-        assert_eq!(vec![(Cell::new(35, 0), "lazy".to_string())], escaped);
+        assert_eq!(vec![(Cell::new(36, 0), "lazy".to_string())], escaped);
         assert_eq!(ex2, unescaped);
     }
 
@@ -772,7 +780,7 @@ mod tests {
         let (escaped, unescaped) = CellBuffer::escape_line(0, raw);
         println!("escaped: {:#?}", escaped);
         println!("unescaped: {}", unescaped);
-        assert_eq!(vec![(Cell::new(12, 0), "|      |".to_string())], escaped);
+        assert_eq!(vec![(Cell::new(13, 0), "|      |".to_string())], escaped);
         assert_eq!(ex2, unescaped);
     }
 
@@ -783,7 +791,7 @@ mod tests {
         let (escaped, unescaped) = CellBuffer::escape_line(0, raw);
         println!("escaped: {:#?}", escaped);
         println!("unescaped: {}", unescaped);
-        assert_eq!(vec![(Cell::new(30, 0), "ÖÄÜ".to_string())], escaped);
+        assert_eq!(vec![(Cell::new(31, 0), "ÖÄÜ".to_string())], escaped);
         assert_eq!(ex2, unescaped);
     }
 
@@ -794,7 +802,7 @@ mod tests {
         let (escaped, unescaped) = CellBuffer::escape_line(0, raw);
         println!("escaped: {:#?}", escaped);
         println!("unescaped: {}", unescaped);
-        assert_eq!(vec![(Cell::new(17, 0), r#"一"#.to_string())], escaped);
+        assert_eq!(vec![(Cell::new(18, 0), r#"一"#.to_string())], escaped);
         assert_eq!(ex2, unescaped);
     }
 
@@ -922,5 +930,13 @@ mod legend_tests {
         assert_eq!(buffer.warnings().len(), 1, "{:?}", buffer.warnings());
         assert!(buffer.warnings()[0].contains("`z`"));
         assert!(buffer.color_layer.is_empty());
+    }
+
+    #[test]
+    fn quoted_text_sits_where_it_was_typed_and_counts_toward_the_size() {
+        let buffer = CellBuffer::from("  label \"end-->\"\n");
+        assert_eq!(buffer.escaped_text, vec![(Cell::new(9, 0), "end-->".to_string())]);
+        let (_, bottom_right) = buffer.bounds().unwrap();
+        assert_eq!(bottom_right.x, 15);
     }
 }

@@ -25,10 +25,10 @@ fn escaped_shape() {
     "+----------+"
     "#;
 
-    let expected = r#"<svg xmlns="http://www.w3.org/2000/svg" width="16" height="32" class="svgbob">
-  <text x="80" y="28" text-anchor="middle" textLength="96" >+----------+</text>
-  <text x="80" y="44" text-anchor="middle" textLength="96" >|          |</text>
-  <text x="80" y="60" text-anchor="middle" textLength="96" >+----------+</text>
+    let expected = r#"<svg xmlns="http://www.w3.org/2000/svg" width="152" height="80" class="svgbob">
+  <text x="88" y="28" text-anchor="middle" textLength="96" >+----------+</text>
+  <text x="88" y="44" text-anchor="middle" textLength="96" >|          |</text>
+  <text x="88" y="60" text-anchor="middle" textLength="96" >+----------+</text>
 </svg>"#;
 
     let svg = svgbob::to_svg_with_settings(bob, &Settings::for_debug());
