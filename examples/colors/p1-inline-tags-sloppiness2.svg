@@ -11,7 +11,7 @@
 .svgbob text {
   white-space: pre;
   fill: black;
-  font-family: Iosevka Fixed, monospace;
+  font-family: Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive;
   font-size: 14px;
 }
 

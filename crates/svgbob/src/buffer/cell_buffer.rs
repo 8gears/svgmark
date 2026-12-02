@@ -314,7 +314,7 @@ impl CellBuffer {
         let stroke_width = settings.stroke_width.to_owned();
         let background = settings.background.to_owned();
         let fill_color = settings.fill_color.to_owned();
-        let font_family = settings.font_family.to_owned();
+        let (font_face, font_family) = settings.font_face();
         let font_size = settings.font_size.to_owned();
 
         // we put a .svgbob class in order to avoid clashing with other svg in the document
@@ -402,7 +402,7 @@ impl CellBuffer {
 
         // Combine the css, so as not to have a <!-- separator --> comment which
         // was intended only for text node added after a previous text node.
-        let css = [element_styles, legend_css].join("\n");
+        let css = font_face.into_iter().chain([element_styles, legend_css]).collect::<Vec<_>>().join("\n");
         html::tags::style([], [text(css)])
     }
 

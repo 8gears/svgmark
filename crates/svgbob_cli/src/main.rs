@@ -38,7 +38,11 @@ fn main() {
         .arg(Arg::with_name("font-family")
              .long("font-family")
              .takes_value(true)
-             .help("text will be rendered with this font (default: 'arial')"))
+             .help("text will be rendered with this font (default: 'Iosevka Fixed, monospace', or Excalidraw's fonts with --sloppiness)"))
+        .arg(Arg::with_name("embed-font")
+             .long("embed-font")
+             .takes_value(true)
+             .help("embed this font file (ttf, otf, woff, woff2) in the svg and use it for the text"))
         .arg(Arg::with_name("font-size")
              .long("font-size")
              .takes_value(true)
@@ -123,6 +127,16 @@ fn main() {
         settings.font_family = font_family.to_string();
     }
 
+    if let Some(file) = args.value_of("embed-font") {
+        match fs::read(file) {
+            Ok(font) => settings.embedded_font = Some(font),
+            Err(e) => {
+                eprintln!("Failed to read font file {}: {}", file, e);
+                exit(1);
+            }
+        }
+    }
+
     if let Some(font_size) = parse_value_of(&args, "font-size") {
         settings.font_size = font_size;
     }
@@ -137,6 +151,9 @@ fn main() {
 
     if let Some(sloppiness) = parse_value_of(&args, "sloppiness") {
         settings.sloppiness = sloppiness;
+        if sloppiness > 0.0 && !args.is_present("font-family") {
+            settings.font_family = Settings::HAND_DRAWN_FONT_FAMILY.to_string();
+        }
     }
 
     let scale: Option<f32> = parse_value_of(&args, "scale");

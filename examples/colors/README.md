@@ -35,3 +35,15 @@ svgbob_cli diagram.bob --sloppiness 1 --stroke-width 2
 
 `--sloppiness` 0 is exact, 1 artist, 2 cartoonist, as in Excalidraw. Strokes are drawn with
 a port of rough.js and seeded from the shape's coordinates, so output is reproducible.
+
+With `--sloppiness` and no `--font-family`, text uses Excalidraw's fonts where installed:
+`Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive`. A viewer without them sees
+the fallback. To make the svg look the same everywhere, embed the font (about 250 KB for
+Excalifont):
+
+```
+svgbob_cli diagram.bob --sloppiness 1 --embed-font Excalifont-Regular.ttf
+```
+
+`--embed-font` takes ttf, otf, woff or woff2 and works without `--sloppiness` too.
+Text is fitted to its cells, so any font keeps the alignment.
