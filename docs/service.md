@@ -135,7 +135,7 @@ Consolas, Liberation Mono and Courier New. The container image ships DejaVu.
 
 Measured with `examples/stress.rs` (single render, release build, Apple M-series). The
 Harbor example (`examples/colors/harbor-architecture.bob`: 52 x 80, 1908 non-blank
-characters, 28 tags) renders in about 150 ms.
+characters, 28 tags) renders in about 30 ms.
 
 Rendering cost grows faster than input size in several places, so the body limit alone
 does not bound it:
@@ -149,22 +149,24 @@ does not bound it:
 | 200 tags in one 205 x 502 box | | 12.7 s |
 | 1 tag in a box holding 400 small boxes | 67 x 164 | 3.9 s |
 
-Cost of the color engine is about 0.6 µs per tag per grid cell, plus as much again for each
-closed shape nested in a tagged region. The limits keep the worst inputs found that pass
-them at about 2 s on an idle machine, a 2.5x margin to the 5 s timeout:
+The color engine computes each tagged region and its holes once and reuses them for every
+other tag in it, so tags and nested shapes no longer multiply: 32 tags in a region with 64
+boxes (43 x 76) take 0.14 s, 96 tags with 144 boxes 1.0 s. The worst inputs found that pass
+the limits stay under 2 s on an idle machine, a 2.5x margin to the 5 s timeout:
 
 | Worst input within the limits | Time |
 |---|---|
-| dense art, 4 960 non-blank chars | 1.7 s |
+| dense art, 4 960 non-blank chars | 1.5 s |
 | same with `sloppiness=2` | 1.6 s |
-| 1 tag, 256 nested boxes | 2.0 s |
-| 95 tags in one 97 x 192 box | 1.1 s |
+| 1 tag around 256 boxes (`holes 16`, `STRESS_GAP=8`) | 0.8 s |
+| 1 tag in 123 nested boxes (`nested 120`) | 0.9 s |
+| 95 tags in one 97 x 192 box | 0.9 s |
+| 480 touching pills, 4 800 non-blank chars (240 x 36) | 0.5 s |
 
-Tags and nested shapes multiply: every tag in a region recomputes the region and all of
-its holes. 32 tags in a region with 64 boxes (43 x 76) take 4.4 s, 96 tags with 144 boxes
-run for minutes. No cheap pre-check predicts this, which is why each render runs in a
-child process that the timeout kills: a thread could only be abandoned, and would keep
-its core busy. Spawning the worker costs about 5 ms per render.
+Dense art without tags is now the limiting case, so `MAX_INK` is what bounds the time. No
+cheap pre-check predicts every slow input, which is why each render runs in a child
+process that the timeout kills: a thread could only be abandoned, and would keep its core
+busy. Spawning the worker costs about 5 ms per render.
 
 Rasterising adds 20 to 40 ms per render (font database setup and drawing) and memory
 proportional to the image: about 20 MB peak per worker for the Harbor example, 38 MB at
