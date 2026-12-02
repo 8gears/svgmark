@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="192" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+.svgbob .nofill{ fill: none; }
+.svgbob .bob-stroke{ stroke-width: 2.6; }
+.svgbob .bob-stroke.f, .svgbob .bob-outline.f{ stroke: #7c3aed; }
+.svgbob polygon.bob-stroke.f, .svgbob circle.bob-stroke.filled.f{ fill: #7c3aed; }
+.svgbob text.f{ fill: #7c3aed; }
+.svgbob .bob-fill.f{ fill: #7c3aed; fill-opacity: 0.25; }
+.svgbob .bob-stroke.m, .svgbob .bob-outline.m{ stroke: #2563eb; }
+.svgbob polygon.bob-stroke.m, .svgbob circle.bob-stroke.filled.m{ fill: #2563eb; }
+.svgbob text.m{ fill: #2563eb; }
+.svgbob .bob-fill.m{ fill: #2563eb; fill-opacity: 0.25; }</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="640" height="192"></rect>
+  <text x="256" y="12" text-anchor="middle" >C3</text>
+  <text x="336" y="12" text-anchor="middle" >C4</text>
+  <text x="416" y="12" text-anchor="middle" >C5</text>
+  <path class="end_marked_open_circle solid" d="M208.69,24.55 C222.80,27.09 226.49,21.86 261.11,27.74 M206.84,21.86 C224.06,22.74 239.26,25.17 257.61,23.05" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M263.57,20.47 C294.21,27.67 319.87,22.67 339.48,27.16 M261.89,23.70 C284.36,21.75 305.88,25.83 341.19,22.08" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M340.22,25.76 C367.45,23.60 381.33,26.46 416.60,22.04 M344.58,24.86 C373.69,24.66 405.12,21.83 418.55,26.28" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M41.56,73.29 C38.97,74.02 33.86,73.94 30.54,74.37 M38.53,72.00 C35.17,72.09 32.17,71.99 27.32,70.85" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M40.90,68.02 C51.25,70.68 74.23,77.49 111.23,68.67 M38.84,73.33 C60.53,70.38 78.64,73.73 117.73,71.43" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M116.57,68.24 C141.20,68.82 162.55,69.26 179.23,68.77 M118.13,70.21 C136.25,70.52 157.15,74.05 179.10,73.55" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M188.66,74.40 C252.07,66.65 317.98,71.24 360.17,70.78 M184.75,73.70 C245.45,66.64 303.24,69.65 355.92,72.87" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M357.50,67.40 C414.00,70.24 469.62,68.44 512.77,69.68 M359.65,70.50 C403.41,72.03 450.52,70.99 509.78,72.76" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M514.14,67.29 C535.43,75.93 549.98,67.92 576.11,75.22 M511.89,69.58 C526.50,71.96 542.41,71.47 571.09,71.03" style="fill:none;"></path>
+  <text x="32" y="92" text-anchor="middle" >C0</text>
+  <text x="120" y="92" text-anchor="middle" >C1</text>
+  <text x="184" y="92" text-anchor="middle" >C2</text>
+  <text x="360" y="92" text-anchor="middle" >C6</text>
+  <text x="512" y="92" text-anchor="middle" >C7</text>
+  <text x="576" y="92" text-anchor="middle" >C8</text>
+  <polygon points="175.76134,107.5388 180.48242,96.80307 183.09865,108.84985" class="filled"></polygon>
+  <path d="M178.90,104.34 C179.92,110.41 183.50,124.60 182.71,125.58 M178.98,105.50 C179.93,111.63 179.75,120.53 182.18,125.83" style="fill:none;" class="solid"></path>
+  <polygon points="351.06638,108.13796 356.78812,95.17493 359.1982,108.62456" class="filled"></polygon>
+  <path d="M355.82,107.35 C358.93,113.05 351.56,124.10 351.67,132.68 M358.42,108.90 C356.16,112.07 355.43,118.77 356.82,129.50" style="fill:none;" class="solid"></path>
+  <polygon points="503.45697,107.919846 508.66196,95.07778 512.5207,108.74657" class="filled"></polygon>
+  <path d="M509.26,111.82 C513.23,111.65 506.98,120.39 509.04,132.29 M510.25,106.77 C506.73,113.56 505.54,120.95 509.73,127.74" style="fill:none;" class="solid"></path>
+  <text x="176" y="140" text-anchor="middle" >branch</text>
+  <text x="352" y="140" text-anchor="middle" >hotfix</text>
+  <text x="508" y="140" text-anchor="middle" >merge</text>
+  <text x="108" y="172" text-anchor="middle" >git switch -c feature</text>
+  <text x="304" y="172" text-anchor="middle" >git commit</text>
+  <text x="500" y="172" text-anchor="middle" >git merge feature</text>
+  <g></g>
+  <g></g>
+  <path d="M201.83,27.56 C202.13,26.73 203.52,25.86 204.54,25.22 C205.57,24.57 207.39,23.94 207.96,23.69 M202.74,26.79 C202.83,25.49 201.94,25.89 202.81,25.37 C203.68,24.85 207.10,23.97 207.96,23.69" style="fill:none; fill:none;" class="bob-stroke f"></path>
+  <path class="end_marked_open_circle bob-stroke f solid" d="M197.44,23.98 C197.75,48.30 182.03,63.71 184.65,68.44 M204.40,30.04 C194.17,41.08 187.62,53.03 178.78,71.35" style="fill:none; fill:none;"></path>
+  <path d="M206.40,27.80 C223.32,19.89 242.23,19.66 259.04,21.32 M207.50,23.00 C223.88,22.45 240.57,23.70 256.11,24.12" style="fill:none; fill:none;" class="solid bob-stroke f"></path>
+  <path d="M267.23,25.33 C285.52,26.40 310.45,20.27 340.77,27.44 M265.76,26.18 C278.86,21.33 292.59,21.73 337.09,24.77" style="fill:none; fill:none;" class="solid bob-stroke f"></path>
+  <path d="M347.76,20.79 C360.94,22.05 384.57,24.03 413.74,23.71 M342.42,24.24 C357.96,23.12 371.86,26.21 415.58,26.17" style="fill:none; fill:none;" class="solid bob-stroke f"></path>
+  <path d="M422.08,23.73 C432.01,28.23 447.66,20.52 479.01,27.29 M422.83,23.90 C438.38,24.15 453.65,23.51 477.61,22.50" style="fill:none; fill:none;" class="solid bob-stroke f"></path>
+  <path d="M479.13,22.74 C480.15,22.71 481.20,24.87 482.36,25.53 C483.53,26.19 485.44,26.34 486.09,26.72 C486.74,27.11 486.24,27.66 486.27,27.84 M479.07,23.27 C480.09,22.74 481.98,23.64 482.78,23.95 C483.58,24.26 483.28,24.47 483.87,25.12 C484.45,25.77 485.87,27.39 486.27,27.84" style="fill:none; fill:none;" class="bob-stroke f"></path>
+  <path class="end_marked_open_circle bob-stroke f solid" d="M486.05,27.45 C493.54,42.36 499.43,52.15 509.08,69.25 M486.92,30.23 C496.24,42.58 500.01,57.04 509.11,73.17" style="fill:none; fill:none;"></path>
+  <path d="M30.39,76.00 C59.55,72.08 96.01,70.13 109.90,67.43 M29.81,70.90 C48.64,74.07 66.64,72.21 110.15,70.82" style="fill:none; fill:none;" class="solid bob-stroke m"></path>
+  <path d="M123.58,68.32 C143.28,71.95 157.29,75.71 177.72,67.64 M121.56,72.19 C137.57,73.61 153.61,71.27 176.04,72.45" style="fill:none; fill:none;" class="solid bob-stroke m"></path>
+  <path d="M184.35,72.60 C245.03,68.88 303.65,68.79 350.34,71.43 M183.63,70.96 C246.64,70.52 311.89,68.55 353.18,71.86" style="fill:none; fill:none;" class="solid bob-stroke m"></path>
+  <path d="M355.30,75.76 C401.76,74.66 439.01,71.49 504.60,67.30 M360.90,72.73 C390.07,71.06 419.74,72.13 501.71,70.19" style="fill:none; fill:none;" class="solid bob-stroke m"></path>
+  <path d="M507.42,67.86 C529.40,72.81 555.57,69.55 565.76,75.98 M513.39,71.69 C523.64,72.96 537.20,71.83 568.03,69.81" style="fill:none; fill:none;" class="solid bob-stroke m"></path>
+  <text x="556" y="28" text-anchor="middle" class="bob-text f">feature</text>
+  <text x="616" y="76" text-anchor="middle" class="bob-text m">main</text>
+</svg>
