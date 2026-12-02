@@ -163,7 +163,7 @@ cd svgmark &amp;&amp; cargo build --release
   tags.</p>
   <div class="spec"><pre class="ascii">  Words stay text:          Alice and Bob
   A dash between letters:   SYN-ACK   a/b   x=1
-  Quoted, kept literal:     &quot;SYN-ACK&quot; &quot;a/b&quot; &quot;x=1&quot;
+  Quoted, kept literal:    &quot;SYN-ACK&quot; &quot;a/b&quot; &quot;x=1&quot;
 
   .------------.        .-------------------.
   | plain text |-------&gt;| &quot;GET /api?id=1&quot;   |
@@ -357,16 +357,16 @@ d = #7c3aed
      +-----------------------+          +-----------------------+
   7  |  Application     {l7} |          |                       |
      +-----------------------+          |                       |
-  6  |  Presentation    {l6} |          |  Application    {ap}  |   HTTP, DNS, TLS, SSH
+  6  |  Presentation    {l6} |          |  Application    {ap}  |   &quot;HTTP, DNS, TLS, SSH&quot;
      +-----------------------+          |                       |
   5  |  Session         {l5} |          |                       |
      +-----------------------+          +-----------------------+
-  4  |  Transport       {l4} |          |  Transport      {tr}  |   TCP, UDP, QUIC
+  4  |  Transport       {l4} |          |  Transport      {tr}  |   &quot;TCP, UDP, QUIC&quot;
      +-----------------------+          +-----------------------+
-  3  |  Network         {l3} |          |  Internet       {in}  |   IP, ICMP
+  3  |  Network         {l3} |          |  Internet       {in}  |   &quot;IP, ICMP&quot;
      +-----------------------+          +-----------------------+
   2  |  Data link       {l2} |          |                       |
-     +-----------------------+          |  Link           {li}  |   Ethernet, 802.11, ARP
+     +-----------------------+          |  Link           {li}  |   &quot;Ethernet, Wi-Fi, ARP&quot;
   1  |  Physical        {l1} |          |                       |
      +-----------------------+          +-----------------------+
 
@@ -514,10 +514,10 @@ g = #059669
    &#x27;---------------------------------------------------------&#x27;
 
      level       latency         size
-     L1{l1}         1 ns         32 to 64 KB
-     L2{l2}         4 ns         256 KB to 2 MB
-     L3{l3}      10 to 40 ns     8 to 64 MB
-     DRAM{m}    80 to 100 ns     GBs
+     L1{l1}     &quot;~1 ns&quot;         &quot;32-64 KB&quot;
+     L2{l2}     &quot;~4 ns&quot;         &quot;256 KB-2 MB&quot;
+     L3{l3}     &quot;~10-40 ns&quot;     &quot;8-64 MB&quot;
+     DRAM{m}    &quot;~80-100 ns&quot;     GBs
 
      rough orders of magnitude; real numbers depend on the CPU
 
@@ -598,10 +598,10 @@ i = #7c3aed
     terminal.</p>
     <div class="pair stack"><figure><a href="examples/unix-pipeline.svg"><img src="examples/unix-pipeline.svg" alt="unix-pipeline diagram, crisp" loading="lazy"></a><figcaption>crisp</figcaption></figure><figure><a href="examples/unix-pipeline-sketch.svg"><img src="examples/unix-pipeline-sketch.svg" alt="unix-pipeline diagram, hand-drawn" loading="lazy"></a><figcaption>--sloppiness 1</figcaption></figure></div><details><summary>source: unix-pipeline.bob</summary><pre class="src">   &quot;$ cat access.log | grep 404 | sort | uniq -c | head&quot;
 
-   .------.        .------.        .------.       .----------.        .------.
-   | cat  |--{p}--&gt;| grep |--{p}--&gt;| sort |--{p}-&gt;| &quot;uniq -c&quot;|--{p}--&gt;| head |--{p}--&gt; terminal
-   | {c}  |  1  0  | {c}  |  1  0  | {c}  |  1  0 |    {c}   |  1  0  | {c}  |  1
-   &#x27;--+---&#x27;        &#x27;--+---&#x27;        &#x27;--+---&#x27;       &#x27;-----+----&#x27;        &#x27;--+---&#x27;
+   .------.        .------.        .------.        .---------.        .------.
+   | cat  |--{p}--&gt;| grep |--{p}--&gt;| sort |--{p}--&gt;|&quot;uniq -c&quot;|--{p}--&gt;| head |--{p}--&gt; terminal
+   | {c}  |  1  0  | {c}  |  1  0  | {c}  |  1  0  |   {c}   |  1  0  | {c}  |  1
+   &#x27;--+---&#x27;        &#x27;--+---&#x27;        &#x27;--+---&#x27;        &#x27;----+----&#x27;        &#x27;--+---&#x27;
       |               |               |                 |                |
      {e}             {e}             {e}               {e}              {e}
       |  2            |  2            |  2              |  2             |  2

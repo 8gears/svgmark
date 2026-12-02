@@ -142,11 +142,11 @@
   <path d="M376.68,247.97 C378.33,247.68 379.73,248.67 384.62,247.67 M376.31,247.99 C378.66,248.19 381.71,247.68 383.85,247.89" style="fill:none;" class="solid"></path>
   <path d="M392.75,247.35 C394.21,247.55 394.74,247.55 400.51,248.14 M392.01,248.06 C393.64,248.25 395.59,248.33 400.38,248.01" style="fill:none;" class="solid"></path>
   <path d="M407.96,248.11 C410.84,248.68 415.02,248.76 415.81,248.39 M407.81,248.19 C409.52,247.78 411.30,247.94 415.79,248.36" style="fill:none;" class="solid"></path>
-  <text x="256" y="92" text-anchor="middle" textLength="80" >SYN  seq=x</text>
-  <text x="56" y="124" text-anchor="middle" textLength="64" >SYN-SENT</text>
-  <text x="276" y="140" text-anchor="middle" textLength="184" >SYN+ACK  seq=y  ack=x+1</text>
-  <text x="496" y="172" text-anchor="middle" textLength="64" >SYN-RCVD</text>
-  <text x="264" y="188" text-anchor="middle" textLength="96" >ACK  ack=y+1</text>
+  <text x="264" y="92" text-anchor="middle" textLength="80" >SYN  seq=x</text>
+  <text x="64" y="124" text-anchor="middle" textLength="64" >SYN-SENT</text>
+  <text x="284" y="140" text-anchor="middle" textLength="184" >SYN+ACK  seq=y  ack=x+1</text>
+  <text x="504" y="172" text-anchor="middle" textLength="64" >SYN-RCVD</text>
+  <text x="272" y="188" text-anchor="middle" textLength="96" >ACK  ack=y+1</text>
   <g>
     <path d="M131.41,41.52 C132.58,105.32 132.23,170.91 131.28,272.13 M131.79,40.28 C133.24,104.91 133.47,170.75 131.21,272.60" style="fill:none;" class="solid"></path>
   </g>

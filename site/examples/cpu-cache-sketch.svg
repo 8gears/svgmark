@@ -144,33 +144,8 @@
   <text x="256" y="316" text-anchor="middle" textLength="32" >DRAM</text>
   <text x="60" y="380" text-anchor="middle" textLength="40" >level</text>
   <text x="164" y="380" text-anchor="middle" textLength="56" >latency</text>
-  <text x="164" y="396" text-anchor="middle" >1</text>
-  <text x="184" y="396" text-anchor="middle" textLength="16" >ns</text>
-  <text x="164" y="412" text-anchor="middle" >4</text>
-  <text x="184" y="412" text-anchor="middle" textLength="16" >ns</text>
-  <text x="144" y="428" text-anchor="middle" textLength="16" >10</text>
-  <text x="168" y="428" text-anchor="middle" textLength="16" >to</text>
-  <text x="192" y="428" text-anchor="middle" textLength="16" >40</text>
-  <text x="136" y="444" text-anchor="middle" textLength="16" >80</text>
-  <text x="160" y="444" text-anchor="middle" textLength="16" >to</text>
-  <text x="188" y="444" text-anchor="middle" textLength="24" >100</text>
   <text x="280" y="380" text-anchor="middle" textLength="32" >size</text>
-  <text x="272" y="396" text-anchor="middle" textLength="16" >32</text>
-  <text x="296" y="396" text-anchor="middle" textLength="16" >to</text>
-  <text x="320" y="396" text-anchor="middle" textLength="16" >64</text>
-  <text x="344" y="396" text-anchor="middle" textLength="16" >KB</text>
-  <text x="276" y="412" text-anchor="middle" textLength="24" >256</text>
-  <text x="304" y="412" text-anchor="middle" textLength="16" >KB</text>
-  <text x="328" y="412" text-anchor="middle" textLength="16" >to</text>
-  <text x="348" y="412" text-anchor="middle" >2</text>
-  <text x="268" y="428" text-anchor="middle" >8</text>
-  <text x="288" y="428" text-anchor="middle" textLength="16" >to</text>
-  <text x="312" y="428" text-anchor="middle" textLength="16" >64</text>
-  <text x="336" y="428" text-anchor="middle" textLength="16" >MB</text>
   <text x="276" y="444" text-anchor="middle" textLength="24" >GBs</text>
-  <text x="368" y="412" text-anchor="middle" textLength="16" >MB</text>
-  <text x="216" y="428" text-anchor="middle" textLength="16" >ns</text>
-  <text x="216" y="444" text-anchor="middle" textLength="16" >ns</text>
   <text x="60" y="476" text-anchor="middle" textLength="40" >rough</text>
   <text x="112" y="476" text-anchor="middle" textLength="48" >orders</text>
   <text x="152" y="476" text-anchor="middle" textLength="16" >of</text>
@@ -181,6 +156,13 @@
   <text x="424" y="476" text-anchor="middle" textLength="16" >on</text>
   <text x="452" y="476" text-anchor="middle" textLength="24" >the</text>
   <text x="484" y="476" text-anchor="middle" textLength="24" >CPU</text>
+  <text x="156" y="396" text-anchor="middle" textLength="40" >~1 ns</text>
+  <text x="296" y="396" text-anchor="middle" textLength="64" >32-64 KB</text>
+  <text x="156" y="412" text-anchor="middle" textLength="40" >~4 ns</text>
+  <text x="308" y="412" text-anchor="middle" textLength="88" >256 KB-2 MB</text>
+  <text x="172" y="428" text-anchor="middle" textLength="72" >~10-40 ns</text>
+  <text x="292" y="428" text-anchor="middle" textLength="56" >8-64 MB</text>
+  <text x="176" y="444" text-anchor="middle" textLength="80" >~80-100 ns</text>
   <g>
     <path d="M83.31,87.46 C83.52,92.09 84.19,95.58 83.96,98.89 M84.38,87.73 C83.94,92.27 83.49,96.78 84.23,99.47" style="fill:none;" class="solid"></path>
     <path d="M87.84,103.84 C87.07,103.83 86.15,103.55 85.53,103.02 C84.90,102.48 84.35,101.13 84.09,100.63 C83.83,100.13 83.98,100.11 83.96,100.00 M88.53,104.50 C87.73,104.65 86.24,104.34 85.57,103.64 C84.89,102.95 84.73,100.95 84.47,100.35 C84.20,99.74 84.04,100.06 83.96,100.00" style="fill:none;"></path>

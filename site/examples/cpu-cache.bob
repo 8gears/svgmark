@@ -22,10 +22,10 @@
    '---------------------------------------------------------'
 
      level       latency         size
-     L1{l1}         1 ns         32 to 64 KB
-     L2{l2}         4 ns         256 KB to 2 MB
-     L3{l3}      10 to 40 ns     8 to 64 MB
-     DRAM{m}    80 to 100 ns     GBs
+     L1{l1}     "~1 ns"         "32-64 KB"
+     L2{l2}     "~4 ns"         "256 KB-2 MB"
+     L3{l3}     "~10-40 ns"     "8-64 MB"
+     DRAM{m}    "~80-100 ns"     GBs
 
      rough orders of magnitude; real numbers depend on the CPU
 

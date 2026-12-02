@@ -143,10 +143,10 @@
   <text x="56" y="316" text-anchor="middle" textLength="32" >node</text>
   <text x="84" y="316" text-anchor="middle" >1</text>
   <text x="68" y="332" text-anchor="middle" textLength="56" >kubelet</text>
-  <text x="168" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
-  <text x="60" y="348" text-anchor="middle" textLength="40" >[pod]</text>
-  <text x="132" y="348" text-anchor="middle" textLength="40" >[pod]</text>
-  <text x="204" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="176" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
+  <text x="68" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="140" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="212" y="348" text-anchor="middle" textLength="40" >[pod]</text>
   <g>
     <path d="M316.86,295.63 L556.68,295.65 L555.55,359.82 L316.24,359.58 Z" class="solid nofill bob-outline n" style="stroke:none; fill:none;"></path>
     <path d="M321.52,296.51 C383.10,294.86 450.12,296.30 550.52,295.93 M320.53,295.92 C366.72,296.31 414.28,295.66 551.73,295.71 M555.61,298.01 C554.32,314.67 556.17,328.44 557.17,355.78 M556.03,299.20 C556.39,318.47 556.28,335.53 555.46,355.90 M550.82,359.26 C505.58,361.15 457.44,358.53 321.32,360.27 M551.45,359.75 C473.41,357.70 394.46,358.08 320.03,360.24 M315.44,357.73 C316.04,332.73 317.60,312.29 316.26,298.50 M316.61,355.89 C316.22,343.69 315.51,332.97 315.14,300.59 M551.45,296.53 C551.98,296.37 552.90,296.18 553.71,296.48 C554.52,296.77 555.97,297.69 556.33,298.28 C556.68,298.87 555.93,299.71 555.85,300.00 M550.39,297.10 C551.15,297.09 554.65,296.06 555.58,296.48 C556.51,296.89 555.91,298.99 555.96,299.58 C556.00,300.16 555.87,299.93 555.85,300.00 M556.75,356.31 C556.78,357.22 555.65,358.53 554.85,358.98 C554.05,359.44 552.42,358.90 551.95,359.06 C551.47,359.21 551.99,359.76 552.00,359.90 M556.08,354.38 C556.38,355.12 556.60,357.30 556.26,358.21 C555.92,359.13 554.74,359.58 554.03,359.86 C553.32,360.14 552.34,359.90 552.00,359.90 M320.79,360.35 C319.67,360.46 317.48,359.69 316.64,359.24 C315.80,358.80 315.89,358.22 315.75,357.68 C315.62,357.14 315.83,356.28 315.84,356.00 M318.99,360.05 C318.09,360.06 317.99,359.78 317.51,359.40 C317.03,359.03 316.38,358.35 316.11,357.78 C315.83,357.22 315.89,356.30 315.84,356.00 M316.03,299.44 C316.08,298.61 317.05,297.93 317.75,297.26 C318.45,296.60 319.85,295.67 320.23,295.44 C320.60,295.20 320.04,295.78 320.00,295.85 M316.13,301.74 C315.98,300.91 316.37,298.39 316.74,297.67 C317.12,296.95 317.85,297.73 318.40,297.42 C318.94,297.12 319.73,296.11 320.00,295.85" class="solid nofill bob-outline n" style="fill:none; fill:none;"></path>
@@ -154,17 +154,17 @@
   <text x="352" y="316" text-anchor="middle" textLength="32" >node</text>
   <text x="380" y="316" text-anchor="middle" >2</text>
   <text x="364" y="332" text-anchor="middle" textLength="56" >kubelet</text>
-  <text x="464" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
-  <text x="356" y="348" text-anchor="middle" textLength="40" >[pod]</text>
-  <text x="428" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="472" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
+  <text x="364" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="436" y="348" text-anchor="middle" textLength="40" >[pod]</text>
   <polygon points="168.13997,51.966488 160.11256,56.160534 168.10681,60.043972" class="filled"></polygon>
   <polygon points="383.78418,52.247673 375.9922,56.24292 383.68445,59.724247" class="filled"></polygon>
   <polygon points="240.39703,108.228065 243.99396,96.39547 247.88109,108.09978" class="filled"></polygon>
   <text x="292" y="12" text-anchor="middle" textLength="56" >control</text>
   <text x="348" y="12" text-anchor="middle" textLength="40" >plane</text>
-  <text x="280" y="60" text-anchor="middle" textLength="112" >kube-apiserver</text>
-  <text x="496" y="60" text-anchor="middle" textLength="112" >kube-scheduler</text>
-  <text x="488" y="140" text-anchor="middle" textLength="112" >controller-mgr</text>
+  <text x="288" y="60" text-anchor="middle" textLength="112" >kube-apiserver</text>
+  <text x="504" y="60" text-anchor="middle" textLength="112" >kube-scheduler</text>
+  <text x="496" y="140" text-anchor="middle" textLength="112" >controller-mgr</text>
   <g></g>
   <g>
     <path d="M168.02,54.42 C178.95,57.20 193.60,55.82 203.10,56.76 M168.57,56.14 C180.72,56.83 195.07,55.75 204.46,55.82" style="fill:none;" class="solid"></path>

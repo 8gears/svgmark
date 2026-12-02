@@ -146,16 +146,16 @@
   <text x="456" y="380" text-anchor="middle" textLength="32" >trip</text>
   <text x="504" y="380" text-anchor="middle" textLength="48" >before</text>
   <text x="552" y="380" text-anchor="middle" textLength="32" >data</text>
-  <text x="276" y="92" text-anchor="middle" textLength="248" >+ key_share, supported_versions</text>
-  <text x="452" y="156" text-anchor="middle" textLength="88" >+ key_share</text>
-  <text x="412" y="172" text-anchor="middle" textLength="168" >{EncryptedExtensions}</text>
-  <text x="444" y="188" text-anchor="middle" textLength="104" >{Certificate}</text>
-  <text x="420" y="204" text-anchor="middle" textLength="152" >{CertificateVerify}</text>
-  <text x="456" y="220" text-anchor="middle" textLength="80" >{Finished}</text>
-  <text x="192" y="268" text-anchor="middle" textLength="80" >{Finished}</text>
-  <text x="320" y="332" text-anchor="middle" textLength="144" >[Application Data]</text>
-  <text x="44" y="380" text-anchor="middle" textLength="40" >{...}</text>
-  <text x="44" y="396" text-anchor="middle" textLength="40" >[...]</text>
+  <text x="284" y="92" text-anchor="middle" textLength="248" >+ key_share, supported_versions</text>
+  <text x="460" y="156" text-anchor="middle" textLength="88" >+ key_share</text>
+  <text x="420" y="172" text-anchor="middle" textLength="168" >{EncryptedExtensions}</text>
+  <text x="452" y="188" text-anchor="middle" textLength="104" >{Certificate}</text>
+  <text x="428" y="204" text-anchor="middle" textLength="152" >{CertificateVerify}</text>
+  <text x="464" y="220" text-anchor="middle" textLength="80" >{Finished}</text>
+  <text x="200" y="268" text-anchor="middle" textLength="80" >{Finished}</text>
+  <text x="328" y="332" text-anchor="middle" textLength="144" >[Application Data]</text>
+  <text x="52" y="380" text-anchor="middle" textLength="40" >{...}</text>
+  <text x="52" y="396" text-anchor="middle" textLength="40" >[...]</text>
   <g>
     <path d="M 88,8 A 4,4 0,0,0 84,12" class="nofill"></path>
     <line x1="84" y1="12" x2="84" y2="36" class="solid"></line>

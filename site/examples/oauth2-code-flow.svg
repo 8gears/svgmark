@@ -172,19 +172,19 @@
   <text x="448" y="444" text-anchor="middle" textLength="64" >channel,</text>
   <text x="512" y="444" text-anchor="middle" textLength="48" >server</text>
   <text x="552" y="444" text-anchor="middle" textLength="16" >to</text>
-  <text x="420" y="28" text-anchor="middle" textLength="88" >Auth server</text>
-  <text x="600" y="28" text-anchor="middle" textLength="80" >API server</text>
-  <text x="124" y="76" text-anchor="middle" textLength="56" >1 login</text>
-  <text x="244" y="108" text-anchor="middle" textLength="296" >2 302 /authorize?code_challenge,state</text>
-  <text x="160" y="140" text-anchor="middle" textLength="128" >3 GET /authorize</text>
-  <text x="196" y="172" text-anchor="middle" textLength="200" >4 user signs in, consents</text>
-  <text x="200" y="204" text-anchor="middle" textLength="208" >5 302 /callback?code,state</text>
-  <text x="176" y="236" text-anchor="middle" textLength="160" >6 GET /callback?code</text>
-  <text x="316" y="268" text-anchor="middle" textLength="104" >7 POST /token</text>
-  <text x="340" y="284" text-anchor="middle" textLength="152" >code, code_verifier</text>
-  <text x="320" y="316" text-anchor="middle" textLength="112" >8 access_token</text>
-  <text x="356" y="348" text-anchor="middle" textLength="184" >9 Authorization: Bearer</text>
-  <text x="308" y="380" text-anchor="middle" textLength="88" >10 resource</text>
+  <text x="428" y="28" text-anchor="middle" textLength="88" >Auth server</text>
+  <text x="608" y="28" text-anchor="middle" textLength="80" >API server</text>
+  <text x="132" y="76" text-anchor="middle" textLength="56" >1 login</text>
+  <text x="252" y="108" text-anchor="middle" textLength="296" >2 302 /authorize?code_challenge,state</text>
+  <text x="168" y="140" text-anchor="middle" textLength="128" >3 GET /authorize</text>
+  <text x="204" y="172" text-anchor="middle" textLength="200" >4 user signs in, consents</text>
+  <text x="208" y="204" text-anchor="middle" textLength="208" >5 302 /callback?code,state</text>
+  <text x="184" y="236" text-anchor="middle" textLength="160" >6 GET /callback?code</text>
+  <text x="324" y="268" text-anchor="middle" textLength="104" >7 POST /token</text>
+  <text x="348" y="284" text-anchor="middle" textLength="152" >code, code_verifier</text>
+  <text x="328" y="316" text-anchor="middle" textLength="112" >8 access_token</text>
+  <text x="364" y="348" text-anchor="middle" textLength="184" >9 Authorization: Bearer</text>
+  <text x="316" y="380" text-anchor="middle" textLength="88" >10 resource</text>
   <g>
     <path d="M 32,8 A 4,4 0,0,0 28,12" class="nofill"></path>
     <line x1="28" y1="12" x2="28" y2="36" class="solid"></line>

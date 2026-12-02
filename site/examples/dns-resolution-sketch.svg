@@ -152,14 +152,14 @@
   <text x="724" y="316" text-anchor="middle" textLength="24" >for</text>
   <text x="756" y="316" text-anchor="middle" textLength="24" >its</text>
   <text x="788" y="316" text-anchor="middle" textLength="24" >TTL</text>
-  <text x="532" y="28" text-anchor="middle" >.</text>
-  <text x="540" y="60" text-anchor="middle" textLength="120" >-&gt; com. servers</text>
-  <text x="536" y="124" text-anchor="middle" textLength="32" >com.</text>
-  <text x="552" y="156" text-anchor="middle" textLength="144" >-&gt; example.com. NS</text>
-  <text x="528" y="220" text-anchor="middle" textLength="96" >example.com.</text>
-  <text x="528" y="252" text-anchor="middle" textLength="96" >A 192.0.2.10</text>
-  <text x="112" y="316" text-anchor="middle" textLength="144" >www.example.com A?</text>
-  <text x="228" y="316" text-anchor="middle" textLength="24" >2-7</text>
+  <text x="540" y="28" text-anchor="middle" >.</text>
+  <text x="548" y="60" text-anchor="middle" textLength="120" >-&gt; com. servers</text>
+  <text x="544" y="124" text-anchor="middle" textLength="32" >com.</text>
+  <text x="560" y="156" text-anchor="middle" textLength="144" >-&gt; example.com. NS</text>
+  <text x="536" y="220" text-anchor="middle" textLength="96" >example.com.</text>
+  <text x="536" y="252" text-anchor="middle" textLength="96" >A 192.0.2.10</text>
+  <text x="120" y="316" text-anchor="middle" textLength="144" >www.example.com A?</text>
+  <text x="236" y="316" text-anchor="middle" textLength="24" >2-7</text>
   <g></g>
   <g></g>
   <g></g>

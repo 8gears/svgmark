@@ -2,16 +2,16 @@
      +-----------------------+          +-----------------------+
   7  |  Application     {l7} |          |                       |
      +-----------------------+          |                       |
-  6  |  Presentation    {l6} |          |  Application    {ap}  |   HTTP, DNS, TLS, SSH
+  6  |  Presentation    {l6} |          |  Application    {ap}  |   "HTTP, DNS, TLS, SSH"
      +-----------------------+          |                       |
   5  |  Session         {l5} |          |                       |
      +-----------------------+          +-----------------------+
-  4  |  Transport       {l4} |          |  Transport      {tr}  |   TCP, UDP, QUIC
+  4  |  Transport       {l4} |          |  Transport      {tr}  |   "TCP, UDP, QUIC"
      +-----------------------+          +-----------------------+
-  3  |  Network         {l3} |          |  Internet       {in}  |   IP, ICMP
+  3  |  Network         {l3} |          |  Internet       {in}  |   "IP, ICMP"
      +-----------------------+          +-----------------------+
   2  |  Data link       {l2} |          |                       |
-     +-----------------------+          |  Link           {li}  |   Ethernet, 802.11, ARP
+     +-----------------------+          |  Link           {li}  |   "Ethernet, Wi-Fi, ARP"
   1  |  Physical        {l1} |          |                       |
      +-----------------------+          +-----------------------+
 

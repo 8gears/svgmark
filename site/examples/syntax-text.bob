@@ -1,6 +1,6 @@
   Words stay text:          Alice and Bob
   A dash between letters:   SYN-ACK   a/b   x=1
-  Quoted, kept literal:     "SYN-ACK" "a/b" "x=1"
+  Quoted, kept literal:    "SYN-ACK" "a/b" "x=1"
 
   .------------.        .-------------------.
   | plain text |------->| "GET /api?id=1"   |

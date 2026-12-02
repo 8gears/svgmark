@@ -137,26 +137,26 @@
   <text x="56" y="316" text-anchor="middle" textLength="32" >node</text>
   <text x="84" y="316" text-anchor="middle" >1</text>
   <text x="68" y="332" text-anchor="middle" textLength="56" >kubelet</text>
-  <text x="168" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
-  <text x="60" y="348" text-anchor="middle" textLength="40" >[pod]</text>
-  <text x="132" y="348" text-anchor="middle" textLength="40" >[pod]</text>
-  <text x="204" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="176" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
+  <text x="68" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="140" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="212" y="348" text-anchor="middle" textLength="40" >[pod]</text>
   <rect x="316" y="296" width="240" height="64" class="solid nofill bob-outline n" rx="4" style="fill:none;"></rect>
   <text x="352" y="316" text-anchor="middle" textLength="32" >node</text>
   <text x="380" y="316" text-anchor="middle" >2</text>
   <text x="364" y="332" text-anchor="middle" textLength="56" >kubelet</text>
-  <text x="464" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
-  <text x="356" y="348" text-anchor="middle" textLength="40" >[pod]</text>
-  <text x="428" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="472" y="332" text-anchor="middle" textLength="80" >kube-proxy</text>
+  <text x="364" y="348" text-anchor="middle" textLength="40" >[pod]</text>
+  <text x="436" y="348" text-anchor="middle" textLength="40" >[pod]</text>
   <polygon points="168,52 160,56 168,60" class="filled"></polygon>
   <polygon points="384,52 376,56 384,60" class="filled"></polygon>
   <polygon points="240,108 244,96 248,108" class="filled"></polygon>
   <polygon points="280,108 284,96 288,108" class="filled"></polygon>
   <text x="292" y="12" text-anchor="middle" textLength="56" >control</text>
   <text x="348" y="12" text-anchor="middle" textLength="40" >plane</text>
-  <text x="280" y="60" text-anchor="middle" textLength="112" >kube-apiserver</text>
-  <text x="496" y="60" text-anchor="middle" textLength="112" >kube-scheduler</text>
-  <text x="488" y="140" text-anchor="middle" textLength="112" >controller-mgr</text>
+  <text x="288" y="60" text-anchor="middle" textLength="112" >kube-apiserver</text>
+  <text x="504" y="60" text-anchor="middle" textLength="112" >kube-scheduler</text>
+  <text x="496" y="140" text-anchor="middle" textLength="112" >controller-mgr</text>
   <g>
     <line x1="20" y1="8" x2="256" y2="8" class="solid"></line>
     <line x1="20" y1="8" x2="20" y2="184" class="solid"></line>

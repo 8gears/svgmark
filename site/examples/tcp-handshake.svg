@@ -145,11 +145,11 @@
   <line x1="376" y1="248" x2="384" y2="248" class="solid"></line>
   <line x1="392" y1="248" x2="400" y2="248" class="solid"></line>
   <line x1="408" y1="248" x2="416" y2="248" class="solid"></line>
-  <text x="256" y="92" text-anchor="middle" textLength="80" >SYN  seq=x</text>
-  <text x="56" y="124" text-anchor="middle" textLength="64" >SYN-SENT</text>
-  <text x="276" y="140" text-anchor="middle" textLength="184" >SYN+ACK  seq=y  ack=x+1</text>
-  <text x="496" y="172" text-anchor="middle" textLength="64" >SYN-RCVD</text>
-  <text x="264" y="188" text-anchor="middle" textLength="96" >ACK  ack=y+1</text>
+  <text x="264" y="92" text-anchor="middle" textLength="80" >SYN  seq=x</text>
+  <text x="64" y="124" text-anchor="middle" textLength="64" >SYN-SENT</text>
+  <text x="284" y="140" text-anchor="middle" textLength="184" >SYN+ACK  seq=y  ack=x+1</text>
+  <text x="504" y="172" text-anchor="middle" textLength="64" >SYN-RCVD</text>
+  <text x="272" y="188" text-anchor="middle" textLength="96" >ACK  ack=y+1</text>
   <g>
     <path d="M 104,8 A 4,4 0,0,0 100,12" class="nofill"></path>
     <line x1="100" y1="12" x2="100" y2="36" class="solid"></line>
