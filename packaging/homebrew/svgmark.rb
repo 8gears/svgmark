@@ -1,0 +1,39 @@
+# Template: packaging/release.py formula fills the @...@ placeholders from a release's
+# SHA256SUMS and the workflow pushes the result to container-registry/homebrew-tap.
+class Svgmark < Formula
+  desc "Turn ASCII diagrams into SVG, with color tags and hand-drawn rendering"
+  homepage "https://github.com/container-registry/svgmark"
+  license "Apache-2.0"
+
+  on_macos do
+    on_arm do
+      url "@URL_BASE@/svgmark-v@VERSION@-aarch64-apple-darwin.tar.gz"
+      sha256 "@SHA256_aarch64-apple-darwin@"
+    end
+    on_intel do
+      url "@URL_BASE@/svgmark-v@VERSION@-x86_64-apple-darwin.tar.gz"
+      sha256 "@SHA256_x86_64-apple-darwin@"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "@URL_BASE@/svgmark-v@VERSION@-aarch64-unknown-linux-musl.tar.gz"
+      sha256 "@SHA256_aarch64-unknown-linux-musl@"
+    end
+    on_intel do
+      url "@URL_BASE@/svgmark-v@VERSION@-x86_64-unknown-linux-musl.tar.gz"
+      sha256 "@SHA256_x86_64-unknown-linux-musl@"
+    end
+  end
+
+  def install
+    bin.install "svgmark"
+  end
+
+  test do
+    (testpath/"box.bob").write "+---+\n| a |\n+---+\n"
+    assert_match "<svg", shell_output("#{bin}/svgmark #{testpath}/box.bob")
+    assert_match version.to_s, shell_output("#{bin}/svgmark --version")
+  end
+end

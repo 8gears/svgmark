@@ -1,18 +1,25 @@
-
 [package]
-name = "svgbob_cli"
-version = "0.7.6"
-authors = ["Jovansonlee Cesar <ivanceras@gmail.com>"]
-description = "Transform your ascii diagrams into happy little SVG"
-repository = "https://github.com/ivanceras/svgbob"
-documentation = "https://docs.rs/svgbob"
-keywords = ["ascii", "svg", "convert", "bob"]
+name = "svgmark"
+version = "0.1.0"
+authors = [
+    "Jovansonlee Cesar <ivanceras@gmail.com>",
+    "Vadim Bauer <vb@container-registry.com>",
+]
+description = "Turn ASCII diagrams into SVG, with inline color tags and hand-drawn rendering (fork of svgbob)"
+repository = "https://github.com/container-registry/svgmark"
+homepage = "https://github.com/container-registry/svgmark"
+readme = "../../README.md"
+keywords = ["ascii", "diagram", "svg", "svgbob", "cli"]
+categories = ["command-line-utilities", "graphics", "visualization"]
 license = "Apache-2.0"
 edition = "2021"
+# tests read examples/ from the repository root, which is not in the package
+exclude = ["screenshots/", "tests/"]
+
+[[bin]]
+name = "svgmark"
+path = "src/main.rs"
 
 [dependencies]
-svgbob = { path = "../svgbob", version = "0.7" }
-clap = "2.16"
-
-
-
+svgmark-core = { path = "../svgbob", version = "0.1.0" }
+clap = { version = "4.5", features = ["derive"] }

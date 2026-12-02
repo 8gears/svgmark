@@ -1,4 +1,4 @@
-use svgbob::Settings;
+use svgmark_core::Settings;
 
 #[test]
 fn rect1() {
@@ -12,7 +12,7 @@ fn rect1() {
   <rect x="36" y="24" width="88" height="32" class="solid nofill" rx="0"></rect>
 </svg>"#;
 
-    let svg = svgbob::to_svg_with_settings(bob, &Settings::for_debug());
+    let svg = svgmark_core::to_svg_with_settings(bob, &Settings::for_debug());
     println!("{}", svg);
     assert_eq!(expected, svg);
 }
@@ -31,7 +31,7 @@ fn escaped_shape() {
   <text x="88" y="60" text-anchor="middle" textLength="96" >+----------+</text>
 </svg>"#;
 
-    let svg = svgbob::to_svg_with_settings(bob, &Settings::for_debug());
+    let svg = svgmark_core::to_svg_with_settings(bob, &Settings::for_debug());
     println!("{}", svg);
     assert_eq!(expected, svg);
 }
@@ -48,7 +48,7 @@ fn rounded_rect() {
   <rect x="36" y="24" width="88" height="32" class="solid nofill" rx="4"></rect>
 </svg>"#;
 
-    let svg = svgbob::to_svg_with_settings(bob, &Settings::for_debug());
+    let svg = svgmark_core::to_svg_with_settings(bob, &Settings::for_debug());
     println!("{}", svg);
     assert_eq!(expected, svg);
 }
@@ -63,7 +63,7 @@ fn just_v() {
   <text x="68" y="28" text-anchor="middle" >V</text>
 </svg>"#;
 
-    let svg = svgbob::to_svg_with_settings(bob, &Settings::for_debug());
+    let svg = svgmark_core::to_svg_with_settings(bob, &Settings::for_debug());
     println!("{}", svg);
     assert_eq!(expected, svg);
 }
@@ -80,7 +80,7 @@ fn arrow_down() {
   <polygon points="64,36 72,36 68,48" class="filled"></polygon>
 </svg>"#;
 
-    let svg = svgbob::to_svg_with_settings(bob, &Settings::for_debug());
+    let svg = svgmark_core::to_svg_with_settings(bob, &Settings::for_debug());
     println!("{}", svg);
     assert_eq!(expected, svg);
 }
