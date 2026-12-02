@@ -3,7 +3,8 @@
 class Svgmark < Formula
   desc "Turn ASCII diagrams into SVG, with color tags and hand-drawn rendering"
   homepage "https://github.com/container-registry/svgmark"
-  license "Apache-2.0"
+  # The binary embeds Excalifont, licensed OFL-1.1; its licence ships next to it.
+  license all_of: ["Apache-2.0", "OFL-1.1"]
 
   on_macos do
     on_arm do
@@ -29,6 +30,7 @@ class Svgmark < Formula
 
   def install
     bin.install "svgmark"
+    prefix.install "Excalifont-LICENSE.txt"
   end
 
   test do
