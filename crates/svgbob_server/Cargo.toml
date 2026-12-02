@@ -2,15 +2,25 @@
 name = "svgbob_server"
 version = "0.7.6"
 authors = ["Jovansonlee Cesar <ivanceras@gmail.com>"]
-description = "Transform your ascii diagrams into happy little SVG"
-repository = "https://github.com/ivanceras/svgbob"
-documentation = "https://docs.rs/svgbob"
+description = "HTTP render service for svgmark diagrams"
+repository = "https://github.com/container-registry/svgmark"
 keywords = ["ascii", "svg", "convert", "bob"]
 license = "Apache-2.0"
 edition = "2021"
 
+[[bin]]
+name = "svgmark-server"
+path = "src/main.rs"
 
 [dependencies]
 svgbob = { path = "../svgbob", version = "0.7" }
-axum = "0.6.19"
-tokio = { version = "1.0", features = ["full"] }
+axum = "0.8"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "process", "io-util"] }
+flate2 = "1"
+base64 = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+http-body-util = "0.1"
