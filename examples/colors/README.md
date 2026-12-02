@@ -30,7 +30,7 @@ c = { fill: gold; }      # raw css, as before
 ## Hand-drawn
 
 ```
-svgbob_cli diagram.bob --sloppiness 1 --stroke-width 2
+svgmark diagram.bob --sloppiness 1 --stroke-width 2
 ```
 
 `--sloppiness` 0 is exact, 1 artist, 2 cartoonist, as in Excalidraw. Strokes are drawn with
@@ -42,7 +42,7 @@ the fallback. To make the svg look the same everywhere, embed the font (about 25
 Excalifont):
 
 ```
-svgbob_cli diagram.bob --sloppiness 1 --embed-font Excalifont-Regular.ttf
+svgmark diagram.bob --sloppiness 1 --embed-font Excalifont-Regular.ttf
 ```
 
 `--embed-font` takes ttf, otf, woff or woff2 and works without `--sloppiness` too.

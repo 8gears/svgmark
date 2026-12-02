@@ -7,4 +7,10 @@ Copyright Jovansonlee Cesar, licensed under the Apache License, Version 2.0.
 The hand-drawn renderer is a port of rough.js (https://github.com/rough-stuff/rough),
 licensed under the MIT License.
 
+JPEG output: this software is based in part on the work of the Independent JPEG Group,
+through the jpeg-encoder crate (https://github.com/vstroebel/jpeg-encoder).
+
+The bundled Excalifont (crates/svgbob_cli/fonts) is licensed under the SIL Open Font
+License 1.1; its license text ships alongside it.
+
 Licensed under the Apache License, Version 2.0. See LICENSE for the full text.

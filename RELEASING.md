@@ -77,8 +77,7 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
    rewrites the root `Cargo.toml` and fails on a virtual workspace ("is not a package
    manifest"). The `Cargo.lock` paths filter on `@.name.value` because release-please parses TOML
    into tagged values. If a release-please upgrade breaks that, the release pull request leaves
-   `Cargo.lock` behind and its `cargo build --locked` fails in CI. `svgbob_server` keeps its own
-   version.
+   `Cargo.lock` behind and its `cargo build --locked` fails in CI.
 3. Squash-merging that pull request creates the `vX.Y.Z` tag and the GitHub release with the
    changelog entry as notes, then calls `.github/workflows/release.yml` with the tag, which:
    1. checks out the tag, fails if it does not match both crate versions, runs the tests;

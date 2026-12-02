@@ -164,7 +164,7 @@
   <text x="400" y="76" text-anchor="middle" textLength="64" >balancer</text>
   <text x="84" y="92" text-anchor="middle" textLength="56" >clients</text>
   <text x="228" y="92" text-anchor="middle" textLength="40" >HTTPS</text>
-  <text x="96" y="76" text-anchor="middle" textLength="96" >Web / Mobile</text>
+  <text x="104" y="76" text-anchor="middle" textLength="96" >Web / Mobile</text>
   <rect x="4" y="200" width="504" height="128" class="solid nofill" rx="0"></rect>
   <text x="80" y="220" text-anchor="middle" textLength="32" >Tier</text>
   <text x="112" y="220" text-anchor="middle" textLength="16" >2:</text>
@@ -204,8 +204,8 @@
   <text x="136" y="620" text-anchor="middle" textLength="96" >presentation</text>
   <text x="332" y="620" text-anchor="middle" textLength="88" >application</text>
   <text x="496" y="620" text-anchor="middle" textLength="32" >data</text>
-  <text x="132" y="572" text-anchor="middle" textLength="56" >HTTP(S)</text>
-  <text x="340" y="572" text-anchor="middle" textLength="88" >SQL / cache</text>
+  <text x="140" y="572" text-anchor="middle" textLength="56" >HTTP(S)</text>
+  <text x="348" y="572" text-anchor="middle" textLength="88" >SQL / cache</text>
   <g>
     <line x1="36" y1="56" x2="180" y2="56" class="solid"></line>
     <line x1="36" y1="56" x2="36" y2="104" class="solid"></line>

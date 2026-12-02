@@ -189,14 +189,15 @@ cargo add svgmark-core
 ```rust
 use svgmark_core::{color_warnings, to_svg, to_svg_with_settings, Settings};
 
-let diagram = "\
-+------+
-| {db} |--->
-+------+
-
-# Legend:
-db = #2563eb/#dbeafe
-";
+// one string per line: rustdoc would hide a code line that starts with `# `
+let diagram = concat!(
+    "+------+\n",
+    "| {db} |--->\n",
+    "+------+\n",
+    "\n",
+    "# Legend:\n",
+    "db = #2563eb/#dbeafe\n",
+);
 
 assert!(color_warnings(diagram).is_empty());
 let svg = to_svg(diagram);

@@ -163,9 +163,9 @@
   <polygon points="80,324 88,328 80,332" class="filled"></polygon>
   <line x1="8" y1="344" x2="80" y2="344" class="solid"></line>
   <polygon points="80,340 88,344 80,348" class="filled"></polygon>
-  <text x="132" y="316" text-anchor="middle" textLength="56" >forward</text>
-  <text x="128" y="332" text-anchor="middle" textLength="48" >cancel</text>
-  <text x="128" y="348" text-anchor="middle" textLength="48" >return</text>
+  <text x="140" y="316" text-anchor="middle" textLength="56" >forward</text>
+  <text x="136" y="332" text-anchor="middle" textLength="48" >cancel</text>
+  <text x="136" y="348" text-anchor="middle" textLength="48" >return</text>
   <g>
     <path d="M 248,8 A 4,4 0,0,0 244,12" class="nofill"></path>
     <line x1="244" y1="12" x2="244" y2="36" class="solid"></line>

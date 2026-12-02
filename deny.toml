@@ -27,14 +27,17 @@ allow = [
     "Apache-2.0",
     "BSD-2-Clause",
     "BSD-3-Clause",
+    # jpeg-encoder; requires the attribution in NOTICE
+    "IJG",
     "MIT",
+    "Unicode-3.0",
     "Unicode-DFS-2016",
     "Zlib",
 ]
 confidence-threshold = 0.9
 
 [licenses.private]
-# svgbob_server has publish = false; its licence is the workspace's own.
+# unpublished workspace crates carry the workspace's own licence
 ignore = true
 
 [bans]

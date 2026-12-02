@@ -182,7 +182,7 @@
   <line x1="304" y1="344" x2="312" y2="344" class="solid"></line>
   <polygon points="312,340 320,344 312,348" class="filled"></polygon>
   <text x="368" y="348" text-anchor="middle" textLength="64" >response</text>
-  <text x="252" y="124" text-anchor="middle" textLength="88" >POST /login</text>
+  <text x="260" y="124" text-anchor="middle" textLength="88" >POST /login</text>
   <g>
     <line x1="4" y1="8" x2="84" y2="8" class="solid"></line>
     <line x1="4" y1="8" x2="4" y2="56" class="solid"></line>

@@ -18,8 +18,7 @@ By contributing you agree that your contribution is licensed under the terms in 
 | Directory | Crate | What |
 |---|---|---|
 | `crates/svgbob` | `svgmark-core` | the library: parsing, color tags, hand-drawn rendering |
-| `crates/svgbob_cli` | `svgmark` | the `svgmark` binary |
-| `crates/svgbob_server` | `svgbob_server` | HTTP service, not published to crates.io |
+| `crates/svgbob_cli` | `svgmark` | the `svgmark` binary: CLI and the HTTP service (`svgmark --service`) |
 | `examples/` | | `.bob` sources with their committed SVG renders |
 | `packaging/` | | release tooling and the Homebrew formula |
 

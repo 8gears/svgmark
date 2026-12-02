@@ -46,7 +46,7 @@ svgmark turns untrusted text into SVG, and the output is often embedded in web p
 - input that makes `svgmark-core` or the CLI panic, hang or use unbounded memory or time
 - output that injects markup or script into the SVG: text, color tags and the legend's raw CSS
   must not escape their element
-- the HTTP server in `crates/svgbob_server`
+- the HTTP service, `svgmark --service` (`crates/svgbob_cli/src/service`)
 - the build and release pipeline and the published artifacts (binaries, crates, Homebrew formula)
 
 Out of scope: vulnerabilities in dependencies with no exploitable path through svgmark (report those

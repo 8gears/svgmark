@@ -37,9 +37,7 @@ Read it before your first diagram.
    svgmark --strict diagram.bob -o diagram.svg # writes the svg; exit 3 if any warning
    ```
    If `svgmark` is not installed, install it with `cargo install --git
-   https://github.com/container-registry/svgmark svgmark`. Older builds are called
-   `svgbob_cli`: same flags, but no `--check` or `--strict`, and warnings exit 0, so run
-   `svgbob_cli diagram.bob -o diagram.svg` and check stderr yourself.
+   https://github.com/container-registry/svgmark svgmark`.
    Hand-drawn: add `--sloppiness 1`.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
    means a tag was ignored. Each warning names the line and column of the tag. Fix it and

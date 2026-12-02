@@ -25,8 +25,7 @@ The directory names predate the rename, the crate names do not:
 | Directory | Crate | Import |
 |---|---|---|
 | `crates/svgbob` | `svgmark-core` | `svgmark_core` |
-| `crates/svgbob_cli` | `svgmark` (binary `svgmark`) | |
-| `crates/svgbob_server` | `svgbob_server`, `publish = false` | |
+| `crates/svgbob_cli` | `svgmark` (binary `svgmark`, CLI and `svgmark --service`) | |
 
 `examples/**/*.bob` have committed SVG renders. `task examples:check` (in CI) fails when one is
 stale; after an intended rendering change run `task examples` and commit the SVGs.

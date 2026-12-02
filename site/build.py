@@ -37,16 +37,13 @@ STACK_ABOVE_PX = 600
 def find_cli(explicit):
     if explicit:
         return Path(explicit)
-    # The CLI is being renamed from svgbob_cli to svgmark; accept either.
-    for name in ("svgmark", "svgbob_cli"):
-        candidate = ROOT / "target" / "release" / name
-        if candidate.exists():
-            return candidate
-    for name in ("svgmark", "svgbob_cli"):
-        found = shutil.which(name)
-        if found:
-            return Path(found)
-    sys.exit("no svgmark or svgbob_cli binary; run: cargo build --release")
+    candidate = ROOT / "target" / "release" / "svgmark"
+    if candidate.exists():
+        return candidate
+    found = shutil.which("svgmark")
+    if found:
+        return Path(found)
+    sys.exit("no svgmark binary; run: cargo build --release")
 
 
 def render(cli, bob, svg, extra):
@@ -137,7 +134,7 @@ def assemble(out):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--cli", help="path to the svgmark or svgbob_cli binary")
+    parser.add_argument("--cli", help="path to the svgmark binary")
     parser.add_argument("--out", type=Path, help="assemble the deployable site here")
     args = parser.parse_args()
 

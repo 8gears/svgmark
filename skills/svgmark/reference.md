@@ -323,13 +323,10 @@ Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `
   position; search the diagram for `{z`.
 - Hand-drawn output is seeded from the shapes, so the same input gives the same svg.
 - Text is fitted to its cells, so any font keeps the alignment.
-- In `svgbob_cli` builds the `build` subcommand ignores all flags, prints no warnings and
-  exits 1; render files one at a time instead.
 
 Install: `cargo install svgmark` (once released), `cargo install --git
 https://github.com/container-registry/svgmark svgmark`, or `brew install
-container-registry/tap/svgmark`. Builds from before the rename install `svgbob_cli`: same
-flags except `--check` and `--strict`, warnings prefixed `svgbob:` and always exit 0.
+container-registry/tap/svgmark`.
 
 ## 9. Common mistakes
 

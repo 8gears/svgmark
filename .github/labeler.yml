@@ -14,7 +14,7 @@ component/cli:
 
 component/server:
   - changed-files:
-      - any-glob-to-any-file: ['crates/svgbob_server/**']
+      - any-glob-to-any-file: ['crates/svgbob_cli/src/service/**']
 
 component/site:
   - changed-files:

@@ -5,7 +5,7 @@
 rendered, for looking at. Look at the PNGs: many defects do not warn.
 
 usage: check_docs.py OUTDIR DOC... (binary: $SVGMARK, else this repo's target/release
-       build, else svgmark or svgbob_cli on PATH)
+       build, else svgmark on PATH)
 """
 import os, re, shutil, subprocess, sys, pathlib
 
@@ -14,8 +14,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 
 def binary():
     # this repo's build first: a globally installed binary may predate the docs
-    for candidate in (os.environ.get("SVGMARK"), ROOT / "target/release/svgmark",
-                      ROOT / "target/release/svgbob_cli", shutil.which("svgmark"), shutil.which("svgbob_cli")):
+    for candidate in (os.environ.get("SVGMARK"), ROOT / "target/release/svgmark", shutil.which("svgmark")):
         if candidate and pathlib.Path(candidate).exists():
             return str(candidate)
     sys.exit("no svgmark binary found; set SVGMARK")

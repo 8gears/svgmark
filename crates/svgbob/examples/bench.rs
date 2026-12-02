@@ -1,14 +1,14 @@
 //! Render timing over the repo's .bob files and synthetic grids.
 //!
-//! cargo run --release -p svgbob --example bench                 # median times
-//! cargo run --release -p svgbob --example bench -- --dump DIR   # write every svg to DIR
-//! cargo run --release -p svgbob --example bench -- --only harbor --iters 200
+//! cargo run --release -p svgmark-core --example bench                 # median times
+//! cargo run --release -p svgmark-core --example bench -- --dump DIR   # write every svg to DIR
+//! cargo run --release -p svgmark-core --example bench -- --only harbor --iters 200
 use std::{
     env, fs,
     path::{Path, PathBuf},
     time::{Duration, Instant},
 };
-use svgbob::Settings;
+use svgmark_core::Settings;
 
 struct Input {
     name: String,
@@ -197,10 +197,10 @@ fn main() {
         fs::create_dir_all(&dir).expect("create dump dir");
         for input in &inputs {
             for s in [0.0, 1.0] {
-                let svg = svgbob::to_svg_with_settings(&input.bob, &settings(s));
+                let svg = svgmark_core::to_svg_with_settings(&input.bob, &settings(s));
                 fs::write(dir.join(format!("{}.s{}.svg", input.name, s)), svg).expect("write");
             }
-            fs::write(dir.join(format!("{}.compressed.svg", input.name)), svgbob::to_svg_string_compressed(&input.bob))
+            fs::write(dir.join(format!("{}.compressed.svg", input.name)), svgmark_core::to_svg_string_compressed(&input.bob))
                 .expect("write");
         }
         return;
@@ -216,7 +216,7 @@ fn main() {
             let started = Instant::now();
             loop {
                 let t = Instant::now();
-                let svg = svgbob::to_svg_with_settings(&input.bob, &settings);
+                let svg = svgmark_core::to_svg_with_settings(&input.bob, &settings);
                 times.push(t.elapsed());
                 std::hint::black_box(svg);
                 let enough = match fixed_iters {
