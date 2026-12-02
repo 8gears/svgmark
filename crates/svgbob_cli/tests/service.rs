@@ -347,13 +347,80 @@ async fn get_caches_with_etag() {
     )
     .await;
     assert_ne!(svg.headers[header::ETAG], etag.as_str());
-    let by_header = Request::get(&uri)
-        .header("Kroki-Diagram-Options-Stroke-Width", "4")
+}
+
+#[tokio::test]
+async fn get_ignores_option_headers_so_shared_caches_cannot_be_poisoned() {
+    let uri = format!("/svgmark/svg/{}?stroke-width=3", encode(TAGGED));
+    let plain = send(config(), get(&uri)).await;
+    let with_header = Request::get(&uri)
+        .header("Kroki-Diagram-Options-Scale", "0.1")
+        .header("Kroki-Diagram-Options-Stroke-Width", "9")
         .body(Body::empty())
         .unwrap();
-    assert_ne!(
-        send(config(), by_header).await.headers[header::ETAG],
-        etag.as_str()
+    let poisoned = send(config(), with_header).await;
+    assert_eq!(poisoned.status, StatusCode::OK);
+    assert_eq!(
+        poisoned.body, plain.body,
+        "a header changed a public GET response"
+    );
+    assert_eq!(poisoned.headers[header::ETAG], plain.headers[header::ETAG]);
+    assert_eq!(
+        poisoned.headers[header::CACHE_CONTROL],
+        "public, max-age=432000"
+    );
+    let settings = svgmark_core::Settings {
+        stroke_width: 3.0,
+        ..Default::default()
+    };
+    assert_eq!(plain.body, expected(TAGGED, &settings, Format::Svg));
+}
+
+#[tokio::test]
+async fn unknown_methods_share_one_metrics_label() {
+    let app = svgmark::service::app(config());
+    for method in ["BREW", "WHEN", "PROPFIND", "GET"] {
+        let req = Request::builder()
+            .method(method)
+            .uri("/healthz")
+            .body(Body::empty())
+            .unwrap();
+        app.clone().oneshot(req).await.unwrap();
+    }
+    let res = app.oneshot(get("/metrics")).await.unwrap();
+    let text =
+        String::from_utf8(res.into_body().collect().await.unwrap().to_bytes().to_vec()).unwrap();
+    let methods: Vec<&str> = text
+        .lines()
+        .filter_map(|l| l.strip_prefix("svgmark_http_requests_total{method=\""))
+        .filter_map(|l| l.split('"').next())
+        .collect();
+    assert_eq!(methods, ["GET", "other"], "{text}");
+}
+
+#[tokio::test]
+async fn a_dropped_render_leaves_no_render_in_flight() {
+    let cfg = Config {
+        render_timeout: Duration::from_secs(120),
+        limits: Limits {
+            max_ink: 100_000,
+            ..Limits::default()
+        },
+        ..config()
+    };
+    let app = svgmark::service::app(cfg);
+    let slow = app.clone().oneshot(post("/svgmark/svg", &dense(12)));
+    // the client goes away mid-render: the request future is dropped
+    assert!(tokio::time::timeout(Duration::from_millis(200), slow)
+        .await
+        .is_err());
+    let res = app.oneshot(get("/metrics")).await.unwrap();
+    let text =
+        String::from_utf8(res.into_body().collect().await.unwrap().to_bytes().to_vec()).unwrap();
+    assert!(text.contains("svgmark_renders_in_flight 0"), "{text}");
+    assert!(
+        text.contains("svgmark_render_duration_seconds_count 1"),
+        "{text}"
     );
 }
 

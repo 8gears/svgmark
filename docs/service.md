@@ -56,6 +56,11 @@ Options are named like the CLI flags. They are taken from the JSON `diagram_opti
 `Kroki-Diagram-Options-<name>` headers and query parameters, in that order of precedence.
 `_` and `-` are the same. Unknown options are ignored, as kroki does; a bad value is a 400.
 
+`GET` reads options from the query only and ignores `Kroki-Diagram-Options-*` headers,
+unlike kroki. Its responses are cached publicly under the url, so an option taken from a
+header would let one request put a different image in a shared cache for everyone asking
+for that url. `POST` responses are not cached and read headers.
+
 | Option | Values |
 |---|---|
 | `sloppiness` | 0 to 3. Above 0 without `font-family`, text uses the hand-drawn family, as in the CLI |
@@ -77,7 +82,8 @@ returned in `X-Svgmark-Warnings`, each warning percent-encoded and joined with `
 
 **Caching.** `GET` responses carry `Cache-Control: public, max-age=<CACHE_MAX_AGE>` (5 days,
 as kroki) and an `ETag` computed from the server version, format, encoded diagram and
-options, so `If-None-Match` is answered with 304 without rendering.
+query options, so `If-None-Match` is answered with 304 without rendering. Everything the
+response depends on is in the url, so no `Vary` is needed.
 
 SVG responses carry `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; ...`
 and `nosniff`, so an svg opened directly from the service cannot run script.
@@ -115,7 +121,7 @@ Consolas, Liberation Mono and Courier New. The container image ships DejaVu.
 |---|---|---|
 | `PORT`, `BIND` | 3000, 0.0.0.0 | `--port`, `--bind` override them |
 | `MAX_BODY_BYTES` | 65536 | also caps the decompressed `GET` diagram |
-| `MAX_ROWS`, `MAX_COLS` | 500, 500 | |
+| `MAX_ROWS`, `MAX_COLS` | 500, 500 | columns are grid cells: a wide (CJK) char counts two |
 | `MAX_INK` | 5000 | non-blank characters |
 | `MAX_TAGS` | 100 | `{tags}` |
 | `MAX_TAGGED_AREA` | 20000 | rows x cols, for diagrams with tags |
@@ -170,6 +176,11 @@ memory: `raster-scale` would otherwise make any diagram arbitrarily large.
 `svgmark_http_requests_total{method,route,status}`, `svgmark_render_duration_seconds`
 (histogram), `svgmark_render_errors_total{reason}` (`limit`, `busy`, `timeout`, `crash`,
 `rejected`), `svgmark_renders_in_flight`.
+
+`method` is one of `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `OPTIONS`, `PATCH`, or `other`,
+and `route` is the matched route pattern or `unmatched`, so clients cannot add series. The
+duration histogram counts every render that reached a worker, including timeouts, failures
+and renders abandoned because the client disconnected.
 
 ## Deploying
 
