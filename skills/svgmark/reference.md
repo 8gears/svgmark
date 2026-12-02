@@ -264,8 +264,9 @@ The legend is the last block of the file:
 +-----+   +-----+   +-----+
 
 # Legend:
-a = #dc2626
-b = #2563eb/#dbeafe
+a = #dc2626                 # errors
+
+b = #2563eb/#dbeafe         # services
 c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 ```
 
@@ -277,10 +278,13 @@ c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 
 - COLOR is any CSS color without spaces or `/`: `#2563eb`, `red`, `rgb(37,99,235)`.
 - The header is `# Legend:`. Then one `name = value` per line.
-- No comments and no blank lines between entries: the legend stops at the first line it
-  cannot read, silently. Everything after the `# Legend:` line is never drawn.
-- A tag whose name is not in the legend does not warn. On a box it draws nothing; on any
-  other shape it fills the shape solid black.
+- Blank lines are allowed. A comment goes at the end of an entry and needs a space on both
+  sides of the `#`: `a = red   # errors`. `a = red #errors` is not a comment: it ends the
+  legend there, and the entries after it are lost.
+- Everything after the `# Legend:` line is never drawn.
+- A tag whose name is not in the legend draws nothing and warns
+  ``tag class `z` is not defined in the `# Legend:`; ignored``. A legend that cannot be read
+  at all therefore shows up as one such warning per tag name.
 
 ## 8. Command line
 
@@ -313,8 +317,10 @@ Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `
   ```
   svgmark: tag `{x}` at line 19, column 88 touches 2 different shapes or lines; move it so it touches one; ignored
   svgmark: tag `{a}` at line 9, column 3 is not inside a closed shape; ignored
+  svgmark: tag class `z` is not defined in the `# Legend:`; ignored
   ```
-  Line and column are 1-based and point at the `{`.
+  Line and column are 1-based and point at the `{`. The undefined-class warning has no
+  position; search the diagram for `{z`.
 - Hand-drawn output is seeded from the shapes, so the same input gives the same svg.
 - Text is fitted to its cells, so any font keeps the alignment.
 - In `svgbob_cli` builds the `build` subcommand ignores all flags, prints no warnings and
@@ -333,6 +339,9 @@ flags except `--check` and `--strict`, warnings prefixed `svgbob:` and always ex
 +---+   +---+
 | A |{x}| B |      warns: touches 2 different shapes or lines
 +---+   +---+
+
+# Legend:
+x = gold
 ```
 
 Fix: move the tag inside the shape, or leave a blank cell between it and everything else
@@ -420,11 +429,11 @@ a = #dc2626
 b = #2563eb
 ```
 
-### Legend entries silently ignored
+### Legend entries lost
 
-`a = red   # note` stops the legend after `a`. A blank line between entries does the same.
-The tags of the dropped entries then draw nothing, or a solid black fill on shapes that are
-not boxes. None of this warns; look at the rendered PNG.
+A comment without a space after the `#` (`a = red #note`), or any line that is not
+`name = value`, ends the legend. Every tag that uses a lost entry then warns `tag class ...
+is not defined`. Fix the line; write comments as ` # note`.
 
 ### Tabs and non-monospace editing
 

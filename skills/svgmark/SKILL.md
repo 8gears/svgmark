@@ -24,12 +24,12 @@ Read it before your first diagram.
    - a tag must touch at most one thing; touching two warns and does nothing
    - a tag on plain text in open space has nothing to color and warns; for a color key,
      tag a sample line `---{e}--->` or a small box
-   - define every tag name in the legend, the last block of the file, one per line, no
-     comments, no blank lines:
+   - define every tag name in the legend, the last block of the file, one per line;
+     comments need a space on both sides of the `#`:
      ```
      # Legend:
      db = #b45309/#fef3c7
-     e = #dc2626
+     e = #dc2626         # arrows
      ```
 3. **Check, then render**.
    ```sh
@@ -52,8 +52,7 @@ Read it before your first diagram.
    - every box is closed and its fill stays inside it
    - arrows point where intended, and nothing else turned into an arrow or a dot
      (a word starting with `v` or `o` under a line, `-` or `/` inside text)
-   - every tag colored what you meant, and no shape is filled solid black (an undefined
-     tag name)
+   - every tag colored what you meant
    Fix the `.bob` and repeat from step 3.
 
 Patterns for sequence diagrams, state machines, arrows into boxes and color keys are at the
