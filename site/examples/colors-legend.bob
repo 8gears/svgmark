@@ -7,6 +7,6 @@
   Alice{a}           Bob{b}
 
 # Legend:
-a = #059669
-b = #2563eb/#dbeafe
-c = { fill: #fef3c7; stroke: #d97706; stroke-dasharray: 6 3; }
+a = seagreen
+b = royalblue
+c = { fill: cornsilk; stroke: darkorange; stroke-dasharray: 6 3; }

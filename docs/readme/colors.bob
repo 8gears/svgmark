@@ -4,6 +4,6 @@
 '-------'         '-------'
 
 # Legend:
-b = #2563eb/#dbeafe
-s = #059669
-ok = #16a34a
+b = royalblue
+s = seagreen
+ok = forestgreen

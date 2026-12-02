@@ -30,7 +30,7 @@
      rough orders of magnitude; real numbers depend on the CPU
 
 # Legend:
-l1 = #dc2626/#fee2e2
-l2 = #d97706/#fef3c7
-l3 = #2563eb/#dbeafe
-m = #475569/#e2e8f0
+l1 = crimson
+l2 = darkorange
+l3 = royalblue
+m = slategray

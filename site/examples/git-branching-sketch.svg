@@ -79,14 +79,14 @@
 
 .svgbob .nofill{ fill: none; }
 .svgbob .bob-stroke{ stroke-width: 2.6; }
-.svgbob .bob-stroke.f, .svgbob .bob-outline.f{ stroke: #7c3aed; }
-.svgbob polygon.bob-stroke.f, .svgbob circle.bob-stroke.filled.f{ fill: #7c3aed; }
-.svgbob text.f{ fill: #7c3aed; }
-.svgbob .bob-fill.f{ fill: #7c3aed; fill-opacity: 0.25; }
-.svgbob .bob-stroke.m, .svgbob .bob-outline.m{ stroke: #2563eb; }
-.svgbob polygon.bob-stroke.m, .svgbob circle.bob-stroke.filled.m{ fill: #2563eb; }
-.svgbob text.m{ fill: #2563eb; }
-.svgbob .bob-fill.m{ fill: #2563eb; fill-opacity: 0.25; }</style>
+.svgbob .bob-stroke.f, .svgbob .bob-outline.f{ stroke: #8a2be2; }
+.svgbob polygon.bob-stroke.f, .svgbob circle.bob-stroke.filled.f{ fill: #8a2be2; }
+.svgbob text.f{ fill: #8a2be2; }
+.svgbob .bob-fill.f{ fill: #efe6ff; }
+.svgbob .bob-stroke.m, .svgbob .bob-outline.m{ stroke: #4169e1; }
+.svgbob polygon.bob-stroke.m, .svgbob circle.bob-stroke.filled.m{ fill: #4169e1; }
+.svgbob text.m{ fill: #4169e1; }
+.svgbob .bob-fill.m{ fill: #e2ebff; }</style>
   <defs>
     <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <polygon points="0,0 0,4 4,2 0,0"></polygon>
