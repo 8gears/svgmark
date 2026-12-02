@@ -1,0 +1,23 @@
+# svgmark
+
+> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, and hand-drawn rendering (`--sloppiness`). Validate with `svgmark --check diagram.bob` (exit 3 on warnings), render with `svgmark --strict diagram.bob -o diagram.svg`, then look at the image: many mistakes render without a warning.
+
+Diagrams are drawn on a monospace grid: one character per column, spaces only. Boxes use `+ - |` or `. ' ,` corners or Unicode box drawing; arrows end in `> < ^ v`. A `{name}` tag inside a box fills it, on a line colors the line, right after a word colors the word. A tag touching two things is ignored with a warning. Misaligned walls and letters read as arrow heads render without a warning.
+
+## Docs
+
+- [Full reference](https://container-registry.github.io/svgmark/llms-full.txt): every drawing character, shape rules, color tag placement rules, legend syntax, CLI flags, common mistakes with fixes. Self-contained.
+- [Agent skill](https://container-registry.github.io/svgmark/skill/SKILL.md): workflow for coding agents: draw, tag, render, fix warnings, verify the PNG.
+
+## Source
+
+- [Repository](https://github.com/container-registry/svgmark)
+- [llms-full.txt on GitHub](https://raw.githubusercontent.com/container-registry/svgmark/master/llms-full.txt)
+- [SKILL.md on GitHub](https://raw.githubusercontent.com/container-registry/svgmark/master/skills/svgmark/SKILL.md)
+- [reference.md on GitHub](https://raw.githubusercontent.com/container-registry/svgmark/master/skills/svgmark/reference.md): the same reference as llms-full.txt, bundled with the skill
+
+## Optional
+
+- [Color examples](https://github.com/container-registry/svgmark/tree/master/examples/colors): every tag placement, a sequence diagram and an architecture diagram, with rendered SVGs
+- [Skill test diagrams](https://github.com/container-registry/svgmark/tree/master/skills/svgmark/examples): a login sequence, a 3-tier architecture and a state machine written from the skill alone
+- [Upstream svgbob](https://github.com/ivanceras/svgbob): the base syntax, without colors or hand-drawn rendering
