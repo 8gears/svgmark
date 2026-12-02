@@ -1,0 +1,205 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="792" height="352" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+.svgbob .nofill{ fill: none; }
+.svgbob .bob-stroke{ stroke-width: 2.6; }
+.svgbob .bob-stroke.a, .svgbob .bob-outline.a{ stroke: #059669; }
+.svgbob polygon.bob-stroke.a, .svgbob circle.bob-stroke.filled.a{ fill: #059669; }
+.svgbob text.a{ fill: #059669; }
+.svgbob .bob-fill.a{ fill: #d1fae5; fill-opacity: 1; }
+.svgbob .bob-stroke.c, .svgbob .bob-outline.c{ stroke: #2563eb; }
+.svgbob polygon.bob-stroke.c, .svgbob circle.bob-stroke.filled.c{ fill: #2563eb; }
+.svgbob text.c{ fill: #2563eb; }
+.svgbob .bob-fill.c{ fill: #dbeafe; fill-opacity: 1; }
+.svgbob .bob-stroke.e, .svgbob .bob-outline.e{ stroke: #dc2626; }
+.svgbob polygon.bob-stroke.e, .svgbob circle.bob-stroke.filled.e{ fill: #dc2626; }
+.svgbob text.e{ fill: #dc2626; }
+.svgbob .bob-fill.e{ fill: #dc2626; fill-opacity: 0.25; }
+.svgbob .bob-stroke.d, .svgbob .bob-outline.d{ stroke: #7c3aed; }
+.svgbob polygon.bob-stroke.d, .svgbob circle.bob-stroke.filled.d{ fill: #7c3aed; }
+.svgbob text.d{ fill: #7c3aed; }
+.svgbob .bob-fill.d{ fill: #7c3aed; fill-opacity: 0.25; }</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="792" height="352"></rect>
+  <rect x="500" y="24" width="200" height="80" class="solid nofill bob-fill c" rx="0" style="stroke:none"></rect>
+  <rect x="20" y="24" width="88" height="48" class="solid nofill bob-fill a" rx="4" style="stroke:none"></rect>
+  <rect x="180" y="24" width="88" height="48" class="solid nofill bob-fill a" rx="4" style="stroke:none"></rect>
+  <rect x="532" y="56" width="40" height="32" class="solid nofill bob-punch" rx="0" style="fill:white;stroke:none"></rect>
+  <rect x="532" y="56" width="40" height="32" class="solid nofill bob-punch" rx="0" style="fill:white;stroke:none"></rect>
+  <rect x="340" y="24" width="40" height="32" class="solid nofill bob-fill a" rx="4" style="stroke:none"></rect>
+  <rect x="532" y="56" width="40" height="32" class="solid nofill bob-fill a" rx="0" style="stroke:none"></rect>
+  <g>
+    <path d="M20.49,23.24 L108.55,23.98 L108.41,72.80 L20.55,72.24 Z" class="solid nofill bob-outline a" style="stroke:none; fill:none;"></path>
+    <path d="M25.02,24.69 C42.09,22.90 61.93,22.51 102.57,24.77 M24.98,23.45 C44.14,23.45 65.09,23.72 103.50,24.35 M106.70,28.77 C107.63,42.16 108.57,53.69 107.79,69.63 M107.19,28.74 C108.49,37.82 108.79,47.41 107.78,68.34 M105.99,71.95 C71.16,73.56 39.61,70.44 22.63,73.10 M103.03,72.93 C85.36,71.80 64.53,71.09 24.57,71.87 M20.94,68.89 C20.46,53.15 20.94,38.24 18.96,28.10 M19.23,67.23 C20.35,54.80 20.78,41.58 20.49,27.49 M103.36,23.34 C104.19,23.49 105.64,25.06 106.23,25.59 C106.81,26.13 106.62,26.15 106.89,26.55 C107.15,26.95 107.65,27.76 107.81,28.00 M102.61,24.59 C103.32,24.79 106.49,25.66 107.28,26.21 C108.06,26.77 107.22,27.62 107.30,27.92 C107.39,28.22 107.72,27.99 107.81,28.00 M108.38,68.13 C108.41,69.09 107.55,70.72 106.92,71.41 C106.30,72.10 105.12,72.17 104.63,72.28 C104.14,72.38 104.11,72.05 104.00,72.01 M107.86,66.96 C107.94,67.79 107.28,69.97 106.54,71.01 C105.79,72.05 103.81,73.03 103.39,73.20 C102.97,73.36 103.90,72.21 104.00,72.01 M24.38,72.35 C23.70,72.24 22.66,71.93 21.80,71.21 C20.93,70.49 19.53,68.56 19.20,68.03 C18.87,67.49 19.71,68.00 19.81,68.00 M23.05,71.99 C21.79,72.07 20.49,71.23 19.85,70.84 C19.21,70.45 19.22,70.11 19.21,69.64 C19.21,69.17 19.71,68.27 19.81,68.00 M20.94,29.03 C20.57,28.05 19.71,25.61 20.18,24.87 C20.66,24.13 23.16,24.74 23.79,24.59 C24.43,24.45 23.97,24.09 24.00,23.99 M19.37,26.30 C19.05,25.40 19.11,26.43 19.94,26.11 C20.78,25.78 23.70,24.69 24.38,24.34 C25.05,23.98 24.06,24.05 24.00,23.99" class="solid nofill bob-outline a" style="fill:none; fill:none;"></path>
+  </g>
+  <g>
+    <path d="M179.21,24.58 L268.64,24.38 L268.38,71.19 L179.37,72.88 Z" class="solid nofill bob-outline a" style="stroke:none; fill:none;"></path>
+    <path d="M184.29,23.39 C215.63,24.15 248.28,24.56 265.74,23.51 M184.77,24.18 C209.04,23.51 234.41,23.68 263.76,23.98 M266.05,29.59 C267.76,41.39 268.95,59.02 269.11,68.83 M268.15,28.39 C267.98,39.17 268.84,49.18 268.39,68.23 M264.54,70.57 C232.66,70.22 203.79,72.30 184.80,73.97 M264.65,71.44 C235.09,71.67 206.60,71.74 183.89,71.92 M180.21,69.93 C181.93,52.91 180.08,40.04 181.60,27.71 M180.60,67.81 C180.58,57.57 180.39,45.94 180.57,27.90 M263.55,24.41 C264.34,24.29 266.53,24.57 267.33,25.16 C268.13,25.74 268.23,27.46 268.36,27.94 C268.49,28.41 268.14,27.99 268.09,28.00 M265.20,25.07 C266.03,25.49 265.61,26.10 265.96,26.24 C266.31,26.37 266.95,25.59 267.31,25.88 C267.66,26.18 267.96,27.65 268.09,28.00 M267.39,67.54 C267.51,68.07 267.73,68.78 267.41,69.60 C267.10,70.42 266.09,72.04 265.52,72.46 C264.95,72.87 264.25,72.14 264.00,72.07 M269.25,66.62 C269.19,67.28 268.57,69.00 267.64,69.78 C266.70,70.56 264.25,70.93 263.64,71.31 C263.03,71.69 263.94,71.95 264.00,72.07 M184.08,71.93 C183.46,72.13 182.76,72.32 182.04,71.74 C181.32,71.15 180.10,69.06 179.75,68.44 C179.39,67.81 179.88,68.07 179.91,68.00 M183.65,72.11 C182.83,72.08 181.58,71.97 181.13,71.43 C180.68,70.89 181.16,69.46 180.95,68.88 C180.75,68.31 180.08,68.15 179.91,68.00 M179.56,27.22 C179.55,26.18 180.04,25.16 180.69,24.46 C181.34,23.77 182.89,23.15 183.44,23.05 C183.99,22.95 183.91,23.74 184.00,23.88 M178.70,28.23 C178.79,27.55 181.28,26.08 182.27,25.51 C183.27,24.93 184.40,25.06 184.69,24.79 C184.97,24.52 184.11,24.03 184.00,23.88" class="solid nofill bob-outline a" style="fill:none; fill:none;"></path>
+  </g>
+  <g>
+    <path d="M339.65,23.67 L380.39,24.13 L379.94,55.97 L339.85,55.80 Z" class="solid nofill bob-outline a" style="stroke:none; fill:none;"></path>
+    <path d="M343.80,24.02 C353.03,23.13 360.67,24.70 376.40,23.17 M343.55,24.11 C354.63,23.91 365.48,23.99 376.17,24.10 M380.30,27.10 C380.87,35.92 379.46,44.17 379.70,51.09 M379.71,28.40 C380.22,33.82 379.50,38.95 380.09,52.27 M375.84,56.80 C369.64,57.04 363.48,56.87 344.93,55.81 M376.01,56.24 C366.61,55.86 356.39,55.73 344.28,55.80 M340.89,52.52 C339.52,45.18 340.91,37.91 339.92,27.62 M339.51,51.74 C340.31,43.47 340.33,35.56 339.65,28.42 M375.66,24.09 C376.40,23.99 377.63,24.18 378.35,24.78 C379.07,25.38 379.68,27.16 379.97,27.69 C380.26,28.23 380.07,27.95 380.09,28.00 M375.17,23.68 C376.10,23.73 378.52,24.60 379.22,25.16 C379.91,25.73 379.21,26.62 379.36,27.09 C379.51,27.56 379.97,27.85 380.09,28.00 M380.19,52.24 C380.25,53.11 379.96,54.20 379.36,54.89 C378.75,55.57 377.11,56.16 376.55,56.36 C375.99,56.55 376.09,56.11 376.00,56.06 M380.47,52.20 C380.63,52.99 380.27,54.60 379.54,55.27 C378.82,55.94 376.70,56.10 376.11,56.23 C375.52,56.37 376.02,56.09 376.00,56.06 M343.60,56.04 C342.70,56.08 341.79,55.62 341.20,55.15 C340.62,54.68 340.30,53.75 340.10,53.22 C339.91,52.70 340.03,52.20 340.02,52.00 M344.21,56.18 C343.49,56.26 341.91,55.68 341.32,55.00 C340.72,54.32 340.85,52.61 340.64,52.11 C340.42,51.61 340.12,52.02 340.02,52.00 M340.13,27.72 C340.08,26.85 340.63,26.24 341.06,25.64 C341.49,25.04 342.24,24.37 342.73,24.09 C343.22,23.81 343.79,23.99 344.00,23.97 M340.54,28.23 C340.69,27.25 341.03,25.42 341.59,24.66 C342.14,23.89 343.46,23.77 343.86,23.66 C344.26,23.54 343.98,23.92 344.00,23.97" class="solid nofill bob-outline a" style="fill:none; fill:none;"></path>
+  </g>
+  <text x="360" y="44" text-anchor="middle" textLength="16" >DB</text>
+  <g>
+    <path d="M500.53,24.99 L699.44,24.37 L699.33,104.00 L499.07,103.30 Z" class="solid nofill bob-outline c" style="stroke:none; fill:none;"></path>
+    <path d="M499.88,22.82 C541.51,23.49 579.87,24.75 699.37,24.47 M500.04,24.00 C573.12,22.17 644.54,22.05 699.97,24.38 M698.84,24.50 C698.17,53.62 701.35,88.24 698.93,105.79 M700.20,23.78 C700.04,43.13 698.66,63.43 699.11,103.65 M701.55,105.39 C620.35,103.51 543.71,101.59 500.22,103.17 M700.87,104.31 C641.78,104.87 582.53,104.47 500.84,103.26 M498.31,104.05 C498.79,78.26 498.94,49.88 498.33,25.58 M500.39,104.89 C500.97,72.86 500.79,41.72 499.62,24.10" class="solid nofill bob-outline c" style="fill:none; fill:none;"></path>
+  </g>
+  <g>
+    <path d="M531.96,56.37 L572.27,56.27 L571.72,88.17 L532.22,87.70 Z" class="solid nofill bob-outline a" style="stroke:none; fill:none;"></path>
+    <path d="M532.86,55.94 C546.81,55.89 561.07,55.34 571.71,56.88 M532.12,55.75 C544.08,55.86 556.80,55.77 571.73,55.53 M571.61,55.91 C572.31,64.07 572.43,70.64 571.46,88.19 M572.45,56.34 C571.62,63.27 571.90,71.27 571.81,88.16 M571.11,88.17 C558.51,88.25 545.99,88.43 531.26,87.43 M571.89,88.39 C560.74,87.73 548.94,87.74 531.50,88.12 M532.87,87.02 C531.21,76.50 532.40,65.12 532.82,56.06 M532.12,87.91 C532.34,75.82 532.06,62.94 531.67,56.00" class="solid nofill bob-outline a" style="fill:none; fill:none;"></path>
+  </g>
+  <text x="552" y="76" text-anchor="middle" textLength="16" >DB</text>
+  <text x="40" y="12" text-anchor="middle" textLength="48" >Inside</text>
+  <text x="76" y="12" text-anchor="middle" >a</text>
+  <text x="108" y="12" text-anchor="middle" textLength="40" >shape</text>
+  <text x="204" y="12" text-anchor="middle" textLength="56" >Inside,</text>
+  <text x="248" y="12" text-anchor="middle" textLength="16" >at</text>
+  <text x="268" y="12" text-anchor="middle" >a</text>
+  <text x="296" y="12" text-anchor="middle" textLength="32" >wall</text>
+  <text x="368" y="12" text-anchor="middle" textLength="64" >Outside,</text>
+  <text x="440" y="12" text-anchor="middle" textLength="64" >touching</text>
+  <text x="524" y="12" text-anchor="middle" textLength="56" >Nested,</text>
+  <text x="576" y="12" text-anchor="middle" textLength="32" >from</text>
+  <text x="628" y="12" text-anchor="middle" textLength="56" >outside</text>
+  <text x="24" y="156" text-anchor="middle" textLength="16" >On</text>
+  <text x="44" y="156" text-anchor="middle" >a</text>
+  <text x="72" y="156" text-anchor="middle" textLength="32" >line</text>
+  <text x="200" y="156" text-anchor="middle" textLength="48" >Dashed</text>
+  <text x="248" y="156" text-anchor="middle" textLength="32" >line</text>
+  <text x="344" y="156" text-anchor="middle" textLength="16" >On</text>
+  <text x="364" y="156" text-anchor="middle" >a</text>
+  <text x="408" y="156" text-anchor="middle" textLength="64" >vertical</text>
+  <text x="520" y="156" text-anchor="middle" textLength="48" >Dashed</text>
+  <text x="584" y="156" text-anchor="middle" textLength="64" >vertical</text>
+  <text x="676" y="156" text-anchor="middle" textLength="40" >After</text>
+  <text x="708" y="156" text-anchor="middle" >a</text>
+  <text x="736" y="156" text-anchor="middle" textLength="32" >line</text>
+  <text x="772" y="156" text-anchor="middle" textLength="24" >end</text>
+  <text x="48" y="268" text-anchor="middle" textLength="64" >Diagonal</text>
+  <text x="100" y="268" text-anchor="middle" textLength="24" >end</text>
+  <text x="200" y="268" text-anchor="middle" textLength="48" >Beside</text>
+  <text x="236" y="268" text-anchor="middle" >a</text>
+  <text x="264" y="268" text-anchor="middle" textLength="32" >wire</text>
+  <text x="356" y="268" text-anchor="middle" textLength="40" >After</text>
+  <text x="388" y="268" text-anchor="middle" >a</text>
+  <text x="416" y="268" text-anchor="middle" textLength="32" >word</text>
+  <text x="420" y="284" text-anchor="middle" textLength="24" >and</text>
+  <text x="516" y="268" text-anchor="middle" textLength="40" >Arrow</text>
+  <text x="560" y="268" text-anchor="middle" textLength="32" >head</text>
+  <path d="M17.83,167.11 C51.06,166.65 86.29,168.37 102.49,169.66 M16.69,167.35 C43.87,167.83 72.33,166.66 103.84,168.80" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <polygon points="104.356606,164.02864 112.16434,168.36002 104.03429,171.67404" class="filled bob-stroke e"></polygon>
+  <path d="M175.89,167.61 C178.06,167.19 181.88,168.64 184.19,168.78 M176.02,167.63 C177.77,167.89 179.51,168.08 183.95,168.12" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M192.80,168.79 C193.90,167.72 197.40,167.63 199.79,168.14 M192.22,167.68 C194.85,167.90 197.50,168.16 199.91,167.70" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M208.16,168.28 C211.31,167.37 212.38,168.60 216.69,167.94 M207.61,168.27 C210.38,167.91 212.53,168.00 215.90,168.01" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M223.84,168.78 C225.69,168.50 228.24,168.52 231.77,167.56 M223.86,168.15 C227.12,167.79 229.26,167.64 232.25,167.95" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M239.69,168.41 C241.79,167.68 244.26,168.57 247.25,168.26 M240.18,167.98 C242.06,167.83 243.49,168.19 247.81,168.37" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M255.32,168.11 C257.77,167.63 259.42,167.48 264.63,168.62 M256.19,168.27 C258.71,168.43 261.36,167.86 264.27,167.68" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M271.27,168.12 C274.39,167.29 276.32,167.74 279.47,168.04 M271.97,167.71 C274.75,168.19 277.53,168.14 279.85,168.33" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <polygon points="279.9393,164.1401 288.3547,168.04039 279.8679,171.77124" class="filled bob-stroke e"></polygon>
+  <path d="M364.37,158.97 C364.82,174.13 364.59,189.50 362.16,210.16 M363.66,160.23 C363.62,171.21 363.45,182.49 364.10,211.34" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <polygon points="360.22293,211.7473 368.33173,212.30609 364.2517,223.72693" class="filled bob-stroke e"></polygon>
+  <path d="M522.81,159.90 C525.20,172.80 522.56,187.93 524.11,212.26" style="fill:none; fill:none;" class="broken bob-stroke e"></path>
+  <polygon points="520.3094,212.0638 527.69604,211.85023 523.6257,224.10191" class="filled bob-stroke e"></polygon>
+  <path d="M682.18,161.58 C686.14,171.96 684.84,180.66 682.40,195.03 M684.72,160.68 C684.56,175.06 684.93,188.28 684.88,195.31" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <polygon points="680.23444,195.70987 688.152,196.11336 683.75085,207.871" class="filled bob-stroke e"></polygon>
+  <path d="M65.02,287.18 C57.64,305.30 46.90,320.68 39.98,334.43 M63.03,287.95 C55.26,304.61 47.88,322.81 40.08,335.26" style="fill:none; fill:none;" class="solid bob-stroke d"></path>
+  <path d="M194.93,273.33 C196.85,283.24 196.09,294.41 196.61,307.36 M195.24,272.34 C195.68,280.25 196.03,288.68 196.23,307.86" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <polygon points="191.91762,308.01 199.79163,308.3887 196.29962,319.9375" class="filled bob-stroke e"></polygon>
+  <path d="M507.62,271.76 C506.43,279.45 506.81,288.23 508.16,293.08 M507.62,271.35 C508.52,279.05 507.97,284.73 507.96,291.43" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <polygon points="504.30658,292.22003 512.33673,292.11414 508.2059,304.34338" class="filled bob-stroke e"></polygon>
+  <text x="356" y="284" text-anchor="middle" textLength="40" class="bob-text c">Alice</text>
+  <text x="452" y="284" text-anchor="middle" textLength="24" class="bob-text a">Bob</text>
+</svg>

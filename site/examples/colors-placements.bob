@@ -1,0 +1,27 @@
+  Inside a shape      Inside, at a wall   Outside, touching   Nested, from outside
+  .----------.        .----------.        .----.              +------------------------+
+  |   {a}    |        |{a}       |        | DB |{a}           |                  {c}   |
+  |          |        |          |        '----'              |   +----+               |
+  '----------'        '----------'                            |   | DB |{a}            |
+                                                              |   +----+               |
+                                                              +------------------------+
+
+
+  On a line           Dashed line         On a vertical       Dashed vertical     After a line end
+  ----{e}---->        - - -{e}- - ->         |                   :                   |
+                                            {e}                 {e}                  |
+                                             |                   :                   v
+                                             v                   v                  {e}
+
+
+  Diagonal end        Beside a wire       After a word        Arrow head
+     {d}                |                 Alice{c} and Bob{a}  |
+       /                |{e}                                   v{e}
+      /                 v
+     /
+
+# Legend:
+a = #059669/#d1fae5
+c = #2563eb/#dbeafe
+e = #dc2626
+d = #7c3aed
