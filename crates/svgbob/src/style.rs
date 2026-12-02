@@ -94,8 +94,8 @@ pub struct LegendSettings {
     pub style: Option<Style>,
     /// `font: Virgil, cursive`
     pub font: Option<String>,
-    /// `animate: draw 4s`, kept as written
-    pub animate: Option<String>,
+    /// `animate: draw 4s`
+    pub animate: Option<crate::Animation>,
 }
 
 impl LegendSettings {
@@ -115,8 +115,10 @@ impl LegendSettings {
                     "legend setting `font` may only have letters, digits, spaces and , ' \" - _ .; ignored"
                         .to_string(),
                 ),
-                "animate" if !value.is_empty() => settings.animate = Some(value.to_string()),
-                "animate" => warnings.push("legend setting `animate` is empty; ignored".to_string()),
+                "animate" => match value.parse() {
+                    Ok(animation) => settings.animate = Some(animation),
+                    Err(e) => warnings.push(format!("legend setting `animate`: {e}; ignored")),
+                },
                 _ => warnings.push(format!(
                     "legend setting `{key}` is unknown, use style, font or animate; ignored"
                 )),
@@ -188,7 +190,7 @@ mod tests {
             LegendSettings {
                 style: Some(Style::Comic),
                 font: Some("Virgil, cursive".into()),
-                animate: Some("draw 4s".into()),
+                animate: Some(crate::Animation::Draw { seconds: 4.0 }),
             }
         );
     }

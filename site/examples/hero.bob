@@ -11,6 +11,7 @@
                       '-------------'      '----------'
 
 # Legend:
+animate: flow
 c = royalblue
 g = blueviolet
 s = seagreen

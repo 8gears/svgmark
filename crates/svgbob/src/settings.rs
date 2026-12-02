@@ -1,4 +1,4 @@
-use crate::{LegendSettings, Style};
+use crate::{Animation, LegendSettings, Style};
 
 #[derive(Debug, Clone)]
 pub struct Settings {
@@ -29,6 +29,8 @@ pub struct Settings {
     pub include_styles: bool,
     /// flag whether to include the def of markers, etc in the svg
     pub include_defs: bool,
+    /// how the svg animates; needs `include_styles`. `None` takes the legend's `animate:`
+    pub animation: Option<Animation>,
 }
 
 impl Default for Settings {
@@ -46,6 +48,7 @@ impl Default for Settings {
             include_backdrop: true,
             include_styles: true,
             include_defs: true,
+            animation: None,
         }
     }
 }
@@ -66,6 +69,7 @@ impl Settings {
             style: Some(style),
             font_family: Some(font_family.unwrap_or_else(|| style.font_family().to_string())),
             embedded_font,
+            animation: Some(self.animation.or(legend.animate).unwrap_or(Animation::None)),
             ..self.clone()
         }
     }

@@ -2,6 +2,7 @@
 #![allow(unused)]
 #![deny(clippy::all)]
 
+mod animation;
 pub mod buffer;
 mod css_color;
 pub mod map;
@@ -15,6 +16,7 @@ pub use buffer::{
     fragment, fragment::Fragment, Cell, CellBuffer, Direction, FragmentBuffer,
     FragmentSpan, Property, Signal,
 };
+pub use animation::Animation;
 pub use merge::Merge;
 pub use nalgebra;
 pub use point::Point;

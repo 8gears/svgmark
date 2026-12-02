@@ -331,6 +331,7 @@ svgmark --strict diagram.bob -o diagram.svg  # render, fail on warnings
 | `--fill-color C` | black | color of solid markers |
 | `--background C` | white | background color |
 | `--scale N` | 1 | scales the whole svg |
+| `--animate A` | none | `draw` draws the diagram once in reading order (3 s; `draw 5s` sets 0.5 to 30 s), `flow` runs dashes along the arrows; svg only, png/jpeg/webp stay static |
 
 Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `--check` or
 `--strict`; without them warnings exit 0).

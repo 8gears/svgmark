@@ -142,7 +142,7 @@
     <line x1="24" y1="8" x2="104" y2="8" class="solid"></line>
     <path d="M 104,8 A 4,4 0,0,1 108,12" class="nofill"></path>
     <line x1="108" y1="12" x2="108" y2="52" class="solid"></line>
-    <line x1="108" y1="24" x2="168" y2="24" class="solid"></line>
+    <line x1="108" y1="24" x2="168" y2="24" class="solid bob-flow"></line>
     <path d="M 20,52 A 4,4 0,0,0 24,56" class="nofill"></path>
     <line x1="24" y1="56" x2="104" y2="56" class="solid"></line>
     <path d="M 108,52 A 4,4 0,0,1 104,56" class="nofill"></path>
@@ -153,10 +153,10 @@
     <line x1="184" y1="8" x2="288" y2="8" class="solid"></line>
     <path d="M 288,8 A 4,4 0,0,1 292,12" class="nofill"></path>
     <line x1="292" y1="12" x2="292" y2="52" class="solid"></line>
-    <line x1="292" y1="24" x2="352" y2="24" class="solid"></line>
+    <line x1="292" y1="24" x2="352" y2="24" class="solid bob-flow"></line>
     <path d="M 180,52 A 4,4 0,0,0 184,56" class="nofill"></path>
     <line x1="184" y1="56" x2="288" y2="56" class="solid"></line>
-    <line x1="236" y1="56" x2="236" y2="100" class="solid"></line>
+    <line x1="236" y1="56" x2="236" y2="100" class="solid bob-flow"></line>
     <path d="M 292,52 A 4,4 0,0,1 288,56" class="nofill"></path>
   </g>
   <g>
@@ -167,7 +167,7 @@
     <line x1="468" y1="12" x2="468" y2="52" class="solid"></line>
     <path d="M 364,52 A 4,4 0,0,0 368,56" class="nofill"></path>
     <line x1="368" y1="56" x2="464" y2="56" class="solid"></line>
-    <line x1="412" y1="56" x2="412" y2="100" class="solid"></line>
+    <line x1="412" y1="56" x2="412" y2="100" class="solid bob-flow"></line>
     <path d="M 468,52 A 4,4 0,0,1 464,56" class="nofill"></path>
   </g>
   <g>
@@ -180,9 +180,9 @@
     <line x1="352" y1="168" x2="432" y2="168" class="solid"></line>
     <path d="M 438,164 A 8,8 0,0,1 432,168" class="nofill"></path>
   </g>
-  <line x1="108" y1="24" x2="168" y2="24" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="108" y1="24" x2="168" y2="24" class="solid bob-stroke e bob-flow" style="fill:none;"></line>
   <polygon points="168,20 176,24 168,28" class="filled bob-stroke e"></polygon>
-  <line x1="292" y1="24" x2="352" y2="24" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="292" y1="24" x2="352" y2="24" class="solid bob-stroke e bob-flow" style="fill:none;"></line>
   <polygon points="352,20 360,24 352,28" class="filled bob-stroke e"></polygon>
   <path d="M 24,8 A 4,4 0,0,0 20,12" class="nofill bob-stroke c" style="fill:none;"></path>
   <line x1="20" y1="12" x2="20" y2="52" class="solid bob-stroke c" style="fill:none;"></line>
@@ -208,9 +208,9 @@
   <path d="M 364,52 A 4,4 0,0,0 368,56" class="nofill bob-stroke s" style="fill:none;"></path>
   <line x1="368" y1="56" x2="464" y2="56" class="solid bob-stroke s" style="fill:none;"></line>
   <path d="M 468,52 A 4,4 0,0,1 464,56" class="nofill bob-stroke s" style="fill:none;"></path>
-  <line x1="236" y1="56" x2="236" y2="100" class="solid bob-stroke a" style="fill:none;"></line>
+  <line x1="236" y1="56" x2="236" y2="100" class="solid bob-stroke a bob-flow" style="fill:none;"></line>
   <polygon points="232,100 240,100 236,112" class="filled bob-stroke a"></polygon>
-  <line x1="412" y1="56" x2="412" y2="100" class="solid bob-stroke q" style="fill:none;"></line>
+  <line x1="412" y1="56" x2="412" y2="100" class="solid bob-stroke q bob-flow" style="fill:none;"></line>
   <polygon points="408,100 416,100 412,112" class="filled bob-stroke q"></polygon>
   <path d="M 376,120 A 8,8 0,0,0 370,124" class="nofill bob-stroke q" style="fill:none;"></path>
   <line x1="370" y1="124" x2="350" y2="164" class="solid bob-stroke q" style="fill:none;"></line>
@@ -220,4 +220,8 @@
   <path d="M 350,164 A 3,3 0,0,0 352,168" class="nofill bob-stroke q" style="fill:none;"></path>
   <line x1="352" y1="168" x2="432" y2="168" class="solid bob-stroke q" style="fill:none;"></line>
   <path d="M 438,164 A 8,8 0,0,1 432,168" class="nofill bob-stroke q" style="fill:none;"></path>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: 12.8; } to { stroke-dasharray: 8 4.8; stroke-dashoffset: 0; } }
+.svgbob .bob-flow { animation: bob-flow 0.6s linear infinite; }
+.svgbob .bob-flow-back { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

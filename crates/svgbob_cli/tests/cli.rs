@@ -207,3 +207,14 @@ fn strict_writes_the_image_and_prints_each_warning_once() {
     assert_eq!(warnings.len(), 1, "{stderr}");
     assert!(warnings[0].contains("touches"), "{stderr}");
 }
+
+#[test]
+fn animate_flag() {
+    let out = svgmark(&["-s", "+--+\\n|  |-->\\n+--+", "--animate", "draw 2s"]);
+    assert!(out.status.success());
+    assert!(String::from_utf8_lossy(&out.stdout).contains("@keyframes bob-draw"));
+    let bad = svgmark(&["-s", "o-->", "--animate", "wobble"]);
+    assert!(!bad.status.success());
+    let err = String::from_utf8_lossy(&bad.stderr);
+    assert!(err.contains("unknown animation \"wobble\""), "{err}");
+}

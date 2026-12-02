@@ -159,7 +159,7 @@ impl CellBuffer {
             fragments.retain(|span| !self.color_layer.covers(&span.fragment));
         }
 
-        Self::fragments_to_node_layered(
+        let mut svg = Self::fragments_to_node_layered(
             fragments,
             legend_css,
             settings,
@@ -169,7 +169,9 @@ impl CellBuffer {
             &self.color_layer.shape_tags(settings),
         )
         .with_children(group_nodes)
-        .with_children(self.color_layer.over_nodes(settings))
+        .with_children(self.color_layer.over_nodes(settings));
+        crate::animation::apply(&mut svg, settings);
+        svg
     }
 
     /// return the fragments that are (close objects, touching grouped fragments)
@@ -1058,7 +1060,7 @@ mod legend_tests {
             &LegendSettings {
                 style: Some(crate::Style::Sketch),
                 font: Some("Virgil, cursive".into()),
-                animate: Some("draw 4s".into()),
+                animate: Some(crate::Animation::Draw { seconds: 4.0 }),
             }
         );
         let names: Vec<&str> = buffer.css_styles.iter().map(|(n, _)| n.as_str()).collect();

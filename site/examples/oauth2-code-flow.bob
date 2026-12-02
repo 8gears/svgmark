@@ -28,6 +28,7 @@
    front channel, through the browser{b}       back channel, server to server{k}
 
 # Legend:
+animate: flow
 u = slategray
 c = royalblue
 a = darkorange

@@ -71,6 +71,7 @@ for that url. `POST` responses are not cached and read headers.
 | `background`, `stroke-color`, `fill-color` | css colors: `#2563eb`, `rgb(1,2,3)`, `navy` |
 | `embed-font` | `excalifont`, the font compiled into the binary. Never a file from the request |
 | `raster-scale` | 0.1 to 8, size of png, jpeg and webp as a multiple of the svg's size. Default 1 |
+| `animate` | `none`, `draw`, `draw <N>s` (0.5 to 30 s, default 3 s) or `flow`. svg only: png, jpeg and webp ignore it |
 | `strict` | `1`: warnings fail the request |
 
 Output is byte for byte what the CLI writes for the same flags and format.

@@ -630,3 +630,32 @@ async fn editor_health_and_metrics() {
         "{text}"
     );
 }
+
+#[tokio::test]
+async fn animate_option_animates_svg_and_is_ignored_by_png() {
+    let draw = svgmark_core::Settings {
+        animation: Some("draw 4s".parse().unwrap()),
+        ..Default::default()
+    };
+    let res = send(config(), post("/svgmark/svg?animate=draw%204s", TAGGED)).await;
+    assert_eq!(res.status, StatusCode::OK, "{}", res.text());
+    assert_eq!(res.body, expected(TAGGED, &draw, Format::Svg));
+    assert!(res.text().contains("@keyframes bob-draw"));
+
+    let header = Request::post("/svgmark/png")
+        .header(header::CONTENT_TYPE, "text/plain")
+        .header("Kroki-Diagram-Options-Animate", "flow")
+        .body(Body::from(TAGGED))
+        .unwrap();
+    let png = send(config(), header).await;
+    assert_eq!(png.status, StatusCode::OK, "{}", png.text());
+    assert_eq!(png.body, expected(TAGGED, &Default::default(), Format::Png));
+
+    let bad = send(config(), post("/svgmark/svg?animate=bounce", TAGGED)).await;
+    assert_eq!(bad.status, StatusCode::BAD_REQUEST);
+    assert!(
+        bad.text().contains("Illegal value for argument animate: unknown animation"),
+        "{}",
+        bad.text()
+    );
+}

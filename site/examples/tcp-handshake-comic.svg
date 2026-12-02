@@ -169,10 +169,14 @@
   <path d="M407.64,40.70 C406.93,40.78 406.85,39.61 406.31,39.02 C405.77,38.42 404.78,37.63 404.41,37.12 C404.05,36.62 404.17,36.19 404.12,36.00 M407.68,39.12 C406.65,39.23 405.46,38.56 404.81,38.23 C404.17,37.91 403.93,37.55 403.82,37.18 C403.70,36.81 404.07,36.20 404.12,36.00" style="fill:none; fill:none;" class="bob-stroke s"></path>
   <path d="M411.17,38.62 C430.68,41.55 448.14,36.14 468.24,43.95 M407.18,42.19 C427.78,41.65 445.02,43.95 471.08,38.32" style="fill:none; fill:none;" class="solid bob-stroke s"></path>
   <path d="M475.98,36.04 C476.03,36.86 475.67,38.45 475.06,39.17 C474.46,39.88 472.85,40.21 472.34,40.35 C471.83,40.48 472.06,40.04 472.00,39.98 M475.38,34.63 C475.78,35.27 476.60,36.36 476.18,37.32 C475.75,38.28 473.54,39.95 472.84,40.39 C472.14,40.84 472.14,40.05 472.00,39.98" style="fill:none; fill:none;" class="bob-stroke s"></path>
-  <path d="M134.44,106.96 C211.17,110.78 290.71,112.41 426.92,100.78 M131.08,105.29 C216.93,107.37 299.50,107.01 422.15,105.23" style="fill:none; fill:none;" class="solid bob-stroke y"></path>
+  <path d="M134.44,106.96 C211.17,110.78 290.71,112.41 426.92,100.78 M131.08,105.29 C216.93,107.37 299.50,107.01 422.15,105.23" style="fill:none; fill:none;" class="solid bob-stroke y bob-flow"></path>
   <polygon points="424.4508,99.04118 432.9081,104.669205 424.93024,107.94861" class="filled bob-stroke y"></polygon>
   <polygon points="144.11807,148.00264 135.22717,151.13724 144.90236,155.30046" class="filled bob-stroke k"></polygon>
-  <path d="M144.31,154.57 C254.85,153.50 361.08,149.84 437.17,152.48 M145.74,151.60 C259.22,152.92 373.31,152.45 436.38,151.94" style="fill:none; fill:none;" class="solid bob-stroke k"></path>
-  <path d="M128.95,196.47 C232.69,196.32 338.84,201.46 424.45,199.46 M132.44,200.34 C207.14,197.51 282.63,199.91 423.56,198.42" style="fill:none; fill:none;" class="solid bob-stroke a"></path>
+  <path d="M144.31,154.57 C254.85,153.50 361.08,149.84 437.17,152.48 M145.74,151.60 C259.22,152.92 373.31,152.45 436.38,151.94" style="fill:none; fill:none;" class="solid bob-stroke k bob-flow bob-flow-back"></path>
+  <path d="M128.95,196.47 C232.69,196.32 338.84,201.46 424.45,199.46 M132.44,200.34 C207.14,197.51 282.63,199.91 423.56,198.42" style="fill:none; fill:none;" class="solid bob-stroke a bob-flow"></path>
   <polygon points="423.76675,196.84818 431.44028,199.11076 423.47925,203.80576" class="filled bob-stroke a"></polygon>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: 12.8; } to { stroke-dasharray: 8 4.8; stroke-dashoffset: 0; } }
+.svgbob .bob-flow { animation: bob-flow 0.6s linear infinite; }
+.svgbob .bob-flow-back { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

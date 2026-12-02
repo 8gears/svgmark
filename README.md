@@ -131,6 +131,25 @@ font: Virgil, cursive
 b = #2563eb/#dbeafe
 ```
 
+### Animation
+
+```sh
+svgmark diagram.bob --animate draw -o diagram.svg     # draws itself once, in 3 s
+svgmark diagram.bob --animate "draw 5s" -o diagram.svg
+svgmark diagram.bob --animate flow -o diagram.svg     # dashes run along the arrows
+```
+
+![A request flowing from a client through a gateway and an API to Postgres and a queue, drawing itself](https://raw.githubusercontent.com/container-registry/svgmark/master/examples/animation/request-flow-draw.svg)
+
+`draw` strokes the diagram in reading order, as a hand would, and keeps the lines of one
+shape together; fills and text fade in once their outline is drawn. `flow` moves dashes
+along every line that ends in an arrowhead, towards it, and keeps shapes and text still.
+The animation is CSS inside the svg, without JavaScript or SMIL, so it plays in an `<img>`
+tag and on GitHub. It runs once, ends on the full drawing, and stays still for readers who
+ask for reduced motion. Viewers without CSS animation, and png, jpeg and webp output, show
+the static drawing.
+[examples/animation](https://github.com/container-registry/svgmark/blob/master/examples/animation/README.md).
+
 ### Output formats
 
 The extension of `-o` picks the format: `svg`, `png`, `jpg`/`jpeg` or `webp`.
@@ -156,7 +175,7 @@ an alias), formats are `svg`, `png`, `jpeg` and `webp`.
 | `POST /` | JSON `{"diagram_source", "diagram_type", "output_format", "diagram_options"}` |
 
 CLI flags become query parameters or `Kroki-Diagram-Options-*` headers in kebab case:
-`?style=sketch&stroke-width=3`. `GET /` is a live editor, `/healthz` and `/metrics` are
+`?style=sketch&stroke-width=3&animate=draw`. `GET /` is a live editor, `/healthz` and `/metrics` are
 for operations. Limits, errors and deployment:
 [docs/service.md](https://github.com/container-registry/svgmark/blob/master/docs/service.md).
 

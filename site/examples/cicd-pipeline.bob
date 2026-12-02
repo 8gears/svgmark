@@ -25,6 +25,7 @@
    manual approval
 
 # Legend:
+animate: flow
 s = slategray
 b = royalblue
 t = blueviolet
