@@ -10,7 +10,7 @@ ROOT = SKILL_DIR.parents[1]
 
 HEADER = """# svgmark
 
-> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, and hand-drawn rendering (`--sloppiness`). This file is the complete reference for writing correct diagrams.
+> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, legend settings (`style:`, `font:`), and hand-drawn styles (`--style sketch`, `--style comic`). This file is the complete reference for writing correct diagrams.
 
 Homepage: https://container-registry.github.io/svgmark/
 Source: https://github.com/container-registry/svgmark

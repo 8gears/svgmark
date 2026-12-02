@@ -1,6 +1,6 @@
 # svgmark
 
-> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, and hand-drawn rendering (`--sloppiness`). Validate with `svgmark --check diagram.bob` (exit 3 on warnings), render with `svgmark --strict diagram.bob -o diagram.svg`, then look at the image: many mistakes render without a warning.
+> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, legend settings (`style:`, `font:`), and hand-drawn styles (`--style sketch`, `--style comic`). Validate with `svgmark --check diagram.bob` (exit 3 on warnings), render with `svgmark --strict diagram.bob -o diagram.svg`, then look at the image: many mistakes render without a warning.
 
 Diagrams are drawn on a monospace grid: one character per column, spaces only. Boxes use `+ - |` or `. ' ,` corners or Unicode box drawing; arrows end in `> < ^ v`. A `{name}` tag inside a box fills it, on a line colors the line, right after a word colors the word. A tag touching two things is ignored with a warning. Misaligned walls and letters read as arrow heads render without a warning.
 

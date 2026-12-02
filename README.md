@@ -103,18 +103,29 @@ A tag that touches two things colors nothing and prints a warning. All placement
 ### Hand-drawn
 
 ```sh
-svgmark diagram.bob --sloppiness 1 -o diagram.svg
-svgmark diagram.bob --sloppiness 1 --embed-font excalifont -o diagram.svg
+svgmark diagram.bob --style sketch -o diagram.svg
+svgmark diagram.bob --style comic -o diagram.svg
 ```
 
 ![The diagram above, drawn by hand](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-sketch.svg)
 
-`--sloppiness` is 0 exact, 1 artist, 2 cartoonist, as in Excalidraw. The strokes come
-from a port of rough.js, seeded from the shape, so the output is reproducible. Text uses
-Excalidraw's fonts when the viewer has them installed; `--embed-font excalifont` puts the
-bundled Excalifont in the svg so it looks the same everywhere, and `--embed-font` also
-takes a ttf, otf, woff or woff2 file. Text is fitted to the
-grid, so any font keeps the alignment.
+`--style` is `precise` (the default), `sketch` or `comic`. `sketch` draws like
+Excalidraw's artist setting and embeds the bundled Excalifont (25 KB), so the svg looks
+the same everywhere. `comic` draws looser and uses Comic Sans where the viewer has it.
+The strokes come from a port of rough.js, seeded from the shape, so the output is
+reproducible. `--font-family` replaces the style's font and turns the embedding off;
+`--embed-font` takes a ttf, otf, woff or woff2 file. Text is fitted to the grid, so any
+font keeps the alignment.
+
+A diagram can carry its own settings as `key: value` lines in the legend. Flags given on
+the command line win over them:
+
+```text
+# Legend:
+style: sketch
+font: Virgil, cursive
+b = #2563eb/#dbeafe
+```
 
 ### Output formats
 
@@ -141,14 +152,14 @@ an alias), formats are `svg`, `png`, `jpeg` and `webp`.
 | `POST /` | JSON `{"diagram_source", "diagram_type", "output_format", "diagram_options"}` |
 
 CLI flags become query parameters or `Kroki-Diagram-Options-*` headers in kebab case:
-`?sloppiness=1&stroke-width=3`. `GET /` is a live editor, `/healthz` and `/metrics` are
+`?style=sketch&stroke-width=3`. `GET /` is a live editor, `/healthz` and `/metrics` are
 for operations. Limits, errors and deployment:
 [docs/service.md](https://github.com/container-registry/svgmark/blob/master/docs/service.md).
 
 ```sh
 svgmark --service --port 3000 &
 curl -s --data-binary @diagram.bob -H 'Content-Type: text/plain' \
-  'http://localhost:3000/svgmark/svg?sloppiness=1' > diagram.svg
+  'http://localhost:3000/svgmark/svg?style=sketch' > diagram.svg
 ```
 
 In Markdown, the encoded form works as an image link. Encode with

@@ -38,7 +38,7 @@ Read it before your first diagram.
    ```
    If `svgmark` is not installed, install it with `cargo install --git
    https://github.com/container-registry/svgmark svgmark`.
-   Hand-drawn: add `--sloppiness 1`.
+   Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
    means a tag was ignored. Each warning names the line and column of the tag. Fix it and
    check again until there are none.

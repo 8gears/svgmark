@@ -4,7 +4,7 @@
     python3 site/build.py                 # render SVGs, regenerate site/index.html
     python3 site/build.py --out _site     # also assemble a deployable directory
 
-Every example is rendered twice: crisp (<name>.svg) and with --sloppiness 1
+Every example is rendered twice: crisp (<name>.svg) and with --style sketch
 (<name>-sketch.svg). Any warning the CLI prints fails the build.
 """
 
@@ -62,7 +62,7 @@ def render_all(cli):
     failures = []
     bobs = sorted(EXAMPLES.glob("*.bob"))
     for bob in bobs:
-        for suffix, extra in (("", []), ("-sketch", ["--sloppiness", "1"])):
+        for suffix, extra in (("", []), ("-sketch", ["--style", "sketch"])):
             svg = bob.with_name(f"{bob.stem}{suffix}.svg")
             problems = render(cli, bob, svg, extra)
             if problems:
@@ -82,7 +82,7 @@ def figure(name, sketch_only=False):
     )
     sketch = (
         f'<figure><a href="examples/{name}-sketch.svg"><img src="examples/{name}-sketch.svg" alt="{alt}, hand-drawn" loading="lazy"></a>'
-        f"<figcaption>--sloppiness 1</figcaption></figure>"
+        f"<figcaption>--style sketch</figcaption></figure>"
     )
     source = html.escape(bob.read_text())
     # Side by side would shrink wide diagrams below readable size, so stack those.

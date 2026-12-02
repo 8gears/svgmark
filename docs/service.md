@@ -45,7 +45,7 @@ base64.urlsafe_b64encode(zlib.compress(diagram.encode(), 9)).decode()
 ```
 
 ```markdown
-![architecture](https://svgmark.example.com/svgmark/png/eNrL19XVtQMABAMBNQ?sloppiness=1)
+![architecture](https://svgmark.example.com/svgmark/png/eNrL19XVtQMABAMBNQ?style=sketch)
 ```
 
 Padding is optional; raw deflate is accepted too, which kroki rejects.
@@ -63,7 +63,7 @@ for that url. `POST` responses are not cached and read headers.
 
 | Option | Values |
 |---|---|
-| `sloppiness` | 0 to 3. Above 0 without `font-family`, text uses the hand-drawn family, as in the CLI |
+| `style` | `precise`, `sketch` or `comic`, as `--style`; wins over the diagram's legend `style:`. `sketch` embeds Excalifont unless `font-family` is set |
 | `stroke-width` | 0 to 20 |
 | `font-size` | 1 to 200 |
 | `scale` | 0.1 to 10 |
@@ -75,7 +75,7 @@ for that url. `POST` responses are not cached and read headers.
 
 Output is byte for byte what the CLI writes for the same flags and format.
 
-**Warnings.** Problems with `{tags}` (undefined class, a tag touching two shapes, ...) are
+**Warnings.** Problems with `{tags}` (undefined class, a tag touching two shapes, ...) and legend settings are
 returned in `X-Svgmark-Warnings`, each warning percent-encoded and joined with `, `
 (`decodeURIComponent` reverses each part). With `strict=1` the request fails with 400
 `diagram-error` instead, and the JSON error carries a `warnings` array.
@@ -157,7 +157,7 @@ the limits stay under 2 s on an idle machine, a 2.5x margin to the 5 s timeout:
 | Worst input within the limits | Time |
 |---|---|
 | dense art, 4 960 non-blank chars | 1.5 s |
-| same with `sloppiness=2` | 1.6 s |
+| same with `style=comic` | 1.6 s |
 | 1 tag around 256 boxes (`holes 16`, `STRESS_GAP=8`) | 0.8 s |
 | 1 tag in 123 nested boxes (`nested 120`) | 0.9 s |
 | 95 tags in one 97 x 192 box | 0.9 s |

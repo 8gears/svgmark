@@ -36,7 +36,7 @@
     <div class="pane">
       <div class="pane-label">svgmark diagram.bob -o diagram.svg</div>
       <div class="render">{{img:hero}}</div>
-      <div class="pane-label">--sloppiness 1</div>
+      <div class="pane-label">--style sketch</div>
       <div class="render">{{sketch:hero}}</div>
     </div>
   </div>
@@ -70,7 +70,7 @@ cd svgmark &amp;&amp; cargo build --release
     <li><b>Colors.</b> Each tag is resolved against the finished drawing: it colors the
     line it sits on, the word it follows, or the closed region it is in or touches. See
     <a href="#colors">color tags</a>.</li>
-    <li><b>Sketch.</b> With <code>--sloppiness</code> above 0, every stroke is redrawn by
+    <li><b>Sketch.</b> With <code>--style sketch</code> or <code>comic</code>, every stroke is redrawn by
     a port of the rough.js line, ellipse and arc routines that Excalidraw uses. The
     randomness is seeded from each shape's coordinates, so the same input gives the same
     SVG.</li>
@@ -165,12 +165,12 @@ svgmark build -i 'docs/*.bob' -o docs/svg</pre>
     <tbody>
       <tr><td><code>-o, --output &lt;file&gt;</code></td><td>write the svg here</td><td>stdout</td></tr>
       <tr><td><code>-s</code></td><td>treat INPUT as the diagram text; <code>\n</code> is a newline</td><td></td></tr>
-      <tr><td><code>--sloppiness &lt;n&gt;</code></td><td>hand-drawn strokes: 0 exact, 1 artist, 2 cartoonist</td><td>0</td></tr>
+      <tr><td><code>--style &lt;style&gt;</code></td><td><code>precise</code> exact lines, <code>sketch</code> hand-drawn with Excalifont embedded, <code>comic</code> looser with Comic Sans; overrides the legend's <code>style:</code></td><td>precise</td></tr>
       <tr><td><code>--stroke-width &lt;n&gt;</code></td><td>width of every line</td><td>2</td></tr>
       <tr><td><code>--stroke-color &lt;color&gt;</code></td><td>color of uncolored lines</td><td>black</td></tr>
       <tr><td><code>--fill-color &lt;color&gt;</code></td><td>fill of solid shapes such as arrow heads</td><td>black</td></tr>
       <tr><td><code>--background &lt;color&gt;</code></td><td>backdrop color</td><td>white</td></tr>
-      <tr><td><code>--font-family &lt;css&gt;</code></td><td>font stack for text</td><td><code>Iosevka Fixed, monospace</code>; with sloppiness <code>Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive</code></td></tr>
+      <tr><td><code>--font-family &lt;css&gt;</code></td><td>font stack for text</td><td>the style's: <code>Iosevka Fixed, monospace</code>, <code>Excalifont, Virgil, cursive</code> or <code>'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive</code></td></tr>
       <tr><td><code>--embed-font &lt;file&gt;</code></td><td>embed a ttf, otf, woff or woff2 file and use it first, so the svg looks the same without the font installed</td><td></td></tr>
       <tr><td><code>--font-size &lt;n&gt;</code></td><td>text size</td><td>14</td></tr>
       <tr><td><code>--scale &lt;n&gt;</code></td><td>scale the whole svg</td><td>1</td></tr>
@@ -178,18 +178,19 @@ svgmark build -i 'docs/*.bob' -o docs/svg</pre>
       <tr><td><code>--check</code></td><td>only report tag warnings, exit 3 if any (svgmark only)</td><td></td></tr>
     </tbody>
   </table>
-  <p>Excalidraw's fonts are rarely installed, so hand-drawn text usually falls back to
-  Comic Sans or a cursive font. Embed the font to avoid that; Excalifont adds about
-  250 KB. The hand-drawn examples on this page are not embedded.</p>
-  <pre class="cmd">svgmark diagram.bob --sloppiness 1 --stroke-width 2 -o sketch.svg
-svgmark diagram.bob --sloppiness 1 --embed-font Excalifont-Regular.woff2 -o sketch.svg
+  <p><code>--style sketch</code> embeds the bundled Excalifont (25 KB), so hand-drawn text
+  looks the same without the font installed. A <code>--font-family</code> or a legend
+  <code>font:</code> replaces it. A diagram can set <code>style:</code> and <code>font:</code>
+  in its legend; flags win over them.</p>
+  <pre class="cmd">svgmark diagram.bob --style sketch --stroke-width 2 -o sketch.svg
+svgmark diagram.bob --style comic -o comic.svg
 svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
 </section>
 
 <section id="gallery">
   <h2>Gallery</h2>
   <p>Well-known diagrams from software and networking, drawn from scratch for this page.
-  Each one is rendered crisp and with <code>--sloppiness 1</code> from the source shown
+  Each one is rendered crisp and with <code>--style sketch</code> from the source shown
   under it. Click a diagram to open the SVG at full size.</p>
 
   <article class="card">

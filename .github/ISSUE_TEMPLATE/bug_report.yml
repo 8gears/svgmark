@@ -21,7 +21,7 @@ body:
     id: command
     attributes:
       label: Command or API call
-      placeholder: svgmark diagram.bob --sloppiness 1 -o out.svg
+      placeholder: svgmark diagram.bob --style sketch -o out.svg
     validations:
       required: true
 

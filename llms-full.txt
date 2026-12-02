@@ -1,6 +1,6 @@
 # svgmark
 
-> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, and hand-drawn rendering (`--sloppiness`). This file is the complete reference for writing correct diagrams.
+> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, legend settings (`style:`, `font:`), and hand-drawn styles (`--style sketch`, `--style comic`). This file is the complete reference for writing correct diagrams.
 
 Homepage: https://container-registry.github.io/svgmark/
 Source: https://github.com/container-registry/svgmark
@@ -33,7 +33,7 @@ Source: https://github.com/container-registry/svgmark
    ```
    If `svgmark` is not installed, install it with `cargo install --git
    https://github.com/container-registry/svgmark svgmark`.
-   Hand-drawn: add `--sloppiness 1`.
+   Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
    means a tag was ignored. Each warning names the line and column of the tag. Fix it and
    check again until there are none.
@@ -309,6 +309,7 @@ The legend is the last block of the file:
 +-----+   +-----+   +-----+
 
 # Legend:
+style: sketch               # hand-drawn
 a = #dc2626                 # errors
 
 b = #2563eb/#dbeafe         # services
@@ -320,9 +321,16 @@ c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 | `a = COLOR` | outline, line and text in COLOR; fill in COLOR at 25 % opacity |
 | `a = STROKE/FILL` | outline, line and text in STROKE; fill in FILL |
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
+| `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
+| `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
+| `animate: VALUE` | stored for animation; the value is kept as written |
 
 - COLOR is any CSS color without spaces or `/`: `#2563eb`, `red`, `rgb(37,99,235)`.
-- The header is `# Legend:`. Then one `name = value` per line.
+- The header is `# Legend:`. Then one `name = value` or `key: value` per line, in any order.
+- `key: value` lines set the whole diagram. A flag on the command line (`--style`,
+  `--font-family`) wins over them. An unknown key or a bad value warns, for example
+  ``legend setting `style`: unknown style "wobbly", use precise, sketch or comic; ignored``,
+  and is ignored. A `font:` turns off the Excalifont that `sketch` embeds.
 - Blank lines are allowed. A comment goes at the end of an entry and needs a space on both
   sides of the `#`: `a = red   # errors`. `a = red #errors` is not a comment: it ends the
   legend there, and the entries after it are lost.
@@ -345,9 +353,9 @@ svgmark --strict diagram.bob -o diagram.svg  # render, fail on warnings
 | `--strict` | | write the svg, then exit 3 if there are warnings |
 | `-s` | | read the diagram from the argument, `\n` for new lines |
 | (no input) | | read the diagram from stdin |
-| `--sloppiness N` | 0 | hand-drawn strokes: 0 exact, 1 artist, 2 cartoonist |
+| `--style S` | `precise` | `precise` exact lines; `sketch` hand-drawn with Excalifont embedded; `comic` looser strokes with Comic Sans. Overrides the legend's `style:` |
 | `--stroke-width N` | 2 | line width |
-| `--font-family F` | `Iosevka Fixed, monospace` | text font; with `--sloppiness` > 0 the default is `Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive` |
+| `--font-family F` | the style's | text font; overrides the legend's `font:`. Defaults: precise `Iosevka Fixed, monospace`, sketch `Excalifont, Virgil, cursive`, comic `'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive` |
 | `--embed-font FILE` | | embed a ttf, otf, woff or woff2 in the svg so it renders the same everywhere |
 | `--font-size N` | 14 | text size |
 | `--stroke-color C` | black | color of uncolored lines |
@@ -358,7 +366,8 @@ svgmark --strict diagram.bob -o diagram.svg  # render, fail on warnings
 Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `--check` or
 `--strict`; without them warnings exit 0).
 
-- Problems with color tags are printed to stderr, one line each, and the tag is ignored:
+- Problems with color tags and legend settings are printed to stderr, one line each, and
+  the tag or setting is ignored:
   ```
   svgmark: tag `{x}` at line 19, column 88 touches 2 different shapes or lines; move it so it touches one; ignored
   svgmark: tag `{a}` at line 9, column 3 is not inside a closed shape; ignored
