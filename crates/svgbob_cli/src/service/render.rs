@@ -144,7 +144,7 @@ impl Size {
         for line in text.lines() {
             size.rows += 1;
             let chars: Vec<char> = line.chars().collect();
-            size.cols = size.cols.max(chars.len());
+            size.cols = size.cols.max(chars.iter().map(|c| cells(*c)).sum());
             size.ink += chars.iter().filter(|c| !c.is_whitespace()).count();
             size.tags += count_tags(&chars);
         }
@@ -171,6 +171,13 @@ impl Size {
         }
         Ok(())
     }
+}
+
+/// Grid cells a char takes, as svgmark-core's `StringBuffer` lays it out: wide (CJK) chars
+/// take two, everything else one.
+fn cells(c: char) -> usize {
+    use unicode_width::UnicodeWidthChar;
+    c.width().unwrap_or(1).max(1)
 }
 
 /// the tags svgmark's color layer would act on: `{a}` or `{a,b}` with identifier names
@@ -214,6 +221,17 @@ mod tests {
             .chars()
             .collect();
         assert_eq!(count_tags(&line), 3);
+    }
+
+    #[test]
+    fn wide_chars_take_two_columns() {
+        let s = Size::of("漢字ab\n");
+        assert_eq!((s.cols, s.ink), (6, 4));
+        let l = Limits {
+            max_cols: 5,
+            ..Default::default()
+        };
+        assert_eq!(s.check(&l).unwrap_err(), "6 columns, the limit is 5");
     }
 
     #[test]

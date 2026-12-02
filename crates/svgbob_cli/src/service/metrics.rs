@@ -68,7 +68,7 @@ impl Metrics {
                 "svgmark_render_errors_total{{reason=\"{reason}\"}} {n}"
             );
         }
-        out += "# HELP svgmark_render_duration_seconds Time spent rendering diagrams.\n";
+        out += "# HELP svgmark_render_duration_seconds Time spent in render workers, failed and abandoned renders included.\n";
         out += "# TYPE svgmark_render_duration_seconds histogram\n";
         for (b, le) in self.buckets.iter().zip(BUCKETS) {
             let _ = writeln!(

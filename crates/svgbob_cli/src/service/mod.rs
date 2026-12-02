@@ -93,8 +93,16 @@ async fn shutdown() {
     let _ = ctrl_c.await;
 }
 
+/// Methods outside this set share one label, so a client inventing methods cannot grow
+/// the metrics without bound.
+fn method_label(method: &axum::http::Method) -> String {
+    const KNOWN: [&str; 7] = ["GET", "HEAD", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"];
+    let m = method.as_str();
+    if KNOWN.contains(&m) { m } else { "other" }.to_string()
+}
+
 async fn count_requests(State(s): State<AppState>, req: Request, next: Next) -> Response {
-    let method = req.method().to_string();
+    let method = method_label(req.method());
     let route = req
         .extensions()
         .get::<MatchedPath>()
@@ -251,8 +259,14 @@ fn header_and_query_options(headers: &HeaderMap, query: Option<&str>) -> Options
         let key = name.as_str().strip_prefix(OPTION_HEADER_PREFIX)?;
         Some((key.to_string(), value.to_str().ok()?.to_string()))
     }));
+    options.add_missing(query_options(query).into_pairs());
+    options
+}
+
+fn query_options(query: Option<&str>) -> Options {
     let pairs: Vec<(String, String)> =
         serde_urlencoded::from_str(query.unwrap_or("")).unwrap_or_default();
+    let mut options = Options::default();
     options.add_missing(pairs);
     options
 }
@@ -266,7 +280,9 @@ async fn get_encoded(
     let result = async {
         diagram_type(&kind)?;
         let format = output_format(&format)?;
-        let options = header_and_query_options(&headers, query.as_deref());
+        // GET responses are cached publicly, keyed on the url alone. Options from headers would
+        // let one request poison a shared cache for everyone, so GET reads only the url.
+        let options = query_options(query.as_deref());
         // the output is a pure function of version, diagram, format and options, so the etag
         // is known without rendering and a revalidation costs nothing
         let mut h = std::hash::DefaultHasher::new();
@@ -501,6 +517,31 @@ async fn respond(
     Ok(res)
 }
 
+/// Counts a render in flight and records its duration when dropped, also when the request
+/// future is dropped mid-render (client gone), which an explicit decrement after the await
+/// would miss.
+struct InFlight<'a> {
+    metrics: &'a Metrics,
+    start: Instant,
+}
+
+impl<'a> InFlight<'a> {
+    fn start(metrics: &'a Metrics) -> Self {
+        metrics.in_flight(1);
+        Self {
+            metrics,
+            start: Instant::now(),
+        }
+    }
+}
+
+impl Drop for InFlight<'_> {
+    fn drop(&mut self) {
+        self.metrics.in_flight(-1);
+        self.metrics.render_done(self.start.elapsed());
+    }
+}
+
 async fn run(s: &AppState, job: worker::Job<'_>) -> Result<(Vec<u8>, Vec<String>), KrokiError> {
     let wait = tokio::time::timeout(s.config.queue_timeout, s.renders.acquire());
     let Ok(Ok(_permit)) = wait.await else {
@@ -512,15 +553,12 @@ async fn run(s: &AppState, job: worker::Job<'_>) -> Result<(Vec<u8>, Vec<String>
             msg,
         ));
     };
-    s.metrics.in_flight(1);
-    let start = Instant::now();
-    let result = worker::render(&s.config.worker, job, s.config.render_timeout).await;
-    s.metrics.in_flight(-1);
+    let result = {
+        let _in_flight = InFlight::start(&s.metrics);
+        worker::render(&s.config.worker, job, s.config.render_timeout).await
+    };
     match result {
-        Ok(rendered) => {
-            s.metrics.render_done(start.elapsed());
-            Ok(rendered)
-        }
+        Ok(rendered) => Ok(rendered),
         Err(worker::Failure::Rejected(e)) => {
             s.metrics.render_error("rejected");
             Err(KrokiError::new(
