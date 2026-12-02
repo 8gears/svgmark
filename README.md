@@ -53,11 +53,12 @@ Binaries for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and Win
 (x86_64) are attached to each [release](https://github.com/container-registry/svgmark/releases)
 with a `SHA256SUMS` file.
 
-Docker, for the HTTP service (no published image yet, build it from the repository):
+Docker (no published image yet, build it from the repository):
 
 ```sh
 docker build -t svgmark https://github.com/container-registry/svgmark.git
-docker run --rm -p 3000:3000 svgmark
+docker run --rm -p 3000:3000 svgmark                            # HTTP service
+docker run --rm -i svgmark --format png < diagram.bob > diagram.png  # CLI
 ```
 
 ## Usage
@@ -103,22 +104,23 @@ A tag that touches two things colors nothing and prints a warning. All placement
 
 ```sh
 svgmark diagram.bob --sloppiness 1 -o diagram.svg
-svgmark diagram.bob --sloppiness 1 --embed-font Excalifont-Regular.woff2 -o diagram.svg
+svgmark diagram.bob --sloppiness 1 --embed-font excalifont -o diagram.svg
 ```
 
 ![The diagram above, drawn by hand](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-sketch.svg)
 
 `--sloppiness` is 0 exact, 1 artist, 2 cartoonist, as in Excalidraw. The strokes come
 from a port of rough.js, seeded from the shape, so the output is reproducible. Text uses
-Excalidraw's fonts when the viewer has them installed; `--embed-font` (ttf, otf, woff,
-woff2) puts the font in the svg so it looks the same everywhere. Text is fitted to the
+Excalidraw's fonts when the viewer has them installed; `--embed-font excalifont` puts the
+bundled Excalifont in the svg so it looks the same everywhere, and `--embed-font` also
+takes a ttf, otf, woff or woff2 file. Text is fitted to the
 grid, so any font keeps the alignment.
 
 ### Output formats
 
 The extension of `-o` picks the format: `svg`, `png`, `jpg`/`jpeg` or `webp`.
-`--format` overrides it, stdout is svg by default, and `--raster-scale` sets the pixel
-density of raster output.
+`--format` overrides it, stdout is svg by default, and `--raster-scale` sizes raster
+output as a multiple of the svg.
 
 ```sh
 svgmark diagram.bob -o diagram.png
@@ -135,11 +137,13 @@ an alias), formats are `svg`, `png`, `jpeg` and `webp`.
 |---|---|
 | `GET /svgmark/{format}/{encoded}` | none; source is deflated and base64url-encoded, as in kroki |
 | `POST /svgmark/{format}` | diagram source as `text/plain` |
+| `POST /svgmark` | diagram source; format from the `Accept` header, such as `image/png` |
 | `POST /` | JSON `{"diagram_source", "diagram_type", "output_format", "diagram_options"}` |
 
 CLI flags become query parameters or `Kroki-Diagram-Options-*` headers in kebab case:
 `?sloppiness=1&stroke-width=3`. `GET /` is a live editor, `/healthz` and `/metrics` are
-for operations.
+for operations. Limits, errors and deployment:
+[docs/service.md](https://github.com/container-registry/svgmark/blob/master/docs/service.md).
 
 ```sh
 svgmark --service --port 3000 &
