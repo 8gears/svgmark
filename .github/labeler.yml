@@ -22,7 +22,7 @@ component/site:
 
 component/ci:
   - changed-files:
-      - any-glob-to-any-file: ['.github/**', 'Taskfile.yml', 'lefthook.yml', 'versions.env', 'renovate.json']
+      - any-glob-to-any-file: ['.github/**', 'Taskfile.yml', 'lefthook.yml', 'versions.env']
 
 component/release:
   - changed-files:

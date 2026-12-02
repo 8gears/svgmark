@@ -129,13 +129,16 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          rust: "false"
       - name: Read the pinned actionlint version
         id: pin
         run: echo "version=$(grep '^ACTIONLINT_VERSION=' versions.env | cut -d= -f2)" >> "$GITHUB_OUTPUT"
       - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a  # v2.90.12
         with:
           tool: actionlint@${{ steps.pin.outputs.version }}
-      - run: actionlint -color
+      - run: task lint:actions
 
   zizmor:
     name: Audit workflow security
