@@ -1,0 +1,15 @@
+                               C3        C4        C5
+                         .-{f}--o---{f}---o---{f}---o--{f}--.     feature{f}
+                        /                                    \
+                       /                                      \
+   o---{m}----o--{m}--o---------{m}---------o-------{m}--------o--{m}--o   main{m}
+   C0         C1      C2                    C6                 C7      C8
+                      ^                     ^                  ^
+                      |                     |                  |
+                   branch                hotfix              merge
+
+  "git switch -c feature"       "git commit"         "git merge feature"
+
+# Legend:
+f = #7c3aed
+m = #2563eb

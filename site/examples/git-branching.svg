@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="192" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: Iosevka Fixed, monospace;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+.svgbob .nofill{ fill: none; }
+.svgbob .bob-stroke{ stroke-width: 2.6; }
+.svgbob .bob-stroke.f, .svgbob .bob-outline.f{ stroke: #7c3aed; }
+.svgbob polygon.bob-stroke.f, .svgbob circle.bob-stroke.filled.f{ fill: #7c3aed; }
+.svgbob text.f{ fill: #7c3aed; }
+.svgbob .bob-fill.f{ fill: #7c3aed; fill-opacity: 0.25; }
+.svgbob .bob-stroke.m, .svgbob .bob-outline.m{ stroke: #2563eb; }
+.svgbob polygon.bob-stroke.m, .svgbob circle.bob-stroke.filled.m{ fill: #2563eb; }
+.svgbob text.m{ fill: #2563eb; }
+.svgbob .bob-fill.m{ fill: #2563eb; fill-opacity: 0.25; }</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="640" height="192"></rect>
+  <text x="256" y="12" text-anchor="middle" textLength="16" >C3</text>
+  <text x="336" y="12" text-anchor="middle" textLength="16" >C4</text>
+  <text x="416" y="12" text-anchor="middle" textLength="16" >C5</text>
+  <line x1="208" y1="24" x2="260" y2="24" class="solid end_marked_open_circle"></line>
+  <line x1="264" y1="24" x2="340" y2="24" class="solid end_marked_open_circle"></line>
+  <line x1="344" y1="24" x2="420" y2="24" class="solid end_marked_open_circle"></line>
+  <line x1="40" y1="72" x2="28" y2="72" class="solid end_marked_open_circle"></line>
+  <line x1="40" y1="72" x2="116" y2="72" class="solid end_marked_open_circle"></line>
+  <line x1="120" y1="72" x2="180" y2="72" class="solid end_marked_open_circle"></line>
+  <line x1="184" y1="72" x2="356" y2="72" class="solid end_marked_open_circle"></line>
+  <line x1="360" y1="72" x2="508" y2="72" class="solid end_marked_open_circle"></line>
+  <line x1="512" y1="72" x2="572" y2="72" class="solid end_marked_open_circle"></line>
+  <text x="32" y="92" text-anchor="middle" textLength="16" >C0</text>
+  <text x="120" y="92" text-anchor="middle" textLength="16" >C1</text>
+  <text x="184" y="92" text-anchor="middle" textLength="16" >C2</text>
+  <text x="360" y="92" text-anchor="middle" textLength="16" >C6</text>
+  <text x="512" y="92" text-anchor="middle" textLength="16" >C7</text>
+  <text x="576" y="92" text-anchor="middle" textLength="16" >C8</text>
+  <polygon points="176,108 180,96 184,108" class="filled"></polygon>
+  <line x1="180" y1="108" x2="180" y2="128" class="solid"></line>
+  <polygon points="352,108 356,96 360,108" class="filled"></polygon>
+  <line x1="356" y1="108" x2="356" y2="128" class="solid"></line>
+  <polygon points="504,108 508,96 512,108" class="filled"></polygon>
+  <line x1="508" y1="108" x2="508" y2="128" class="solid"></line>
+  <text x="176" y="140" text-anchor="middle" textLength="48" >branch</text>
+  <text x="352" y="140" text-anchor="middle" textLength="48" >hotfix</text>
+  <text x="508" y="140" text-anchor="middle" textLength="40" >merge</text>
+  <text x="108" y="172" text-anchor="middle" textLength="168" >git switch -c feature</text>
+  <text x="304" y="172" text-anchor="middle" textLength="80" >git commit</text>
+  <text x="500" y="172" text-anchor="middle" textLength="136" >git merge feature</text>
+  <g>
+    <path d="M 208,24 A 8,8 0,0,0 202,28" class="nofill"></path>
+    <line x1="202" y1="28" x2="182" y2="68" class="solid"></line>
+  </g>
+  <g>
+    <line x1="424" y1="24" x2="480" y2="24" class="solid"></line>
+    <path d="M 480,24 A 8,8 0,0,1 486,28" class="nofill"></path>
+    <line x1="486" y1="28" x2="506" y2="68" class="solid"></line>
+  </g>
+  <path d="M 208,24 A 8,8 0,0,0 202,28" class="nofill bob-stroke f" style="fill:none;"></path>
+  <line x1="202" y1="28" x2="180" y2="72" class="solid bob-stroke f end_marked_open_circle" style="fill:none;"></line>
+  <line x1="208" y1="24" x2="256" y2="24" class="solid bob-stroke f" style="fill:none;"></line>
+  <line x1="264" y1="24" x2="336" y2="24" class="solid bob-stroke f" style="fill:none;"></line>
+  <line x1="344" y1="24" x2="416" y2="24" class="solid bob-stroke f" style="fill:none;"></line>
+  <line x1="424" y1="24" x2="480" y2="24" class="solid bob-stroke f" style="fill:none;"></line>
+  <path d="M 480,24 A 8,8 0,0,1 486,28" class="nofill bob-stroke f" style="fill:none;"></path>
+  <line x1="486" y1="28" x2="508" y2="72" class="solid bob-stroke f end_marked_open_circle" style="fill:none;"></line>
+  <line x1="32" y1="72" x2="112" y2="72" class="solid bob-stroke m" style="fill:none;"></line>
+  <line x1="120" y1="72" x2="176" y2="72" class="solid bob-stroke m" style="fill:none;"></line>
+  <line x1="184" y1="72" x2="352" y2="72" class="solid bob-stroke m" style="fill:none;"></line>
+  <line x1="360" y1="72" x2="504" y2="72" class="solid bob-stroke m" style="fill:none;"></line>
+  <line x1="512" y1="72" x2="568" y2="72" class="solid bob-stroke m" style="fill:none;"></line>
+  <text x="556" y="28" text-anchor="middle" textLength="56" class="bob-text f">feature</text>
+  <text x="616" y="76" text-anchor="middle" textLength="32" class="bob-text m">main</text>
+</svg>

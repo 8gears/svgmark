@@ -1212,6 +1212,16 @@ pub static ASCII_PROPERTIES: Lazy<BTreeMap<char, Property>> = Lazy::new(|| {
                             right.line_overlap(k, l) && top.line_overlap(r, w),
                             vec![arc(h, o, unit2), line(c, h)],
                         ),
+                        //  |
+                        //   `-
+                        (
+                            right.line_overlap(k, l)
+                                && top_left.line_overlap(r, w),
+                            vec![
+                                arc(cell.top_left().w(), m, unit4),
+                                line(m, o),
+                            ],
+                        ),
                         //    \
                         //     `-
                         (

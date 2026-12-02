@@ -1,0 +1,71 @@
+name: Bug report
+description: A diagram renders wrong, the CLI misbehaves, or the library returns something unexpected
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Search [existing issues](https://github.com/container-registry/svgmark/issues) first.
+        Security problems go to a [private advisory](https://github.com/container-registry/svgmark/security/advisories/new), not here.
+
+  - type: textarea
+    id: input
+    attributes:
+      label: Input
+      description: The smallest diagram that shows the problem. Paste it as text, not as a screenshot.
+      render: text
+    validations:
+      required: true
+
+  - type: input
+    id: command
+    attributes:
+      label: Command or API call
+      placeholder: svgmark diagram.bob --sloppiness 1 -o out.svg
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected
+      description: What you expected to see. A sketch or a link to the svgbob rendering helps.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual
+      description: What you got. Attach the SVG or a screenshot, and any warning printed on stderr.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `svgmark --version`, or the svgmark-core version in Cargo.lock
+      placeholder: svgmark 0.1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How svgmark was installed
+      options:
+        - Homebrew
+        - cargo install
+        - GitHub release binary
+        - As a library (svgmark-core)
+        - Built from source
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system and viewer
+      description: The SVG viewer matters for font and rendering issues.
+      placeholder: macOS 15, Safari 19

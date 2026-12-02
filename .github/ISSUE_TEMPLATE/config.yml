@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/container-registry/svgmark/security/advisories/new
+    about: Report security problems privately
+  - name: Problem in upstream svgbob
+    url: https://github.com/ivanceras/svgbob/issues
+    about: Behaviour that svgbob has too and svgmark did not change belongs upstream

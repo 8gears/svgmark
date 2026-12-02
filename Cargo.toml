@@ -3,7 +3,6 @@ resolver = "2"
 members = [
     "crates/svgbob",
     "crates/svgbob_cli",
-    "crates/svgbob_server",
 ]
 
 [profile.release]

@@ -1,0 +1,10 @@
+# Requested as reviewers automatically; last matching rule wins. Enforced only when the
+# branch ruleset requires code owner review. Keep in sync with MAINTAINERS.md.
+
+* @vad1mo
+
+# These change what runs with repository credentials or what ships in a release.
+/.github/         @vad1mo
+/packaging/       @vad1mo
+/.release-please/ @vad1mo
+/SECURITY.md      @vad1mo
