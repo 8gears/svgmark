@@ -1,0 +1,38 @@
+{
+  "$schema": "https://raw.githubusercontent.com/googleapis/release-please/main/schemas/config.json",
+  "pull-request-header": "svgmark release. Merging creates the `vX.Y.Z` tag and GitHub release, then builds the binaries and publishes the crates.",
+  "pull-request-footer": "Squash-merge to release. See [RELEASING.md](https://github.com/container-registry/svgmark/blob/master/RELEASING.md).",
+  "pull-request-title-pattern": "chore: release ${version}",
+  "release-type": "rust",
+  "initial-version": "0.1.0",
+  "bootstrap-sha": "6d00ad9b1b091eb08f0a149cc58d1abf24a30859",
+  "always-update": true,
+  "include-v-in-tag": true,
+  "include-component-in-tag": false,
+  "bump-minor-pre-major": true,
+  "changelog-path": "Changelog.md",
+  "exclude-paths": [
+    ".github",
+    ".release-please",
+    "site",
+    "skills",
+    "llms.txt",
+    "llms-full.txt"
+  ],
+  "packages": {
+    ".": {}
+  },
+  "changelog-sections": [
+    {"type": "feat", "section": "Features"},
+    {"type": "fix", "section": "Bug Fixes"},
+    {"type": "perf", "section": "Performance Improvements"},
+    {"type": "revert", "section": "Reverts"},
+    {"type": "docs", "section": "Documentation"},
+    {"type": "refactor", "section": "Code Refactoring"},
+    {"type": "test", "section": "Tests", "hidden": true},
+    {"type": "style", "section": "Styles", "hidden": true},
+    {"type": "chore", "section": "Miscellaneous", "hidden": true},
+    {"type": "build", "section": "Build System", "hidden": true},
+    {"type": "ci", "section": "CI/CD", "hidden": true}
+  ]
+}
