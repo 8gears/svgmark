@@ -12,3 +12,7 @@ stage/
 *.tar*
 dist/
 __pycache__/
+_site/
+.task/
+*.sarif
+.env

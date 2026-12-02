@@ -1,0 +1,40 @@
+# Keeps the Cargo dependencies and the action SHA pins current. Pinning without an
+# updater only means pinning to something old; Dependabot rewrites the SHA and the
+# version comment together. versions.env is the one file Dependabot cannot read: its
+# pins are bumped by hand (see the header there).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    # "/" covers .github/workflows; the composite action is listed on its own.
+    directories: ["/", "/.github/actions/setup"]
+    schedule:
+      interval: weekly
+    cooldown:
+      # A compromised release is usually yanked within a week.
+      default-days: 7
+    labels: [dependencies, component/ci]
+    commit-message:
+      prefix: ci
+    groups:
+      # init, analyze and upload-sarif must move together; a mixed set fails.
+      codeql:
+        patterns: ['github/codeql-action*']
+      github-actions:
+        patterns: ['*']
+
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels: [dependencies]
+    commit-message:
+      # Cargo.lock ends up in the released binaries, so a bump is a patch release.
+      prefix: fix
+      prefix-development: chore
+      include: scope
+    groups:
+      # Routine bumps in one pull request; majors stay separate so they get read.
+      cargo-minor-and-patch:
+        update-types: [minor, patch]

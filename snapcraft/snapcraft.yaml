@@ -24,4 +24,3 @@ parts:
 
     stage-packages:
       - libc6
-
