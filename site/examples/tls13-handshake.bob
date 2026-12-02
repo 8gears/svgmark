@@ -1,0 +1,33 @@
+          .----------.                                      .----------.
+          |  Client  |{c}                                   |  Server  |{s}
+          '----+-----'                                      '----+-----'
+               |                                                 |
+               |   ClientHello                                   |
+               |   "+ key_share, supported_versions"             |
+               |-----------------------{h}---------------------->|
+               |                                                 |
+               |                                     ServerHello |
+               |                                   "+ key_share" |
+               |                         "{EncryptedExtensions}" |
+               |                                 "{Certificate}" |
+               |                           "{CertificateVerify}" |
+               |                                    "{Finished}" |
+               |<----------------------{k}-----------------------|
+               |                                                 |
+               |   "{Finished}"                                  |
+               |-----------------------{f}---------------------->|
+               |                                                 |
+               |<----------------------{d}---------------------->|
+               |               "[Application Data]"              |
+               |                                                 |
+
+   "{...}"  encrypted with handshake keys      1 round trip before data
+   "[...]"  encrypted with application keys
+
+# Legend:
+c = #2563eb/#dbeafe
+s = #059669/#d1fae5
+h = #2563eb
+k = #059669
+f = #2563eb
+d = #7c3aed

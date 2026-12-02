@@ -21,6 +21,12 @@ pub use sauron;
 pub use sauron::Node;
 pub use settings::Settings;
 
+// Runs the README's Rust snippet as a doctest. cfg(doctest) keeps the path, which is
+// outside the published crate, out of normal and packaged builds.
+#[cfg(doctest)]
+#[doc = include_str!("../../../README.md")]
+pub struct ReadmeDoctests;
+
 pub fn to_svg(ascii: &str) -> String {
     to_svg_string_pretty(ascii)
 }
@@ -48,6 +54,11 @@ pub fn to_svg_with_settings(ascii: &str, settings: &Settings) -> String {
     let mut buffer = String::new();
     node.render(&mut buffer).expect("must render");
     buffer
+}
+
+/// problems with `{tag}`s, which are otherwise skipped silently
+pub fn color_warnings(ascii: &str) -> Vec<String> {
+    CellBuffer::from(ascii).warnings().to_vec()
 }
 
 /// convert ascii art to svg using the size supplied

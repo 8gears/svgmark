@@ -1,0 +1,72 @@
+name: Release Please
+
+# What: Keeps a `chore: release X.Y.Z` pull request open from the conventional commits on
+#   master. Merging it creates the vX.Y.Z tag and GitHub release, then calls release.yml.
+# Fires on: push to master, or manual dispatch.
+# Needs: "Allow GitHub Actions to create and approve pull requests". Optionally the
+#   RELEASE_APP_ID variable and RELEASE_APP_PRIVATE_KEY secret, see below.
+#
+# With the GitHub App token the release pull request is pushed by the app, and its CI
+# runs like any other pull request. With the GITHUB_TOKEN fallback GitHub holds every run
+# on it at "action required" until a maintainer approves them in the Actions tab, so the
+# required-checks context cannot pass on its own.
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions: {}
+
+# One fixed group: two parallel runs each opened a release pull request.
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    # A repository check, not `!github.event.repository.fork`: this repository is a
+    # GitHub fork of ivanceras/svgbob. Forks of svgmark must not open release PRs.
+    if: github.repository == 'container-registry/svgmark'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      # release-please labels its pull request through the Issues API.
+      issues: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
+    steps:
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc  # v3.4.0
+        id: app-token
+        if: vars.RELEASE_APP_ID != ''
+        with:
+          app-id: ${{ vars.RELEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7  # v5.0.0
+        id: release
+        with:
+          token: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          config-file: .release-please/config.json
+          manifest-file: .release-please/manifest.json
+
+  release:
+    needs: release-please
+    # release_created is the string "true", not a boolean.
+    if: needs.release-please.outputs.release_created == 'true'
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    uses: ./.github/workflows/release.yml
+    with:
+      tag_name: ${{ needs.release-please.outputs.tag_name }}
+    secrets:
+      CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}

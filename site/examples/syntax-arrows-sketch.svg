@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="376" height="96" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="376" height="96"></rect>
+  <path d="M14.40,7.53 C23.86,9.59 31.18,8.53 49.89,8.28 M15.17,8.56 C28.62,8.18 40.40,8.82 47.78,7.73" style="fill:none;" class="solid"></path>
+  <polygon points="47.699062,3.8360388 55.935913,7.695345 47.810474,12.078517" class="filled"></polygon>
+  <polygon points="88.11798,3.8927374 80.00968,8.313163 87.771805,11.899096" class="filled"></polygon>
+  <path d="M89.72,9.62 C99.10,7.11 109.49,6.49 119.04,8.52 M87.15,7.28 C95.51,7.72 101.37,7.05 120.65,7.76" style="fill:none;" class="solid"></path>
+  <path d="M145.23,7.76 C154.17,6.70 165.53,9.76 175.20,9.99 M143.12,8.78 C155.75,7.94 168.28,9.10 176.73,8.00" style="fill:none;" class="solid"></path>
+  <polygon points="175.67311,4.301732 183.78076,8.129134 176.30869,11.629451" class="filled"></polygon>
+  <polygon points="184.02092,3.864948 192.32951,8.031049 183.65948,11.960379" class="filled"></polygon>
+  <polygon points="223.94347,12.163538 227.8231,0.03417039 232.18687,11.800635" class="filled"></polygon>
+  <path d="M228.78,11.95 C229.28,23.21 229.94,32.16 226.40,49.36 M227.65,12.26 C228.12,21.54 228.23,29.38 228.04,47.35" style="fill:none;" class="solid"></path>
+  <path d="M260.75,-1.95 C261.46,15.13 258.62,27.70 258.56,36.29 M260.61,-0.28 C260.03,11.57 260.77,20.82 259.44,36.48" style="fill:none;" class="solid"></path>
+  <polygon points="256.22775,35.77765 264.08447,35.72987 259.879,47.707386" class="filled"></polygon>
+  <path d="M303.42,1.08 C310.52,10.71 316.58,23.95 320.01,35.59 M304.89,-0.46 C307.29,8.66 311.01,15.45 321.86,36.91" style="fill:none;" class="solid"></path>
+  <path d="M344.35,1.28 C338.69,10.88 333.92,21.57 326.97,37.94 M343.76,0.10 C339.14,8.34 336.46,16.95 325.55,35.37" style="fill:none;" class="solid"></path>
+  <polygon points="318.86554,35.91445 326.1015,44.27721 325.65576,33.276276" class="filled"></polygon>
+  <polygon points="328.94608,35.717384 322.37985,43.832504 321.86038,33.22826" class="filled"></polygon>
+  <path class="end_marked_open_circle solid" d="M32.61,40.48 C27.61,40.88 22.02,39.68 19.32,40.23 M31.69,39.66 C28.16,39.76 24.22,39.47 19.59,40.52" style="fill:none;"></path>
+  <path d="M31.23,41.51 C36.62,39.99 42.63,38.27 55.35,41.38 M32.70,40.76 C40.07,39.96 49.93,40.03 55.66,39.69" style="fill:none;" class="solid"></path>
+  <polygon points="55.873474,36.295013 63.637127,40.31201 55.634132,44.30886" class="filled"></polygon>
+  <path class="end_marked_circle solid" d="M84.00,40.00 C84.00,40.00 84.00,40.00 84.00,40.00 M84.00,40.00 C84.00,40.00 84.00,40.00 84.00,40.00" style="fill:none;"></path>
+  <path d="M86.80,40.30 C94.74,41.21 100.19,38.54 119.18,41.75 M88.57,39.24 C99.57,40.88 109.32,39.60 120.23,39.97" style="fill:none;" class="solid"></path>
+  <polygon points="119.9934,36.099068 128.34792,39.638187 120.06659,44.03544" class="filled"></polygon>
+  <g>
+    <path d="M144.28,35.76 L151.91,35.79 L152.09,44.05 L143.73,43.83 Z" class="solid filled" style="stroke:none;"></path>
+    <path d="M144.20,36.25 C146.76,35.97 149.94,36.10 152.17,36.07 M143.92,35.88 C146.22,36.12 148.23,36.08 151.99,36.11 M152.12,35.78 C151.76,39.14 151.88,41.73 152.12,44.13 M152.04,36.08 C152.03,38.41 152.04,41.10 151.97,44.06 M151.85,44.12 C150.42,44.11 148.41,44.14 144.11,44.19 M151.96,44.00 C149.56,44.00 147.27,44.09 144.01,43.94 M144.21,43.74 C144.17,41.93 144.15,39.85 144.24,35.79 M143.88,43.98 C144.01,41.59 144.02,38.94 143.87,35.95" class="solid filled" style="fill:none;"></path>
+  </g>
+  <path d="M152.91,39.21 C157.46,40.49 167.21,39.22 182.08,41.74 M152.73,40.55 C158.73,39.72 166.14,39.12 184.47,39.73" style="fill:none;" class="solid"></path>
+  <polygon points="183.78563,35.608482 192.36923,40.035656 184.1061,43.636707" class="filled"></polygon>
+  <polygon points="358.6057,44.25115 365.97168,36.38334 366.3536,46.624996" class="filled"></polygon>
+  <path d="M360.09,44.63 C358.45,54.08 353.24,63.05 342.72,81.26 M362.43,44.75 C355.72,58.65 348.62,71.45 343.61,80.27" style="fill:none;" class="solid"></path>
+  <path class="end_marked_big_open_circle solid" d="M31.88,71.36 C28.87,72.34 25.99,72.04 19.08,71.81 M31.47,72.51 C28.23,72.32 24.29,72.57 19.50,72.29" style="fill:none;"></path>
+  <path class="end_marked_open_circle solid" d="M30.35,72.80 C42.78,72.20 53.18,72.30 58.71,73.85 M31.75,72.14 C39.80,72.74 46.63,71.84 59.37,71.71" style="fill:none;"></path>
+  <polygon points="87.7137,67.846085 80.37124,71.8789 87.77845,76.11989" class="filled"></polygon>
+  <path d="M89.74,71.19 C95.51,71.96 105.83,72.41 121.65,71.85 M88.05,71.22 C97.44,71.58 106.41,71.91 120.77,72.41" style="fill:none;" class="solid"></path>
+  <polygon points="120.35785,68.395744 127.75138,72.11703 120.0166,76.312706" class="filled"></polygon>
+  <polygon points="144.36856,72.005264 148.12311,67.76536 152.15987,71.8252 147.82784,76.36464 143.65666,72.20605" class="filled"></polygon>
+  <path d="M153.10,70.03 C161.30,73.69 170.03,74.14 184.56,70.91 M151.98,72.98 C162.74,72.17 174.29,73.10 183.49,72.54" style="fill:none;" class="solid"></path>
+  <polygon points="183.85625,72.12928 188.10458,67.718765 191.94522,71.61728 188.27893,75.71435 184.31868,71.88508" class="filled"></polygon>
+  <polygon points="223.83917,76.16677 227.62032,64.391205 232.2256,76.28612" class="filled"></polygon>
+  <path d="M228.23,76.16 C227.92,77.77 227.76,78.87 228.12,79.60 M227.98,76.00 C228.01,77.38 228.08,79.20 228.13,80.11" style="fill:none;" class="solid"></path>
+  <path d="M259.92,64.21 C260.30,65.11 259.75,65.96 260.37,67.95 M260.02,64.00 C259.98,64.70 260.23,65.88 259.91,67.88" style="fill:none;" class="solid"></path>
+  <polygon points="256.2698,67.821236 264.13583,68.22124 259.69672,80.14952" class="filled"></polygon>
+</svg>

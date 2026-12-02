@@ -11,6 +11,7 @@ use crate::{
 };
 use itertools::Itertools;
 use std::{
+    collections::HashMap,
     fmt,
     ops::{Deref, DerefMut},
 };
@@ -46,6 +47,88 @@ impl From<Vec<(Cell, char)>> for Span {
 }
 
 impl Span {
+    /// Merge spans that contain adjacent cells.
+    ///
+    /// The generic `Merge` implementation repeatedly compares every group
+    /// with every other group.  Spans have a much cheaper exact predicate: a
+    /// component is connected when any of its cells are in one of the eight
+    /// neighboring cells.  Index the cells and build the components directly,
+    /// preserving input order within each component.
+    pub(crate) fn merge_recursive(
+        items: impl IntoIterator<Item = Self>,
+    ) -> Vec<Self> {
+        let items: Vec<Self> = items.into_iter().collect();
+        if items.len() < 2 {
+            return items;
+        }
+
+        let mut parents: Vec<usize> = (0..items.len()).collect();
+        let mut ranks = vec![0usize; items.len()];
+        let mut cells = HashMap::<Cell, usize>::new();
+
+        fn find(parents: &mut [usize], mut index: usize) -> usize {
+            while parents[index] != index {
+                parents[index] = parents[parents[index]];
+                index = parents[index];
+            }
+            index
+        }
+
+        fn union(
+            parents: &mut [usize],
+            ranks: &mut [usize],
+            left: usize,
+            right: usize,
+        ) {
+            let mut left = find(parents, left);
+            let mut right = find(parents, right);
+            if left == right {
+                return;
+            }
+            if ranks[left] < ranks[right] {
+                std::mem::swap(&mut left, &mut right);
+            }
+            parents[right] = left;
+            if ranks[left] == ranks[right] {
+                ranks[left] += 1;
+            }
+        }
+
+        for (index, span) in items.iter().enumerate() {
+            for (cell, _) in span.iter() {
+                for y in (cell.y - 1)..=(cell.y + 1) {
+                    for x in (cell.x - 1)..=(cell.x + 1) {
+                        if let Some(&other) = cells.get(&Cell::new(x, y)) {
+                            union(&mut parents, &mut ranks, index, other);
+                        }
+                    }
+                }
+                cells.entry(*cell).or_insert(index);
+            }
+        }
+
+        let mut groups = Vec::<Option<Self>>::new();
+        let mut group_by_root = HashMap::<usize, usize>::new();
+        for (index, span) in items.into_iter().enumerate() {
+            let root = find(&mut parents, index);
+            if let Some(&group_index) = group_by_root.get(&root) {
+                groups[group_index]
+                    .as_mut()
+                    .expect("span group must exist")
+                    .0
+                    .extend(span.0);
+            } else {
+                group_by_root.insert(root, groups.len());
+                groups.push(Some(span));
+            }
+        }
+
+        groups
+            .into_iter()
+            .map(|span| span.expect("span group must exist"))
+            .collect()
+    }
+
     pub(crate) fn new(cell: Cell, ch: char) -> Self {
         Span(vec![(cell, ch)])
     }
@@ -167,13 +250,26 @@ impl Span {
         let (accepted, rejects): (Vec<Vec<FragmentSpan>>, Vec<Span>) =
             span_rejects
                 .into_iter()
-                .map(|span| span.endorse_to_arcs_and_circles())
+                .map(|span| span.endorse_to_arcs_circles_and_caps())
                 .unzip();
 
         Endorse {
             accepted: accepted.into_iter().flatten().collect(),
             rejects,
         }
+    }
+
+    /// Like `endorse_to_arcs_and_circles`, then takes out every end cap left
+    /// anywhere in the rest. Only done once the rects are out, so a cap is not
+    /// cut from a circle that a box around it kept from matching.
+    fn endorse_to_arcs_circles_and_caps(self) -> (Vec<FragmentSpan>, Span) {
+        let (mut accepted, rest) = self.endorse_to_arcs_and_circles();
+        let (caps, rest) = circle_map::endorse_cap_spans(rest);
+        accepted.extend(
+            caps.into_iter()
+                .map(|(cap, cells)| FragmentSpan::new(cells, cap.into())),
+        );
+        (accepted, rest)
     }
 
     /// endorse this span into circles, half_circle, quarter_circle only
@@ -193,29 +289,42 @@ impl Span {
         {
             let three_quarters_arc =
                 three_quarters_arc.absolute_position(top_left);
-            let three_quarters_arc_frag_span =
-                FragmentSpan::new(self.clone(), three_quarters_arc.into());
+            let three_quarters_arc_frag_span = FragmentSpan::new(
+                self.without(&un_endorsed_span),
+                three_quarters_arc.into(),
+            );
             accepted.push(three_quarters_arc_frag_span);
             un_endorsed_span
         } else if let Some((half_arc, un_endorsed_span)) =
             circle_map::endorse_half_arc_span(&self)
         {
             let half_arc = half_arc.absolute_position(top_left);
-            let half_arc_frag_span =
-                FragmentSpan::new(self.clone(), half_arc.into());
+            let half_arc_frag_span = FragmentSpan::new(
+                self.without(&un_endorsed_span),
+                half_arc.into(),
+            );
             accepted.push(half_arc_frag_span);
             un_endorsed_span
         } else if let Some((arc, un_endorsed_span)) =
             circle_map::endorse_quarter_arc_span(&self)
         {
             let arc = arc.absolute_position(top_left);
-            let arc_frag_span = FragmentSpan::new(self.clone(), arc.into());
+            let arc_frag_span = FragmentSpan::new(
+                self.without(&un_endorsed_span),
+                arc.into(),
+            );
             accepted.push(arc_frag_span);
             un_endorsed_span
         } else {
             self
         };
         (accepted, un_endorsed_span)
+    }
+
+    /// The cells of this span that are not in `rest`. An arc keeps the cells it
+    /// was drawn for, so the color layer can put it in place of their characters.
+    fn without(&self, rest: &Span) -> Span {
+        Span(self.iter().filter(|cell_char| !rest.contains(cell_char)).copied().collect())
     }
 
     /// create a span of the cells that is inside of the start and end bound cells

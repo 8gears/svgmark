@@ -13,6 +13,8 @@ pub struct Arc {
     pub start: Point,
     pub end: Point,
     pub radius: f32,
+    /// vertical radius when the arc is elliptical, `radius` is then the horizontal one
+    pub ry: Option<f32>,
     pub major_flag: bool,
     pub sweep_flag: bool,
     rotation_flag: bool,
@@ -26,6 +28,7 @@ impl Arc {
             start,
             end,
             radius,
+            ry: None,
             /// always false, since arcs are mostly in minor arc
             major_flag: false,
             sweep_flag: false,
@@ -40,6 +43,7 @@ impl Arc {
             start,
             end,
             radius,
+            ry: None,
             major_flag: true,
             sweep_flag: false,
             rotation_flag: false,
@@ -67,6 +71,7 @@ impl Arc {
             start,
             end,
             radius,
+            ry: None,
             /// always false, since arcs are mostly in minor arc
             major_flag: false,
             sweep_flag,
@@ -74,6 +79,13 @@ impl Arc {
         };
         arc.sort_reorder_end_points();
         arc
+    }
+
+    pub(crate) fn with_ry(mut self, ry: f32) -> Self {
+        if ry != self.radius {
+            self.ry = Some(ry);
+        }
+        self
     }
 
     pub(crate) fn absolute_position(&self, cell: Cell) -> Self {
@@ -98,6 +110,7 @@ impl Arc {
             start: self.start.scale(scale),
             end: self.end.scale(scale),
             radius: self.radius * scale,
+            ry: self.ry.map(|ry| ry * scale),
             ..*self
         }
     }
@@ -177,7 +190,7 @@ impl<MSG> From<Arc> for Node<MSG> {
             arc.start.x,
             arc.start.y,
             arc.radius,
-            arc.radius,
+            arc.ry.unwrap_or(arc.radius),
             arc.rotation_flag as u8,
             arc.major_flag as u8,
             arc.sweep_flag as u8,
@@ -196,6 +209,7 @@ impl Ord for Arc {
             .cmp(&other.start)
             .then(self.end.cmp(&other.end))
             .then(util::ord(self.radius, other.radius))
+            .then(util::opt_ord(self.ry, other.ry))
             .then(self.rotation_flag.cmp(&other.rotation_flag))
             .then(self.major_flag.cmp(&other.major_flag))
             .then(self.sweep_flag.cmp(&other.sweep_flag))

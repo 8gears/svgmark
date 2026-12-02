@@ -1,198 +1,341 @@
-#![deny(warnings)]
-#[macro_use]
-extern crate clap;
-
-extern crate svgbob;
-
-use svgbob::Settings;
-
-use clap::ArgMatches;
+use clap::{Args, Parser, Subcommand};
 use std::error::Error;
-use std::fs::{self, File};
-use std::io::Read;
+use std::fs;
+use std::io::{self, IsTerminal, Read, Write};
+use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 use std::process::exit;
-use std::str::FromStr;
+use svgmark::output::{self, Format};
+use svgmark::service;
+use svgmark_core::Settings;
+
+/// Exit code when --strict or --check is set and the input produced warnings.
+const EXIT_WARNINGS: i32 = 3;
+
+/// svgmark converts ASCII diagrams to SVG, PNG, JPEG or WebP
+#[derive(Parser)]
+#[command(
+    name = "svgmark",
+    version,
+    about,
+    args_conflicts_with_subcommands = true
+)]
+struct Cli {
+    #[command(subcommand)]
+    command: Option<Command>,
+
+    #[command(flatten)]
+    convert: ConvertArgs,
+
+    #[command(flatten)]
+    service: ServiceArgs,
+}
+
+#[derive(Args)]
+struct ServiceArgs {
+    /// run the kroki-compatible HTTP service instead of converting
+    #[arg(long, conflicts_with_all = ["input", "output", "check", "strict", "format"])]
+    service: bool,
+
+    /// port of the service [env: PORT, default: 3000]
+    #[arg(long, requires = "service")]
+    port: Option<u16>,
+
+    /// address the service listens on [env: BIND, default: 0.0.0.0]
+    #[arg(long, requires = "service")]
+    bind: Option<IpAddr>,
+}
+
+#[derive(Args)]
+struct ConvertArgs {
+    /// svgmark text file or inline string to parse [default: STDIN]
+    input: Option<String>,
+
+    /// parse an inline string
+    #[arg(short = 's')]
+    inline: bool,
+
+    /// where to write the output; its extension picks the format [default: STDOUT]
+    #[arg(short, long)]
+    output: Option<PathBuf>,
+
+    /// output format: svg, png, jpeg (jpg) or webp [default: from the -o extension, else svg]
+    #[arg(long)]
+    format: Option<Format>,
+
+    /// size of png, jpeg and webp output as a multiple of the svg's size
+    #[arg(long, default_value_t = 1.0)]
+    raster_scale: f32,
+
+    /// backdrop background will be filled with this color (default: 'white')
+    #[arg(long)]
+    background: Option<String>,
+
+    /// solid shapes will be filled with this color (default: 'black')
+    #[arg(long)]
+    fill_color: Option<String>,
+
+    /// text will be rendered with this font (default: 'Iosevka Fixed, monospace', or Excalidraw's fonts with --sloppiness)
+    #[arg(long)]
+    font_family: Option<String>,
+
+    /// embed this font file (ttf, otf, woff, woff2) in the svg and use it for the text;
+    /// `excalifont` embeds the bundled Excalifont
+    #[arg(long)]
+    embed_font: Option<PathBuf>,
+
+    /// text will be rendered with this font size (default: 14)
+    #[arg(long)]
+    font_size: Option<usize>,
+
+    /// stroke width for all lines (default: 2)
+    #[arg(long)]
+    stroke_width: Option<f32>,
+
+    /// stroke color for all lines (default: 'black')
+    #[arg(long)]
+    stroke_color: Option<String>,
+
+    /// how hand-drawn the lines look: 0 exact, 1 artist, 2 cartoonist (default: 0)
+    #[arg(long)]
+    sloppiness: Option<f32>,
+
+    /// scale the entire svg (dimensions, font size, stroke width) by this factor (default: 1)
+    #[arg(long)]
+    scale: Option<f32>,
+
+    /// exit with code 3 if the input produced warnings (the svg is still written)
+    #[arg(long)]
+    strict: bool,
+
+    /// only report warnings on stderr, write no svg; exit with code 3 if there are any
+    #[arg(long, conflicts_with = "output")]
+    check: bool,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    /// Batch convert files to svg.
+    Build(BuildArgs),
+}
+
+#[derive(Args)]
+struct BuildArgs {
+    /// set input file pattern like: *.bob or dir/*.bob
+    #[arg(short, long, default_value = "*.bob")]
+    input: String,
+
+    /// set dir of svg files
+    #[arg(short, long)]
+    outdir: Option<PathBuf>,
+
+    /// exit with code 3 if any input produced warnings
+    #[arg(long)]
+    strict: bool,
+}
 
 fn main() {
-    use clap::{App, Arg, SubCommand};
-
-    let args = App::new("svgbob")
-        .version(crate_version!())
-        .about("SvgBobRus is an ascii to svg converter")
-        .arg(Arg::with_name("background")
-             .long("background")
-             .takes_value(true)
-             .help("backdrop background will be filled with this color (default: 'white')"))
-        .arg(Arg::with_name("inline").short("s").help("parse an inline string"))
-        .arg(Arg::with_name("input").index(1).help("svgbob text file or inline string to parse [default: STDIN]"))
-        .arg(Arg::with_name("output")
-            .short("o")
-            .long("output")
-            .takes_value(true)
-            .help("where to write svg output [default: STDOUT]"))
-        .arg(Arg::with_name("fill-color")
-             .long("fill-color")
-             .takes_value(true)
-             .help("solid shapes will be filled with this color (default: 'black')"))
-        .arg(Arg::with_name("font-family")
-             .long("font-family")
-             .takes_value(true)
-             .help("text will be rendered with this font (default: 'arial')"))
-        .arg(Arg::with_name("font-size")
-             .long("font-size")
-             .takes_value(true)
-             .help("text will be rendered with this font size (default: 14)"))
-         .arg(Arg::with_name("stroke-width")
-             .long("stroke-width")
-             .takes_value(true)
-             .help("stroke width for all lines (default: 2)"))
-        .arg(Arg::with_name("stroke-color")
-             .long("stroke-color")
-             .takes_value(true)
-             .help("stroke color for all lines (default: 'black')"))
-        .arg(Arg::with_name("scale")
-             .long("scale")
-             .takes_value(true)
-             .help("scale the entire svg (dimensions, font size, stroke width) by this factor (default: 1)"))
-        .subcommand(SubCommand::with_name("build")
-            .about("Batch convert files to svg.")
-            .version("0.0.1")
-            .arg(Arg::with_name("input")
-                .short("i")
-                .long("input")
-                .takes_value(true)
-                .help("set input file pattern like: *.bob or dir/*.bob"))
-            .arg(Arg::with_name("outdir")
-                .short("o")
-                .long("outdir")
-                .takes_value(true)
-                .help("set dir of svg files")))
-        .get_matches();
-
-    if let Some(sub_build) = args.subcommand_matches("build") {
-        match build(sub_build) {
-            Ok(_) => {}
-            Err(e) => println!("{}", e),
-        };
-        exit(1);
+    // the service runs each render as `svgmark --render-worker`, see service::worker
+    if std::env::args().nth(1).as_deref() == Some(service::worker::FLAG) {
+        exit(service::worker::main());
     }
-
-    let mut bob = String::new();
-
-    if args.is_present("inline") {
-        bob = args.value_of("input").unwrap().replace("\\n", "\n");
-    } else if let Some(file) = args.value_of("input") {
-        match File::open(file) {
-            Ok(mut f) => {
-                f.read_to_string(&mut bob).unwrap();
-            }
+    let cli = Cli::parse();
+    if cli.service.service {
+        exit(run_service(&cli.service));
+    }
+    let code = match cli.command {
+        Some(Command::Build(args)) => match build(&args) {
+            Ok(warned) if warned && args.strict => EXIT_WARNINGS,
+            Ok(_) => 0,
             Err(e) => {
-                use std::io::Write;
-
-                writeln!(
-                    &mut std::io::stderr(),
-                    "Failed to open input file {}: {}",
-                    file,
-                    e
-                )
-                .unwrap();
-                exit(1);
+                eprintln!("{e}");
+                1
             }
-        }
-    } else {
-        use std::io;
-        io::stdin().read_to_string(&mut bob).unwrap();
-    }
-
-    let mut settings = Settings::default();
-
-    if let Some(background) = args.value_of("background") {
-        settings.background = background.to_string();
-    }
-
-    if let Some(fill_color) = args.value_of("fill-color") {
-        settings.fill_color = fill_color.to_string();
-    }
-
-    if let Some(font_family) = args.value_of("font-family") {
-        settings.font_family = font_family.to_string();
-    }
-
-    if let Some(font_size) = parse_value_of(&args, "font-size") {
-        settings.font_size = font_size;
-    }
-
-    if let Some(stroke_width) = parse_value_of(&args, "stroke-width") {
-        settings.stroke_width = stroke_width;
-    }
-
-    if let Some(stroke_color) = parse_value_of(&args, "stroke-color") {
-        settings.stroke_color = stroke_color;
-    }
-
-    let scale: Option<f32> = parse_value_of(&args, "scale");
-    if let Some(s) = scale {
-        settings.scale *= s;
-    }
-
-    let svg = svgbob::to_svg_with_settings(&*bob, &settings);
-
-    if let Some(file) = args.value_of("output") {
-        if let Err(e) = fs::write(file, &svg) {
-            use std::io::Write;
-
-            writeln!(
-                &mut std::io::stderr(),
-                "Failed to write to output file {}: {}",
-                file,
-                e
-            )
-            .unwrap();
-            exit(2);
-        }
-    } else {
-        println!("{}", svg);
-    }
+        },
+        None => convert(&cli.convert),
+    };
+    exit(code);
 }
 
-fn parse_value_of<T: FromStr>(args: &ArgMatches, arg_name: &str) -> Option<T>
-where
-    <T as std::str::FromStr>::Err: std::fmt::Display,
-{
-    return args.value_of(arg_name).map(|arg| match arg.parse::<T>() {
-        Ok(a) => a,
+fn convert(args: &ConvertArgs) -> i32 {
+    let bob = match read_input(args) {
+        Ok(bob) => bob,
         Err(e) => {
-            use std::io::Write;
-
-            writeln!(
-                &mut std::io::stderr(),
-                "Illegal value for argument {}: {}",
-                arg_name,
-                e
-            )
-            .unwrap();
-            exit(1);
+            eprintln!("{e}");
+            return 1;
         }
-    });
+    };
+    let settings = match settings(args) {
+        Ok(s) => s,
+        Err(e) => {
+            eprintln!("{e}");
+            return 1;
+        }
+    };
+
+    if args.check {
+        let warned = print_warnings(&svgmark_core::color_warnings(&bob), None);
+        return if warned { EXIT_WARNINGS } else { 0 };
+    }
+
+    let format = args
+        .format
+        .or_else(|| args.output.as_deref().and_then(Format::from_path))
+        .unwrap_or(Format::Svg);
+    let (svg, warnings) = output::svg(&bob, &settings);
+    let warned = print_warnings(&warnings, None);
+    let bytes = match format {
+        Format::Svg => svg.into_bytes(),
+        _ => match output::rasterize(&svg, &settings, format, args.raster_scale, None) {
+            Ok(bytes) => bytes,
+            Err(e) => {
+                eprintln!("{e}");
+                return 1;
+            }
+        },
+    };
+    if let Some(file) = &args.output {
+        if let Err(e) = fs::write(file, &bytes) {
+            eprintln!("Failed to write to output file {}: {}", file.display(), e);
+            return 2;
+        }
+    } else if format == Format::Svg {
+        println!("{}", String::from_utf8_lossy(&bytes));
+    } else if io::stdout().is_terminal() {
+        eprintln!(
+            "refusing to write {} to a terminal, use -o or a pipe",
+            format.name()
+        );
+        return 1;
+    } else if let Err(e) = io::stdout().write_all(&bytes) {
+        eprintln!("Failed to write STDOUT: {e}");
+        return 2;
+    }
+
+    if warned && args.strict {
+        EXIT_WARNINGS
+    } else {
+        0
+    }
 }
 
-// Batch convert files to svg
-// use svgbob build -i inputdir/*.bob -o outdir/
-fn build(args: &ArgMatches) -> Result<(), Box<dyn Error>> {
-    let files_pattern = args.value_of("input").unwrap_or("*.bob");
-    let outdir = args.value_of("outdir").unwrap_or("");
-    let input_path = Path::new(files_pattern);
+fn run_service(args: &ServiceArgs) -> i32 {
+    let mut config = match service::config::Config::from_env() {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("{e}");
+            return 1;
+        }
+    };
+    if let Some(port) = args.port {
+        config.port = port;
+    }
+    if let Some(bind) = args.bind {
+        config.bind = bind;
+    }
+    let runtime = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build();
+    match runtime.map(|rt| rt.block_on(service::serve(config))) {
+        Ok(Ok(())) => 0,
+        Ok(Err(e)) | Err(e) => {
+            eprintln!("svgmark --service: {e}");
+            1
+        }
+    }
+}
+
+fn read_input(args: &ConvertArgs) -> Result<String, String> {
+    if args.inline {
+        return args
+            .input
+            .as_ref()
+            .map(|s| s.replace("\\n", "\n"))
+            .ok_or_else(|| "-s needs an inline string argument".to_string());
+    }
+    match &args.input {
+        Some(file) => {
+            fs::read_to_string(file).map_err(|e| format!("Failed to open input file {file}: {e}"))
+        }
+        None => {
+            let mut bob = String::new();
+            io::stdin()
+                .read_to_string(&mut bob)
+                .map_err(|e| format!("Failed to read STDIN: {e}"))?;
+            Ok(bob)
+        }
+    }
+}
+
+fn settings(args: &ConvertArgs) -> Result<Settings, String> {
+    let mut settings = Settings::default();
+    if let Some(v) = &args.background {
+        settings.background = v.clone();
+    }
+    if let Some(v) = &args.fill_color {
+        settings.fill_color = v.clone();
+    }
+    if let Some(v) = &args.font_family {
+        settings.font_family = v.clone();
+    }
+    if let Some(file) = &args.embed_font {
+        let bundled = !file.exists() && file.as_os_str().eq_ignore_ascii_case("excalifont");
+        let font = if bundled {
+            output::EXCALIFONT.to_vec()
+        } else {
+            fs::read(file)
+                .map_err(|e| format!("Failed to read font file {}: {}", file.display(), e))?
+        };
+        settings.embedded_font = Some(font);
+    }
+    if let Some(v) = args.font_size {
+        settings.font_size = v;
+    }
+    if let Some(v) = args.stroke_width {
+        settings.stroke_width = v;
+    }
+    if let Some(v) = &args.stroke_color {
+        settings.stroke_color = v.clone();
+    }
+    if let Some(v) = args.sloppiness {
+        settings.sloppiness = v;
+        if v > 0.0 && args.font_family.is_none() {
+            settings.font_family = Settings::HAND_DRAWN_FONT_FAMILY.to_string();
+        }
+    }
+    if let Some(v) = args.scale {
+        settings.scale *= v;
+    }
+    Ok(settings)
+}
+
+fn print_warnings(warnings: &[String], file: Option<&Path>) -> bool {
+    for warning in warnings {
+        match file {
+            Some(f) => eprintln!("svgmark: {}: {warning}", f.display()),
+            None => eprintln!("svgmark: {warning}"),
+        }
+    }
+    !warnings.is_empty()
+}
+
+/// Batch convert files to svg: `svgmark build -i inputdir/*.bob -o outdir/`.
+/// Returns whether any input produced warnings.
+fn build(args: &BuildArgs) -> Result<bool, Box<dyn Error>> {
+    let input_path = Path::new(&args.input);
     let ext = input_path
         .extension()
-        .unwrap_or_else(|| "bob".as_ref())
-        .to_str()
-        .unwrap();
+        .and_then(|e| e.to_str())
+        .unwrap_or("bob");
 
     let input_dir = if input_path.is_dir() {
         input_path
     } else {
-        input_path.parent().unwrap()
+        match input_path.parent() {
+            Some(p) if p.as_os_str().is_empty() => Path::new("."),
+            Some(p) => p,
+            None => Path::new("."),
+        }
     };
 
     if !input_dir.is_dir() {
@@ -202,49 +345,44 @@ fn build(args: &ArgMatches) -> Result<(), Box<dyn Error>> {
         )));
     }
 
-    let mut out_path = PathBuf::new();
-    if outdir.is_empty() {
-        out_path = input_dir.to_path_buf();
-    } else {
-        out_path.push(outdir)
-    }
-
+    let out_path = match &args.outdir {
+        Some(dir) => dir.clone(),
+        None => input_dir.to_path_buf(),
+    };
     if !out_path.is_dir() {
-        fs::create_dir_all(out_path.clone())?;
+        fs::create_dir_all(&out_path)?;
     }
 
-    let paths = fs::read_dir(input_dir).unwrap();
-    for path in paths {
-        let tmp_path = path.unwrap().path();
-        if tmp_path.is_file() {
-            let tmp_ext = tmp_path
-                .extension()
-                .unwrap_or_else(|| "".as_ref())
-                .to_str()
-                .unwrap();
-            if tmp_ext == ext {
-                let name = tmp_path.file_stem().unwrap().to_str().unwrap();
-                let mut tmp = out_path.clone();
-                tmp.push(format!("{}.svg", name));
-                println!("{} => {}", tmp_path.display(), tmp.display());
-                match convert_file(tmp_path.clone(), tmp) {
-                    Ok(_) => {}
-                    Err(e) => {
-                        println!("{}", e);
-                    }
-                }
+    let mut warned = false;
+    let mut failed = false;
+    for entry in fs::read_dir(input_dir)? {
+        let path = entry?.path();
+        if !path.is_file() || path.extension().and_then(|e| e.to_str()) != Some(ext) {
+            continue;
+        }
+        let Some(name) = path.file_stem().and_then(|n| n.to_str()) else {
+            continue;
+        };
+        let target = out_path.join(format!("{name}.svg"));
+        println!("{} => {}", path.display(), target.display());
+        match convert_file(&path, &target) {
+            Ok(w) => warned |= w,
+            Err(e) => {
+                eprintln!("{}: {}", path.display(), e);
+                failed = true;
             }
         }
     }
-
-    Ok(())
+    if failed {
+        return Err(Box::from("some files failed to convert"));
+    }
+    Ok(warned)
 }
 
-fn convert_file(input: PathBuf, output: PathBuf) -> Result<(), Box<dyn Error>> {
-    let mut bob = String::new();
-    let mut f = File::open(&input)?;
-    f.read_to_string(&mut bob).unwrap();
-    let svg = svgbob::to_svg_with_settings(&*bob, &Settings::default());
-    fs::write(&output, &svg)?;
-    Ok(())
+fn convert_file(input: &Path, output: &Path) -> Result<bool, Box<dyn Error>> {
+    let bob = fs::read_to_string(input)?;
+    let (svg, warnings) = output::svg(&bob, &Settings::default());
+    let warned = print_warnings(&warnings, Some(input));
+    fs::write(output, &svg)?;
+    Ok(warned)
 }

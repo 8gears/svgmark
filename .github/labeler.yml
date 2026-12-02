@@ -1,0 +1,37 @@
+# Path to label mapping for actions/labeler (.github/workflows/labeler.yml).
+
+documentation:
+  - changed-files:
+      - any-glob-to-any-file: ['*.md', 'crates/**/*.md', 'examples/**/*.md', 'llms*.txt', 'skills/**']
+
+component/core:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/svgbob/**']
+
+component/cli:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/svgbob_cli/**']
+
+component/server:
+  - changed-files:
+      - any-glob-to-any-file: ['crates/svgbob_cli/src/service/**']
+
+component/site:
+  - changed-files:
+      - any-glob-to-any-file: ['site/**']
+
+component/ci:
+  - changed-files:
+      - any-glob-to-any-file: ['.github/**', 'Taskfile.yml', 'lefthook.yml', 'versions.env']
+
+component/release:
+  - changed-files:
+      - any-glob-to-any-file: ['packaging/**', '.release-please/**', 'RELEASING.md']
+
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file: ['Cargo.lock', '**/Cargo.toml', 'deny.toml']
+
+examples:
+  - changed-files:
+      - any-glob-to-any-file: ['examples/**', 'crates/svgbob/examples/**']

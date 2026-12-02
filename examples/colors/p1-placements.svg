@@ -1,0 +1,222 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="352" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: Iosevka Fixed, monospace;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+.svgbob .nofill{ fill: none; }
+.svgbob .bob-stroke{ stroke-width: 2.6; }
+.svgbob .bob-stroke.a, .svgbob .bob-outline.a{ stroke: #059669; }
+.svgbob polygon.bob-stroke.a, .svgbob circle.bob-stroke.filled.a{ fill: #059669; }
+.svgbob text.a{ fill: #059669; }
+.svgbob .bob-fill.a{ fill: #d1fae5; fill-opacity: 1; }
+.svgbob .bob-stroke.c, .svgbob .bob-outline.c{ stroke: #2563eb; }
+.svgbob polygon.bob-stroke.c, .svgbob circle.bob-stroke.filled.c{ fill: #2563eb; }
+.svgbob text.c{ fill: #2563eb; }
+.svgbob .bob-fill.c{ fill: #dbeafe; fill-opacity: 1; }
+.svgbob .bob-stroke.e, .svgbob .bob-outline.e{ stroke: #dc2626; }
+.svgbob polygon.bob-stroke.e, .svgbob circle.bob-stroke.filled.e{ fill: #dc2626; }
+.svgbob text.e{ fill: #dc2626; }
+.svgbob .bob-fill.e{ fill: #dc2626; fill-opacity: 0.25; }
+.svgbob .bob-stroke.d, .svgbob .bob-outline.d{ stroke: #7c3aed; }
+.svgbob polygon.bob-stroke.d, .svgbob circle.bob-stroke.filled.d{ fill: #7c3aed; }
+.svgbob text.d{ fill: #7c3aed; }
+.svgbob .bob-fill.d{ fill: #7c3aed; fill-opacity: 0.25; }
+.svgbob .bob-stroke.x, .svgbob .bob-outline.x{ stroke: gold; }
+.svgbob polygon.bob-stroke.x, .svgbob circle.bob-stroke.filled.x{ fill: gold; }
+.svgbob text.x{ fill: gold; }
+.svgbob .bob-fill.x{ fill: gold; fill-opacity: 0.25; }</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="808" height="352"></rect>
+  <rect x="500" y="24" width="200" height="80" class="solid nofill bob-fill c" rx="0" style="stroke:none"></rect>
+  <rect x="20" y="24" width="88" height="48" class="solid nofill bob-fill a" rx="4" style="stroke:none"></rect>
+  <rect x="180" y="24" width="88" height="48" class="solid nofill bob-fill a" rx="4" style="stroke:none"></rect>
+  <rect x="532" y="56" width="40" height="32" class="solid nofill bob-punch" rx="0" style="fill:white;stroke:none"></rect>
+  <rect x="532" y="56" width="40" height="32" class="solid nofill bob-punch" rx="0" style="fill:white;stroke:none"></rect>
+  <rect x="340" y="24" width="40" height="32" class="solid nofill bob-fill a" rx="4" style="stroke:none"></rect>
+  <rect x="532" y="56" width="40" height="32" class="solid nofill bob-fill a" rx="0" style="stroke:none"></rect>
+  <rect x="20" y="24" width="88" height="48" class="solid nofill bob-outline a" rx="4" style="fill:none;"></rect>
+  <rect x="180" y="24" width="88" height="48" class="solid nofill bob-outline a" rx="4" style="fill:none;"></rect>
+  <rect x="340" y="24" width="40" height="32" class="solid nofill bob-outline a" rx="4" style="fill:none;"></rect>
+  <text x="360" y="44" text-anchor="middle" textLength="16" >DB</text>
+  <rect x="500" y="24" width="200" height="80" class="solid nofill bob-outline c" rx="0" style="fill:none;"></rect>
+  <rect x="532" y="56" width="40" height="32" class="solid nofill bob-outline a" rx="0" style="fill:none;"></rect>
+  <text x="552" y="76" text-anchor="middle" textLength="16" >DB</text>
+  <rect x="660" y="280" width="32" height="32" class="solid nofill" rx="0"></rect>
+  <text x="676" y="300" text-anchor="middle" >A</text>
+  <rect x="724" y="280" width="32" height="32" class="solid nofill" rx="0"></rect>
+  <text x="740" y="300" text-anchor="middle" >B</text>
+  <text x="40" y="12" text-anchor="middle" textLength="48" >Inside</text>
+  <text x="76" y="12" text-anchor="middle" >a</text>
+  <text x="108" y="12" text-anchor="middle" textLength="40" >shape</text>
+  <text x="204" y="12" text-anchor="middle" textLength="56" >Inside,</text>
+  <text x="248" y="12" text-anchor="middle" textLength="16" >at</text>
+  <text x="268" y="12" text-anchor="middle" >a</text>
+  <text x="296" y="12" text-anchor="middle" textLength="32" >wall</text>
+  <text x="368" y="12" text-anchor="middle" textLength="64" >Outside,</text>
+  <text x="440" y="12" text-anchor="middle" textLength="64" >touching</text>
+  <text x="524" y="12" text-anchor="middle" textLength="56" >Nested,</text>
+  <text x="576" y="12" text-anchor="middle" textLength="32" >from</text>
+  <text x="628" y="12" text-anchor="middle" textLength="56" >outside</text>
+  <text x="24" y="156" text-anchor="middle" textLength="16" >On</text>
+  <text x="44" y="156" text-anchor="middle" >a</text>
+  <text x="72" y="156" text-anchor="middle" textLength="32" >line</text>
+  <line x1="16" y1="168" x2="104" y2="168" class="solid"></line>
+  <polygon points="104,164 112,168 104,172" class="filled"></polygon>
+  <text x="200" y="156" text-anchor="middle" textLength="48" >Dashed</text>
+  <text x="248" y="156" text-anchor="middle" textLength="32" >line</text>
+  <line x1="176" y1="168" x2="184" y2="168" class="solid"></line>
+  <line x1="192" y1="168" x2="200" y2="168" class="solid"></line>
+  <line x1="208" y1="168" x2="216" y2="168" class="solid"></line>
+  <line x1="224" y1="168" x2="232" y2="168" class="solid"></line>
+  <line x1="240" y1="168" x2="248" y2="168" class="solid"></line>
+  <line x1="256" y1="168" x2="264" y2="168" class="solid"></line>
+  <text x="344" y="156" text-anchor="middle" textLength="16" >On</text>
+  <text x="364" y="156" text-anchor="middle" >a</text>
+  <line x1="364" y1="160" x2="364" y2="212" class="solid"></line>
+  <polygon points="360,212 368,212 364,224" class="filled"></polygon>
+  <text x="408" y="156" text-anchor="middle" textLength="64" >vertical</text>
+  <text x="520" y="156" text-anchor="middle" textLength="48" >Dashed</text>
+  <line x1="524" y1="160" x2="524" y2="212" class="broken"></line>
+  <polygon points="520,212 528,212 524,224" class="filled"></polygon>
+  <text x="584" y="156" text-anchor="middle" textLength="64" >vertical</text>
+  <text x="676" y="156" text-anchor="middle" textLength="40" >After</text>
+  <line x1="684" y1="160" x2="684" y2="196" class="solid"></line>
+  <polygon points="680,196 688,196 684,208" class="filled"></polygon>
+  <text x="708" y="156" text-anchor="middle" >a</text>
+  <text x="736" y="156" text-anchor="middle" textLength="32" >line</text>
+  <text x="772" y="156" text-anchor="middle" textLength="24" >end</text>
+  <line x1="272" y1="168" x2="280" y2="168" class="solid"></line>
+  <polygon points="280,164 288,168 280,172" class="filled"></polygon>
+  <text x="48" y="268" text-anchor="middle" textLength="64" >Diagonal</text>
+  <text x="100" y="268" text-anchor="middle" textLength="24" >end</text>
+  <text x="200" y="268" text-anchor="middle" textLength="48" >Beside</text>
+  <line x1="196" y1="272" x2="196" y2="308" class="solid"></line>
+  <polygon points="192,308 200,308 196,320" class="filled"></polygon>
+  <text x="236" y="268" text-anchor="middle" >a</text>
+  <text x="264" y="268" text-anchor="middle" textLength="32" >wire</text>
+  <text x="356" y="268" text-anchor="middle" textLength="40" >After</text>
+  <text x="388" y="268" text-anchor="middle" >a</text>
+  <text x="416" y="268" text-anchor="middle" textLength="32" >word</text>
+  <text x="420" y="284" text-anchor="middle" textLength="24" >and</text>
+  <text x="516" y="268" text-anchor="middle" textLength="40" >Arrow</text>
+  <line x1="508" y1="272" x2="508" y2="292" class="solid"></line>
+  <polygon points="504,292 512,292 508,304" class="filled"></polygon>
+  <text x="560" y="268" text-anchor="middle" textLength="32" >head</text>
+  <text x="684" y="268" text-anchor="middle" textLength="56" >Touches</text>
+  <text x="736" y="268" text-anchor="middle" textLength="32" >two:</text>
+  <text x="780" y="268" text-anchor="middle" textLength="40" >warns</text>
+  <line x1="64" y1="288" x2="40" y2="336" class="solid"></line>
+  <line x1="16" y1="168" x2="104" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="104,164 112,168 104,172" class="filled bob-stroke e"></polygon>
+  <line x1="176" y1="168" x2="184" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="192" y1="168" x2="200" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="208" y1="168" x2="216" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="224" y1="168" x2="232" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="240" y1="168" x2="248" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="256" y1="168" x2="264" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <line x1="272" y1="168" x2="280" y2="168" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="280,164 288,168 280,172" class="filled bob-stroke e"></polygon>
+  <line x1="364" y1="160" x2="364" y2="212" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="360,212 368,212 364,224" class="filled bob-stroke e"></polygon>
+  <line x1="524" y1="160" x2="524" y2="212" class="broken bob-stroke e" style="fill:none;"></line>
+  <polygon points="520,212 528,212 524,224" class="filled bob-stroke e"></polygon>
+  <line x1="684" y1="160" x2="684" y2="196" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="680,196 688,196 684,208" class="filled bob-stroke e"></polygon>
+  <line x1="64" y1="288" x2="40" y2="336" class="solid bob-stroke d" style="fill:none;"></line>
+  <line x1="196" y1="272" x2="196" y2="308" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="192,308 200,308 196,320" class="filled bob-stroke e"></polygon>
+  <line x1="508" y1="272" x2="508" y2="292" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="504,292 512,292 508,304" class="filled bob-stroke e"></polygon>
+  <text x="356" y="284" text-anchor="middle" textLength="40" class="bob-text c">Alice</text>
+  <text x="452" y="284" text-anchor="middle" textLength="24" class="bob-text a">Bob</text>
+</svg>

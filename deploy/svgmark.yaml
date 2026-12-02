@@ -1,0 +1,81 @@
+# Example only. Image name and namespace are placeholders.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: svgmark
+  labels:
+    app.kubernetes.io/name: svgmark
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: svgmark
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: svgmark
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "3000"
+        prometheus.io/path: /metrics
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: svgmark
+          image: registry.example.com/svgmark/svgmark:latest
+          args: ["--service"]
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            # one render worker per cpu: renders are cpu bound, more would only queue on the cpu
+            - name: MAX_CONCURRENT_RENDERS
+              valueFrom:
+                resourceFieldRef:
+                  resource: limits.cpu
+            - name: RENDER_TIMEOUT_MS
+              value: "5000"
+          resources:
+            requests:
+              cpu: 500m
+              memory: 64Mi
+            # parent ~30 MiB plus up to ~40 MiB per worker (a raster at MAX_PIXELS)
+            limits:
+              cpu: "2"
+              memory: 256Mi
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: svgmark
+  labels:
+    app.kubernetes.io/name: svgmark
+spec:
+  selector:
+    app.kubernetes.io/name: svgmark
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

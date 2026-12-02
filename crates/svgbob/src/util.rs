@@ -94,6 +94,15 @@ pub fn pad(v: f32) -> f32 {
 /// extracting the css tag of inside of a shape fragment
 pub mod parser {
 
+    /// The value of one `# Legend:` entry
+    #[derive(Debug, Clone, PartialEq)]
+    pub enum LegendValue {
+        /// `a = { fill: red; }`, applied as is to the `.a` class
+        Css(String),
+        /// `a = red` or `a = red/mistyrose`
+        Color { stroke: String, fill: Option<String> },
+    }
+
     use pom::parser::{is_a, list, none_of, one_of, sym, tag, Parser};
     use std::iter::FromIterator;
 
@@ -205,9 +214,22 @@ pub mod parser {
     }
 
     /// a = {fill: red}
-    /// b = {stroke: blue}
-    fn css_style_list<'a>() -> Parser<'a, char, Vec<(String, String)>> {
-        list(class_and_style(), new_line())
+    /// b = blue
+    fn css_style_list<'a>() -> Parser<'a, char, Vec<(String, LegendValue)>> {
+        list(class_and_value(), new_line())
+    }
+
+    /// `red` or `red/mistyrose`: a stroke color with an optional fill color
+    fn color_shorthand<'a>() -> Parser<'a, char, LegendValue> {
+        let token = || none_of(" \t\r\n{}/").repeat(1..).map(String::from_iter);
+        (token() + (sym('/') * token()).opt())
+            .map(|(stroke, fill)| LegendValue::Color { stroke, fill })
+    }
+
+    fn class_and_value<'a>() -> Parser<'a, char, (String, LegendValue)> {
+        (-space() * ident() - space() - sym('=') - space())
+            + (css_styles().map(LegendValue::Css) | color_shorthand())
+            - space()
     }
 
     /// a = {fill: red}
@@ -220,26 +242,27 @@ pub mod parser {
     ///  a = {fill: red}
     ///  b = {stroke: blue}
     ///
-    fn css_legend<'a>() -> Parser<'a, char, Vec<(String, String)>> {
+    fn css_legend<'a>() -> Parser<'a, char, Vec<(String, LegendValue)>> {
         (space() - sym('#') - space() - tag("Legend:") - space() - new_line())
             * css_style_list()
     }
 
-    fn css_legend_with_padding<'a>() -> Parser<'a, char, Vec<(String, String)>>
+    fn css_legend_with_padding<'a>(
+    ) -> Parser<'a, char, Vec<(String, LegendValue)>>
     {
         css_legend() - white_space()
     }
 
     pub(crate) fn parse_css_legend(
         input: &str,
-    ) -> Result<Vec<(String, String)>, pom::Error> {
+    ) -> Result<Vec<(String, LegendValue)>, pom::Error> {
         let input_chars: Vec<char> = input.chars().collect();
         parse_css_legend_chars(&input_chars)
     }
 
     fn parse_css_legend_chars(
         input: &[char],
-    ) -> Result<Vec<(String, String)>, pom::Error> {
+    ) -> Result<Vec<(String, LegendValue)>, pom::Error> {
         css_legend_with_padding().parse(input)
     }
 
@@ -315,8 +338,14 @@ pub mod parser {
             assert_eq!(
                 css,
                 vec![
-                    ("a".to_string(), "fill:blue; stroke:red;".to_string()),
-                    ("b".to_string(), "fill:red; stroke:black;".to_string())
+                    (
+                        "a".to_string(),
+                        LegendValue::Css("fill:blue; stroke:red;".to_string())
+                    ),
+                    (
+                        "b".to_string(),
+                        LegendValue::Css("fill:red; stroke:black;".to_string())
+                    )
                 ]
             );
         }
@@ -334,8 +363,14 @@ pub mod parser {
             assert_eq!(
                 css,
                 vec![
-                    ("a".to_string(), "fill:blue; stroke:red;".to_string()),
-                    ("b".to_string(), "fill:red; stroke:black;".to_string())
+                    (
+                        "a".to_string(),
+                        LegendValue::Css("fill:blue; stroke:red;".to_string())
+                    ),
+                    (
+                        "b".to_string(),
+                        LegendValue::Css("fill:red; stroke:black;".to_string())
+                    )
                 ]
             );
         }
@@ -353,11 +388,43 @@ pub mod parser {
             assert_eq!(
                 css,
                 vec![
-                    ("big_circle".to_string(), "fill:blue;".to_string()),
-                    ("red".to_string(), "stroke:red;".to_string())
+                    (
+                        "big_circle".to_string(),
+                        LegendValue::Css("fill:blue;".to_string())
+                    ),
+                    ("red".to_string(), LegendValue::Css("stroke:red;".to_string()))
                 ]
             );
         }
+        #[test]
+        fn test_legend_color_shorthand() {
+            let input = "# Legend:\n\
+                    r = red\n\
+                    g = #2a2/#dfd\n\
+                    b = {stroke: blue;}\n";
+            let input_chars: Vec<char> = input.chars().collect();
+            let css = css_legend_with_padding()
+                .parse(&input_chars)
+                .expect("should parse");
+            assert_eq!(
+                css,
+                vec![
+                    (
+                        "r".to_string(),
+                        LegendValue::Color { stroke: "red".into(), fill: None }
+                    ),
+                    (
+                        "g".to_string(),
+                        LegendValue::Color {
+                            stroke: "#2a2".into(),
+                            fill: Some("#dfd".into())
+                        }
+                    ),
+                    ("b".to_string(), LegendValue::Css("stroke: blue;".into())),
+                ]
+            );
+        }
+
         #[test]
         fn test_css_legend3() {
             let input = "# Legend:\n\
@@ -371,8 +438,11 @@ pub mod parser {
             assert_eq!(
                 css,
                 vec![
-                    ("big_circle".to_string(), "fill:blue;".to_string()),
-                    ("red".to_string(), "stroke:red;".to_string())
+                    (
+                        "big_circle".to_string(),
+                        LegendValue::Css("fill:blue;".to_string())
+                    ),
+                    ("red".to_string(), LegendValue::Css("stroke:red;".to_string()))
                 ]
             );
         }
@@ -389,8 +459,14 @@ pub mod parser {
             assert_eq!(
                 css,
                 vec![
-                    ("a".to_string(), "fill:blue; stroke:red;".to_string()),
-                    ("b".to_string(), "fill:red; stroke:black;".to_string())
+                    (
+                        "a".to_string(),
+                        LegendValue::Css("fill:blue; stroke:red;".to_string())
+                    ),
+                    (
+                        "b".to_string(),
+                        LegendValue::Css("fill:red; stroke:black;".to_string())
+                    )
                 ]
             );
         }

@@ -1,0 +1,160 @@
+version: '3'
+
+# The single entry point for every check and build. CI calls `task <name>` rather than
+# repeating commands, so a green local run means a green CI run. Tool versions come
+# from versions.env.
+
+set: [errexit, pipefail]
+
+dotenv: ['versions.env']
+
+vars:
+  SVGMARK: target/release/svgmark
+
+tasks:
+  default:
+    cmds: [task --list]
+
+  check:
+    desc: Run every gate CI requires (fmt and clippy are advisory, see lint:rust)
+    cmds:
+      - task: lint:yaml
+      - task: lint:actions
+      - task: lint:zizmor
+      - task: lint:repo
+      - task: build
+      - task: test
+      - task: deny
+      - task: examples:check
+
+  # --- Rust ------------------------------------------------------------------
+
+  build:
+    desc: Build every crate in the workspace
+    cmds:
+      - cargo build --workspace --locked
+
+  test:
+    desc: Run the workspace tests
+    cmds:
+      - cargo test --workspace --locked
+
+  fmt:
+    desc: Format the workspace with rustfmt
+    cmds:
+      - cargo fmt --all
+
+  fmt:check:
+    desc: Fail if rustfmt would change anything (advisory until the codebase is formatted)
+    cmds:
+      - cargo fmt --all --check
+
+  lint:rust:
+    desc: Run clippy with warnings as errors (advisory until the existing findings are fixed)
+    cmds:
+      - cargo clippy --workspace --all-targets --locked -- -D warnings
+
+  deny:
+    desc: Check advisories, licences, bans and sources with cargo-deny (deny.toml)
+    cmds:
+      - cargo deny --locked check
+
+  release-binary:
+    desc: Build the optimized svgmark binary into target/release
+    sources: ['crates/svgbob/**/*', 'crates/svgbob_cli/**/*', 'Cargo.lock']
+    generates: ['{{.SVGMARK}}']
+    cmds:
+      - cargo build --release --locked -p svgmark
+
+  examples:
+    desc: Re-render the SVGs under examples/ from their .bob sources
+    deps: [release-binary]
+    cmds:
+      - python3 .github/scripts/render_examples.py {{.SVGMARK}}
+
+  examples:check:
+    desc: Fail if a committed example SVG differs from a fresh render
+    deps: [release-binary]
+    cmds:
+      - python3 .github/scripts/render_examples.py {{.SVGMARK}} --check
+
+  site:
+    desc: Build the static site into _site (needs site/build.py)
+    deps: [release-binary]
+    preconditions:
+      - sh: test -f site/build.py
+        msg: site/build.py does not exist on this branch
+    cmds:
+      - python3 site/build.py --out _site
+
+  dist:
+    desc: Package the host build the way release.yml does (TARGET=<triple> to cross-build)
+    vars:
+      TARGET:
+        sh: rustc -vV | awk '/^host:/ {print $2}'
+    cmds:
+      - cargo build --release --locked -p svgmark --target {{.TARGET}}
+      - python3 packaging/release.py package {{.TARGET}} --out-dir dist
+      - python3 packaging/release.py sums dist
+
+  # --- Repository hygiene ----------------------------------------------------
+
+  lint:yaml:
+    desc: Lint every YAML file
+    cmds:
+      - yamllint --strict .
+
+  lint:actions:
+    desc: Lint the GitHub Actions workflows
+    cmds:
+      - actionlint
+
+  lint:zizmor:
+    desc: Audit the workflows for security problems (offline rules, as in the pre-commit hook)
+    cmds:
+      - zizmor --offline --persona regular .github
+
+  lint:repo:
+    desc: Parse tracked YAML/JSON, check action pins, pull_request_target and crate versions
+    cmds:
+      - python3 .github/scripts/repo_lint.py lint
+
+  commits:
+    desc: Check commits since BASE are conventional and signed off (default origin/master)
+    vars:
+      BASE: '{{.BASE | default "origin/master"}}'
+    cmds:
+      - python3 .github/scripts/repo_lint.py commits --base '{{.BASE}}'
+
+  # --- Setup -----------------------------------------------------------------
+
+  setup:
+    desc: Install the tools and the git hooks
+    deps: [install-tools]
+    cmds:
+      - lefthook install
+
+  install-tools:
+    desc: Install the CLI tools the checks need
+    cmds:
+      - command -v lefthook >/dev/null || brew install lefthook
+      - command -v actionlint >/dev/null || brew install actionlint
+      - command -v zizmor >/dev/null || brew install zizmor
+      - command -v yamllint >/dev/null || pipx install "yamllint==${YAMLLINT_VERSION}"
+      - python3 -c 'import yaml' 2>/dev/null || pip install pyyaml
+      - cargo deny --version >/dev/null 2>&1 || cargo install --locked "cargo-deny@${CARGO_DENY_VERSION}"
+
+  clean:
+    desc: Remove build output
+    cmds:
+      - cargo clean
+      - rm -rf dist _site
+
+  info:
+    desc: Show the pinned tool versions next to the installed ones
+    cmds:
+      - echo "task       pinned ${TASK_VERSION}, installed $(task --version)"
+      - echo "actionlint pinned ${ACTIONLINT_VERSION}, installed $(actionlint --version | head -1)"
+      - echo "zizmor     pinned ${ZIZMOR_VERSION}, installed $(zizmor --version)"
+      - echo "yamllint   pinned ${YAMLLINT_VERSION}, installed $(yamllint --version)"
+      - echo "cargo-deny pinned ${CARGO_DENY_VERSION}, installed $(cargo deny --version)"
