@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const src = $("src");
 const img = $("svg");
 const status = $("status");
-const fields = ["sloppiness", "stroke_width", "font_size", "scale", "stroke_color", "fill_color", "background", "font_family"];
+const fields = ["sloppiness", "stroke-width", "font-size", "scale", "stroke-color", "fill-color", "background", "font-family"];
 const defaults = Object.fromEntries(fields.map((f) => [f, $(f).value]));
 
 // kroki's encoding: zlib deflate ("deflate" in the Compression Streams API), then base64url
@@ -23,13 +23,15 @@ async function decode(encoded) {
   return new Response(stream).text();
 }
 
+const format = () => $("format").value;
+
 function params() {
   const p = new URLSearchParams();
   for (const f of fields) {
     const v = $(f).value.trim();
     if (v !== "" && v !== defaults[f]) p.set(f, v);
   }
-  if ($("embed_font").checked) p.set("embed_font", "excalifont");
+  if ($("embed-font").checked) p.set("embed-font", "excalifont");
   return p;
 }
 
@@ -41,10 +43,15 @@ async function render() {
   inflight?.abort();
   inflight = new AbortController();
   try {
-    const res = await fetch("/render?" + p, { method: "POST", body: src.value, signal: inflight.signal });
+    const res = await fetch(`/svgmark/${format()}?${p}`, {
+      method: "POST",
+      body: src.value,
+      headers: { "Content-Type": "text/plain", Accept: "application/json" },
+      signal: inflight.signal,
+    });
     if (!res.ok) {
-      const body = await res.json().catch(() => ({ error: res.statusText }));
-      showStatus(body.error + (body.warnings ? "\n" + body.warnings.join("\n") : ""), true);
+      const body = await res.json().catch(() => ({ error: { message: res.statusText } }));
+      showStatus(body.error.message, true);
       return;
     }
     const warnings = res.headers.get("x-svgmark-warnings");
@@ -59,9 +66,10 @@ async function render() {
   }
   const encoded = await encode(src.value);
   const query = p.toString() ? "?" + p : "";
-  const link = `${location.origin}/svg/${encoded}${query}`;
+  const link = `${location.origin}/svgmark/${format()}/${encoded}${query}`;
   $("link").value = link;
   $("markdown").value = `![diagram](${link})`;
+  if (format() !== "svg") p.set("format", format());
   p.set("d", encoded);
   history.replaceState(null, "", "#" + p);
 }
@@ -80,7 +88,8 @@ function schedule() {
 async function load() {
   const p = new URLSearchParams(location.hash.slice(1));
   for (const f of fields) if (p.has(f)) $(f).value = p.get(f);
-  $("embed_font").checked = p.get("embed_font") === "excalifont";
+  $("embed-font").checked = p.get("embed-font") === "excalifont";
+  if (p.has("format")) $("format").value = p.get("format");
   if (p.has("d")) {
     try {
       src.value = await decode(p.get("d"));
@@ -92,6 +101,6 @@ async function load() {
 }
 
 src.addEventListener("input", schedule);
-for (const f of [...fields, "embed_font"]) $(f).addEventListener("input", schedule);
+for (const f of [...fields, "embed-font", "format"]) $(f).addEventListener("input", schedule);
 for (const f of ["link", "markdown"]) $(f).addEventListener("focus", (e) => e.target.select());
 load();

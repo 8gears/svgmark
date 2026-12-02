@@ -45,13 +45,14 @@ pub fn encode(text: &str) -> String {
 /// Decodes at most `max_len` bytes of diagram: the output of a small deflate stream can be
 /// a thousand times its size.
 pub fn decode(encoded: &str, max_len: usize) -> Result<String, DecodeError> {
-    let compressed = BASE64URL.decode(encoded.trim()).map_err(|_| DecodeError::Base64)?;
+    let compressed = BASE64URL
+        .decode(encoded.trim())
+        .map_err(|_| DecodeError::Base64)?;
     // zlib is what kroki documents; raw deflate is what some clients send instead
-    let bytes = inflate(ZlibDecoder::new(&compressed[..]), max_len)
-        .or_else(|e| match e {
-            DecodeError::Deflate => inflate(DeflateDecoder::new(&compressed[..]), max_len),
-            e => Err(e),
-        })?;
+    let bytes = inflate(ZlibDecoder::new(&compressed[..]), max_len).or_else(|e| match e {
+        DecodeError::Deflate => inflate(DeflateDecoder::new(&compressed[..]), max_len),
+        e => Err(e),
+    })?;
     String::from_utf8(bytes).map_err(|_| DecodeError::Utf8)
 }
 
@@ -76,13 +77,22 @@ mod tests {
 
     #[test]
     fn decodes_kroki_documented_example() {
-        assert_eq!(decode(KROKI_EXAMPLE, 1024).unwrap(), "digraph G {Hello->World}");
-        assert_eq!(decode(KROKI_EXAMPLE.trim_end_matches('='), 1024).unwrap(), "digraph G {Hello->World}");
+        assert_eq!(
+            decode(KROKI_EXAMPLE, 1024).unwrap(),
+            "digraph G {Hello->World}"
+        );
+        assert_eq!(
+            decode(KROKI_EXAMPLE.trim_end_matches('='), 1024).unwrap(),
+            "digraph G {Hello->World}"
+        );
     }
 
     #[test]
     fn encodes_like_kroki() {
-        assert_eq!(encode("digraph G {Hello->World}"), KROKI_EXAMPLE.trim_end_matches('='));
+        assert_eq!(
+            encode("digraph G {Hello->World}"),
+            KROKI_EXAMPLE.trim_end_matches('=')
+        );
     }
 
     #[test]

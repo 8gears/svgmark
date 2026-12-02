@@ -21,11 +21,17 @@ pub struct Metrics {
 impl Metrics {
     pub fn request(&self, method: &str, route: &str, status: u16) {
         let mut m = self.requests.lock().unwrap();
-        *m.entry((method.to_string(), route.to_string(), status)).or_default() += 1;
+        *m.entry((method.to_string(), route.to_string(), status))
+            .or_default() += 1;
     }
 
     pub fn render_error(&self, reason: &'static str) {
-        *self.render_errors.lock().unwrap().entry(reason).or_default() += 1;
+        *self
+            .render_errors
+            .lock()
+            .unwrap()
+            .entry(reason)
+            .or_default() += 1;
     }
 
     pub fn render_done(&self, d: Duration) {
@@ -36,7 +42,8 @@ impl Metrics {
             }
         }
         self.render_count.fetch_add(1, Ordering::Relaxed);
-        self.render_sum_micros.fetch_add(d.as_micros() as u64, Ordering::Relaxed);
+        self.render_sum_micros
+            .fetch_add(d.as_micros() as u64, Ordering::Relaxed);
     }
 
     pub fn in_flight(&self, delta: i64) {
@@ -56,7 +63,10 @@ impl Metrics {
         out += "# HELP svgmark_render_errors_total Renders that failed, by reason.\n";
         out += "# TYPE svgmark_render_errors_total counter\n";
         for (reason, n) in self.render_errors.lock().unwrap().iter() {
-            let _ = writeln!(out, "svgmark_render_errors_total{{reason=\"{reason}\"}} {n}");
+            let _ = writeln!(
+                out,
+                "svgmark_render_errors_total{{reason=\"{reason}\"}} {n}"
+            );
         }
         out += "# HELP svgmark_render_duration_seconds Time spent rendering diagrams.\n";
         out += "# TYPE svgmark_render_duration_seconds histogram\n";
@@ -69,12 +79,19 @@ impl Metrics {
         }
         let count = self.render_count.load(Ordering::Relaxed);
         let sum = self.render_sum_micros.load(Ordering::Relaxed) as f64 / 1e6;
-        let _ = writeln!(out, "svgmark_render_duration_seconds_bucket{{le=\"+Inf\"}} {count}");
+        let _ = writeln!(
+            out,
+            "svgmark_render_duration_seconds_bucket{{le=\"+Inf\"}} {count}"
+        );
         let _ = writeln!(out, "svgmark_render_duration_seconds_sum {sum}");
         let _ = writeln!(out, "svgmark_render_duration_seconds_count {count}");
         out += "# HELP svgmark_renders_in_flight Render worker processes running now.\n";
         out += "# TYPE svgmark_renders_in_flight gauge\n";
-        let _ = writeln!(out, "svgmark_renders_in_flight {}", self.in_flight.load(Ordering::Relaxed));
+        let _ = writeln!(
+            out,
+            "svgmark_renders_in_flight {}",
+            self.in_flight.load(Ordering::Relaxed)
+        );
         out
     }
 }

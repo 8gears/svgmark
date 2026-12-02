@@ -2,18 +2,18 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: svgmark-server
+  name: svgmark
   labels:
-    app.kubernetes.io/name: svgmark-server
+    app.kubernetes.io/name: svgmark
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app.kubernetes.io/name: svgmark-server
+      app.kubernetes.io/name: svgmark
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: svgmark-server
+        app.kubernetes.io/name: svgmark
       annotations:
         prometheus.io/scrape: "true"
         prometheus.io/port: "3000"
@@ -27,8 +27,9 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: svgmark-server
-          image: registry.example.com/svgmark/svgmark-server:latest
+        - name: svgmark
+          image: registry.example.com/svgmark/svgmark:latest
+          args: ["--service"]
           ports:
             - name: http
               containerPort: 3000
@@ -44,7 +45,7 @@ spec:
             requests:
               cpu: 500m
               memory: 64Mi
-            # parent ~30 MiB plus up to ~60 MiB per worker at the input limits
+            # parent ~30 MiB plus up to ~40 MiB per worker (a raster at MAX_PIXELS)
             limits:
               cpu: "2"
               memory: 256Mi
@@ -68,12 +69,12 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: svgmark-server
+  name: svgmark
   labels:
-    app.kubernetes.io/name: svgmark-server
+    app.kubernetes.io/name: svgmark
 spec:
   selector:
-    app.kubernetes.io/name: svgmark-server
+    app.kubernetes.io/name: svgmark
   ports:
     - name: http
       port: 80

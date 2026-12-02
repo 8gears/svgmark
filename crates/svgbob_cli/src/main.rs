@@ -1,23 +1,49 @@
 use clap::{Args, Parser, Subcommand};
 use std::error::Error;
 use std::fs;
-use std::io::{self, Read};
+use std::io::{self, IsTerminal, Read, Write};
+use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 use std::process::exit;
+use svgmark::output::{self, Format};
+use svgmark::service;
 use svgmark_core::Settings;
 
 /// Exit code when --strict or --check is set and the input produced warnings.
 const EXIT_WARNINGS: i32 = 3;
 
-/// svgmark converts ASCII diagrams to SVG
+/// svgmark converts ASCII diagrams to SVG, PNG, JPEG or WebP
 #[derive(Parser)]
-#[command(name = "svgmark", version, about, args_conflicts_with_subcommands = true)]
+#[command(
+    name = "svgmark",
+    version,
+    about,
+    args_conflicts_with_subcommands = true
+)]
 struct Cli {
     #[command(subcommand)]
     command: Option<Command>,
 
     #[command(flatten)]
     convert: ConvertArgs,
+
+    #[command(flatten)]
+    service: ServiceArgs,
+}
+
+#[derive(Args)]
+struct ServiceArgs {
+    /// run the kroki-compatible HTTP service instead of converting
+    #[arg(long, conflicts_with_all = ["input", "output", "check", "strict", "format"])]
+    service: bool,
+
+    /// port of the service [env: PORT, default: 3000]
+    #[arg(long, requires = "service")]
+    port: Option<u16>,
+
+    /// address the service listens on [env: BIND, default: 0.0.0.0]
+    #[arg(long, requires = "service")]
+    bind: Option<IpAddr>,
 }
 
 #[derive(Args)]
@@ -29,9 +55,17 @@ struct ConvertArgs {
     #[arg(short = 's')]
     inline: bool,
 
-    /// where to write svg output [default: STDOUT]
+    /// where to write the output; its extension picks the format [default: STDOUT]
     #[arg(short, long)]
     output: Option<PathBuf>,
+
+    /// output format: svg, png, jpeg (jpg) or webp [default: from the -o extension, else svg]
+    #[arg(long)]
+    format: Option<Format>,
+
+    /// size of png, jpeg and webp output as a multiple of the svg's size
+    #[arg(long, default_value_t = 1.0)]
+    raster_scale: f32,
 
     /// backdrop background will be filled with this color (default: 'white')
     #[arg(long)]
@@ -45,7 +79,8 @@ struct ConvertArgs {
     #[arg(long)]
     font_family: Option<String>,
 
-    /// embed this font file (ttf, otf, woff, woff2) in the svg and use it for the text
+    /// embed this font file (ttf, otf, woff, woff2) in the svg and use it for the text;
+    /// `excalifont` embeds the bundled Excalifont
     #[arg(long)]
     embed_font: Option<PathBuf>,
 
@@ -100,7 +135,14 @@ struct BuildArgs {
 }
 
 fn main() {
+    // the service runs each render as `svgmark --render-worker`, see service::worker
+    if std::env::args().nth(1).as_deref() == Some(service::worker::FLAG) {
+        exit(service::worker::main());
+    }
     let cli = Cli::parse();
+    if cli.service.service {
+        exit(run_service(&cli.service));
+    }
     let code = match cli.command {
         Some(Command::Build(args)) => match build(&args) {
             Ok(warned) if warned && args.strict => EXIT_WARNINGS,
@@ -136,20 +178,69 @@ fn convert(args: &ConvertArgs) -> i32 {
         return if warned { EXIT_WARNINGS } else { 0 };
     }
 
+    let format = args
+        .format
+        .or_else(|| args.output.as_deref().and_then(Format::from_path))
+        .unwrap_or(Format::Svg);
     let svg = svgmark_core::to_svg_with_settings(&bob, &settings);
+    let bytes = match format {
+        Format::Svg => svg.into_bytes(),
+        _ => match output::rasterize(&svg, &settings, format, args.raster_scale, None) {
+            Ok(bytes) => bytes,
+            Err(e) => {
+                eprintln!("{e}");
+                return 1;
+            }
+        },
+    };
     if let Some(file) = &args.output {
-        if let Err(e) = fs::write(file, &svg) {
+        if let Err(e) = fs::write(file, &bytes) {
             eprintln!("Failed to write to output file {}: {}", file.display(), e);
             return 2;
         }
-    } else {
-        println!("{svg}");
+    } else if format == Format::Svg {
+        println!("{}", String::from_utf8_lossy(&bytes));
+    } else if io::stdout().is_terminal() {
+        eprintln!(
+            "refusing to write {} to a terminal, use -o or a pipe",
+            format.name()
+        );
+        return 1;
+    } else if let Err(e) = io::stdout().write_all(&bytes) {
+        eprintln!("Failed to write STDOUT: {e}");
+        return 2;
     }
 
     if warned && args.strict {
         EXIT_WARNINGS
     } else {
         0
+    }
+}
+
+fn run_service(args: &ServiceArgs) -> i32 {
+    let mut config = match service::config::Config::from_env() {
+        Ok(c) => c,
+        Err(e) => {
+            eprintln!("{e}");
+            return 1;
+        }
+    };
+    if let Some(port) = args.port {
+        config.port = port;
+    }
+    if let Some(bind) = args.bind {
+        config.bind = bind;
+    }
+    let runtime = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build();
+    match runtime.map(|rt| rt.block_on(service::serve(config))) {
+        Ok(Ok(())) => 0,
+        Ok(Err(e)) | Err(e) => {
+            eprintln!("svgmark --service: {e}");
+            1
+        }
     }
 }
 
@@ -162,8 +253,9 @@ fn read_input(args: &ConvertArgs) -> Result<String, String> {
             .ok_or_else(|| "-s needs an inline string argument".to_string());
     }
     match &args.input {
-        Some(file) => fs::read_to_string(file)
-            .map_err(|e| format!("Failed to open input file {file}: {e}")),
+        Some(file) => {
+            fs::read_to_string(file).map_err(|e| format!("Failed to open input file {file}: {e}"))
+        }
         None => {
             let mut bob = String::new();
             io::stdin()
@@ -186,9 +278,13 @@ fn settings(args: &ConvertArgs) -> Result<Settings, String> {
         settings.font_family = v.clone();
     }
     if let Some(file) = &args.embed_font {
-        let font = fs::read(file).map_err(|e| {
-            format!("Failed to read font file {}: {}", file.display(), e)
-        })?;
+        let bundled = !file.exists() && file.as_os_str().eq_ignore_ascii_case("excalifont");
+        let font = if bundled {
+            output::EXCALIFONT.to_vec()
+        } else {
+            fs::read(file)
+                .map_err(|e| format!("Failed to read font file {}: {}", file.display(), e))?
+        };
         settings.embedded_font = Some(font);
     }
     if let Some(v) = args.font_size {

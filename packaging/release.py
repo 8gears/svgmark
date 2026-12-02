@@ -67,7 +67,13 @@ def package(args):
     out.mkdir(parents=True, exist_ok=True)
     name = archive_name(version, args.target)
     top = name.removesuffix(".zip").removesuffix(".tar.gz")
-    files = {exe: built, "LICENSE": ROOT / "LICENSE", "README.md": ROOT / "README.md"}
+    files = {
+        exe: built,
+        "LICENSE": ROOT / "LICENSE",
+        "README.md": ROOT / "README.md",
+        # the binary embeds Excalifont, whose OFL must travel with it
+        "Excalifont-LICENSE.txt": ROOT / "crates/svgbob_cli/fonts/Excalifont-LICENSE.txt",
+    }
     path = out / name
     if name.endswith(".zip"):
         with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
