@@ -1465,6 +1465,7 @@ dependencies = [
  "svgtypes",
  "tokio",
  "tower",
+ "unicode-width",
  "wuff",
 ]
 

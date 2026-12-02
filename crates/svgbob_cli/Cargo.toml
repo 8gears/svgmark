@@ -26,6 +26,8 @@ path = "src/main.rs"
 
 [dependencies]
 svgmark-core = { path = "../svgbob", version = "0.1.0" }
+# the same width table svgmark-core lays out the grid with
+unicode-width = "0.1.9"
 clap = { version = "4.5", features = ["derive"] }
 # raster output, all pure Rust so the static musl build keeps working
 resvg = { version = "0.50", default-features = false, features = ["text", "system-fonts", "memmap-fonts"] }
