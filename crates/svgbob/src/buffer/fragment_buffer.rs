@@ -14,6 +14,7 @@ pub mod direction;
 pub mod fragment;
 mod fragment_span;
 mod fragment_tree;
+pub(crate) mod sketch;
 
 /// Fragment buffer contains the drawing fragments for each cell
 /// Svg can be converted to fragment buffer

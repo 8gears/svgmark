@@ -51,6 +51,10 @@ fn main() {
              .long("stroke-color")
              .takes_value(true)
              .help("stroke color for all lines (default: 'black')"))
+        .arg(Arg::with_name("sloppiness")
+             .long("sloppiness")
+             .takes_value(true)
+             .help("how hand-drawn the lines look: 0 exact, 1 artist, 2 cartoonist (default: 0)"))
         .arg(Arg::with_name("scale")
              .long("scale")
              .takes_value(true)
@@ -131,12 +135,19 @@ fn main() {
         settings.stroke_color = stroke_color;
     }
 
+    if let Some(sloppiness) = parse_value_of(&args, "sloppiness") {
+        settings.sloppiness = sloppiness;
+    }
+
     let scale: Option<f32> = parse_value_of(&args, "scale");
     if let Some(s) = scale {
         settings.scale *= s;
     }
 
     let svg = svgbob::to_svg_with_settings(&*bob, &settings);
+    for warning in svgbob::color_warnings(&bob) {
+        eprintln!("svgbob: {warning}");
+    }
 
     if let Some(file) = args.value_of("output") {
         if let Err(e) = fs::write(file, &svg) {

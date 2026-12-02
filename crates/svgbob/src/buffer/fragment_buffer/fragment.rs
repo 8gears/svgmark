@@ -303,6 +303,13 @@ impl Fragment {
         }
     }
 
+    pub fn as_marker_line(&self) -> Option<&MarkerLine> {
+        match self {
+            Fragment::MarkerLine(ref marker_line) => Some(marker_line),
+            _ => None,
+        }
+    }
+
     pub fn as_rect(&self) -> Option<&Rect> {
         match self {
             Fragment::Rect(ref rect) => Some(rect),

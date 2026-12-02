@@ -1,13 +1,16 @@
+use crate::buffer::fragment_buffer::sketch::{self, Sketch};
 use crate::{
     buffer::{
         fragment_buffer::{FragmentSpan, FragmentTree},
         Fragment, StringBuffer,
     },
     fragment::CellText,
-    util::parser,
+    util::parser::{self, LegendValue},
     Merge, Settings,
 };
 pub use cell::{Cell, CellGrid};
+pub use color::ColorLayer;
+pub(crate) use color::OUTLINE_ROLE;
 pub use contacts::Contacts;
 pub use endorse::Endorse;
 use itertools::Itertools;
@@ -27,6 +30,7 @@ use std::{
 use unicode_width::UnicodeWidthStr;
 
 mod cell;
+mod color;
 mod contacts;
 mod endorse;
 mod span;
@@ -42,8 +46,9 @@ pub struct CellBuffer {
     /// ```css
     /// .class { styles }
     /// ```
-    css_styles: Vec<(String, String)>,
+    css_styles: Vec<(String, LegendValue)>,
     escaped_text: Vec<(Cell, String)>,
+    color_layer: ColorLayer,
 }
 
 impl Deref for CellBuffer {
@@ -65,15 +70,28 @@ impl CellBuffer {
         Self::default()
     }
 
-    pub fn add_css_styles(&mut self, css_styles: Vec<(String, String)>) {
+    pub fn add_css_styles(&mut self, css_styles: Vec<(String, LegendValue)>) {
         self.css_styles.extend(css_styles);
     }
 
+    pub fn color_layer(&self) -> &ColorLayer {
+        &self.color_layer
+    }
+
+    /// problems found while applying `{tag}`s
+    pub fn warnings(&self) -> &[String] {
+        &self.color_layer.warnings
+    }
+
     pub fn bounds(&self) -> Option<(Cell, Cell)> {
-        let xlimits =
-            self.iter().map(|(cell, _)| cell.x).minmax().into_option();
-        let ylimits =
-            self.iter().map(|(cell, _)| cell.y).minmax().into_option();
+        // colored words are taken out of the map, but still take up room
+        let cells = || {
+            self.keys()
+                .copied()
+                .chain(self.color_layer.text_cells())
+        };
+        let xlimits = cells().map(|cell| cell.x).minmax().into_option();
+        let ylimits = cells().map(|cell| cell.y).minmax().into_option();
         match (xlimits, ylimits) {
             (Some((min_x, max_x)), Some((min_y, max_y))) => {
                 Some((Cell::new(min_x, min_y), Cell::new(max_x, max_y)))
@@ -104,13 +122,7 @@ impl CellBuffer {
         settings: &Settings,
     ) -> (Node<MSG>, f32, f32) {
         let (w, h) = self.get_size(settings);
-
-        let legend_css = self.legend_css();
-        let (group_nodes, fragments) = self.group_nodes_and_fragments(settings);
-
-        let svg_node =
-            Self::fragments_to_node(fragments, legend_css, settings, w, h)
-                .with_children(group_nodes);
+        let svg_node = self.get_node_override_size(settings, w, h);
         (svg_node, w, h)
     }
 
@@ -121,14 +133,23 @@ impl CellBuffer {
         w: f32,
         h: f32,
     ) -> Node<MSG> {
-        let legend_css = self.legend_css();
-        let (group_nodes, fragments) = self.group_nodes_and_fragments(settings);
+        let legend_css = self.legend_css(settings);
+        let (group_nodes, mut fragments) = self.group_nodes_and_fragments(settings);
+        if Sketch::from_settings(settings).is_some() {
+            fragments.retain(|span| !self.color_layer.covers(&span.fragment));
+        }
 
-        let svg_node =
-            Self::fragments_to_node(fragments, legend_css, settings, w, h)
-                .with_children(group_nodes);
-
-        svg_node
+        Self::fragments_to_node_layered(
+            fragments,
+            legend_css,
+            settings,
+            w,
+            h,
+            self.color_layer.under_nodes(settings),
+            &self.color_layer.shape_tags(settings),
+        )
+        .with_children(group_nodes)
+        .with_children(self.color_layer.over_nodes(settings))
     }
 
     /// return the fragments that are (close objects, touching grouped fragments)
@@ -231,11 +252,13 @@ impl CellBuffer {
         let group_nodes: Vec<Node<MSG>> = rejects
             .into_iter()
             .map(move |fragments| {
+                let sketched = Sketch::from_settings(settings).is_some();
                 let group_members = fragments
                     .iter()
+                    .filter(|gfrag| !(sketched && self.color_layer.covers(&gfrag.fragment)))
                     .map(move |gfrag| {
                         let scaled = gfrag.scale(settings.scale);
-                        let node: Node<MSG> = scaled.fragment.into();
+                        let node: Node<MSG> = sketch::to_node(scaled.fragment, Sketch::from_settings(settings));
                         node
                     })
                     .collect::<Vec<Node<MSG>>>();
@@ -258,15 +281,30 @@ impl CellBuffer {
     }
 
     /// construct the css from the # Legend: of the diagram
-    fn legend_css(&self) -> String {
-        let classes: Vec<String> = self
-            .css_styles
-            .iter()
-            .map(|(class, styles)| {
+    fn legend_css(&self, settings: &Settings) -> String {
+        let classes = self.css_styles.iter().map(|(class, value)| match value {
+            LegendValue::Css(styles) => {
                 format!(".svgbob .{}{{ {} }}", class, styles)
-            })
-            .collect();
-        classes.join("\n")
+            }
+            LegendValue::Color { stroke, fill } => {
+                // a single color fills translucently so the text on top stays readable
+                let (fill, opacity) = match fill {
+                    Some(fill) => (fill, 1.0),
+                    None => (stroke, 0.25),
+                };
+                format!(
+                    ".svgbob .bob-stroke.{c}, .svgbob .bob-outline.{c}{{ stroke: {stroke}; }}\n\
+                     .svgbob polygon.bob-stroke.{c}, .svgbob circle.bob-stroke.filled.{c}{{ fill: {stroke}; }}\n\
+                     .svgbob text.{c}{{ fill: {stroke}; }}\n\
+                     .svgbob .bob-fill.{c}{{ fill: {fill}; fill-opacity: {opacity}; }}",
+                    c = class
+                )
+            }
+        });
+        std::iter::once(self.color_layer.base_css(settings))
+            .chain(classes)
+            .collect::<Vec<String>>()
+            .join("\n")
     }
 
     fn style<MSG>(settings: &Settings, legend_css: String) -> Node<MSG> {
@@ -377,12 +415,33 @@ impl CellBuffer {
         w: f32,
         h: f32,
     ) -> Node<MSG> {
+        Self::fragments_to_node_layered(
+            fragments,
+            legend_css,
+            settings,
+            w,
+            h,
+            vec![],
+            &[],
+        )
+    }
+
+    /// `under` is drawn between the backdrop and the diagram
+    fn fragments_to_node_layered<MSG>(
+        fragments: Vec<FragmentSpan>,
+        legend_css: String,
+        settings: &Settings,
+        w: f32,
+        h: f32,
+        under: Vec<Node<MSG>>,
+        shape_tags: &[(Fragment, Vec<String>)],
+    ) -> Node<MSG> {
         let fragments_scaled: Vec<FragmentSpan> = fragments
             .into_iter()
             .map(|frag| frag.scale(settings.scale))
             .collect();
         let fragment_nodes: Vec<Node<MSG>> =
-            FragmentTree::fragments_to_node(fragments_scaled);
+            FragmentTree::fragments_to_node_tagged(fragments_scaled, shape_tags, Sketch::from_settings(settings));
 
         let mut children = vec![];
         if settings.include_styles {
@@ -402,6 +461,7 @@ impl CellBuffer {
             ));
         }
 
+        children.extend(under);
         children.extend(fragment_nodes);
 
         svg(
@@ -571,25 +631,45 @@ impl fmt::Display for CellBuffer {
     }
 }
 
+/// byte offset of the line that starts with `header`, ignoring leading blanks
+fn find_section(input: &str, header: &str) -> Option<usize> {
+    let mut offset = 0;
+    for line in input.split_inclusive('\n') {
+        let trimmed = line.trim_start_matches([' ', '\t']);
+        if trimmed.starts_with(header) {
+            return Some(offset + line.len() - trimmed.len());
+        }
+        offset += line.len();
+    }
+    None
+}
+
 impl From<&str> for CellBuffer {
     fn from(input: &str) -> Self {
-        let css_styles = if let Some(loc) = input.find("# Legend:") {
-            if let Ok(css_styles) = parser::parse_css_legend(&input[loc..]) {
-                Some((loc, css_styles))
-            } else {
-                None
-            }
-        } else {
-            None
-        };
-        if let Some((loc, css_styles)) = css_styles {
-            let mut cell_buffer =
-                CellBuffer::from(StringBuffer::from(&input[..loc]));
-            cell_buffer.add_css_styles(css_styles);
-            cell_buffer
-        } else {
-            CellBuffer::from(StringBuffer::from(input))
+        let legend = find_section(input, "# Legend:").and_then(|loc| {
+            parser::parse_css_legend(&input[loc..])
+                .ok()
+                .map(|css| (loc, css))
+        });
+        let diagram_end = legend.as_ref().map_or(input.len(), |(loc, _)| *loc);
+
+        let mut ops = vec![];
+        let mut buffer = CellBuffer::new();
+        let sb = StringBuffer::from(&input[..diagram_end]);
+        for (y, line) in sb.iter().enumerate() {
+            let line_str = String::from_iter(line);
+            let (escaped_text, unescaped) = Self::escape_line(y, &line_str);
+            buffer.escaped_text.extend(escaped_text);
+            let (untagged, tag_ops) = color::extract_tags(y, &unescaped);
+            ops.extend(tag_ops);
+            buffer.insert_line(y, &untagged);
         }
+
+        if let Some((_, css_styles)) = legend {
+            buffer.add_css_styles(css_styles);
+        }
+        buffer.color_layer = ColorLayer::build(&mut buffer, ops);
+        buffer
     }
 }
 
@@ -602,15 +682,19 @@ impl From<StringBuffer> for CellBuffer {
             let line_str = String::from_iter(line);
             let (escaped_text, unescaped) = Self::escape_line(y, &line_str);
             buffer.escaped_text.extend(escaped_text);
-
-            for (x, ch) in unescaped.chars().enumerate() {
-                if ch != '\0' && !ch.is_whitespace() {
-                    let cell = Cell::new(x as i32, y as i32);
-                    buffer.insert(cell, ch);
-                }
-            }
+            buffer.insert_line(y, &unescaped);
         }
         buffer
+    }
+}
+
+impl CellBuffer {
+    fn insert_line(&mut self, y: usize, line: &str) {
+        for (x, ch) in line.chars().enumerate() {
+            if ch != '\0' && !ch.is_whitespace() {
+                self.insert(Cell::new(x as i32, y as i32), ch);
+            }
+        }
     }
 }
 

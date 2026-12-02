@@ -50,6 +50,11 @@ pub fn to_svg_with_settings(ascii: &str, settings: &Settings) -> String {
     buffer
 }
 
+/// problems with `{tag}`s, which are otherwise skipped silently
+pub fn color_warnings(ascii: &str) -> Vec<String> {
+    CellBuffer::from(ascii).warnings().to_vec()
+}
+
 /// convert ascii art to svg using the size supplied
 pub fn to_svg_with_override_size(
     ascii: &str,

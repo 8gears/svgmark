@@ -3,7 +3,7 @@ use crate::{
     fragment::Bounds,
     FragmentSpan, Point,
 };
-use sauron::{html::*, svg, svg::attributes::*, Node};
+use sauron::{html::attributes::attr, html::*, svg, svg::attributes::*, Node};
 use std::{borrow::Cow, cmp::Ordering, fmt};
 
 /// A horizontal cell text
@@ -126,11 +126,17 @@ impl fmt::Display for CellText {
 pub struct Text {
     pub start: Point,
     pub text: String,
+    /// the width of the cells the text covers; it is drawn centered on them and
+    /// stretched or squeezed to fill them, so it lines up with the drawing whatever
+    /// the width of the font the viewer ends up using
+    length: f32,
 }
 
 impl Text {
     pub fn new(start: Point, text: String) -> Self {
-        Text { start, text }
+        // one cell per char, as `\0` pads wide chars
+        let length = text.chars().count() as f32 * CellGrid::width();
+        Text { start, text, length }
     }
 
     /// get the textwidth in terms of cell grid points
@@ -148,6 +154,7 @@ impl Text {
     pub(crate) fn scale(&self, scale: f32) -> Self {
         Text {
             start: self.start.scale(scale),
+            length: self.length * scale,
             ..self.clone()
         }
     }
@@ -177,8 +184,15 @@ impl fmt::Display for Text {
 
 impl<MSG> From<Text> for Node<MSG> {
     fn from(t: Text) -> Node<MSG> {
+        let chars = t.text.chars().count().max(1) as f32;
+        // `start` sits a quarter cell into the first cell (`CellGrid::q`)
+        let left = t.start.x - CellGrid::q().x * t.length / chars;
+        // one glyph has no gaps for the viewer to stretch, so a length would do nothing
+        let length = (chars > 1.0).then(|| attr("textLength", t.length));
         svg::tags::text(
-            [x(t.start.x), y(t.start.y)],
+            [x(left + t.length / 2.0), y(t.start.y), attr("text-anchor", "middle")]
+                .into_iter()
+                .chain(length),
             #[cfg(not(feature = "with-dom"))]
             [text(escape_html_text(&t.text))],
             #[cfg(feature = "with-dom")]

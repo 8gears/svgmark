@@ -1,3 +1,4 @@
+use crate::buffer::fragment_buffer::sketch::{self, Sketch};
 use crate::{buffer::fragment_buffer::FragmentSpan, Fragment};
 use sauron::{html::attributes::*, Node};
 
@@ -97,16 +98,19 @@ impl FragmentTree {
     }
 
     /// convert back into fragments
-    fn into_nodes<MSG>(self) -> Vec<Node<MSG>> {
+    fn into_nodes<MSG>(self, sketch: Option<Sketch>) -> Vec<Node<MSG>> {
         let mut nodes = vec![];
-        let mut fragment_node: Node<MSG> = self.fragment.fragment.into();
-        let _css_tag_len = self.css_tag.len();
-        fragment_node =
-            fragment_node.merge_attributes(vec![classes(self.css_tag)]);
+        let mut fragment_node: Node<MSG> = sketch::to_node(self.fragment.fragment, sketch);
+        let mut attrs = vec![];
+        if self.css_tag.iter().any(|c| c == crate::buffer::cell_buffer::OUTLINE_ROLE) {
+            attrs.push(sauron::html::attributes::attr("style", "fill:none;"));
+        }
+        attrs.push(classes(self.css_tag));
+        fragment_node = sketch::merge_attributes(fragment_node, attrs);
 
         nodes.push(fragment_node);
         for child in self.enclosing {
-            nodes.extend(child.into_nodes())
+            nodes.extend(child.into_nodes(sketch))
         }
         nodes
     }
@@ -116,12 +120,35 @@ impl FragmentTree {
     pub(crate) fn fragments_to_node<MSG>(
         fragments: Vec<FragmentSpan>,
     ) -> Vec<Node<MSG>> {
-        let fragment_trees: Vec<FragmentTree> =
+        Self::fragments_to_node_tagged(fragments, &[], None)
+    }
+
+    /// like `fragments_to_node`, also adding classes to the fragments listed in `tags`
+    pub(crate) fn fragments_to_node_tagged<MSG>(
+        fragments: Vec<FragmentSpan>,
+        tags: &[(Fragment, Vec<String>)],
+        sketch: Option<Sketch>,
+    ) -> Vec<Node<MSG>> {
+        let mut fragment_trees: Vec<FragmentTree> =
             Self::enclose_fragments(fragments);
+        for tree in &mut fragment_trees {
+            tree.add_tags(tags);
+        }
         fragment_trees
             .into_iter()
-            .flat_map(|frag_tree| frag_tree.into_nodes())
+            .flat_map(|frag_tree| frag_tree.into_nodes(sketch))
             .collect()
+    }
+
+    fn add_tags(&mut self, tags: &[(Fragment, Vec<String>)]) {
+        for (fragment, classes) in tags {
+            if self.fragment.fragment == *fragment {
+                self.css_tag.extend(classes.iter().cloned());
+            }
+        }
+        for child in &mut self.enclosing {
+            child.add_tags(tags);
+        }
     }
 }
 

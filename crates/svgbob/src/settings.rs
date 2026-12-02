@@ -14,6 +14,9 @@ pub struct Settings {
     pub stroke_width: f32,
     /// the scale multiplier
     pub scale: f32,
+    /// how hand-drawn the strokes look, as Excalidraw's sloppiness:
+    /// 0 draws exact lines, 1 like an artist, 2 like a cartoonist
+    pub sloppiness: f32,
     /// flag whether to include the big rectangle as backdrop
     /// for all of the svg shapes
     pub include_backdrop: bool,
@@ -33,6 +36,7 @@ impl Default for Settings {
             stroke_color: "black".into(),
             stroke_width: 2.0,
             scale: 8.0,
+            sloppiness: 0.0,
             include_backdrop: true,
             include_styles: true,
             include_defs: true,
