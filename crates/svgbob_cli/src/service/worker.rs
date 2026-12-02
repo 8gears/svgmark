@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use std::io::{Read, Write};
 use std::process::Stdio;
 use std::time::Duration;
-use svgmark_core::Settings;
+use svgmark_core::{Settings, Style};
 use tokio::io::AsyncWriteExt;
 
 pub const FLAG: &str = "--render-worker";
@@ -20,13 +20,13 @@ const EXIT_REJECTED: i32 = 3;
 #[derive(Serialize, Deserialize)]
 struct Header {
     font_size: usize,
-    font_family: String,
+    font_family: Option<String>,
     fill_color: String,
     background: String,
     stroke_color: String,
     stroke_width: f32,
     scale: f32,
-    sloppiness: f32,
+    style: Option<String>,
     font_len: usize,
     format: String,
     raster_scale: f32,
@@ -62,7 +62,7 @@ pub async fn render(
         stroke_color: s.stroke_color.clone(),
         stroke_width: s.stroke_width,
         scale: s.scale,
-        sloppiness: s.sloppiness,
+        style: s.style.map(|style| style.name().to_string()),
         font_len: font.len(),
         format: job.format.name().to_string(),
         raster_scale: job.raster_scale,
@@ -129,8 +129,11 @@ pub fn main() -> i32 {
     };
     let rest = input.get(split + 1..).unwrap_or_default();
     let (font, text) = rest.split_at(h.font_len.min(rest.len()));
-    let (Ok(text), Ok(format)) = (std::str::from_utf8(text), h.format.parse::<Format>()) else {
-        eprintln!("bad diagram or format");
+    let style = h.style.as_deref().map(str::parse::<Style>).transpose();
+    let (Ok(text), Ok(format), Ok(style)) =
+        (std::str::from_utf8(text), h.format.parse::<Format>(), style)
+    else {
+        eprintln!("bad diagram, format or style");
         return 2;
     };
     let settings = Settings {
@@ -141,7 +144,7 @@ pub fn main() -> i32 {
         stroke_color: h.stroke_color,
         stroke_width: h.stroke_width,
         scale: h.scale,
-        sloppiness: h.sloppiness,
+        style,
         embedded_font: (!font.is_empty()).then(|| font.to_vec()),
         ..Settings::default()
     };

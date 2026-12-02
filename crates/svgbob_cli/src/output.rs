@@ -3,10 +3,7 @@
 use resvg::{tiny_skia, usvg};
 use std::str::FromStr;
 use std::sync::Arc;
-use svgmark_core::Settings;
-
-/// Excalifont's Latin subset, as Excalidraw ships it; see fonts/Excalifont-LICENSE.txt
-pub const EXCALIFONT: &[u8] = include_bytes!("../fonts/Excalifont-Regular.woff2");
+use svgmark_core::{Settings, EXCALIFONT};
 
 /// the family name svgmark-core gives an embedded font in its `@font-face` rule
 const EMBEDDED_FAMILY: &str = "svgbob-embedded";
@@ -79,14 +76,16 @@ impl FromStr for Format {
     }
 }
 
-/// The svg and the color-tag warnings, parsing the diagram once. The svg is what
-/// `svgmark_core::to_svg_with_settings` returns.
-pub fn svg(text: &str, settings: &Settings) -> (String, Vec<String>) {
+/// The svg, the warnings, and the settings with the legend's applied, which rasterising
+/// needs; parses the diagram once. The svg is what `svgmark_core::to_svg_with_settings`
+/// returns.
+pub fn svg(text: &str, settings: &Settings) -> (String, Vec<String>, Settings) {
     let cb = svgmark_core::CellBuffer::from(text);
-    let (node, _, _): (svgmark_core::Node<()>, f32, f32) = cb.get_node_with_size(settings);
+    let settings = cb.resolve_settings(settings);
+    let (node, _, _): (svgmark_core::Node<()>, f32, f32) = cb.get_node_with_size(&settings);
     let mut svg = String::new();
     node.render(&mut svg).expect("rendering to a String");
-    (svg, cb.warnings().to_vec())
+    (svg, cb.warnings().to_vec(), settings)
 }
 
 /// Renders a diagram in `format`. Raster images are `raster_scale` times the svg's size.
@@ -97,10 +96,10 @@ pub fn render(
     raster_scale: f32,
     max_pixels: Option<u64>,
 ) -> Result<(Vec<u8>, Vec<String>), String> {
-    let (svg, warnings) = svg(text, settings);
+    let (svg, warnings, settings) = svg(text, settings);
     let bytes = match format {
         Format::Svg => svg.into_bytes(),
-        _ => rasterize(&svg, settings, format, raster_scale, max_pixels)?,
+        _ => rasterize(&svg, &settings, format, raster_scale, max_pixels)?,
     };
     Ok((bytes, warnings))
 }

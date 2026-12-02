@@ -266,6 +266,20 @@ pub mod parser {
         css_legend_with_padding().parse(input)
     }
 
+    /// `style: sketch`, a diagram setting next to the class entries of the legend
+    fn legend_setting<'a>() -> Parser<'a, char, (String, String)> {
+        (space() * ident() - space() - sym(':') - space())
+            + none_of("\r\n").repeat(0..).map(String::from_iter)
+            - pom::parser::end()
+    }
+
+    /// the key and value of a legend line that is a setting rather than a class entry
+    pub(crate) fn parse_legend_setting(line: &str) -> Option<(String, String)> {
+        let chars: Vec<char> = line.chars().collect();
+        let setting = legend_setting().parse(&chars).ok();
+        setting
+    }
+
     fn escape_string<'a>() -> pom::parser::Parser<'a, char, (usize, usize)> {
         let escape_sequence = sym('\\') * sym('"'); //escape sequence \"
         let char_string = escape_sequence | none_of("\"");
@@ -283,6 +297,18 @@ pub mod parser {
     #[cfg(test)]
     mod tests {
         use super::*;
+
+        #[test]
+        fn legend_settings_are_key_colon_value() {
+            assert_eq!(
+                parse_legend_setting("  font: 'Comic Neue', cursive"),
+                Some(("font".to_string(), "'Comic Neue', cursive".to_string()))
+            );
+            assert_eq!(parse_legend_setting("animate:"), Some(("animate".to_string(), String::new())));
+            for not_a_setting in ["a = {fill: red;}", "# Legend:", "a b: c", "db = #2563eb/#dbeafe"] {
+                assert_eq!(parse_legend_setting(not_a_setting), None, "{not_a_setting}");
+            }
+        }
 
         #[test]
         fn test_escaped_string() {

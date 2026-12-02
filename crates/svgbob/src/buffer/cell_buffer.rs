@@ -6,7 +6,7 @@ use crate::{
     },
     fragment::CellText,
     util::parser::{self, LegendValue},
-    Merge, Settings,
+    LegendSettings, Merge, Settings,
 };
 pub use cell::{Cell, CellGrid};
 pub use color::ColorLayer;
@@ -47,6 +47,7 @@ pub struct CellBuffer {
     /// .class { styles }
     /// ```
     css_styles: Vec<(String, LegendValue)>,
+    legend_settings: LegendSettings,
     escaped_text: Vec<(Cell, String)>,
     color_layer: ColorLayer,
 }
@@ -78,7 +79,17 @@ impl CellBuffer {
         &self.color_layer
     }
 
-    /// problems found while applying `{tag}`s
+    /// the `key: value` settings of the `# Legend:`
+    pub fn legend_settings(&self) -> &LegendSettings {
+        &self.legend_settings
+    }
+
+    /// `settings` with the legend's settings filled in, as the diagram is rendered with
+    pub fn resolve_settings(&self, settings: &Settings) -> Settings {
+        settings.resolve(&self.legend_settings)
+    }
+
+    /// problems found while applying `{tag}`s and the legend's settings
     pub fn warnings(&self) -> &[String] {
         &self.color_layer.warnings
     }
@@ -140,6 +151,7 @@ impl CellBuffer {
         w: f32,
         h: f32,
     ) -> Node<MSG> {
+        let settings = &self.resolve_settings(settings);
         let legend_css = self.legend_css(settings);
         let (group_nodes, mut fragments) = self.group_nodes_and_fragments(settings);
         if Sketch::from_settings(settings).is_some() {
@@ -667,6 +679,23 @@ fn legend_source(legend: &str) -> String {
         .collect()
 }
 
+/// The `key: value` setting lines of a legend apart from the rest, which is left to the
+/// class entry parser.
+fn split_settings(legend: &str) -> (Vec<(String, String)>, String) {
+    let mut settings = vec![];
+    let mut entries = String::new();
+    for line in legend.lines() {
+        match parser::parse_legend_setting(line) {
+            Some(setting) => settings.push(setting),
+            None => {
+                entries.push_str(line);
+                entries.push('\n');
+            }
+        }
+    }
+    (settings, entries)
+}
+
 /// A legend value goes into the SVG's `<style>` as is, so it must not be able to
 /// close that element or break the XML: `<`, `>` and `&` are refused, and a color
 /// shorthand takes only what a CSS color is written with.
@@ -682,11 +711,13 @@ fn legend_value_is_safe(value: &LegendValue) -> bool {
 
 impl From<&str> for CellBuffer {
     fn from(input: &str) -> Self {
+        let mut setting_lines = vec![];
         let legend = find_section(input, "# Legend:").and_then(|loc| {
-            parser::parse_css_legend(&legend_source(&input[loc..]))
-                .ok()
-                .map(|css| (loc, css))
+            let (settings, entries) = split_settings(&legend_source(&input[loc..]));
+            setting_lines = settings;
+            parser::parse_css_legend(&entries).ok().map(|css| (loc, css))
         });
+        let (legend_settings, setting_warnings) = LegendSettings::parse(&setting_lines);
         let diagram_end = legend.as_ref().map_or(input.len(), |(loc, _)| *loc);
 
         let (css_styles, unsafe_entries): (Vec<_>, Vec<_>) = legend
@@ -710,6 +741,7 @@ impl From<&str> for CellBuffer {
         }
 
         buffer.add_css_styles(css_styles);
+        buffer.legend_settings = legend_settings;
         for name in color::keep_defined_classes(&mut ops, &defined) {
             if !undefined.contains(&name) {
                 undefined.push(name);
@@ -719,6 +751,7 @@ impl From<&str> for CellBuffer {
         buffer.color_layer.warnings.extend(unsafe_entries.into_iter().map(|(name, _)| {
             format!("legend entry `{name}` contains `<`, `>`, `&` or a character a color cannot have; ignored")
         }));
+        buffer.color_layer.warnings.extend(setting_warnings);
         // an unstyled class would draw the fill in the default black
         buffer.color_layer.warnings.extend(undefined.into_iter().map(|name| {
             format!("tag class `{name}` is not defined in the `# Legend:`; ignored")
@@ -976,6 +1009,59 @@ mod legend_tests {
         assert_eq!(names, ["c"]);
         assert!(buffer.warnings().iter().any(|w| w.contains("legend entry `a`")));
         assert!(buffer.warnings().iter().any(|w| w.contains("legend entry `b`")));
+    }
+
+    #[test]
+    fn legend_settings_sit_between_the_class_entries() {
+        let input = "+------+\n| {db} |\n+------+\n\n# Legend:\n\
+                     style: sketch   # hand-drawn\n\
+                     db = #2563eb/#dbeafe\n\
+                     \n\
+                     font: Virgil, cursive\n\
+                     animate: draw 4s\n\
+                     a = { fill: red; }\n";
+        let buffer = CellBuffer::from(input);
+        assert!(buffer.warnings().is_empty(), "{:?}", buffer.warnings());
+        assert_eq!(
+            buffer.legend_settings(),
+            &LegendSettings {
+                style: Some(crate::Style::Sketch),
+                font: Some("Virgil, cursive".into()),
+                animate: Some("draw 4s".into()),
+            }
+        );
+        let names: Vec<&str> = buffer.css_styles.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["db", "a"]);
+    }
+
+    #[test]
+    fn settings_only_legend_is_not_drawn() {
+        let buffer = CellBuffer::from("+--+\n|  |\n+--+\n\n# Legend:\nstyle: comic\n");
+        assert_eq!(buffer.bounds().unwrap().1.y, 2);
+        assert_eq!(buffer.legend_settings().style, Some(crate::Style::Comic));
+    }
+
+    #[test]
+    fn bad_legend_settings_warn() {
+        let input = "+--+\n\n# Legend:\nstyle: wobbly\nfont: x</style><script>\ncolour: red\n";
+        let buffer = CellBuffer::from(input);
+        assert_eq!(buffer.legend_settings(), &LegendSettings::default());
+        assert_eq!(buffer.warnings().len(), 3, "{:?}", buffer.warnings());
+        let svg = crate::to_svg(input);
+        assert!(!svg.contains("<script>"));
+    }
+
+    #[test]
+    fn legend_settings_apply_to_the_svg_unless_set_explicitly() {
+        let input = "+--+\n\n# Legend:\nstyle: sketch\n";
+        let svg = |settings: &Settings| crate::to_svg_with_settings(input, settings);
+        let from_legend = svg(&Settings::default());
+        assert!(from_legend.contains("font-family: svgbob-embedded, Excalifont"), "{from_legend}");
+        assert!(from_legend.contains("<path"), "drawn by hand");
+        let precise = svg(&Settings { style: Some(crate::Style::Precise), ..Default::default() });
+        assert!(precise.contains("Iosevka Fixed") && !precise.contains("@font-face"));
+        let font = svg(&Settings { font_family: Some("serif".into()), ..Default::default() });
+        assert!(font.contains("font-family: serif") && !font.contains("@font-face"));
     }
 
     #[test]

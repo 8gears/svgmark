@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const src = $("src");
 const img = $("svg");
 const status = $("status");
-const fields = ["sloppiness", "stroke-width", "font-size", "scale", "stroke-color", "fill-color", "background", "font-family"];
+const fields = ["style", "stroke-width", "font-size", "scale", "stroke-color", "fill-color", "background", "font-family"];
 const defaults = Object.fromEntries(fields.map((f) => [f, $(f).value]));
 
 // kroki's encoding: zlib deflate ("deflate" in the Compression Streams API), then base64url

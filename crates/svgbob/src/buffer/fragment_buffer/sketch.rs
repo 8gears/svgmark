@@ -31,7 +31,8 @@ pub(crate) struct Sketch {
 
 impl Sketch {
     pub(crate) fn from_settings(settings: &Settings) -> Option<Self> {
-        (settings.sloppiness > 0.0).then_some(Sketch { roughness: settings.sloppiness })
+        let roughness = settings.sloppiness();
+        (roughness > 0.0).then_some(Sketch { roughness })
     }
 
     /// the fragment drawn by hand, for a fragment that is already scaled

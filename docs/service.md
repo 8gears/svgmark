@@ -189,7 +189,7 @@ and renders abandoned because the client disconnected.
 `deploy/svgmark.yaml` is an example Deployment and Service: non-root, read-only root
 filesystem, probes on `/healthz`, one render slot per cpu of the limit. The image is static
 and distroless. It contains Excalifont's Latin subset (SIL Open Font License, see
-`crates/svgbob_cli/fonts/`) in the binary and the DejaVu fonts with their license in
+`crates/svgbob/fonts/`) in the binary and the DejaVu fonts with their license in
 `/usr/share/fonts/dejavu`.
 
 Rate limiting per client belongs in the ingress in front of it.

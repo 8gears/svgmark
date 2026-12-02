@@ -7,7 +7,7 @@ use std::path::{Path, PathBuf};
 use std::process::exit;
 use svgmark::output::{self, Format};
 use svgmark::service;
-use svgmark_core::Settings;
+use svgmark_core::{Settings, Style, EXCALIFONT};
 
 /// Exit code when --strict or --check is set and the input produced warnings.
 const EXIT_WARNINGS: i32 = 3;
@@ -75,7 +75,7 @@ struct ConvertArgs {
     #[arg(long)]
     fill_color: Option<String>,
 
-    /// text will be rendered with this font (default: 'Iosevka Fixed, monospace', or Excalidraw's fonts with --sloppiness)
+    /// text will be rendered with this font (default: the legend's `font:`, else the style's font)
     #[arg(long)]
     font_family: Option<String>,
 
@@ -96,9 +96,10 @@ struct ConvertArgs {
     #[arg(long)]
     stroke_color: Option<String>,
 
-    /// how hand-drawn the lines look: 0 exact, 1 artist, 2 cartoonist (default: 0)
-    #[arg(long)]
-    sloppiness: Option<f32>,
+    /// precise, sketch (hand-drawn, Excalifont embedded) or comic (looser, Comic Sans)
+    /// [default: the legend's `style:`, else precise]
+    #[arg(long, value_parser = style_parser())]
+    style: Option<Style>,
 
     /// scale the entire svg (dimensions, font size, stroke width) by this factor (default: 1)
     #[arg(long)]
@@ -182,7 +183,7 @@ fn convert(args: &ConvertArgs) -> i32 {
         .format
         .or_else(|| args.output.as_deref().and_then(Format::from_path))
         .unwrap_or(Format::Svg);
-    let (svg, warnings) = output::svg(&bob, &settings);
+    let (svg, warnings, settings) = output::svg(&bob, &settings);
     let warned = print_warnings(&warnings, None);
     let bytes = match format {
         Format::Svg => svg.into_bytes(),
@@ -275,13 +276,12 @@ fn settings(args: &ConvertArgs) -> Result<Settings, String> {
     if let Some(v) = &args.fill_color {
         settings.fill_color = v.clone();
     }
-    if let Some(v) = &args.font_family {
-        settings.font_family = v.clone();
-    }
+    settings.font_family = args.font_family.clone();
+    settings.style = args.style;
     if let Some(file) = &args.embed_font {
         let bundled = !file.exists() && file.as_os_str().eq_ignore_ascii_case("excalifont");
         let font = if bundled {
-            output::EXCALIFONT.to_vec()
+            EXCALIFONT.to_vec()
         } else {
             fs::read(file)
                 .map_err(|e| format!("Failed to read font file {}: {}", file.display(), e))?
@@ -297,16 +297,16 @@ fn settings(args: &ConvertArgs) -> Result<Settings, String> {
     if let Some(v) = &args.stroke_color {
         settings.stroke_color = v.clone();
     }
-    if let Some(v) = args.sloppiness {
-        settings.sloppiness = v;
-        if v > 0.0 && args.font_family.is_none() {
-            settings.font_family = Settings::HAND_DRAWN_FONT_FAMILY.to_string();
-        }
-    }
     if let Some(v) = args.scale {
         settings.scale *= v;
     }
     Ok(settings)
+}
+
+fn style_parser() -> impl clap::builder::TypedValueParser<Value = Style> {
+    use clap::builder::TypedValueParser;
+    clap::builder::PossibleValuesParser::new(Style::ALL.map(Style::name))
+        .map(|name| name.parse::<Style>().expect("a possible value"))
 }
 
 fn print_warnings(warnings: &[String], file: Option<&Path>) -> bool {
@@ -381,7 +381,7 @@ fn build(args: &BuildArgs) -> Result<bool, Box<dyn Error>> {
 
 fn convert_file(input: &Path, output: &Path) -> Result<bool, Box<dyn Error>> {
     let bob = fs::read_to_string(input)?;
-    let (svg, warnings) = output::svg(&bob, &Settings::default());
+    let (svg, warnings, _) = output::svg(&bob, &Settings::default());
     let warned = print_warnings(&warnings, Some(input));
     fs::write(output, &svg)?;
     Ok(warned)

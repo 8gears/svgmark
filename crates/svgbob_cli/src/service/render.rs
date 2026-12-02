@@ -1,6 +1,6 @@
 use super::config::Limits;
 use std::collections::BTreeMap;
-use svgmark_core::Settings;
+use svgmark_core::{is_safe_font_family, Settings, Style};
 
 /// Diagram options, named like the CLI flags. Keys are normalised to kebab-case, so
 /// `stroke_width`, `stroke-width` and the header `Kroki-Diagram-Options-Stroke-Width` are
@@ -53,30 +53,23 @@ impl Options {
         if let Some(v) = self.get("stroke-color") {
             s.stroke_color = color("stroke-color", v)?;
         }
-        let font_family = self.get("font-family");
-        if let Some(v) = font_family {
-            let ok = v.len() <= 200
-                && v.chars()
-                    .all(|c| c.is_ascii_alphanumeric() || " ,'\"-_.".contains(c));
-            if !ok {
+        if let Some(v) = self.get("font-family") {
+            if !is_safe_font_family(v) {
                 return Err(illegal(
                     "font-family",
                     "letters, digits, spaces and , ' \" - _ . only",
                 ));
             }
-            s.font_family = v.to_string();
+            s.font_family = Some(v.to_string());
+        }
+        if let Some(v) = self.get("style") {
+            s.style = Some(v.parse::<Style>().map_err(|e| illegal("style", &e))?);
         }
         if let Some(v) = parse(self, "font-size", 1, 200)? {
             s.font_size = v;
         }
         if let Some(v) = parse(self, "stroke-width", 0.0, 20.0)? {
             s.stroke_width = v;
-        }
-        if let Some(v) = parse(self, "sloppiness", 0.0, 3.0)? {
-            s.sloppiness = v;
-            if v > 0.0 && font_family.is_none() {
-                s.font_family = Settings::HAND_DRAWN_FONT_FAMILY.to_string();
-            }
         }
         if let Some(v) = parse(self, "scale", 0.1, 10.0)? {
             s.scale *= v;
@@ -256,10 +249,11 @@ mod tests {
 
     #[test]
     fn settings_mirror_the_cli() {
-        let s = options(&[("sloppiness", "1"), ("scale", "2")])
+        let s = options(&[("style", "Sketch"), ("scale", "2")])
             .settings(&BTreeMap::new())
             .unwrap();
-        assert_eq!(s.font_family, Settings::HAND_DRAWN_FONT_FAMILY);
+        assert_eq!(s.style, Some(Style::Sketch));
+        assert_eq!(s.font_family, None, "left to the legend, then the style");
         assert_eq!(s.scale, 16.0);
     }
 
@@ -275,7 +269,8 @@ mod tests {
         let bad = [
             ("background", "red;} svg{display:none"),
             ("font-family", "x</style>"),
-            ("sloppiness", "NaN"),
+            ("style", "2"),
+            ("font-family", "a;}svg{display:none"),
             ("scale", "1000"),
             ("stroke-width", "abc"),
             ("embed-font", "/etc/passwd"),

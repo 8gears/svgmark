@@ -9,8 +9,8 @@ Two crates are published to crates.io:
 
 The HTTP service is a module of the `svgmark` crate, not a crate of its own. The
 container image (`Dockerfile`) is not built by the release workflow. The bundled
-Excalifont is compiled into the binary; its license, `crates/svgbob_cli/fonts/Excalifont-LICENSE.txt`,
-is shipped in every archive.
+Excalifont is part of `svgmark-core` and compiled into the binary; its license,
+`crates/svgbob/fonts/Excalifont-LICENSE.txt`, is shipped in every archive.
 
 ## One-time setup
 

@@ -142,7 +142,7 @@ async fn post_json_with_options() {
         "diagram_source": "o-->",
         "diagram_type": "svgmark",
         "output_format": "svg",
-        "diagram_options": { "stroke-width": 5, "sloppiness": "1" },
+        "diagram_options": { "stroke-width": 5, "style": "sketch" },
     });
     let req = Request::post("/?stroke-width=9")
         .header(header::CONTENT_TYPE, "application/json")
@@ -153,8 +153,7 @@ async fn post_json_with_options() {
     assert_eq!(res.status, StatusCode::OK, "{}", res.text());
     let settings = svgmark_core::Settings {
         stroke_width: 5.0,
-        sloppiness: 1.0,
-        font_family: svgmark_core::Settings::HAND_DRAWN_FONT_FAMILY.into(),
+        style: Some(svgmark_core::Style::Sketch),
         ..Default::default()
     };
     assert_eq!(res.body, expected("o-->", &settings, Format::Svg));
@@ -305,6 +304,42 @@ fn warnings_header_is_visible_ascii_and_reversible() {
 }
 
 #[tokio::test]
+async fn style_option_beats_the_legend() {
+    let sketch_legend = "+--+\n\n# Legend:\nstyle: sketch\n";
+    let req = |style: Option<&str>| {
+        let mut req = Request::post("/svgmark/svg").header(header::CONTENT_TYPE, "text/plain");
+        if let Some(style) = style {
+            req = req.header("Kroki-Diagram-Options-Style", style);
+        }
+        req.body(Body::from(sketch_legend)).unwrap()
+    };
+    let from_legend = send(config(), req(None)).await;
+    assert!(from_legend.text().contains("@font-face"), "sketch embeds Excalifont");
+    let precise = send(config(), req(Some("precise"))).await;
+    assert_eq!(precise.status, StatusCode::OK);
+    assert!(!precise.text().contains("@font-face"));
+    let settings = svgmark_core::Settings {
+        style: Some(svgmark_core::Style::Precise),
+        ..Default::default()
+    };
+    assert_eq!(precise.body, expected(sketch_legend, &settings, Format::Svg));
+
+    let bad = send(config(), req(Some("wobbly"))).await;
+    assert_eq!(bad.status, StatusCode::BAD_REQUEST);
+    assert!(bad.text().contains("Illegal value for argument style"), "{}", bad.text());
+}
+
+#[tokio::test]
+async fn bad_legend_settings_warn_and_fail_strict() {
+    let text = "+--+\n\n# Legend:\nstyle: wobbly\n";
+    let lenient = send(config(), post("/svgmark/svg", text)).await;
+    assert_eq!(lenient.status, StatusCode::OK);
+    assert!(lenient.headers["x-svgmark-warnings"].to_str().unwrap().contains("style"));
+    let strict = send(config(), post("/svgmark/svg?strict=1", text)).await;
+    assert_eq!(strict.status, StatusCode::BAD_REQUEST, "{}", strict.text());
+}
+
+#[tokio::test]
 async fn embed_font_comes_from_the_allowlist() {
     let res = send(
         config(),
@@ -327,7 +362,7 @@ async fn embed_font_comes_from_the_allowlist() {
 #[tokio::test]
 async fn get_caches_with_etag() {
     let encoded = encode(TAGGED);
-    let uri = format!("/svgmark/png/{encoded}?sloppiness=1");
+    let uri = format!("/svgmark/png/{encoded}?style=sketch");
     let res = send(config(), get(&uri)).await;
     assert_eq!(res.status, StatusCode::OK);
     assert_eq!(res.headers[header::CACHE_CONTROL], "public, max-age=432000");
@@ -343,7 +378,7 @@ async fn get_caches_with_etag() {
 
     let svg = send(
         config(),
-        get(&format!("/svgmark/svg/{encoded}?sloppiness=1")),
+        get(&format!("/svgmark/svg/{encoded}?style=sketch")),
     )
     .await;
     assert_ne!(svg.headers[header::ETAG], etag.as_str());

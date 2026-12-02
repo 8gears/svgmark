@@ -4,27 +4,27 @@
     render_examples.py BINARY           rewrite the committed SVGs
     render_examples.py BINARY --check   fail if any committed SVG differs from a fresh render
 
-Every NAME.bob renders to NAME.svg. A committed NAME-sloppinessN.svg is re-rendered with
---sloppiness N, so adding a variant is a matter of committing its file once.
+Every NAME.bob renders to NAME.svg. A committed NAME-STYLE.svg (NAME-sketch.svg,
+NAME-comic.svg) is re-rendered with --style STYLE, so adding a variant is a matter of
+committing its file once.
 """
 
 import argparse
 import pathlib
-import re
 import subprocess
 import sys
 import tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-VARIANT = re.compile(r"-sloppiness(\d)\.svg$")
+STYLES = ("precise", "sketch", "comic")
 
 
 def targets(bob):
     yield bob.with_suffix(".svg"), []
-    for svg in sorted(bob.parent.glob(f"{bob.stem}-sloppiness*.svg")):
-        m = VARIANT.search(svg.name)
-        if m:
-            yield svg, ["--sloppiness", m.group(1)]
+    for style in STYLES:
+        svg = bob.with_name(f"{bob.stem}-{style}.svg")
+        if svg.exists():
+            yield svg, ["--style", style]
 
 
 def main():

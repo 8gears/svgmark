@@ -73,7 +73,7 @@ def package(args):
         "LICENSE": ROOT / "LICENSE",
         "README.md": ROOT / "README.md",
         # the binary embeds Excalifont, whose OFL must travel with it
-        "Excalifont-LICENSE.txt": ROOT / "crates/svgbob_cli/fonts/Excalifont-LICENSE.txt",
+        "Excalifont-LICENSE.txt": ROOT / "crates/svgbob/fonts/Excalifont-LICENSE.txt",
     }
     path = out / name
     if name.endswith(".zip"):

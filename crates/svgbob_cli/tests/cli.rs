@@ -33,17 +33,49 @@ fn output_matches_committed_examples() {
 }
 
 #[test]
-fn sloppiness_output_matches_committed_examples() {
-    for level in ["1", "2"] {
-        let out = svgmark(&[&example("p1-sequence.bob"), "--sloppiness", level]);
+fn style_output_matches_committed_examples() {
+    for style in ["sketch", "comic"] {
+        let out = svgmark(&[&example("p1-sequence.bob"), "--style", style]);
         let expected =
-            std::fs::read(examples().join(format!("p1-sequence-sloppiness{level}.svg"))).unwrap();
-        assert_eq!(
-            out.stdout,
-            [expected, b"\n".to_vec()].concat(),
-            "sloppiness {level}"
-        );
+            std::fs::read(examples().join(format!("p1-sequence-{style}.svg"))).unwrap();
+        assert_eq!(out.stdout, [expected, b"\n".to_vec()].concat(), "{style}");
     }
+}
+
+#[test]
+fn style_flag_beats_the_legend_which_beats_the_default() {
+    let bob = "+--+\n|  |\n+--+\n\n# Legend:\nstyle: sketch\n";
+    let svg = |args: &[&str]| {
+        let out = svgmark(&[&["-s", bob], args].concat());
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        String::from_utf8(out.stdout).unwrap()
+    };
+    let from_legend = svg(&[]);
+    assert!(from_legend.contains("@font-face") && from_legend.contains("Excalifont"));
+    let precise = svg(&["--style", "precise"]);
+    assert!(!precise.contains("@font-face") && precise.contains("Iosevka Fixed"));
+    let own_font = svg(&["--font-family", "serif"]);
+    assert!(!own_font.contains("@font-face") && own_font.contains("font-family: serif"));
+    let comic = svg(&["--style", "comic"]);
+    assert!(comic.contains("Comic Sans MS") && !comic.contains("@font-face"));
+
+    let bad = svgmark(&["-s", bob, "--style", "2"]);
+    assert_eq!(bad.status.code(), Some(2), "clap rejects the value");
+    let gone = svgmark(&["-s", bob, "--sloppiness", "1"]);
+    assert_eq!(gone.status.code(), Some(2));
+}
+
+#[test]
+fn bad_legend_settings_warn_and_fail_strict() {
+    let bob = "+--+\n\n# Legend:\nstyle: wobbly\nfont: x</style>\n";
+    let run = svgmark(&["-s", bob, "--strict"]);
+    assert_eq!(run.status.code(), Some(3));
+    let stderr = String::from_utf8_lossy(&run.stderr);
+    assert!(stderr.contains("legend setting `style`"), "{stderr}");
+    assert!(stderr.contains("legend setting `font`"), "{stderr}");
+    assert!(!String::from_utf8_lossy(&run.stdout).contains("x</style>"));
+    let check = svgmark(&["-s", bob, "--check"]);
+    assert_eq!(check.status.code(), Some(3));
 }
 
 #[test]

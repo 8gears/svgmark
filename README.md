@@ -187,7 +187,7 @@ cargo add svgmark-core
 ```
 
 ```rust
-use svgmark_core::{color_warnings, to_svg, to_svg_with_settings, Settings};
+use svgmark_core::{color_warnings, to_svg, to_svg_with_settings, Settings, Style};
 
 // one string per line: rustdoc would hide a code line that starts with `# `
 let diagram = concat!(
@@ -205,12 +205,11 @@ let svg = to_svg(diagram);
 let sketch = to_svg_with_settings(
     diagram,
     &Settings {
-        sloppiness: 1.0,
-        font_family: Settings::HAND_DRAWN_FONT_FAMILY.into(),
+        style: Some(Style::Sketch),
         ..Settings::default()
     },
 );
-assert!(svg.starts_with("<svg") && sketch.starts_with("<svg"));
+assert!(svg.starts_with("<svg") && sketch.contains("@font-face"));
 ```
 
 ## Contributing
