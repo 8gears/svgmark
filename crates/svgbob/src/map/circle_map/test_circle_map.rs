@@ -432,6 +432,31 @@ fn corners_facing_each_other_are_not_a_cap() {
     assert_eq!(count_arcs(&accepted), 0, "{:#?}", accepted);
 }
 
+/// rows of touching pills
+fn pills(columns: usize, rows: usize) -> String {
+    let mut art = String::new();
+    for _ in 0..rows {
+        for line in [" .--. ", "(    )", " '--' "] {
+            art.push_str(&line.repeat(columns));
+            art.push('\n');
+        }
+    }
+    art
+}
+
+/// A span of touching shapes is searched for caps in one pass over an index of its
+/// cells. Rescanning the whole span for every cap took 16 s for 40 x 12 of these.
+#[test]
+fn every_touching_pill_gets_a_cap() {
+    let cell_buffer = CellBuffer::from(pills(8, 4).as_str());
+    let mut spans: Vec<Span> = (&cell_buffer).into();
+    assert_eq!(spans.len(), 1);
+    let accepted = spans.remove(0).endorse().accepted;
+    let circles = accepted.iter().filter(|f| f.fragment.as_circle().is_some()).count();
+    // only the first pill is at the top left of the span, where whole circles are matched
+    assert_eq!((circles, count_arcs(&accepted)), (1, 31));
+}
+
 #[test]
 fn test_arc20_bottom_right() {
     let art = r#"

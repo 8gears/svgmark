@@ -1164,59 +1164,94 @@ pub fn endorse_half_arc_span(search: &Span) -> Option<(&Arc, Span)> {
         })
 }
 
-/// Find the left or right half of a circle anywhere in `search`, not only at
-/// its top left like the other endorsements. These are the end caps of
-/// shapes wider than any circle art, like a pill, an ellipse or the top of a
-/// cylinder, which are rarely at the top left of their span. The arc is
-/// relative to the top left of `search`.
-pub fn endorse_cap_span(search: &Span) -> Option<(Arc, Span)> {
-    let search_localized = search.clone().localize();
-    FLATTENED_HALF_ARC_SPAN
+/// Takes the left and right halves of circles out of `search` wherever they are, not only
+/// at its top left like the other endorsements. These are the end caps of shapes wider
+/// than any circle art, like a pill, an ellipse or the top of a cylinder, which are rarely
+/// at the top left of their span. Returns each cap with the cells it was drawn for, in
+/// the order they are found, and the rest of `search`.
+///
+/// A cap is the biggest template, then the first offset, that matches the cells left
+/// over by the caps before it. Taking cells out never makes a template match where it
+/// did not, so each template and offset needs to be tried only once, against an index of
+/// the cells left; trying them all again for every cap is cubic in the size of a span of
+/// touching shapes.
+pub fn endorse_cap_spans(search: Span) -> (Vec<(Arc, Span)>, Span) {
+    let mut left: HashMap<Cell, char> = search.iter().copied().collect();
+    let mut caps: Vec<(Arc, Vec<Cell>)> = vec![];
+    let Some((mut top_left, _)) = search.bounds() else {
+        return (vec![], search);
+    };
+    for (diameter_arc, (arc, template)) in FLATTENED_HALF_ARC_SPAN.iter().rev() {
+        let inward = match diameter_arc.arc {
+            HALF_ARC_LEFT => 1,
+            HALF_ARC_RIGHT => -1,
+            _ => continue,
+        };
+        let template = Span(vec![]).paste_at(Cell::new(0, 0), template);
+        for offset in placements(&template, &search) {
+            // the templates were matched against the cells left, moved to their top left
+            let local = offset - top_left;
+            if local.x < 0 || local.y < 0 {
+                continue;
+            }
+            let fits = template.iter().all(|(cell, ch)| {
+                left.get(&(*cell + offset))
+                    .map_or(false, |found| corner_char(*found) == corner_char(*ch))
+            });
+            if !fits || !edges_go_on(&template, offset, &left, inward) {
+                continue;
+            }
+            let cells: Vec<Cell> = template.iter().map(|(cell, _)| *cell + offset).collect();
+            for cell in &cells {
+                left.remove(cell);
+            }
+            caps.push((arc.absolute_position(local).absolute_position(top_left), cells));
+            match bounds(left.keys()) {
+                Some(next) => top_left = next,
+                None => break,
+            }
+        }
+    }
+    let cap_of: HashMap<Cell, usize> = caps
         .iter()
-        .rev()
-        .filter(|(diameter_arc, _)| {
-            diameter_arc.arc == HALF_ARC_LEFT
-                || diameter_arc.arc == HALF_ARC_RIGHT
-        })
-        .find_map(|(diameter_arc, (arc, span))| {
-            let inward = if diameter_arc.arc == HALF_ARC_LEFT { 1 } else { -1 };
-            placements(span, &search_localized)
-                .into_iter()
-                .find_map(|offset| {
-                    let placed = Span(vec![]).paste_at(offset, span);
-                    let (matched, unmatched) =
-                        is_subset_of(&placed, &search_localized);
-                    (matched && edges_go_on(&placed, &search_localized, inward)).then(|| {
-                        let rest = search
-                            .iter()
-                            .enumerate()
-                            .filter(|(i, _)| unmatched.contains(i))
-                            .map(|(_, cell_char)| *cell_char)
-                            .collect::<Vec<_>>();
-                        (arc.absolute_position(offset), Span::from(rest))
-                    })
-                })
-        })
+        .enumerate()
+        .flat_map(|(i, (_, cells))| cells.iter().map(move |cell| (*cell, i)))
+        .collect();
+    let mut cap_spans = vec![Span(vec![]); caps.len()];
+    let mut rest = Span(vec![]);
+    for cell_char in search.iter() {
+        match cap_of.get(&cell_char.0) {
+            Some(i) => cap_spans[*i].push(*cell_char),
+            None => rest.push(*cell_char),
+        }
+    }
+    let caps = caps.into_iter().map(|(arc, _)| arc).zip(cap_spans).collect();
+    (caps, rest)
 }
 
-/// Whether the top and bottom rows of a cap placed in `search` go on as straight edges,
+/// top left of the cells
+fn bounds<'a>(cells: impl Iterator<Item = &'a Cell>) -> Option<Cell> {
+    cells.fold(None, |tl: Option<Cell>, cell| {
+        Some(tl.map_or(*cell, |tl| Cell::new(tl.x.min(cell.x), tl.y.min(cell.y))))
+    })
+}
+
+/// Whether the top and bottom rows of a cap placed at `offset` go on as straight edges,
 /// towards `inward` on x. Without it a cap is also cut from any rounded corners that
 /// happen to face each other, as in `.-/` over `( *` over `'-.`, and leaves the
 /// characters next to it without the neighbours they are drawn from.
-fn edges_go_on(placed: &Span, search: &Span, inward: i32) -> bool {
+fn edges_go_on(template: &Span, offset: Cell, cells: &HashMap<Cell, char>, inward: i32) -> bool {
     let (Some(top), Some(bottom)) = (
-        placed.iter().map(|(cell, _)| cell.y).min(),
-        placed.iter().map(|(cell, _)| cell.y).max(),
+        template.iter().map(|(cell, _)| cell.y).min(),
+        template.iter().map(|(cell, _)| cell.y).max(),
     ) else {
         return false;
     };
     [top, bottom].into_iter().all(|row| {
-        let xs = placed.iter().filter(|(cell, _)| cell.y == row).map(|(cell, _)| cell.x);
+        let xs = template.iter().filter(|(cell, _)| cell.y == row).map(|(cell, _)| cell.x);
         let inner = if inward > 0 { xs.max() } else { xs.min() };
         inner.map_or(false, |x| {
-            search.iter().any(|(cell, ch)| {
-                *cell == Cell::new(x + inward, row) && matches!(ch, '-' | '_')
-            })
+            matches!(cells.get(&(Cell::new(x + inward, row) + offset)), Some('-' | '_'))
         })
     })
 }
@@ -1225,7 +1260,7 @@ fn edges_go_on(placed: &Span, search: &Span, inward: i32) -> bool {
 const HALF_ARC_LEFT: usize = 2;
 const HALF_ARC_RIGHT: usize = 3;
 
-/// offsets that put the first cell of `template` on a cell of `search`
+/// offsets, in order, that put the first cell of `template` on a cell of `search`
 fn placements(template: &Span, search: &Span) -> Vec<Cell> {
     let Some((first, ch)) = template.iter().min() else {
         return vec![];
@@ -1234,7 +1269,6 @@ fn placements(template: &Span, search: &Span) -> Vec<Cell> {
         .iter()
         .filter(|(_, sch)| corner_char(*sch) == corner_char(*ch))
         .map(|(cell, _)| *cell - *first)
-        .filter(|offset| offset.x >= 0 && offset.y >= 0)
         .collect();
     offsets.sort();
     offsets.dedup();

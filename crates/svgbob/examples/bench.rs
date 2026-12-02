@@ -131,6 +131,19 @@ fn grid(cols: usize, rows: usize, colored: bool) -> String {
     out
 }
 
+/// `cols` x `rows` small pills drawn against each other, so the whole drawing is one
+/// span full of end caps. 40 x 12 is 4,800 characters in 240 x 36 cells.
+fn touching_pills(cols: usize, rows: usize) -> String {
+    let mut out = String::new();
+    for _ in 0..rows {
+        for line in [" .--. ", "(    )", " '--' "] {
+            out.push_str(&line.repeat(cols));
+            out.push('\n');
+        }
+    }
+    out
+}
+
 fn inputs() -> Vec<Input> {
     let mut v = vec![];
     for path in bob_files() {
@@ -161,6 +174,10 @@ fn inputs() -> Vec<Input> {
             });
         }
     }
+    v.push(Input {
+        name: "pills240x36".to_string(),
+        bob: touching_pills(40, 12),
+    });
     v
 }
 

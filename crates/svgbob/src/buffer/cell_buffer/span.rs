@@ -263,16 +263,12 @@ impl Span {
     /// anywhere in the rest. Only done once the rects are out, so a cap is not
     /// cut from a circle that a box around it kept from matching.
     fn endorse_to_arcs_circles_and_caps(self) -> (Vec<FragmentSpan>, Span) {
-        let (mut accepted, mut rest) = self.endorse_to_arcs_and_circles();
-        while let Some((top_left, _)) = rest.bounds() {
-            let Some((cap, cap_rest)) = circle_map::endorse_cap_span(&rest)
-            else {
-                break;
-            };
-            let cap = cap.absolute_position(top_left);
-            accepted.push(FragmentSpan::new(rest.without(&cap_rest), cap.into()));
-            rest = cap_rest;
-        }
+        let (mut accepted, rest) = self.endorse_to_arcs_and_circles();
+        let (caps, rest) = circle_map::endorse_cap_spans(rest);
+        accepted.extend(
+            caps.into_iter()
+                .map(|(cap, cells)| FragmentSpan::new(cells, cap.into())),
+        );
         (accepted, rest)
     }
 
