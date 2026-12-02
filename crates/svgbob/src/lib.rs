@@ -21,6 +21,12 @@ pub use sauron;
 pub use sauron::Node;
 pub use settings::Settings;
 
+// Runs the README's Rust snippet as a doctest. cfg(doctest) keeps the path, which is
+// outside the published crate, out of normal and packaged builds.
+#[cfg(doctest)]
+#[doc = include_str!("../../../README.md")]
+pub struct ReadmeDoctests;
+
 pub fn to_svg(ascii: &str) -> String {
     to_svg_string_pretty(ascii)
 }
