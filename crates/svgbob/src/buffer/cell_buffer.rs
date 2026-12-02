@@ -658,14 +658,26 @@ fn find_section(input: &str, header: &str) -> Option<usize> {
 fn legend_source(legend: &str) -> String {
     legend
         .lines()
-        .enumerate()
-        .map(|(i, line)| match line.find(" # ").or_else(|| line.find("\t# ")) {
-            Some(at) if i > 0 => line[..at].trim_end(),
-            _ => line.trim_end(),
+        .map(|line| match line.find(" # ").or_else(|| line.find("\t# ")) {
+            Some(at) => line[..at].trim_end(),
+            None => line.trim_end(),
         })
         .filter(|line| !line.trim().is_empty())
-        .collect::<Vec<_>>()
-        .join("\n")
+        .map(|line| format!("{line}\n"))
+        .collect()
+}
+
+/// A legend value goes into the SVG's `<style>` as is, so it must not be able to
+/// close that element or break the XML: `<`, `>` and `&` are refused, and a color
+/// shorthand takes only what a CSS color is written with.
+fn legend_value_is_safe(value: &LegendValue) -> bool {
+    let color = |c: &str| {
+        !c.is_empty() && c.chars().all(|ch| ch.is_ascii_alphanumeric() || "#(),.%-".contains(ch))
+    };
+    match value {
+        LegendValue::Css(css) => !css.contains(['<', '>', '&']),
+        LegendValue::Color { stroke, fill } => color(stroke) && fill.as_deref().map_or(true, color),
+    }
 }
 
 impl From<&str> for CellBuffer {
@@ -677,24 +689,36 @@ impl From<&str> for CellBuffer {
         });
         let diagram_end = legend.as_ref().map_or(input.len(), |(loc, _)| *loc);
 
+        let (css_styles, unsafe_entries): (Vec<_>, Vec<_>) = legend
+            .map(|(_, css)| css)
+            .unwrap_or_default()
+            .into_iter()
+            .partition(|(_, value)| legend_value_is_safe(value));
+        let defined: Vec<String> = css_styles.iter().map(|(name, _)| name.clone()).collect();
+
         let mut ops = vec![];
+        let mut undefined = vec![];
         let mut buffer = CellBuffer::new();
         let sb = StringBuffer::from(&input[..diagram_end]);
         for (y, line) in sb.iter().enumerate() {
             let line_str = String::from_iter(line);
             let (escaped_text, unescaped) = Self::escape_line(y, &line_str);
             buffer.escaped_text.extend(escaped_text);
-            let (untagged, tag_ops) = color::extract_tags(y, &unescaped);
+            let (untagged, tag_ops) = color::extract_tags(y, &unescaped, &defined, &mut undefined);
             ops.extend(tag_ops);
             buffer.insert_line(y, &untagged);
         }
 
-        if let Some((_, css_styles)) = legend {
-            buffer.add_css_styles(css_styles);
+        buffer.add_css_styles(css_styles);
+        for name in color::keep_defined_classes(&mut ops, &defined) {
+            if !undefined.contains(&name) {
+                undefined.push(name);
+            }
         }
-        let defined: Vec<String> = buffer.css_styles.iter().map(|(name, _)| name.clone()).collect();
-        let undefined = color::keep_defined_classes(&mut ops, &defined);
         buffer.color_layer = ColorLayer::build(&mut buffer, ops);
+        buffer.color_layer.warnings.extend(unsafe_entries.into_iter().map(|(name, _)| {
+            format!("legend entry `{name}` contains `<`, `>`, `&` or a character a color cannot have; ignored")
+        }));
         // an unstyled class would draw the fill in the default black
         buffer.color_layer.warnings.extend(undefined.into_iter().map(|name| {
             format!("tag class `{name}` is not defined in the `# Legend:`; ignored")
@@ -930,6 +954,28 @@ mod legend_tests {
         assert_eq!(buffer.warnings().len(), 1, "{:?}", buffer.warnings());
         assert!(buffer.warnings()[0].contains("`z`"));
         assert!(buffer.color_layer.is_empty());
+    }
+
+    #[test]
+    fn header_only_legend_is_still_a_legend() {
+        for legend in ["# Legend:", "# Legend:\n", "# Legend:  # colors\n"] {
+            let buffer = CellBuffer::from(format!("+--+\n|  |\n+--+\n\n{legend}").as_str());
+            let (_, bottom_right) = buffer.bounds().unwrap();
+            assert_eq!(bottom_right.y, 2, "{legend:?} was drawn as text");
+        }
+    }
+
+    #[test]
+    fn legend_values_cannot_leave_the_style_element() {
+        let input = "+--+\n|{a}|\n+--+\n\n# Legend:\n\
+                     a = { </style><script>x</script><style> }\n\
+                     b = red</style><x\n\
+                     c = rgb(1,2,3)/#dbeafe\n";
+        let buffer = CellBuffer::from(input);
+        let names: Vec<&str> = buffer.css_styles.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["c"]);
+        assert!(buffer.warnings().iter().any(|w| w.contains("legend entry `a`")));
+        assert!(buffer.warnings().iter().any(|w| w.contains("legend entry `b`")));
     }
 
     #[test]

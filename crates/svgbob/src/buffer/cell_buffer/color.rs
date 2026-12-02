@@ -188,7 +188,14 @@ pub struct ColorLayer {
 ///
 /// - on a horizontal line (`--{a}-->`, `{a}---`): colors that line
 /// - anywhere else: decided once the whole diagram is known, see `Canvas::free_tag`
-pub(crate) fn extract_tags(row: usize, line: &str) -> (String, Vec<Op>) {
+/// A tag none of whose classes is in `defined` stays in the line as text, and its
+/// classes are added to `undefined`: `GET /users/{id}` must not lose its `{id}`.
+pub(crate) fn extract_tags(
+    row: usize,
+    line: &str,
+    defined: &[String],
+    undefined: &mut Vec<String>,
+) -> (String, Vec<Op>) {
     let mut chars: Vec<char> = line.chars().collect();
     let mut ops = vec![];
     let row = row as i32;
@@ -212,28 +219,49 @@ pub(crate) fn extract_tags(row: usize, line: &str) -> (String, Vec<Op>) {
             i += 1;
             continue;
         };
+        if !classes.iter().any(|c| defined.contains(c)) {
+            for name in classes {
+                if !undefined.contains(&name) {
+                    undefined.push(name);
+                }
+            }
+            i = close + 1;
+            continue;
+        }
         let left = i.checked_sub(1).map(|l| chars[l]);
         let right = chars.get(close + 1).copied();
         let right_is_drawn = right.map_or(false, |c| !c.is_whitespace());
+        let in_word = |at: Option<usize>| {
+            at.and_then(|at| chars.get(at)).map_or(false, |c| c.is_alphanumeric())
+        };
+        // `my_var{a}` and `{a}_id` are words, not lines
+        let left_is_line = is_hline(left) && !(left == Some('_') && in_word(i.checked_sub(2)));
+        let right_is_line = is_hline(right) && !(right == Some('_') && in_word(Some(close + 2)));
 
-        let op = if is_hline(left) {
+        let op = if left_is_line {
             // keep the line going through the tag when it goes on after it, dashed if it
-            // is dashed (`- -{a}- -`)
+            // is dashed (`- -{a}- -`): dashes stay on the columns of the dashes before the
+            // tag, and the column next to a dash after it stays blank, so an even-length
+            // tag cannot join two dashes into one
             let dashed = i >= 3 && chars[i - 2] == ' ' && is_hline(Some(chars[i - 3]));
             for (k, c) in chars[i..=close].iter_mut().enumerate() {
+                let dash_column = k % 2 == 1 && !(i + k == close && is_hline(right));
                 *c = match (right_is_drawn, dashed) {
                     (false, _) => ' ',
-                    (true, true) if k % 2 == 0 => ' ',
+                    (true, true) if !dash_column => ' ',
                     (true, _) => left.unwrap(),
                 };
             }
             Op::Flood { seed: Cell::new(i as i32 - 1, row), classes }
-        } else if is_hline(right) {
+        } else if right_is_line {
             chars[i..=close].iter_mut().for_each(|c| *c = ' ');
             Op::Flood { seed: Cell::new(close as i32 + 1, row), classes }
         } else {
             chars[i..=close].iter_mut().for_each(|c| *c = ' ');
-            Op::Free { row, start: i as i32, end: close as i32, classes }
+            // after a wide character the cell to the left is its padding, which is never
+            // stored; start the tag on it so the word to its left is found
+            let start = if left == Some('\0') { i - 1 } else { i };
+            Op::Free { row, start: start as i32, end: close as i32, classes }
         };
         ops.push(op);
         i = close + 1;
@@ -1415,7 +1443,7 @@ mod tests {
 
     #[test]
     fn tags_are_classified_by_their_neighbours() {
-        let (line, ops) = extract_tags(3, "| {a} |--{b}-->  Alice{c} {x,y}");
+        let (line, ops) = extract_tags(3, "| {a} |--{b}-->  Alice{c} {x,y}", &all(&["a", "b", "c", "x", "y"]), &mut vec![]);
         assert_eq!(line, "|     |------->  Alice         ");
         assert_eq!(
             ops,
@@ -1433,9 +1461,39 @@ mod tests {
         );
     }
 
+    fn all(names: &[&str]) -> Vec<String> {
+        names.iter().map(|n| n.to_string()).collect()
+    }
+
+    #[test]
+    fn undefined_tags_stay_as_text() {
+        let mut undefined = vec![];
+        let (line, ops) =
+            extract_tags(0, "GET /users/{id} {a,id} {zz}", &all(&["a"]), &mut undefined);
+        assert_eq!(line, "GET /users/{id}        {zz}");
+        assert_eq!(ops.len(), 1);
+        assert_eq!(undefined, all(&["id", "zz"]));
+    }
+
+    #[test]
+    fn even_length_dashed_tag_does_not_join_dashes() {
+        let (line, _) = extract_tags(0, "|<- - -{ab}- - |", &all(&["ab"]), &mut vec![]);
+        assert!(!line.contains("--"), "{line}");
+        assert_eq!(line, "|<- - - -  - - |");
+    }
+
+    #[test]
+    fn tag_after_snake_case_or_wide_text_tags_the_word() {
+        for art in ["my_var{a}\n", "中文{a}\n"] {
+            let (_, layer) = layer(art);
+            assert!(layer.warnings.is_empty(), "{art}: {:?}", layer.warnings);
+            assert_eq!(layer.texts.len(), 1, "{art}");
+        }
+    }
+
     #[test]
     fn braces_that_are_not_tags_stay() {
-        let (line, ops) = extract_tags(0, "{ not a tag } {1x} {}");
+        let (line, ops) = extract_tags(0, "{ not a tag } {1x} {}", &[], &mut vec![]);
         assert_eq!(line, "{ not a tag } {1x} {}");
         assert!(ops.is_empty());
     }
@@ -1556,7 +1614,7 @@ mod tests {
 
     #[test]
     fn dashed_tag_keeps_the_dashes() {
-        let (line, _) = extract_tags(0, "|<- - -{i}- - |");
+        let (line, _) = extract_tags(0, "|<- - -{i}- - |", &all(&["i"]), &mut vec![]);
         assert_eq!(line, "|<- - - - - - |");
     }
 
