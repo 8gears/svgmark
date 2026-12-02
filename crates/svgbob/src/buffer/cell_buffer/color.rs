@@ -20,7 +20,11 @@ use sauron::{
     svg::{attributes::d, path},
     Node,
 };
-use std::collections::{BTreeMap, BTreeSet, VecDeque};
+use std::{
+    cell::RefCell,
+    rc::Rc,
+    collections::{BTreeMap, BTreeSet, HashMap, VecDeque},
+};
 
 const HORIZONTAL_LINE_CHARS: &[char] =
     &['-', '=', '~', '_', '─', '═', '━', '┄', '┅', '╌'];
@@ -110,6 +114,41 @@ fn on_vertical_line(cb: &CellBuffer, row: i32, start: i32, end: i32) -> Option<(
         );
         ((line_above || line_below) && joins_above && joins_below).then_some((Cell::new(x, row), ch))
     })
+}
+
+/// a set of cells of the canvas, as one flag per cell, for the searches that visit most of it
+struct Mask {
+    lo: Cell,
+    hi: Cell,
+    width: usize,
+    bits: Vec<bool>,
+}
+
+impl Mask {
+    fn index(&self, c: Cell) -> Option<usize> {
+        let inside = c.x >= self.lo.x && c.x <= self.hi.x && c.y >= self.lo.y && c.y <= self.hi.y;
+        inside.then(|| (c.y - self.lo.y) as usize * self.width + (c.x - self.lo.x) as usize)
+    }
+
+    fn contains(&self, c: Cell) -> bool {
+        self.index(c).map_or(false, |i| self.bits[i])
+    }
+
+    fn insert(&mut self, c: Cell) {
+        if let Some(i) = self.index(c) {
+            self.bits[i] = true;
+        }
+    }
+}
+
+/// the part of a region's fill that does not depend on where in it a tag sits
+struct Geometry {
+    /// the region with everything it encloses
+    inside: BTreeSet<Cell>,
+    walls: BTreeSet<Cell>,
+    open_holes: Vec<Fill>,
+    outline: Vec<Fragment>,
+    pieces: Vec<Vec<(f32, f32)>>,
 }
 
 struct RegionFill {
@@ -224,9 +263,17 @@ enum Kind {
 /// The per-cell drawing fragments of the whole diagram, in absolute cell units
 struct Canvas {
     fragments: BTreeMap<Cell, Vec<Fragment>>,
+    /// the drawn fragments of each wall cell, text left out
+    walls: HashMap<Cell, Vec<Fragment>>,
     shapes: Vec<Fragment>,
     lo: Cell,
     hi: Cell,
+    /// The geometry of each region, keyed by the region's first cell. Every tag asks for
+    /// the region it is in and for the shapes next to it, and each region resolves its
+    /// holes, so the same region comes up many times, and its geometry takes walks over
+    /// the whole canvas. Only this part is shared: the rest depends on the tag's own cell.
+    geometries: RefCell<HashMap<Cell, Rc<Geometry>>>,
+    joins: RefCell<HashMap<(Cell, Cell), bool>>,
 }
 
 impl Canvas {
@@ -251,9 +298,20 @@ impl Canvas {
             .map(|fs| fs.fragment)
             .collect();
         let (lo, hi) = cb.bounds().unwrap_or((Cell::new(0, 0), Cell::new(0, 0)));
+        let walls = fragments
+            .iter()
+            .filter(|(_, frags)| frags.iter().any(|f| f.as_cell_text().is_none()))
+            .map(|(cell, frags)| {
+                let drawn = frags.iter().filter(|f| f.as_cell_text().is_none()).cloned().collect();
+                (*cell, drawn)
+            })
+            .collect();
         // one cell of margin so an open region can be detected by reaching it
         Self {
             fragments,
+            walls,
+            geometries: RefCell::default(),
+            joins: RefCell::default(),
             shapes,
             lo: Cell::new(lo.x.min(0) - 1, lo.y.min(0) - 1),
             hi: Cell::new(hi.x + 1, hi.y + 1),
@@ -261,26 +319,17 @@ impl Canvas {
     }
 
     fn kind(&self, cell: Cell) -> Kind {
-        match self.fragments.get(&cell) {
-            None => Kind::Empty,
-            Some(frags) if frags.iter().all(|f| f.as_cell_text().is_some()) => {
-                Kind::Text
-            }
-            Some(_) => Kind::Wall,
+        if self.walls.contains_key(&cell) {
+            Kind::Wall
+        } else if self.fragments.contains_key(&cell) {
+            Kind::Text
+        } else {
+            Kind::Empty
         }
     }
 
     fn drawn(&self, cell: Cell) -> Vec<Fragment> {
-        self.fragments
-            .get(&cell)
-            .map(|frags| {
-                frags
-                    .iter()
-                    .filter(|f| f.as_cell_text().is_none())
-                    .cloned()
-                    .collect()
-            })
-            .unwrap_or_default()
+        self.walls.get(&cell).cloned().unwrap_or_default()
     }
 
     fn in_bounds(&self, c: Cell) -> bool {
@@ -308,9 +357,16 @@ impl Canvas {
 
     /// two neighbouring wall cells are connected when a fragment end of one touches the other
     fn connected(&self, a: Cell, b: Cell) -> bool {
-        let fa = self.drawn(a);
-        let fb = self.drawn(b);
-        fa.iter().any(|x| fb.iter().any(|y| touches(x, y)))
+        let key = if a < b { (a, b) } else { (b, a) };
+        if let Some(joined) = self.joins.borrow().get(&key) {
+            return *joined;
+        }
+        let (Some(fa), Some(fb)) = (self.walls.get(&a), self.walls.get(&b)) else {
+            return false;
+        };
+        let joined = fa.iter().any(|x| fb.iter().any(|y| touches(x, y)));
+        self.joins.borrow_mut().insert(key, joined);
+        joined
     }
 
     fn connected_neighbours(&self, c: Cell) -> Vec<Cell> {
@@ -456,41 +512,72 @@ impl Canvas {
                 })
                 .ok_or_else(|| "is not inside a closed shape".into());
         }
-        let outside = self.outside_of(&region);
-        let inside: BTreeSet<Cell> = (self.lo.y..=self.hi.y)
-            .flat_map(|y| (self.lo.x..=self.hi.x).map(move |x| Cell::new(x, y)))
-            .filter(|c| !outside.contains(c))
-            .collect();
-
+        let geometry = self.geometry(&region);
         let punches = if punch_holes {
-            let open_holes = self
-                .holes(&inside, &region)
-                .into_iter()
-                .filter_map(|hole| self.region_with_holes(hole, false).ok())
-                .map(|hole| hole.fill);
             // svgbob draws some shapes closed even where their cells leave gaps,
             // so their inside is part of the region and not a hole
             let nested_shapes = self
                 .shapes
                 .iter()
                 .filter(|s| !shape_contains(s, center(seed), 0.0))
-                .filter(|s| inside.contains(&cell_at(shape_center(s))))
+                .filter(|s| geometry.inside.contains(&cell_at(shape_center(s))))
                 .map(|s| Fill::Shape(s.clone()));
-            open_holes.chain(nested_shapes).collect()
+            geometry.open_holes.iter().cloned().chain(nested_shapes).collect()
         } else {
             vec![]
         };
+        let walls = geometry.walls.clone();
+        if let Some(shape) = self.enclosing_shape(seed, &geometry.inside) {
+            return Ok(RegionFill {
+                cells: region,
+                walls,
+                fill: Fill::Shape(shape.clone()),
+                outline: vec![],
+                punches,
+            });
+        }
+        Ok(RegionFill {
+            cells: region,
+            walls,
+            fill: Fill::Pieces(geometry.pieces.clone()),
+            outline: geometry.outline.clone(),
+            punches,
+        })
+    }
+
+    /// What a region looks like regardless of the cell it is asked for from; see `geometries`
+    fn geometry(&self, region: &BTreeSet<Cell>) -> Rc<Geometry> {
+        let key = *region.first().expect("a region has cells");
+        if let Some(known) = self.geometries.borrow().get(&key) {
+            return known.clone();
+        }
+        let geometry = Rc::new(self.find_geometry(region));
+        self.geometries.borrow_mut().insert(key, geometry.clone());
+        geometry
+    }
+
+    fn find_geometry(&self, region: &BTreeSet<Cell>) -> Geometry {
+        let outside = self.outside_of(region);
+        let outside = &outside;
+        let inside: BTreeSet<Cell> = self.cells().filter(|c| !outside.contains(*c)).collect();
+
+        let open_holes = self
+            .holes(&inside, region)
+            .into_iter()
+            .filter_map(|hole| self.region_with_holes(hole, false).ok())
+            .map(|hole| hole.fill)
+            .collect();
         let near_inside = |c: Cell, reach: i32| -> Vec<Cell> {
             (-reach..=reach)
                 .flat_map(|dy| (-reach..=reach).map(move |dx| Cell::new(c.x + dx, c.y + dy)))
                 .filter(|n| inside.contains(n))
                 .collect()
         };
-        let is_outside_wall = |c: &Cell| outside.contains(c) && self.kind(*c) == Kind::Wall;
-        let ring1: BTreeSet<Cell> = outside
+        let is_outside_wall = |c: &Cell| outside.contains(*c) && self.kind(*c) == Kind::Wall;
+        let ring1: BTreeSet<Cell> = inside
             .iter()
-            .filter(|c| is_outside_wall(c) && !near_inside(**c, 1).is_empty())
-            .copied()
+            .flat_map(|c| neighbours8(*c))
+            .filter(|c| is_outside_wall(c))
             .collect();
         // corners such as the bottom-left `/` of `/___` touch only other walls; they belong
         // to the outline when they join two of its walls, which an attached arrow never does
@@ -510,15 +597,6 @@ impl Canvas {
         let mut walls: BTreeSet<Cell> = ring1.union(&ring2).copied().collect();
         let bridges = self.bridges(&walls);
         walls.extend(bridges.keys());
-        if let Some(shape) = self.enclosing_shape(seed, &inside) {
-            return Ok(RegionFill {
-                cells: region,
-                walls,
-                fill: Fill::Shape(shape.clone()),
-                outline: vec![],
-                punches,
-            });
-        }
         let mut wall_pieces: BTreeMap<Cell, Vec<Vec<(f32, f32)>>> = BTreeMap::new();
         for wall in ring1.iter().chain(ring2.iter()) {
             let reach = if ring1.contains(wall) { 1 } else { 2 };
@@ -546,7 +624,7 @@ impl Canvas {
         }
         let mut pieces = interior_runs(&inside);
         pieces.extend(wall_pieces.into_values().flatten());
-        Ok(RegionFill { cells: region, walls, fill: Fill::Pieces(pieces), outline, punches })
+        Geometry { inside, walls, open_holes, outline, pieces }
     }
 
     /// Everything reachable from beyond the drawing without entering the region. Within the
@@ -555,30 +633,45 @@ impl Canvas {
     /// wall, stay a barrier, while a wall shared by two table cells still leads out. Beyond
     /// those bounds nothing can be nested in the region, so any line can be crossed there;
     /// otherwise the insides of unrelated double-walled shapes would count as enclosed.
-    fn outside_of(&self, region: &BTreeSet<Cell>) -> BTreeSet<Cell> {
+    fn outside_of(&self, region: &BTreeSet<Cell>) -> Mask {
         let (lo, hi) = region.iter().fold((self.hi, self.lo), |(lo, hi), c| {
             (Cell::new(lo.x.min(c.x), lo.y.min(c.y)), Cell::new(hi.x.max(c.x), hi.y.max(c.y)))
         });
         let near_region =
             |w: Cell| w.x >= lo.x - 1 && w.x <= hi.x + 1 && w.y >= lo.y - 1 && w.y <= hi.y + 1;
-        let mut seen = BTreeSet::from([self.lo]);
+        let mut in_region = self.mask();
+        region.iter().for_each(|c| in_region.insert(*c));
+        let mut seen = self.mask();
+        seen.insert(self.lo);
         let mut queue = VecDeque::from([self.lo]);
         while let Some(c) = queue.pop_front() {
             let steps = [(1, 0), (-1, 0), (0, 1), (0, -1)].map(|(dx, dy)| Cell::new(c.x + dx, c.y + dy));
             for n in steps {
+                if !self.in_bounds(n) || in_region.contains(n) || seen.contains(n) {
+                    continue;
+                }
                 let wall_to_wall = self.kind(c) == Kind::Wall
                     && self.kind(n) == Kind::Wall
                     && near_region(c)
                     && near_region(n);
-                if !self.in_bounds(n) || region.contains(&n) || (wall_to_wall && !self.connected(c, n)) {
+                if wall_to_wall && !self.connected(c, n) {
                     continue;
                 }
-                if seen.insert(n) {
-                    queue.push_back(n);
-                }
+                seen.insert(n);
+                queue.push_back(n);
             }
         }
         seen
+    }
+
+    fn cells(&self) -> impl Iterator<Item = Cell> + '_ {
+        (self.lo.y..=self.hi.y).flat_map(move |y| (self.lo.x..=self.hi.x).map(move |x| Cell::new(x, y)))
+    }
+
+    fn mask(&self) -> Mask {
+        let width = (self.hi.x - self.lo.x + 1) as usize;
+        let height = (self.hi.y - self.lo.y + 1) as usize;
+        Mask { lo: self.lo, hi: self.hi, width, bits: vec![false; width * height] }
     }
 
     /// Straight runs of wall between two parts of the outline, which the outline missed:
