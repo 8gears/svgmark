@@ -132,7 +132,7 @@
   <polygon points="168,36 176,40 168,44" class="filled"></polygon>
   <polygon points="328,36 336,40 328,44" class="filled"></polygon>
   <line x1="380" y1="74" x2="380" y2="140" class="solid bob-draw" style=";animation-name:bob-draw-0;--c:3s" pathLength="1"></line>
-  <polygon points="376,138 384,138 380,150" class="filled bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
+  <polygon points="376,136 384,136 380,148" class="filled bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
   <text x="60" y="44" text-anchor="middle" textLength="40" >build</text>
   <text x="216" y="44" text-anchor="middle" textLength="32" class="bob-pulse" style=";--c:1.5s">test</text>
   <g>
@@ -178,7 +178,7 @@
   <line x1="184" y1="72" x2="256" y2="72" class="solid bob-stroke t bob-pulse" style="fill:none; ;--c:1.5s"></line>
   <path d="M 260,68 A 4,4 0,0,1 256,72" class="nofill bob-stroke t bob-pulse" style="fill:none; ;--c:1.5s"></path>
   <line x1="380" y1="74" x2="380" y2="140" class="solid bob-stroke w bob-draw" style="fill:none; ;animation-name:bob-draw-0;--c:3s" pathLength="1"></line>
-  <polygon points="376,138 384,138 380,150" class="filled bob-stroke w bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
+  <polygon points="376,136 384,136 380,148" class="filled bob-stroke w bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
   <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
 @keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
 @keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }

@@ -133,9 +133,9 @@
   <polygon points="168,36 176,40 168,44" class="filled"></polygon>
   <polygon points="352,36 360,40 352,44" class="filled"></polygon>
   <line x1="236" y1="74" x2="236" y2="124" class="solid bob-flow" style=";--o:1.2px;--s:1;--c:1s"></line>
-  <polygon points="232,122 240,122 236,134" class="filled"></polygon>
+  <polygon points="232,120 240,120 236,132" class="filled"></polygon>
   <line x1="412" y1="74" x2="412" y2="124" class="solid bob-flow" style=";--o:1.2px;--s:1;--c:1s"></line>
-  <polygon points="408,122 416,122 412,134" class="filled"></polygon>
+  <polygon points="408,120 416,120 412,132" class="filled"></polygon>
   <text x="64" y="44" text-anchor="middle" textLength="48" >client</text>
   <text x="236" y="44" text-anchor="middle" textLength="56" >gateway</text>
   <text x="404" y="172" text-anchor="middle" textLength="40" >queue</text>
@@ -192,9 +192,9 @@
   <line x1="184" y1="72" x2="288" y2="72" class="solid bob-stroke g" style="fill:none;"></line>
   <path d="M 292,68 A 4,4 0,0,1 288,72" class="nofill bob-stroke g" style="fill:none;"></path>
   <line x1="236" y1="74" x2="236" y2="124" class="solid bob-stroke a bob-flow" style="fill:none; ;--o:1.2px;--s:1;--c:1s"></line>
-  <polygon points="232,122 240,122 236,134" class="filled bob-stroke a"></polygon>
+  <polygon points="232,120 240,120 236,132" class="filled bob-stroke a"></polygon>
   <line x1="412" y1="74" x2="412" y2="124" class="solid bob-stroke q bob-flow" style="fill:none; ;--o:1.2px;--s:1;--c:1s"></line>
-  <polygon points="408,122 416,122 412,134" class="filled bob-stroke q"></polygon>
+  <polygon points="408,120 416,120 412,132" class="filled bob-stroke q"></polygon>
   <path d="M 384,136 A 8,8 0,0,0 378,140" class="nofill bob-stroke q" style="fill:none;"></path>
   <line x1="378" y1="140" x2="350" y2="196" class="solid bob-stroke q" style="fill:none;"></line>
   <line x1="384" y1="136" x2="464" y2="136" class="solid bob-stroke q" style="fill:none;"></line>

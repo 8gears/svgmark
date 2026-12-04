@@ -131,8 +131,8 @@
   <text x="400" y="124" text-anchor="middle" textLength="80" >Controller</text>
   <polygon points="176,20 184,24 176,28" class="filled"></polygon>
   <text x="256" y="28" text-anchor="middle" textLength="32" >User</text>
-  <polygon points="400,90 408,90 404,102" class="filled"></polygon>
-  <polygon points="96,166 100,154 104,166" class="filled"></polygon>
+  <polygon points="400,88 408,88 404,100" class="filled"></polygon>
+  <polygon points="96,168 100,156 104,168" class="filled"></polygon>
   <text x="252" y="236" text-anchor="middle" textLength="40" >Model</text>
   <polygon points="336,228 328,232 336,236" class="filled"></polygon>
   <text x="72" y="76" text-anchor="middle" textLength="32" >sees</text>
@@ -190,8 +190,8 @@
   <line x1="324" y1="24" x2="400" y2="24" class="solid bob-stroke i" style="fill:none;"></line>
   <path d="M 400,24 A 4,4 0,0,1 404,28" class="nofill bob-stroke i" style="fill:none;"></path>
   <line x1="404" y1="28" x2="404" y2="92" class="solid bob-stroke i" style="fill:none;"></line>
-  <polygon points="400,90 408,90 404,102" class="filled bob-stroke i"></polygon>
-  <polygon points="96,166 100,154 104,166" class="filled bob-stroke s"></polygon>
+  <polygon points="400,88 408,88 404,100" class="filled bob-stroke i"></polygon>
+  <polygon points="96,168 100,156 104,168" class="filled bob-stroke s"></polygon>
   <line x1="100" y1="164" x2="100" y2="228" class="solid bob-stroke s" style="fill:none;"></line>
   <path d="M 100,228 A 4,4 0,0,0 104,232" class="nofill bob-stroke s" style="fill:none;"></path>
   <line x1="104" y1="232" x2="188" y2="232" class="solid bob-stroke s" style="fill:none;"></line>

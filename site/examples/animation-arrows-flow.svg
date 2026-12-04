@@ -135,7 +135,7 @@
   <polygon points="288,36 296,40 288,44" class="filled"></polygon>
   <polygon points="144,132 152,136 144,140" class="filled"></polygon>
   <line x1="332" y1="74" x2="332" y2="108" class="solid bob-flow" style=";--o:4.4px;--s:1;--c:1s"></line>
-  <polygon points="328,106 336,106 332,118" class="filled"></polygon>
+  <polygon points="328,104 336,104 332,116" class="filled"></polygon>
   <polygon points="376,148 368,152 376,156" class="filled"></polygon>
   <line x1="376" y1="152" x2="384" y2="152" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px;--c:1s"></line>
   <text x="56" y="44" text-anchor="middle" textLength="48" >client</text>
