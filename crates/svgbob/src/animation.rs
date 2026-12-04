@@ -1282,7 +1282,10 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
                     (v.0 * dir.0 + v.1 * dir.1) / len
                 };
                 let straight = free.iter().copied().find(|e| cos(*e) < -0.9);
-                let stem = free.iter().copied().find(|e| cos(*e).abs() < 0.1);
+                // only the stem of a T: a line crossing the arrow has a side on either hand
+                let stem = Some(free.iter().copied().filter(|e| edges[*e].0 != BRIDGE && cos(*e).abs() < 0.1).collect::<Vec<_>>())
+                    .filter(|s| around.len() == 3 && s.len() == 1)
+                    .map(|s| s[0]);
                 match (straight, stem) {
                     (Some(s), Some(t)) if runs_to_tip(&edges, &incident, &tips, n, s) => vec![t],
                     (Some(s), _) => vec![s],
@@ -2724,6 +2727,18 @@ mod tests {
                 r#"<polygon points="16,20 24,20 20,32" class="filled"></polygon>"#
             ]
         );
+    }
+
+    #[test]
+    fn an_arrow_crossing_a_line_keeps_both_heads() {
+        // "4 user signs in, consents" has a head at each end and hops over a lifeline
+        let art = include_str!("../../../site/examples/oauth2-code-flow.bob");
+        for style in crate::Style::ALL {
+            let settings = Settings { style: Some(style), ..Settings::default() };
+            let svg = crate::to_svg_with_settings(art, &settings);
+            let both = svg.lines().filter(|l| l.contains("bob-stroke b") && l.contains("bob-alternate"));
+            assert!(both.count() > 10, "{style:?}");
+        }
     }
 
     #[test]

@@ -191,30 +191,51 @@
   <text x="364" y="348" text-anchor="middle" textLength="184" >9 Authorization: Bearer</text>
   <text x="316" y="380" text-anchor="middle" textLength="88" >10 resource</text>
   <g>
-    <line x1="76" y1="42" x2="76" y2="416" class="solid"></line>
+    <g>
+      <line x1="76" y1="42" x2="76" y2="88" class="solid"></line>
+      <line x1="76" y1="88" x2="76" y2="152" class="solid"></line>
+      <line x1="76" y1="152" x2="76" y2="248" class="solid"></line>
+      <line x1="76" y1="248" x2="76" y2="416" class="solid"></line>
+    </g>
     <line x1="76" y1="88" x2="232" y2="88" class="solid bob-flow" style=";--o:10.4px;--s:1;--c:1s"></line>
     <line x1="76" y1="152" x2="416" y2="152" class="solid bob-flow" style=";--o:5.6px;--s:1;--c:1s"></line>
     <line x1="76" y1="248" x2="232" y2="248" class="solid bob-flow" style=";--o:10.4px;--s:1;--c:1s"></line>
   </g>
   <g>
-    <line x1="428" y1="42" x2="428" y2="272" class="solid"></line>
+    <g>
+      <line x1="428" y1="42" x2="428" y2="216" class="solid"></line>
+      <line x1="428" y1="216" x2="428" y2="272" class="solid"></line>
+    </g>
     <line x1="88" y1="216" x2="428" y2="216" class="solid bob-flow" style=";--o:8px;--s:-1;--c:1s"></line>
   </g>
   <g>
-    <line x1="612" y1="42" x2="612" y2="416" class="solid"></line>
+    <g>
+      <line x1="612" y1="42" x2="612" y2="392" class="solid"></line>
+      <line x1="612" y1="392" x2="612" y2="416" class="solid"></line>
+    </g>
     <line x1="256" y1="392" x2="612" y2="392" class="solid bob-flow" style=";--o:8px;--s:-1;--c:1s"></line>
   </g>
   <g>
     <line x1="88" y1="120" x2="244" y2="120" class="solid bob-flow" style=";--o:8px;--s:-1;--c:1s"></line>
-    <line x1="244" y1="112" x2="244" y2="144" class="solid"></line>
+    <g>
+      <line x1="244" y1="112" x2="244" y2="120" class="solid"></line>
+      <line x1="244" y1="120" x2="244" y2="144" class="solid"></line>
+    </g>
   </g>
   <g>
-    <line x1="244" y1="240" x2="244" y2="416" class="solid"></line>
+    <g>
+      <line x1="244" y1="240" x2="244" y2="296" class="solid"></line>
+      <line x1="244" y1="296" x2="244" y2="360" class="solid"></line>
+      <line x1="244" y1="360" x2="244" y2="416" class="solid"></line>
+    </g>
     <line x1="244" y1="296" x2="416" y2="296" class="solid bob-flow" style=";--o:7.2px;--s:1;--c:1s"></line>
     <line x1="244" y1="360" x2="600" y2="360" class="solid bob-flow" style=";--o:2.4px;--s:1;--c:1s"></line>
   </g>
   <g>
-    <line x1="428" y1="288" x2="428" y2="336" class="solid"></line>
+    <g>
+      <line x1="428" y1="288" x2="428" y2="328" class="solid"></line>
+      <line x1="428" y1="328" x2="428" y2="336" class="solid"></line>
+    </g>
     <line x1="256" y1="328" x2="428" y2="328" class="solid bob-flow" style=";--o:8px;--s:-1;--c:1s"></line>
   </g>
   <g>
@@ -226,7 +247,10 @@
   <polygon points="232,84 240,88 232,92" class="filled bob-stroke b"></polygon>
   <polygon points="88,116 80,120 88,124" class="filled bob-stroke b"></polygon>
   <line x1="88" y1="120" x2="244" y2="120" class="solid bob-stroke b bob-flow" style="fill:none; ;--o:8px;--s:-1;--c:1s"></line>
-  <line x1="244" y1="112" x2="244" y2="144" class="solid bob-stroke b bob-flow" style="fill:none; ;--o:8px;--s:-1;--c:1s"></line>
+  <g>
+    <line x1="244" y1="112" x2="244" y2="120" class="solid bob-stroke b" style="fill:none;"></line>
+    <line x1="244" y1="120" x2="244" y2="144" class="solid bob-stroke b" style="fill:none;"></line>
+  </g>
   <line x1="76" y1="152" x2="416" y2="152" class="solid bob-stroke b bob-flow" style="fill:none; ;--o:5.6px;--s:1;--c:1s"></line>
   <polygon points="416,148 424,152 416,156" class="filled bob-stroke b"></polygon>
   <polygon points="88,180 80,184 88,188" class="filled bob-stroke b"></polygon>
@@ -259,7 +283,10 @@
   <polygon points="232,244 240,248 232,252" class="filled bob-stroke b"></polygon>
   <line x1="244" y1="296" x2="416" y2="296" class="solid bob-stroke k bob-flow" style="fill:none; ;--o:7.2px;--s:1;--c:1s"></line>
   <polygon points="416,292 424,296 416,300" class="filled bob-stroke k"></polygon>
-  <line x1="428" y1="288" x2="428" y2="336" class="solid bob-stroke k" style="fill:none;"></line>
+  <g>
+    <line x1="428" y1="288" x2="428" y2="328" class="solid bob-stroke k" style="fill:none;"></line>
+    <line x1="428" y1="328" x2="428" y2="336" class="solid bob-stroke k" style="fill:none;"></line>
+  </g>
   <polygon points="256,324 248,328 256,332" class="filled bob-stroke k"></polygon>
   <line x1="256" y1="328" x2="428" y2="328" class="solid bob-stroke k bob-flow" style="fill:none; ;--o:8px;--s:-1;--c:1s"></line>
   <line x1="244" y1="360" x2="600" y2="360" class="solid bob-stroke g bob-flow" style="fill:none; ;--o:2.4px;--s:1;--c:1s"></line>
