@@ -139,11 +139,11 @@
   <text x="516" y="76" text-anchor="middle" >1</text>
   <text x="540" y="76" text-anchor="middle" >0</text>
   <text x="644" y="76" text-anchor="middle" >1</text>
-  <polygon points="48,148 56,148 52,160" class="filled"></polygon>
-  <polygon points="176,148 184,148 180,160" class="filled"></polygon>
-  <polygon points="304,148 312,148 308,160" class="filled"></polygon>
-  <polygon points="448,148 456,148 452,160" class="filled"></polygon>
-  <polygon points="584,148 592,148 588,160" class="filled"></polygon>
+  <polygon points="48,156 56,156 52,168" class="filled"></polygon>
+  <polygon points="176,156 184,156 180,168" class="filled"></polygon>
+  <polygon points="304,156 312,156 308,168" class="filled"></polygon>
+  <polygon points="448,156 456,156 452,168" class="filled"></polygon>
+  <polygon points="584,156 592,156 588,168" class="filled"></polygon>
   <text x="728" y="60" text-anchor="middle" textLength="64" >terminal</text>
   <text x="76" y="140" text-anchor="middle" >2</text>
   <text x="204" y="140" text-anchor="middle" >2</text>
@@ -168,7 +168,7 @@
     <line x1="84" y1="56" x2="144" y2="56" class="solid"></line>
     <path d="M 28,84 A 4,4 0,0,0 32,88" class="nofill"></path>
     <line x1="32" y1="88" x2="80" y2="88" class="solid"></line>
-    <line x1="52" y1="88" x2="52" y2="148" class="solid"></line>
+    <line x1="52" y1="88" x2="52" y2="156" class="solid"></line>
     <path d="M 84,84 A 4,4 0,0,1 80,88" class="nofill"></path>
   </g>
   <g>
@@ -180,7 +180,7 @@
     <line x1="212" y1="56" x2="272" y2="56" class="solid"></line>
     <path d="M 156,84 A 4,4 0,0,0 160,88" class="nofill"></path>
     <line x1="160" y1="88" x2="208" y2="88" class="solid"></line>
-    <line x1="180" y1="88" x2="180" y2="148" class="solid"></line>
+    <line x1="180" y1="88" x2="180" y2="156" class="solid"></line>
     <path d="M 212,84 A 4,4 0,0,1 208,88" class="nofill"></path>
   </g>
   <g>
@@ -192,7 +192,7 @@
     <line x1="340" y1="56" x2="400" y2="56" class="solid"></line>
     <path d="M 284,84 A 4,4 0,0,0 288,88" class="nofill"></path>
     <line x1="288" y1="88" x2="336" y2="88" class="solid"></line>
-    <line x1="308" y1="88" x2="308" y2="148" class="solid"></line>
+    <line x1="308" y1="88" x2="308" y2="156" class="solid"></line>
     <path d="M 340,84 A 4,4 0,0,1 336,88" class="nofill"></path>
   </g>
   <g>
@@ -204,7 +204,7 @@
     <line x1="492" y1="56" x2="552" y2="56" class="solid"></line>
     <path d="M 412,84 A 4,4 0,0,0 416,88" class="nofill"></path>
     <line x1="416" y1="88" x2="488" y2="88" class="solid"></line>
-    <line x1="452" y1="88" x2="452" y2="148" class="solid"></line>
+    <line x1="452" y1="88" x2="452" y2="156" class="solid"></line>
     <path d="M 492,84 A 4,4 0,0,1 488,88" class="nofill"></path>
   </g>
   <g>
@@ -216,7 +216,7 @@
     <line x1="620" y1="56" x2="680" y2="56" class="solid"></line>
     <path d="M 564,84 A 4,4 0,0,0 568,88" class="nofill"></path>
     <line x1="568" y1="88" x2="616" y2="88" class="solid"></line>
-    <line x1="588" y1="88" x2="588" y2="148" class="solid"></line>
+    <line x1="588" y1="88" x2="588" y2="156" class="solid"></line>
     <path d="M 620,84 A 4,4 0,0,1 616,88" class="nofill"></path>
   </g>
   <line x1="84" y1="56" x2="144" y2="56" class="solid bob-stroke p" style="fill:none;"></line>
@@ -269,16 +269,16 @@
   <path d="M 564,84 A 4,4 0,0,0 568,88" class="nofill bob-stroke c" style="fill:none;"></path>
   <line x1="568" y1="88" x2="616" y2="88" class="solid bob-stroke c" style="fill:none;"></line>
   <path d="M 620,84 A 4,4 0,0,1 616,88" class="nofill bob-stroke c" style="fill:none;"></path>
-  <line x1="52" y1="88" x2="52" y2="148" class="solid bob-stroke e" style="fill:none;"></line>
-  <polygon points="48,148 56,148 52,160" class="filled bob-stroke e"></polygon>
-  <line x1="180" y1="88" x2="180" y2="148" class="solid bob-stroke e" style="fill:none;"></line>
-  <polygon points="176,148 184,148 180,160" class="filled bob-stroke e"></polygon>
-  <line x1="308" y1="88" x2="308" y2="148" class="solid bob-stroke e" style="fill:none;"></line>
-  <polygon points="304,148 312,148 308,160" class="filled bob-stroke e"></polygon>
-  <line x1="452" y1="88" x2="452" y2="148" class="solid bob-stroke e" style="fill:none;"></line>
-  <polygon points="448,148 456,148 452,160" class="filled bob-stroke e"></polygon>
-  <line x1="588" y1="88" x2="588" y2="148" class="solid bob-stroke e" style="fill:none;"></line>
-  <polygon points="584,148 592,148 588,160" class="filled bob-stroke e"></polygon>
+  <line x1="52" y1="88" x2="52" y2="156" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="48,156 56,156 52,168" class="filled bob-stroke e"></polygon>
+  <line x1="180" y1="88" x2="180" y2="156" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="176,156 184,156 180,168" class="filled bob-stroke e"></polygon>
+  <line x1="308" y1="88" x2="308" y2="156" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="304,156 312,156 308,168" class="filled bob-stroke e"></polygon>
+  <line x1="452" y1="88" x2="452" y2="156" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="448,156 456,156 452,168" class="filled bob-stroke e"></polygon>
+  <line x1="588" y1="88" x2="588" y2="156" class="solid bob-stroke e" style="fill:none;"></line>
+  <polygon points="584,156 592,156 588,168" class="filled bob-stroke e"></polygon>
   <text x="60" y="236" text-anchor="middle" textLength="40" class="bob-text p">stdin</text>
   <text x="184" y="236" text-anchor="middle" textLength="48" class="bob-text p">stdout</text>
   <text x="312" y="236" text-anchor="middle" textLength="48" class="bob-text e">stderr</text>

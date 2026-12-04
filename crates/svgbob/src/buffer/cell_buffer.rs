@@ -235,14 +235,14 @@ impl CellBuffer {
             Vec<Vec<Contacts>>,
         ) = group_adjacents
             .into_iter()
-            .map(|span| span.endorse())
-            .map(|endorse| {
+            .map(|span| (span.clone(), span.endorse()))
+            .map(|(context, endorse)| {
                 (
                     endorse.accepted,
                     endorse
                         .rejects
                         .into_iter()
-                        .flat_map(|span| <Vec<Contacts>>::from(span))
+                        .flat_map(|span| span.contacts_in(&context))
                         .collect::<Vec<Contacts>>(),
                 )
             })

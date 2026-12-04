@@ -416,7 +416,16 @@ impl<'p> From<Span> for PropertyBuffer<'p> {
 ///
 impl From<Span> for Vec<Contacts> {
     fn from(span: Span) -> Vec<Contacts> {
-        let fb = FragmentBuffer::from(span);
+        let context = span.clone();
+        span.contacts_in(&context)
+    }
+}
+
+impl Span {
+    /// The contacts of this span, each character read with its neighbours in `context`:
+    /// what endorsement took out of a span, such as a box, still shapes what touches it.
+    pub(crate) fn contacts_in(self, context: &Span) -> Vec<Contacts> {
+        let fb = FragmentBuffer::from_span_in(self, context);
         let merged_fragments: Vec<FragmentSpan> = fb.merge_fragment_spans();
         let contacts: Vec<Contacts> = merged_fragments
             .into_iter()
@@ -433,8 +442,16 @@ impl From<Span> for Vec<Contacts> {
 /// otherwise add it to the fragment_buffer as a text fragment
 impl From<Span> for FragmentBuffer {
     fn from(span: Span) -> FragmentBuffer {
-        let pb = PropertyBuffer::from(span.clone());
+        let context = span.clone();
+        FragmentBuffer::from_span_in(span, &context)
+    }
+}
+
+impl FragmentBuffer {
+    pub(crate) fn from_span_in(span: Span, context: &Span) -> FragmentBuffer {
+        let pb = PropertyBuffer::from(context.clone());
         let mut fb = FragmentBuffer::from(pb.clone());
+        fb.retain(|cell, _| span.iter().any(|(c, _)| c == cell));
         for (cell, ch) in span.iter() {
             if pb.as_ref().get(cell).is_none() {
                 if let Some(fragments) = UNICODE_FRAGMENTS.get(ch) {

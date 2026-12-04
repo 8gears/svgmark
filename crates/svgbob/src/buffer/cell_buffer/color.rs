@@ -1046,7 +1046,13 @@ impl ColorLayer {
 
 /// the fragments each cell of `span` draws, in absolute cell units
 fn drawn_per_cell(span: Span) -> Vec<(Cell, Vec<Fragment>)> {
-    let fb = FragmentBuffer::from(span);
+    let context = span.clone();
+    drawn_per_cell_in(span, &context)
+}
+
+/// as `drawn_per_cell`, each character read with its neighbours in `context`
+fn drawn_per_cell_in(span: Span, context: &Span) -> Vec<(Cell, Vec<Fragment>)> {
+    let fb = FragmentBuffer::from_span_in(span, context);
     fb.iter()
         .map(|(cell, frag_spans)| {
             let mut frags: Vec<Fragment> =
@@ -1061,6 +1067,7 @@ fn drawn_per_cell(span: Span) -> Vec<(Cell, Vec<Fragment>)> {
 /// What the cells of `span` draw where endorsing an arc changed them, see `Canvas::walls`.
 /// Empty when no arc was endorsed in it.
 fn redrawn_around_arcs(span: Span) -> HashMap<Cell, Vec<Fragment>> {
+    let context = span.clone();
     let endorsed = span.endorse();
     let arcs: Vec<_> = endorsed.accepted.iter().filter(|fs| fs.fragment.as_arc().is_some()).collect();
     if arcs.is_empty() {
@@ -1068,7 +1075,7 @@ fn redrawn_around_arcs(span: Span) -> HashMap<Cell, Vec<Fragment>> {
     }
     let mut redrawn: HashMap<Cell, Vec<Fragment>> = HashMap::new();
     for reject in endorsed.rejects {
-        for (cell, frags) in drawn_per_cell(reject) {
+        for (cell, frags) in drawn_per_cell_in(reject, &context) {
             let drawn: Vec<Fragment> = frags.into_iter().filter(|f| f.as_cell_text().is_none()).collect();
             if !drawn.is_empty() {
                 redrawn.insert(cell, drawn);
@@ -1164,7 +1171,28 @@ fn near(p: (f32, f32), frag: &Fragment) -> bool {
 }
 
 fn touches(a: &Fragment, b: &Fragment) -> bool {
-    end_points(a).into_iter().any(|p| near(p, b)) || end_points(b).into_iter().any(|p| near(p, a))
+    let at_base = |base: (f32, f32), other: &Fragment| {
+        near(base, other) || end_points(other).into_iter().any(|p| distance(p, base) <= EPSILON)
+    };
+    match (arrow_base(a), arrow_base(b)) {
+        (Some(base), _) => at_base(base, b),
+        (_, Some(base)) => at_base(base, a),
+        _ => end_points(a).into_iter().any(|p| near(p, b)) || end_points(b).into_iter().any(|p| near(p, a)),
+    }
+}
+
+/// The middle of an arrowhead's base, where its shaft joins it. An arrowhead joins
+/// nothing else: its tip touching a box edge does not carry the arrow's color on.
+fn arrow_base(frag: &Fragment) -> Option<(f32, f32)> {
+    let poly = frag.as_polygon()?;
+    if poly.points.len() != 3 || !poly.tags.iter().any(|t| t.direction().is_some()) {
+        return None;
+    }
+    let p: Vec<(f32, f32)> = poly.points.iter().map(pt).collect();
+    // the base is the shortest side, opposite the tip
+    let side = |(a, b): (usize, usize)| segment_length(p[a], p[b]);
+    let (i, j) = [(0, 1), (1, 2), (2, 0)].into_iter().min_by(|x, y| side(*x).total_cmp(&side(*y)))?;
+    Some(lerp(p[i], p[j], 0.5))
 }
 
 fn segment_length(a: (f32, f32), b: (f32, f32)) -> f32 {

@@ -1514,10 +1514,21 @@ pub static ASCII_PROPERTIES: Lazy<BTreeMap<char, Property>> = Lazy::new(|| {
                         // |
                         // v
                         (
-                            top.line_overlap(r, w),
+                            top.line_overlap(r, w) && !bottom.line_overlap(k, o),
                             vec![
                                 polygon(vec![f, j, w], true, vec![ArrowBottom]),
                                 line(c, h),
+                            ],
+                        ),
+                        // the edge below sits half a cell lower: the head reaches it
+                        // |
+                        // v
+                        // -
+                        (
+                            top.line_overlap(r, w) && bottom.line_overlap(k, o),
+                            vec![
+                                polygon(vec![p, t, w.adjust_y(4.0)], true, vec![ArrowBottom]),
+                                line(c, r),
                             ],
                         ),
                         // \
@@ -1603,10 +1614,20 @@ pub static ASCII_PROPERTIES: Lazy<BTreeMap<char, Property>> = Lazy::new(|| {
                         //   ^
                         //   |
                         (
-                            bottom.line_overlap(c, h),
+                            bottom.line_overlap(c, h) && !top.line_overlap(k, o),
                             vec![
                                 polygon(vec![p, c, t], true, vec![ArrowTop]),
                                 line(r, w),
+                            ],
+                        ),
+                        //   -
+                        //   ^
+                        //   |
+                        (
+                            bottom.line_overlap(c, h) && top.line_overlap(k, o),
+                            vec![
+                                polygon(vec![f, c.adjust_y(-4.0), j], true, vec![ArrowTop]),
+                                line(h, w),
                             ],
                         ),
                         //  ^

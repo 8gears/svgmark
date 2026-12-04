@@ -1081,7 +1081,9 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
     let mut tips: Vec<usize> = vec![];
     let mut heads: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     for (k, item) in items.iter().enumerate() {
-        if item.tag != "polygon" || item.lines[0].len() != 4 {
+        if item.tag != "polygon"
+            || (item.lines[0].len() != 4 && !item.has("arrowhead"))
+        {
             continue;
         }
         let c = center(item);
@@ -2510,5 +2512,83 @@ mod tests {
                 .any(|l| l.contains("--c")),
             "{svg}"
         );
+    }
+
+    fn heads(svg: &str) -> Vec<&str> {
+        svg.lines()
+            .map(str::trim_start)
+            .filter(|l| l.starts_with("<polygon") && l.contains("filled"))
+            .collect()
+    }
+
+    #[test]
+    fn an_arrow_into_a_box_reaches_its_edge() {
+        let down = plain(".-----.\n| a   |\n'--+--'\n   |\n   v\n.-----.\n| b   |\n'-----'\n");
+        assert!(down.contains(r#"<rect x="4" y="88""#), "{down}");
+        assert_eq!(
+            heads(&down),
+            [
+                r#"<polygon points="24,76 32,76 28,88" class="filled"></polygon>"#
+            ]
+        );
+        let up = plain(".-----.\n| b   |\n'-----'\n   ^\n   |\n.--+--.\n| a   |\n'-----'\n");
+        assert!(
+            up.contains(r#"<rect x="4" y="8" width="48" height="32""#),
+            "{up}"
+        );
+        assert_eq!(
+            heads(&up),
+            [
+                r#"<polygon points="24,52 28,40 32,52" class="filled"></polygon>"#
+            ]
+        );
+        let free = plain("  |\n  v\n");
+        assert_eq!(
+            heads(&free),
+            [
+                r#"<polygon points="16,20 24,20 20,32" class="filled"></polygon>"#
+            ]
+        );
+    }
+
+    #[test]
+    fn a_colored_arrow_does_not_color_the_edge_it_points_at() {
+        let svg = plain(
+            ".-----.\n| a   |\n'--+--'\n   |\n  {v}\n   v\n.-----.\n| b   |\n'-----'\n\n# Legend:\nv = red\n",
+        );
+        let colored = element_lines(&svg, "bob-stroke v");
+        assert!(!colored.is_empty(), "{svg}");
+        assert!(
+            colored
+                .iter()
+                .all(|l| !l.contains(r#"y1="104" x2"#)
+                    || l.contains(r#"x1="28""#)),
+            "{svg}"
+        );
+        assert!(
+            colored
+                .iter()
+                .all(|l| !l.contains("<line") || l.contains(r#"x1="28" "#)),
+            "{svg}"
+        );
+    }
+
+    #[test]
+    fn hand_drawn_arrowheads_bow_and_still_animate() {
+        let svg = render("o---->\n", "draw", 1.0);
+        let head = heads(&svg);
+        assert_eq!(head.len(), 1, "{svg}");
+        assert!(
+            head[0].contains("arrowhead") && head[0].contains("bob-head"),
+            "{svg}"
+        );
+        let points = head[0]
+            .split("points=\"")
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap();
+        assert_eq!(points.split(' ').count(), 9, "{points}");
     }
 }

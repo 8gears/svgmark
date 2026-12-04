@@ -185,11 +185,29 @@ impl Sketch {
     fn polygon<MSG>(&self, pl: &Polygon) -> Node<MSG> {
         let corners: Vec<P> = pl.points.iter().map(pt).collect();
         let mut pen = self.pen(&corners, self.roughness);
-        let moved: Vec<Point> = corners
-            .iter()
-            .map(|(x, y)| Point::new(x + pen.offset(0.4), y + pen.offset(0.4)))
-            .collect();
-        Polygon { points: moved, ..pl.clone() }.into()
+        let moved: Vec<P> =
+            corners.iter().map(|(x, y)| (x + pen.offset(0.4), y + pen.offset(0.4))).collect();
+        let is_head = moved.len() == 3 && pl.tags.iter().any(|t| t.direction().is_some());
+        if !is_head {
+            let points = moved.iter().map(|(x, y)| Point::new(*x, *y)).collect();
+            return Polygon { points, ..pl.clone() }.into();
+        }
+        // an arrowhead drawn by hand: each side bows a little and wobbles
+        let mut points = vec![];
+        for (k, a) in moved.iter().enumerate() {
+            let b = moved[(k + 1) % moved.len()];
+            let (dx, dy) = (b.0 - a.0, b.1 - a.1);
+            let length = dist(*a, b).max(f32::EPSILON);
+            let (nx, ny) = (-dy / length, dx / length);
+            let bow = pen.offset(0.35) * length / 10.0;
+            points.push(Point::new(a.0, a.1));
+            for t in [0.33, 0.67] {
+                let lift = bow * 4.0 * t * (1.0 - t) + pen.offset(0.15);
+                points.push(Point::new(a.0 + dx * t + nx * lift, a.1 + dy * t + ny * lift));
+            }
+        }
+        let node: Node<MSG> = Polygon { points, ..pl.clone() }.into();
+        merge_attributes(node, vec![class("arrowhead")])
     }
 }
 

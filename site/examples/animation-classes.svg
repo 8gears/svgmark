@@ -129,7 +129,7 @@
   <text x="384" y="188" text-anchor="middle" textLength="32" class="bob-draw" style=";animation-name:bob-head;--c:3s">prod</text>
   <polygon points="168,36 176,40 168,44" class="filled"></polygon>
   <polygon points="328,36 336,40 328,44" class="filled"></polygon>
-  <polygon points="376,132 384,132 380,144" class="filled bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
+  <polygon points="376,140 384,140 380,152" class="filled bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
   <text x="60" y="44" text-anchor="middle" textLength="40" >build</text>
   <text x="216" y="44" text-anchor="middle" textLength="32" class="bob-pulse" style=";--c:1.5s">test</text>
   <text x="384" y="44" text-anchor="middle" textLength="48" class="bob-draw" style=";animation-name:bob-head;--c:3s">deploy</text>
@@ -163,7 +163,7 @@
     <line x1="428" y1="12" x2="428" y2="68" class="solid bob-draw" style=";animation-name:bob-head;--c:3s"></line>
     <path d="M 340,68 A 4,4 0,0,0 344,72" class="nofill bob-draw" style=";animation-name:bob-head;--c:3s"></path>
     <line x1="344" y1="72" x2="424" y2="72" class="solid bob-draw" style=";animation-name:bob-head;--c:3s"></line>
-    <line x1="380" y1="72" x2="380" y2="132" class="solid bob-draw" style=";animation-name:bob-draw-0;--c:3s" pathLength="1"></line>
+    <line x1="380" y1="72" x2="380" y2="140" class="solid bob-draw" style=";animation-name:bob-draw-0;--c:3s" pathLength="1"></line>
     <path d="M 428,68 A 4,4 0,0,1 424,72" class="nofill bob-draw" style=";animation-name:bob-head;--c:3s"></path>
   </g>
   <line x1="100" y1="40" x2="168" y2="40" class="solid bob-stroke e bob-flow" style="fill:none; ;--o:8.8px;--s:1;--c:1s"></line>
@@ -194,8 +194,8 @@
   <path d="M 340,68 A 4,4 0,0,0 344,72" class="nofill bob-stroke d bob-draw" style="fill:none; ;animation-name:bob-draw-6;--c:3s" pathLength="1"></path>
   <line x1="344" y1="72" x2="424" y2="72" class="solid bob-stroke d bob-draw" style="fill:none; ;animation-name:bob-draw-7;--c:3s" pathLength="1"></line>
   <path d="M 428,68 A 4,4 0,0,1 424,72" class="nofill bob-stroke d bob-draw" style="fill:none; ;animation-name:bob-draw-8;--c:3s" pathLength="1"></path>
-  <line x1="380" y1="72" x2="380" y2="132" class="solid bob-stroke w bob-draw" style="fill:none; ;animation-name:bob-draw-0;--c:3s" pathLength="1"></line>
-  <polygon points="376,132 384,132 380,144" class="filled bob-stroke w bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
+  <line x1="380" y1="72" x2="380" y2="140" class="solid bob-stroke w bob-draw" style="fill:none; ;animation-name:bob-draw-0;--c:3s" pathLength="1"></line>
+  <polygon points="376,140 384,140 380,152" class="filled bob-stroke w bob-draw" style=";animation-name:bob-head;--c:3s"></polygon>
   <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
 @keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
 @keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }

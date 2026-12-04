@@ -207,13 +207,13 @@
   <path d="M553.21,41.43 C593.09,45.11 627.70,40.99 671.19,39.84 M550.10,38.96 C579.65,39.26 606.83,39.76 670.89,39.18" style="fill:none; fill:none;" class="solid bob-stroke r"></path>
   <path d="M676.71,36.33 C676.87,37.08 675.65,38.49 675.00,38.97 C674.34,39.45 673.31,39.02 672.81,39.21 C672.31,39.39 672.13,39.93 672.00,40.08 M675.17,36.02 C675.18,37.15 675.31,38.94 674.79,39.51 C674.27,40.07 672.52,39.32 672.06,39.42 C671.59,39.51 672.01,39.97 672.00,40.08" style="fill:none; fill:none;" class="bob-stroke r"></path>
   <path d="M78.57,91.44 C118.29,89.07 174.57,87.05 235.60,88.92 M76.43,88.01 C121.41,86.14 162.97,87.33 233.51,87.78" style="fill:none; fill:none; ;--o:9.299px;--s:1;--c:1s" class="solid bob-stroke b bob-flow"></path>
-  <polygon points="231.92639,84.516075 239.55067,88.157936 232.54916,91.81422" class="filled bob-stroke b"></polygon>
-  <polygon points="87.295746,115.86214 79.928055,119.47281 88.585365,124.823906" class="filled bob-stroke b"></polygon>
+  <polygon points="231.92639,84.516075 234.33038,85.952385 236.69405,87.66923 239.55067,88.157936 237.39864,89.66796 235.21573,91.289474 232.54916,91.81422 232.7286,89.37298 232.13365,86.92432" class="filled arrowhead bob-stroke b"></polygon>
+  <polygon points="87.295746,115.86214 85.044174,117.42046 82.30334,118.16691 79.928055,119.47281 83.16748,120.61982 85.91806,122.75129 88.585365,124.823906 88.415215,121.829765 88.2959,118.73683" class="filled arrowhead bob-stroke b"></polygon>
   <path d="M92.77,118.91 C124.43,117.25 152.76,121.91 245.24,123.94 M90.45,118.07 C130.20,119.82 175.33,120.48 245.21,121.83" style="fill:none; fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-stroke b bob-flow"></path>
   <path d="M241.52,113.35 C242.73,122.66 240.38,131.10 247.28,141.90 M242.02,113.09 C246.17,123.89 242.62,133.55 246.39,142.61" style="fill:none; fill:none;" class="solid bob-stroke b"></path>
   <path d="M76.91,154.09 C178.12,151.39 273.96,151.17 418.12,151.07 M76.77,152.61 C162.99,155.39 251.77,156.02 416.38,152.54" style="fill:none; fill:none; ;--o:4.367px;--s:1;--c:1s" class="solid bob-stroke b bob-flow"></path>
-  <polygon points="415.21133,148.74179 423.506,151.69287 415.19644,155.29926" class="filled bob-stroke b"></polygon>
-  <polygon points="88.54603,179.37836 80.72695,184.64337 88.36355,188.97383" class="filled bob-stroke b"></polygon>
+  <polygon points="415.21133,148.74179 417.7093,150.38824 420.64172,151.07605 423.506,151.69287 420.71448,152.76918 418.1268,154.54277 415.19644,155.29926 415.109,153.13507 415.00287,150.9053" class="filled arrowhead bob-stroke b"></polygon>
+  <polygon points="88.54603,179.37836 86.27987,181.58234 83.65317,183.41965 80.72695,184.64337 83.60727,185.43715 86.18358,186.94502 88.36355,188.97383 88.455055,185.80792 88.578476,182.54662" class="filled arrowhead bob-stroke b"></polygon>
   <path d="M86.94,184.16 C90.18,183.92 94.99,183.30 96.25,184.39 M88.04,183.91 C91.35,183.49 94.46,184.41 95.15,183.69" style="fill:none; fill:none; ;--x:-15.995px;--y:-0.395px;--c:1s" class="solid bob-stroke b bob-flow bob-slide bob-alternate"></path>
   <path d="M103.27,183.31 C105.10,181.87 110.27,184.26 112.56,183.66 M104.40,184.10 C105.99,184.35 109.41,184.53 112.93,183.24" style="fill:none; fill:none; ;--x:-15.989px;--y:-0.602px;--c:1s" class="solid bob-stroke b bob-flow bob-slide bob-alternate"></path>
   <path d="M121.15,185.06 C121.49,182.92 123.66,184.45 128.36,185.47 M120.56,183.29 C121.76,183.17 124.13,184.43 128.85,183.73" style="fill:none; fill:none; ;--x:-15.974px;--y:-0.908px;--c:1s" class="solid bob-stroke b bob-flow bob-slide bob-alternate"></path>
@@ -235,20 +235,20 @@
   <path d="M377.57,185.50 C379.84,184.61 380.79,182.47 382.77,183.42 M375.99,183.61 C378.39,183.99 380.87,184.71 384.83,184.22" style="fill:none; fill:none; ;--x:-14.856px;--y:5.942px;--c:1s" class="solid bob-stroke b bob-flow bob-slide bob-alternate"></path>
   <path d="M390.70,182.83 C396.18,182.62 397.83,185.88 401.67,185.41 M392.12,183.54 C394.84,185.02 397.41,183.18 400.24,183.69" style="fill:none; fill:none; ;--x:-15.575px;--y:-3.663px;--c:1s" class="solid bob-stroke b bob-flow bob-slide bob-alternate"></path>
   <path d="M408.17,182.45 C410.07,182.89 415.55,185.57 417.93,183.82 M408.56,184.56 C410.71,183.67 411.86,183.74 416.36,184.01" style="fill:none; fill:none; ;--x:-15.845px;--y:-2.224px;--c:1s" class="solid bob-stroke b bob-flow bob-slide bob-alternate"></path>
-  <polygon points="416.85123,180.76839 424.03152,183.8239 416.27832,187.88611" class="filled bob-stroke b"></polygon>
-  <polygon points="87.63158,211.79625 80.203224,215.83852 87.83684,220.1589" class="filled bob-stroke b"></polygon>
+  <polygon points="416.85123,180.76839 419.43893,181.26395 421.98523,182.05608 424.03152,183.8239 421.40787,185.04016 419.02097,186.89694 416.27832,187.88611 416.7969,185.56378 417.0239,183.14635" class="filled arrowhead bob-stroke b"></polygon>
+  <polygon points="87.63158,211.79625 85.15426,213.08249 82.63159,214.46233 80.203224,215.83852 82.93649,216.88583 85.4629,218.47672 87.83684,220.1589 87.69033,217.40117 88.13901,214.54514" class="filled arrowhead bob-stroke b"></polygon>
   <path d="M87.39,216.45 C170.81,210.70 253.85,208.92 425.62,215.76 M89.30,216.26 C192.38,213.21 296.45,212.78 429.63,215.24" style="fill:none; fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-stroke b bob-flow"></path>
   <path d="M239.57,209.88 C240.91,212.23 242.04,214.74 242.09,217.08 C242.14,219.42 240.24,222.78 239.87,223.92 M242.45,209.39 C243.42,211.74 241.23,214.94 240.80,217.36 C240.37,219.78 240.02,222.83 239.87,223.92" style="fill:none; fill:none;" class="bob-stroke b"></path>
   <path d="M74.64,248.64 C127.21,247.60 178.62,247.19 232.19,249.27 M74.64,245.67 C132.00,249.37 192.55,251.98 231.30,248.18" style="fill:none; fill:none; ;--o:8.826px;--s:1;--c:1s" class="solid bob-stroke b bob-flow"></path>
-  <polygon points="232.03696,244.97801 240.56348,247.47006 231.05573,251.7159" class="filled bob-stroke b"></polygon>
+  <polygon points="232.03696,244.97801 234.82855,245.87619 237.6698,246.92117 240.56348,247.47006 237.81424,249.74075 234.63196,251.2971 231.05573,251.7159 231.91034,249.5697 232.05565,247.25139" class="filled arrowhead bob-stroke b"></polygon>
   <path d="M245.56,297.51 C297.91,294.51 338.53,297.64 413.38,291.60 M246.20,298.48 C277.66,293.67 311.53,295.72 416.40,296.25" style="fill:none; fill:none; ;--o:8.859px;--s:1;--c:1s" class="solid bob-stroke k bob-flow"></path>
-  <polygon points="415.6616,291.86023 423.93845,296.60394 416.337,300.4191" class="filled bob-stroke k"></polygon>
+  <polygon points="415.6616,291.86023 418.199,293.76404 420.7456,295.84372 423.93845,296.60394 421.34296,297.68958 418.89508,299.25888 416.337,300.4191 415.5439,297.63965 415.66617,294.7019" class="filled arrowhead bob-stroke k"></polygon>
   <path d="M431.63,292.70 C430.19,300.90 426.59,315.51 426.04,336.61 M426.88,286.55 C426.67,302.51 428.14,315.48 429.38,335.32" style="fill:none; fill:none; ;--o:4.508px;--s:1;--c:1s" class="solid bob-stroke k bob-flow"></path>
-  <polygon points="256.10104,323.82214 248.45416,327.6625 255.48384,331.74667" class="filled bob-stroke k"></polygon>
+  <polygon points="256.10104,323.82214 253.72807,325.38916 251.18231,326.80273 248.45416,327.6625 250.82367,328.9247 253.22803,330.2888 255.48384,331.74667 255.58759,329.1238 255.7012,326.42194" class="filled arrowhead bob-stroke k"></polygon>
   <path d="M253.90,331.09 C316.82,331.41 365.02,326.38 430.89,330.19 M255.68,328.49 C317.10,326.19 381.82,326.66 428.15,326.42" style="fill:none; fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-stroke k bob-flow"></path>
   <path d="M241.28,361.57 C322.42,359.60 402.09,357.55 600.42,357.20 M244.42,359.58 C344.36,361.57 449.23,362.12 600.48,360.08" style="fill:none; fill:none; ;--o:12.024px;--s:1;--c:1s" class="solid bob-stroke g bob-flow"></path>
-  <polygon points="600.36926,356.48267 608.7991,360.029 600.1508,364.52533" class="filled bob-stroke g"></polygon>
-  <polygon points="255.50786,388.0214 247.85568,392.05203 255.96286,395.53403" class="filled bob-stroke g"></polygon>
+  <polygon points="600.36926,356.48267 603.1665,357.61646 605.95917,358.99673 608.7991,360.029 606.341,362.27423 603.38,363.76324 600.1508,364.52533 599.8135,361.86014 600.4158,359.13998" class="filled arrowhead bob-stroke g"></polygon>
+  <polygon points="255.50786,388.0214 253.19838,389.7611 250.68631,391.30176 247.85568,392.05203 250.47696,393.32703 253.25111,394.4697 255.96286,395.53403 255.2688,393.0878 255.01251,390.53964" class="filled arrowhead bob-stroke g"></polygon>
   <path d="M254.45,394.42 C348.98,386.89 438.59,387.44 612.82,389.40 M255.47,391.22 C348.34,385.35 440.19,386.69 611.32,393.01" style="fill:none; fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-stroke g bob-flow"></path>
   <text x="268" y="444" text-anchor="middle" class="bob-text b">browser</text>
   <text x="592" y="444" text-anchor="middle" class="bob-text k">server</text>
