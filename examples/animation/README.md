@@ -15,7 +15,7 @@ whole diagram once.
 |---|---|---|
 | `none` | a static drawing, the default | |
 | `flow` | dashes march along each arrow, towards its head | 1 s per dash |
-| `draw` | each arrow draws itself from its tail, or from its middle when it has two heads; its heads appear when it is whole, it holds, and starts again | 2 s |
+| `draw` | each arrow draws itself from its tail, or from its middle when it has two heads; its heads appear when it is whole, it holds, and starts again; `draw once` draws one time and stays | 2 s |
 | `pulse` | each arrow, head included, fades to a quarter and back | 1.5 s |
 | `reveal` | the whole diagram is drawn once in reading order, top to bottom and left to right | 3 s |
 

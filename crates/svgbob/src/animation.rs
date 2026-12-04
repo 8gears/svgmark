@@ -29,6 +29,8 @@ pub enum Animation {
     Draw {
         /// one cycle
         seconds: f32,
+        /// draws one time and stays drawn, rather than starting again
+        once: bool,
     },
     /// dashes march along each arrow
     Flow {
@@ -53,7 +55,7 @@ impl Animation {
     pub const MIN_CYCLE_SECONDS: f32 = 0.1;
     pub const MAX_CYCLE_SECONDS: f32 = 20.0;
 
-    const NAMES: &'static str = "none, flow, draw, pulse or reveal, each but none with an optional duration such as 2s";
+    const NAMES: &'static str = "none, flow, draw, pulse or reveal, each but none with an optional duration such as 2s; draw also takes `once`, as in `draw 3s once`";
 }
 
 impl FromStr for Animation {
@@ -64,7 +66,17 @@ impl FromStr for Animation {
     fn from_str(s: &str) -> Result<Self, String> {
         let words: Vec<String> =
             s.split_whitespace().map(str::to_ascii_lowercase).collect();
-        let words: Vec<&str> = words.iter().map(String::as_str).collect();
+        let mut words: Vec<&str> = words.iter().map(String::as_str).collect();
+        let once = words.last() == Some(&"once");
+        if once {
+            words.pop();
+            if words.first() != Some(&"draw") {
+                return Err(format!(
+                    "only draw runs `once`, as in `draw 3s once`; {:?} loops or already runs once",
+                    s.trim()
+                ));
+            }
+        }
         let (name, duration) = match words.as_slice() {
             [name] => (*name, None),
             [name, duration] => (*name, Some(*duration)),
@@ -124,7 +136,7 @@ impl FromStr for Animation {
         };
         Ok(match name {
             "reveal" => Animation::Reveal { seconds },
-            "draw" => Animation::Draw { seconds },
+            "draw" => Animation::Draw { seconds, once },
             "flow" => Animation::Flow { seconds },
             _ => Animation::Pulse { seconds },
         })
@@ -136,7 +148,8 @@ impl fmt::Display for Animation {
         match self {
             Animation::None => write!(f, "none"),
             Animation::Reveal { seconds } => write!(f, "reveal {seconds}s"),
-            Animation::Draw { seconds } => write!(f, "draw {seconds}s"),
+            Animation::Draw { seconds, once: false } => write!(f, "draw {seconds}s"),
+            Animation::Draw { seconds, once: true } => write!(f, "draw {seconds}s once"),
             Animation::Flow { seconds } => write!(f, "flow {seconds}s"),
             Animation::Pulse { seconds } => write!(f, "pulse {seconds}s"),
         }
@@ -1476,6 +1489,8 @@ struct Rules {
     reveal: bool,
     flow: bool,
     pulse: bool,
+    /// a `draw` that runs one time
+    once: bool,
     draw: bool,
     /// keyframes body to name
     frames: BTreeMap<String, String>,
@@ -1522,6 +1537,9 @@ impl Rules {
                 ".svgbob .bob-draw { animation-duration: var(--c); animation-timing-function: linear; animation-iteration-count: infinite; }"
                     .to_string(),
             );
+            if self.once {
+                css.push(".svgbob .bob-draw.bob-once { animation-iteration-count: 1; }".to_string());
+            }
         }
         css.join("\n")
     }
@@ -1594,14 +1612,14 @@ fn arrow_mark(
                 path_length: None,
             })
         }
-        Animation::Draw { seconds } => {
+        Animation::Draw { seconds, once } => {
             let markers = item.classes.iter().any(|c| c.contains("_marked_"));
             let name = css.draw_frames(keyframe_stops(
                 &reveal_stops(leg, route),
                 markers,
                 item,
             ));
-            Some(draw_mark(&name, seconds, Some(item)))
+            Some(draw_mark(&name, seconds, once, Some(item), css))
         }
         Animation::Pulse { seconds } => Some(pulse_mark(seconds, css)),
         Animation::None | Animation::Reveal { .. } => None,
@@ -1611,9 +1629,9 @@ fn arrow_mark(
 /// An arrowhead shows once its arrow is drawn and fades with it; dashes do not flow on it.
 fn head_mark(animation: Animation, css: &mut Rules) -> Option<Mark> {
     match animation {
-        Animation::Draw { seconds } => {
+        Animation::Draw { seconds, once } => {
             css.draw = true;
-            Some(draw_mark("bob-head", seconds, None))
+            Some(draw_mark("bob-head", seconds, once, None, css))
         }
         Animation::Pulse { seconds } => Some(pulse_mark(seconds, css)),
         _ => None,
@@ -1644,7 +1662,7 @@ fn shape_mark(
         Animation::Flow { seconds } if item.kind == Kind::Text && !inside => {
             Some(pulse_mark(seconds, css))
         }
-        Animation::Draw { seconds }
+        Animation::Draw { seconds, once }
             if stroke && !matches!(window, Some(Window::Whole)) =>
         {
             let markers = item.classes.iter().any(|c| c.contains("_marked_"));
@@ -1666,11 +1684,11 @@ fn shape_mark(
                 (1.0, 0.0, 1.0),
             ]);
             let name = css.draw_frames(keyframe_stops(&stops, markers, item));
-            Some(draw_mark(&name, seconds, Some(item)))
+            Some(draw_mark(&name, seconds, once, Some(item), css))
         }
-        Animation::Draw { seconds } => {
+        Animation::Draw { seconds, once } => {
             css.draw = true;
-            Some(draw_mark("bob-head", seconds, None))
+            Some(draw_mark("bob-head", seconds, once, None, css))
         }
         Animation::Pulse { seconds } => Some(pulse_mark(seconds, css)),
         _ => None,
@@ -1756,9 +1774,10 @@ fn draw_windows(
 }
 
 /// `line` draws along its path; without one the element shows at once when its name says
-fn draw_mark(name: &str, seconds: f32, line: Option<&Item>) -> Mark {
+fn draw_mark(name: &str, seconds: f32, once: bool, line: Option<&Item>, css: &mut Rules) -> Mark {
+    css.once |= once;
     Mark {
-        class: "bob-draw".to_string(),
+        class: if once { "bob-draw bob-once" } else { "bob-draw" }.to_string(),
         style: format!("animation-name:{name};--c:{}", secs(seconds)),
         path_length: line.map(|item| {
             if item.longest > 0.0 {
@@ -1963,13 +1982,31 @@ mod tests {
     use super::*;
 
     #[test]
+    fn draw_runs_once_when_asked() {
+        assert_eq!("draw once".parse(), Ok(Animation::Draw { seconds: 2.0, once: true }));
+        assert_eq!("draw 3s once".parse(), Ok(Animation::Draw { seconds: 3.0, once: true }));
+        assert_eq!("draw 3s once".parse::<Animation>().unwrap().to_string(), "draw 3s once");
+        for value in ["flow once", "pulse 2s once", "reveal once", "once", "draw once 3s"] {
+            assert!(value.parse::<Animation>().is_err(), "{value}");
+        }
+        let art = ".-.    .-.\n| |--->| |\n'-'    '-'\n";
+        let once = render(art, "draw 3s once", 0.0);
+        assert!(once.contains(".bob-draw.bob-once { animation-iteration-count: 1; }"), "{once}");
+        let marked: Vec<&str> = once.lines().filter(|l| l.trim_start().starts_with("<") && l.contains("bob-draw")).collect();
+        assert!(!marked.is_empty() && marked.iter().all(|l| l.contains("bob-once")), "{once}");
+        assert!(!render(art, "draw 3s", 0.0).contains("bob-once"));
+        let legend = crate::to_svg(&format!("{art}{{a}}\n\n# Legend:\na = red/animate: draw 3s once\n"));
+        assert!(legend.contains("bob-once"), "{legend}");
+    }
+
+    #[test]
     fn parses_the_documented_values() {
         assert_eq!("none".parse(), Ok(Animation::None));
         assert_eq!("flow".parse(), Ok(Animation::Flow { seconds: 1.0 }));
-        assert_eq!(" Draw ".parse(), Ok(Animation::Draw { seconds: 2.0 }));
+        assert_eq!(" Draw ".parse(), Ok(Animation::Draw { seconds: 2.0, once: false }));
         assert_eq!("pulse".parse(), Ok(Animation::Pulse { seconds: 1.5 }));
         assert_eq!("reveal".parse(), Ok(Animation::Reveal { seconds: 3.0 }));
-        assert_eq!("draw 4s".parse(), Ok(Animation::Draw { seconds: 4.0 }));
+        assert_eq!("draw 4s".parse(), Ok(Animation::Draw { seconds: 4.0, once: false }));
         assert_eq!("flow 0.5".parse(), Ok(Animation::Flow { seconds: 0.5 }));
         for value in ["none", "flow 1s", "draw 4s", "pulse 2.5s", "reveal 2.5s"]
         {

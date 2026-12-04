@@ -281,7 +281,7 @@ c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
 | `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
 | `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
-| `animate: A` | as `--animate`: `flow`, `draw`, `pulse`, `reveal` or `none`, with an optional duration such as `draw 3s` |
+| `animate: A` | as `--animate`: `flow`, `draw`, `pulse`, `reveal` or `none`, with an optional duration such as `draw 3s`; `draw 3s once` draws one time and stays drawn |
 
 `animate:` and `--animate` move the arrows only, except `reveal`, which draws the whole
 diagram. A class's own `animate:` moves what the

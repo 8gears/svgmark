@@ -1104,7 +1104,7 @@ mod legend_tests {
             &LegendSettings {
                 style: Some(crate::Style::Sketch),
                 font: Some("Virgil, cursive".into()),
-                animate: Some(crate::Animation::Draw { seconds: 4.0 }),
+                animate: Some(crate::Animation::Draw { seconds: 4.0, once: false }),
             }
         );
         let names: Vec<&str> = buffer.css_styles.iter().map(|(n, _)| n.as_str()).collect();

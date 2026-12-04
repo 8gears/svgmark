@@ -263,7 +263,7 @@ mod tests {
     #[test]
     fn animate_parses_like_the_cli() {
         let s = options(&[("animate", "draw 4s")]).settings(&BTreeMap::new()).unwrap();
-        assert_eq!(s.animation, Some(svgmark_core::Animation::Draw { seconds: 4.0 }));
+        assert_eq!(s.animation, Some(svgmark_core::Animation::Draw { seconds: 4.0, once: false }));
     }
 
     #[test]

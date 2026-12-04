@@ -190,7 +190,7 @@ mod tests {
             LegendSettings {
                 style: Some(Style::Comic),
                 font: Some("Virgil, cursive".into()),
-                animate: Some(crate::Animation::Draw { seconds: 4.0 }),
+                animate: Some(crate::Animation::Draw { seconds: 4.0, once: false }),
             }
         );
     }

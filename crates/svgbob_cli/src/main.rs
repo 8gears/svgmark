@@ -107,7 +107,7 @@ struct ConvertArgs {
 
     /// animate the svg. Looping, on the arrows: flow (dashes march to the head), draw (each
     /// arrow draws itself), pulse (arrows fade out and in); an arrow with two heads moves back
-    /// and forth. Once, the whole diagram: reveal. Each takes a duration, such as `draw 3s`.
+    /// and forth. Once, the whole diagram: reveal. Each takes a duration, such as `draw 3s`; `draw 3s once` draws one time and stays.
     /// png, jpeg and webp ignore it
     #[arg(long, value_name = "none|flow|draw|pulse|reveal [Ns]")]
     animate: Option<Animation>,
