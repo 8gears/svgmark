@@ -141,7 +141,8 @@ There is no cylinder shape. Draw a database as a box or a circle.
 - A line ends in an arrow head when its last character is `>` `<` `^` `v` `V`.
 - `|` directly under a `-` does not join it. Join lines with `+`, `.` or `'`.
 - Diagonals use `/` and `\`; end them with `v` or `^`.
-- Dashed: `- - ->` horizontally, `:` vertically.
+- Dashed: `- - ->` horizontally, `:` vertically. The head touches the last dash: `- ->`;
+  `- >` draws a plain `>` character, and `animate: flow` has no arrow to run towards.
 
 ```bob
 +-----+     +-----+
@@ -279,7 +280,7 @@ c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
 | `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
 | `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
-| `animate: VALUE` | stored for animation; the value is kept as written |
+| `animate: A` | as `--animate`: `flow`, `draw`, `pulse`, `reveal` or `none`, with an optional duration such as `draw 3s` |
 
 - COLOR is one of the 148 CSS color names (`steelblue`, `tomato`), `#hex`, `rgb()`,
   `hsl()` or `oklch(L C H)`: `royalblue`, `#2563eb`, `rgb(37 99 235)`, `oklch(55% 0.2 262)`.
@@ -331,7 +332,7 @@ svgmark --strict diagram.bob -o diagram.svg  # render, fail on warnings
 | `--fill-color C` | black | color of solid markers |
 | `--background C` | white | background color |
 | `--scale N` | 1 | scales the whole svg |
-| `--animate A` | none | `draw` draws the diagram once in reading order (3 s; `draw 5s` sets 0.5 to 30 s), `flow` runs dashes along the arrows; svg only, png/jpeg/webp stay static |
+| `--animate A` | none | looping on the arrows, as Excalidraw Animate: `flow` marching dashes (1 s per dash), `draw` each arrow draws itself and holds (2 s), `pulse` fades (1.5 s); a two-headed arrow flows back and forth and draws from its middle. `reveal` draws the whole diagram once (3 s). A duration such as `draw 3s` sets the cycle (0.1 to 20 s; reveal 0.5 to 30 s); svg only, png/jpeg/webp stay static |
 
 Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `--check` or
 `--strict`; without them warnings exit 0).

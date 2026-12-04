@@ -5,7 +5,7 @@
     python3 site/build.py --out _site     # also assemble a deployable directory
 
 Each example is rendered once per view in VIEWS, as NAME.svg, NAME-sketch.svg and
-NAME-comic.svg. Which flags a view uses depends on what `svgmark --help` lists, so the
+NAME-comic.svg, and an {{animations:NAME}} marker once per view in ANIMATIONS. Which flags a view uses depends on what `svgmark --help` lists, so the
 site builds with older and newer CLIs alike. Any warning the CLI prints fails the build.
 """
 
@@ -50,6 +50,15 @@ VIEWS = (
     View("comic", "Comic", "-comic", (("--style", "comic"),)),
 )
 
+# Looping animations of one diagram, switched like the styles.
+ANIMATIONS = (
+    View("flow", "Flow", "-flow", (("--animate", "flow"),)),
+    View("draw", "Draw", "-draw", (("--animate", "draw"),)),
+    View("pulse", "Pulse", "-pulse", (("--animate", "pulse"),)),
+)
+
+ALL_VIEWS = VIEWS + ANIMATIONS
+
 DEFAULT_VIEW = "precise"
 SOURCE = "source"
 
@@ -71,7 +80,7 @@ def resolve_views(cli):
     help_text = subprocess.run([str(cli), "--help"], capture_output=True, text=True, check=True).stdout
     supported = set(re.findall(r"--[a-z][a-z-]*", help_text))
     resolved = {}
-    for view in VIEWS:
+    for view in ALL_VIEWS:
         for args in view.candidates:
             if all(a in supported for a in args if a.startswith("--")):
                 resolved[view.key] = list(args)
@@ -103,7 +112,7 @@ def render_all(cli, views, wanted):
     keep = set()
     for name, keys in sorted(wanted.items()):
         bob = EXAMPLES / f"{name}.bob"
-        for view in VIEWS:
+        for view in ALL_VIEWS:
             if view.key not in keys or view.key not in views:
                 continue
             svg = svg_path(name, view)
@@ -144,6 +153,8 @@ class Page:
         kind, name = match.group(1), match.group(2)
         if kind in ("figure", "render", "img"):
             self.need(name, [v.key for v in VIEWS] if kind != "img" else [DEFAULT_VIEW])
+        elif kind == "animations":
+            self.need(name, [v.key for v in ANIMATIONS])
         elif kind == "source":
             self.need(name, [])
         else:
@@ -156,6 +167,8 @@ class Page:
             return self.switcher(name, with_source=True)
         if kind == "render":
             return self.switcher(name, with_source=False)
+        if kind == "animations":
+            return self.switcher(name, with_source=True, views=ANIMATIONS, default="flow", group="a")
         if kind == "source":
             return html.escape((EXAMPLES / f"{name}.bob").read_text().rstrip("\n"))
         width, height = svg_size(EXAMPLES / f"{name}.svg")
@@ -164,18 +177,18 @@ class Page:
             f'alt="{name} rendered" loading="lazy">'
         )
 
-    def switcher(self, name, with_source):
+    def switcher(self, name, with_source, views=VIEWS, default=DEFAULT_VIEW, group="v"):
         """One figure, one view visible at a time, switched by CSS radio tabs.
 
         The radios work without JavaScript; site.js upgrades them to an ARIA tablist.
         """
         tabs = [(SOURCE, "Source")] if with_source else []
-        tabs += [(v.key, v.label) for v in VIEWS if v.key in self.views]
-        group = f"v-{name}"
+        tabs += [(v.key, v.label) for v in views if v.key in self.views]
+        group = f"{group}-{name}"
         radios, labels, panels = [], [], []
         for key, label in tabs:
             rid = f"{group}-{key}"
-            checked = " checked" if key == DEFAULT_VIEW else ""
+            checked = " checked" if key == default else ""
             radios.append(
                 f'<input type="radio" class="view-radio r-{key}" name="{group}" id="{rid}" '
                 f'value="{key}"{checked}>'
@@ -204,7 +217,7 @@ class Page:
                 f'<div class="view-caption"><a href="examples/{bob.name}" download>{bob.name}</a></div>'
                 f"</div>"
             )
-        view = next(v for v in VIEWS if v.key == key)
+        view = next(v for v in ALL_VIEWS if v.key == key)
         svg = svg_path(name, view)
         width, height = svg_size(svg)
         cmd = html.escape(command(name, self.views[key]))

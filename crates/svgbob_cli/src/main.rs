@@ -105,9 +105,11 @@ struct ConvertArgs {
     #[arg(long)]
     scale: Option<f32>,
 
-    /// animate the svg: none, draw (strokes draw in reading order, once), draw <N>s (in N
-    /// seconds, default 3s), or flow (dashes run along the arrows); png, jpeg and webp ignore it
-    #[arg(long, value_name = "none|draw|draw Ns|flow")]
+    /// animate the svg. Looping, on the arrows: flow (dashes march to the head), draw (each
+    /// arrow draws itself), pulse (arrows fade out and in); an arrow with two heads moves back
+    /// and forth. Once, the whole diagram: reveal. Each takes a duration, such as `draw 3s`.
+    /// png, jpeg and webp ignore it
+    #[arg(long, value_name = "none|flow|draw|pulse|reveal [Ns]")]
     animate: Option<Animation>,
 
     /// exit with code 3 if the input produced warnings (the svg is still written)

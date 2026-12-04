@@ -5,7 +5,7 @@
     render_examples.py BINARY --check   fail if any committed SVG differs from a fresh render
 
 Every NAME.bob renders to NAME.svg. A committed variant NAME-OPTION[-OPTION].svg is re-rendered
-with its options: a style name (sketch, comic) for --style, draw or flow for --animate. Adding a
+with its options: a style name (sketch, comic) for --style, flow, draw, pulse or reveal for --animate. Adding a
 variant is a matter of committing its file once.
 """
 
@@ -22,7 +22,7 @@ STYLES = ("precise", "sketch", "comic")
 def options(token):
     if token in STYLES:
         return ["--style", token]
-    if token in ("draw", "flow"):
+    if token in ("flow", "draw", "pulse", "reveal"):
         return ["--animate", token]
     return None
 

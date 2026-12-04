@@ -242,6 +242,47 @@ c = { fill: cornsilk; stroke: darkorange; stroke-dasharray: 6 3; }</pre><div cla
   <p>The shorthand values are any CSS color. Raw css goes to every element with the
   class, lines and text included, so keep it to properties that make sense for all of
   them.</p>
+
+  <h3 id="animation">Animation</h3>
+  <p>An <code>animate:</code> line in the legend, or <code>--animate</code>, makes the
+  arrows move, as <a href="https://github.com/8gears/excalidraw-animate">Excalidraw
+  Animate</a> does. Each arrow moves towards its head. An arrow with a head at both ends,
+  such as <code>&lt;- - data - -&gt;</code>, flows back and forth and draws from its
+  middle towards both heads. A line split by its label is one arrow. Boxes and text stay
+  still.</p>
+  <pre class="ascii"># Legend:
+animate: flow               # marching dashes, 1s per dash
+animate: draw 3s            # each arrow draws itself, holds, and starts again
+animate: pulse              # arrows fade out and in</pre>
+  <figure class="views" data-example="tcp-handshake"><input type="radio" class="view-radio r-source" name="a-tcp-handshake" id="a-tcp-handshake-source" value="source"><input type="radio" class="view-radio r-flow" name="a-tcp-handshake" id="a-tcp-handshake-flow" value="flow" checked><input type="radio" class="view-radio r-draw" name="a-tcp-handshake" id="a-tcp-handshake-draw" value="draw"><input type="radio" class="view-radio r-pulse" name="a-tcp-handshake" id="a-tcp-handshake-pulse" value="pulse"><div class="view-tabs" role="radiogroup" aria-label="tcp-handshake view"><label for="a-tcp-handshake-source" class="view-tab t-source" id="a-tcp-handshake-source-tab">Source</label><label for="a-tcp-handshake-flow" class="view-tab t-flow" id="a-tcp-handshake-flow-tab">Flow</label><label for="a-tcp-handshake-draw" class="view-tab t-draw" id="a-tcp-handshake-draw-tab">Draw</label><label for="a-tcp-handshake-pulse" class="view-tab t-pulse" id="a-tcp-handshake-pulse-tab">Pulse</label></div><div class="view-panels"><div class="view-panel p-source" id="a-tcp-handshake-source-panel" data-view="source"><pre class="src">            .--------.                            .--------.
+            | Client |{c}                         | Server |{s}
+            &#x27;---+----&#x27;                            &#x27;---+----&#x27;
+                |                                     |
+       CLOSED   |                                     |   LISTEN
+                |          &quot;SYN  seq=x&quot;               |
+                |---------------{y}------------------&gt;|
+   &quot;SYN-SENT&quot;   |                                     |
+                |      &quot;SYN+ACK  seq=y  ack=x+1&quot;      |
+                |&lt;--------------{k}-------------------|
+                |                                     |   &quot;SYN-RCVD&quot;
+                |          &quot;ACK  ack=y+1&quot;             |
+                |---------------{a}------------------&gt;|
+  ESTABLISHED   |                                     |   ESTABLISHED
+                |                                     |
+                |&lt;- - - - - - -  data   - - - - - - -&gt;|
+                |                                     |
+
+# Legend:
+animate: flow
+c = royalblue
+s = seagreen
+y = royalblue
+k = seagreen
+a = blueviolet</pre><div class="view-caption"><a href="examples/tcp-handshake.bob" download>tcp-handshake.bob</a></div></div><div class="view-panel p-flow" id="a-tcp-handshake-flow-panel" data-view="flow"><a class="view-frame" href="examples/tcp-handshake-flow.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake-flow.svg" width="560" height="288" alt="tcp-handshake diagram, flow" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob --animate flow</code></div></div><div class="view-panel p-draw" id="a-tcp-handshake-draw-panel" data-view="draw"><a class="view-frame" href="examples/tcp-handshake-draw.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake-draw.svg" width="560" height="288" alt="tcp-handshake diagram, draw" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob --animate draw</code></div></div><div class="view-panel p-pulse" id="a-tcp-handshake-pulse-panel" data-view="pulse"><a class="view-frame" href="examples/tcp-handshake-pulse.svg" style="aspect-ratio:560/288;max-width:560px"><img src="examples/tcp-handshake-pulse.svg" width="560" height="288" alt="tcp-handshake diagram, pulse" loading="lazy"></a><div class="view-caption"><code>svgmark tcp-handshake.bob --animate pulse</code></div></div></div></figure>
+  <p>It is CSS in the svg's own <code>&lt;style&gt;</code>, so it plays in an
+  <code>&lt;img&gt;</code> tag and on GitHub. Readers who ask for reduced motion, and png,
+  jpeg and webp output, get the static drawing. <code>animate: reveal</code> draws the
+  whole diagram once, stroke by stroke.</p>
 </section>
 
 <section id="cli">
@@ -264,6 +305,7 @@ svgmark build -i 'docs/*.bob' -o docs/svg</pre>
       <tr><td><code>--embed-font &lt;file&gt;</code></td><td>embed a ttf, otf, woff or woff2 file and use it first, so the svg looks the same without the font installed</td><td></td></tr>
       <tr><td><code>--font-size &lt;n&gt;</code></td><td>text size</td><td>14</td></tr>
       <tr><td><code>--scale &lt;n&gt;</code></td><td>scale the whole svg</td><td>1</td></tr>
+      <tr><td><code>--animate &lt;name [Ns]&gt;</code></td><td><code>flow</code>, <code>draw</code> or <code>pulse</code> loop on the arrows, <code>reveal</code> draws the diagram once, <code>none</code>; overrides the legend's <code>animate:</code></td><td>none</td></tr>
       <tr><td><code>--strict</code></td><td>write the svg, exit 3 if a tag produced a warning (svgmark only)</td><td></td></tr>
       <tr><td><code>--check</code></td><td>only report tag warnings, exit 3 if any (svgmark only)</td><td></td></tr>
     </tbody>
@@ -304,7 +346,7 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
                 |---------------{a}------------------&gt;|
   ESTABLISHED   |                                     |   ESTABLISHED
                 |                                     |
-                |&lt;- - - - - - -  data  - - - - - - - &gt;|
+                |&lt;- - - - - - -  data   - - - - - - -&gt;|
                 |                                     |
 
 # Legend:
