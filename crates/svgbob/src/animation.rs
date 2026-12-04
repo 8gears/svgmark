@@ -168,9 +168,10 @@ pub(crate) fn apply<MSG>(
     {
         return;
     }
+    let geo = Scale::new(settings);
+    split_at_tees(svg, settings, &geo);
     let mut items = vec![];
     collect(svg, &mut vec![], &mut items, settings);
-    let geo = Scale::new(settings);
     let (marks, rules) = plan(&items, &geo, global, classes);
     if rules.is_empty() {
         return;
@@ -190,6 +191,99 @@ pub(crate) fn apply<MSG>(
         [sauron::html::text(css)],
     )])
     .ok();
+}
+
+/// Splits each straight line where another line ends on it, as the bar of a T, so the
+/// stem joins the bar at a line end and an arrow can run from the stem into either half.
+fn split_at_tees<MSG>(svg: &mut Node<MSG>, settings: &Settings, geo: &Scale) {
+    let mut items = vec![];
+    collect(svg, &mut vec![], &mut items, settings);
+    let strokes: Vec<usize> = (0..items.len()).filter(|i| items[*i].kind == Kind::Stroke).collect();
+    let ends: Vec<P> = strokes.iter().flat_map(|i| [items[*i].start(), items[*i].end()]).collect();
+    let mut nodes: Vec<P> = vec![];
+    let joints: Vec<(usize, usize, usize)> = strokes
+        .iter()
+        .map(|i| {
+            let near = end_reach(&items[*i], geo);
+            (*i, node_of(&mut nodes, items[*i].start(), near), node_of(&mut nodes, items[*i].end(), near))
+        })
+        .collect();
+    // a line on a closed loop, as the side of a box, is where arrows start and end, no bar
+    let on_loop = |line: usize| {
+        let mut root: Vec<usize> = (0..nodes.len()).collect();
+        fn find(root: &mut [usize], n: usize) -> usize {
+            let mut n = n;
+            while root[n] != n {
+                root[n] = root[root[n]];
+                n = root[n];
+            }
+            n
+        }
+        let Some((_, x, y)) = joints.iter().find(|j| j.0 == line).copied() else {
+            return false;
+        };
+        // its colored copy joins the same two ends
+        for (_, a, b) in joints.iter().filter(|j| (j.1, j.2) != (x, y) && (j.1, j.2) != (y, x)) {
+            let (ra, rb) = (find(&mut root, *a), find(&mut root, *b));
+            root[ra] = rb;
+        }
+        find(&mut root, x) == find(&mut root, y)
+    };
+    for (k, item) in items.iter().enumerate() {
+        if item.tag != "line" || item.kind != Kind::Stroke || on_loop(k) {
+            continue;
+        }
+        let (a, b) = (item.start(), item.end());
+        let len = dist(a, b);
+        let mut at: Vec<f32> = ends
+            .iter()
+            // a stem ends short of the bar it meets, see the `+` rules in ascii_map
+            .filter(|p| segment_distance(**p, a, b) <= geo.near + 0.5)
+            .map(|p| (p.0 - a.0) * (b.0 - a.0) / len + (p.1 - a.1) * (b.1 - a.1) / len)
+            .filter(|d| *d > 1.0 && *d < len - 1.0)
+            .collect();
+        if at.is_empty() {
+            continue;
+        }
+        at.sort_by(f32::total_cmp);
+        at.dedup_by(|x, y| (*x - *y).abs() < 1.0);
+        let point = |d: f32| (a.0 + (b.0 - a.0) * d / len, a.1 + (b.1 - a.1) * d / len);
+        let mut cuts: Vec<P> = vec![a];
+        cuts.extend(at.into_iter().map(point));
+        cuts.push(b);
+        let (parent, index) = item.path.split_at(item.path.len() - 1);
+        let Some(parent) = node_at(svg, parent) else { continue };
+        let Some(original) = parent.children().get(index[0]) else { continue };
+        // the attributes as text: a node of any MSG cannot be cloned
+        let mut names: Vec<&str> = original
+            .attributes()
+            .unwrap_or_default()
+            .iter()
+            .map(|a| a.name)
+            .filter(|n| !["x1", "y1", "x2", "y2"].contains(n))
+            .collect();
+        names.dedup();
+        let kept: Vec<(&str, String)> = names
+            .into_iter()
+            .filter_map(|n| attribute(original, n).map(|v| (n, v)))
+            .collect();
+        let piece = |p: P, q: P| -> Node<MSG> {
+            let mut attrs = vec![
+                attr("x1", short(p.0)),
+                attr("y1", short(p.1)),
+                attr("x2", short(q.0)),
+                attr("y2", short(q.1)),
+            ];
+            attrs.extend(kept.iter().map(|(n, v)| attr(*n, v.clone())));
+            sauron::svg::line(attrs, [])
+        };
+        let pieces: Vec<Node<MSG>> = cuts.windows(2).map(|w| piece(w[0], w[1])).collect();
+        let mut pieces = pieces.into_iter();
+        if let (Some(first), Some(children)) = (pieces.next(), parent.children_mut()) {
+            children[index[0]] = first;
+        }
+        parent.add_children(pieces).ok();
+    }
 }
 
 /// Sizes in pixels, from the settings.
@@ -1179,19 +1273,22 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
             let next: Vec<usize> = if n == tip || around.len() == 2 {
                 free
             } else if let Some(dir) = entered[n] {
-                // through a junction only straight on
-                free.into_iter()
-                    .filter(|e| {
-                        let other = other_end(&edges[*e], n);
-                        let v = (
-                            nodes[other].0 - nodes[n].0,
-                            nodes[other].1 - nodes[n].1,
-                        );
-                        let len = (v.0 * v.0 + v.1 * v.1).sqrt().max(1e-3);
-                        (v.0 * dir.0 + v.1 * dir.1) / len < -0.9
-                    })
-                    .take(1)
-                    .collect()
+                // through a junction only straight on, unless straight on is only another
+                // arrowhead: two heads at the ends of a T's bar are two arrows out of its
+                // stem, not one arrow with two heads
+                let cos = |e: usize| {
+                    let other = other_end(&edges[e], n);
+                    let v = (nodes[other].0 - nodes[n].0, nodes[other].1 - nodes[n].1);
+                    let len = (v.0 * v.0 + v.1 * v.1).sqrt().max(1e-3);
+                    (v.0 * dir.0 + v.1 * dir.1) / len
+                };
+                let straight = free.iter().copied().find(|e| cos(*e) < -0.9);
+                let stem = free.iter().copied().find(|e| cos(*e).abs() < 0.1);
+                match (straight, stem) {
+                    (Some(s), Some(t)) if runs_to_tip(&edges, &incident, &tips, n, s) => vec![t],
+                    (Some(s), _) => vec![s],
+                    _ => vec![],
+                }
             } else {
                 vec![]
             };
@@ -1250,10 +1347,17 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
         let item = &items[*shadow];
         let v = (item.end().0 - item.start().0, item.end().1 - item.start().1);
         // a colored arrowhead lies over the shaft's end too, but is no part of the line
+        // the owner it lies along, not one it only touches at an end
+        let off = |o: usize| {
+            let (s, e) = (items[o].start(), items[o].end());
+            (dist(s, item.start()) + dist(e, item.end()))
+                .min(dist(s, item.end()) + dist(e, item.start()))
+        };
         if let Some((o, leg)) = owners
             .iter()
             .filter(|o| items[**o].tag == item.tag)
-            .find_map(|o| legs.get(o).map(|l| (*o, *l)))
+            .min_by(|x, y| off(**x).total_cmp(&off(**y)))
+            .and_then(|o| legs.get(o).map(|l| (*o, *l)))
         {
             let owner = &items[o];
             let w = (
@@ -1274,6 +1378,31 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
         }
     }
     (routes, legs)
+}
+
+/// Whether the edge `e`, leaving node `n`, leads to an arrowhead without a junction between.
+fn runs_to_tip(
+    edges: &[(usize, usize, usize)],
+    incident: &BTreeMap<usize, Vec<usize>>,
+    tips: &[usize],
+    n: usize,
+    e: usize,
+) -> bool {
+    let (mut at, mut e) = (n, e);
+    for _ in 0..edges.len() {
+        let next = other_end(&edges[e], at);
+        if tips.contains(&next) {
+            return true;
+        }
+        match incident.get(&next).map(Vec::as_slice) {
+            Some([a, b]) => {
+                e = if *a == e { *b } else { *a };
+                at = next;
+            }
+            _ => return false,
+        }
+    }
+    false
 }
 
 /// The pieces of one line, as `(line, line, point, point, is a dash)`: the points to join.
@@ -2596,6 +2725,35 @@ mod tests {
                 r#"<polygon points="16,20 24,20 20,32" class="filled"></polygon>"#
             ]
         );
+    }
+
+    #[test]
+    fn a_fork_flows_from_its_stem_into_both_branches() {
+        let art = "\
+                         .---.
+                    .--->| a |
+  .---.             |    '---'
+  | x |---{e}-------+
+  '---'             |    .---.
+                    '--->| b |
+                         '---'
+
+# Legend:
+e = blue
+";
+        let svg = render(art, "flow", 0.0);
+        let lines: Vec<&str> = svg.lines().filter(|l| l.trim_start().starts_with("<line")).collect();
+        // one arrow with a head at each end would run back and forth
+        assert!(lines.iter().all(|l| !l.contains("bob-alternate")), "{svg}");
+        // the stem, in color and under it, flows into the branches
+        assert!(
+            lines.iter().filter(|l| l.contains(r#"x1="52" y1="56" x2="164""#)).all(|l| l.contains("bob-flow")),
+            "{svg}"
+        );
+        // and the static drawing keeps the bar whole
+        let still = render(art, "none", 0.0);
+        assert!(still.contains(r#"<line x1="164" y1="28" x2="164" y2="84""#), "{still}");
+        assert!(svg.contains(r#"<line x1="164" y1="28" x2="164" y2="56""#), "{svg}");
     }
 
     #[test]
