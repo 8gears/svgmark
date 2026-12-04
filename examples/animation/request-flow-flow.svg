@@ -207,12 +207,12 @@
   <line x1="368" y1="184" x2="464" y2="184" class="solid bob-stroke p" style="fill:none;"></line>
   <path d="M 468,180 A 4,4 0,0,1 464,184" class="nofill bob-stroke p" style="fill:none;"></path>
   <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 32px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
 @keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed-alternate { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 96px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
 .svgbob .bob-flow { animation: bob-flow 1s linear infinite; }
-.svgbob .bob-flow.bob-dashed { animation-name: bob-flow-dashed; }
 .svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate 3s linear infinite alternate; }
-.svgbob .bob-flow.bob-dashed.bob-alternate { animation-name: bob-flow-dashed-alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide 1s linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate 1s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

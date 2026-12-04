@@ -125,26 +125,26 @@
   <polygon points="144,148 136,152 144,156" class="filled"></polygon>
   <polygon points="424,196 432,200 424,204" class="filled"></polygon>
   <polygon points="144,244 136,248 144,252" class="filled"></polygon>
-  <line x1="144" y1="248" x2="152" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="416" y1="248" x2="424" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
+  <line x1="144" y1="248" x2="152" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="416" y1="248" x2="424" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
   <polygon points="424,244 432,248 424,252" class="filled"></polygon>
   <text x="80" y="76" text-anchor="middle" textLength="48" >CLOSED</text>
   <text x="488" y="76" text-anchor="middle" textLength="48" >LISTEN</text>
   <text x="60" y="220" text-anchor="middle" textLength="88" >ESTABLISHED</text>
   <text x="508" y="220" text-anchor="middle" textLength="88" >ESTABLISHED</text>
-  <line x1="160" y1="248" x2="168" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="176" y1="248" x2="184" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="192" y1="248" x2="200" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="208" y1="248" x2="216" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="224" y1="248" x2="232" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="240" y1="248" x2="248" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
+  <line x1="160" y1="248" x2="168" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="176" y1="248" x2="184" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="192" y1="248" x2="200" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="208" y1="248" x2="216" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="224" y1="248" x2="232" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="240" y1="248" x2="248" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
   <text x="280" y="252" text-anchor="middle" textLength="32" >data</text>
-  <line x1="320" y1="248" x2="328" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="336" y1="248" x2="344" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="352" y1="248" x2="360" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="368" y1="248" x2="376" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="384" y1="248" x2="392" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="400" y1="248" x2="408" y2="248" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
+  <line x1="320" y1="248" x2="328" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="336" y1="248" x2="344" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="352" y1="248" x2="360" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="368" y1="248" x2="376" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="384" y1="248" x2="392" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="400" y1="248" x2="408" y2="248" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
   <text x="264" y="92" text-anchor="middle" textLength="80" >SYN  seq=x</text>
   <text x="64" y="124" text-anchor="middle" textLength="64" >SYN-SENT</text>
   <text x="284" y="140" text-anchor="middle" textLength="184" >SYN+ACK  seq=y  ack=x+1</text>
@@ -198,12 +198,12 @@
   <line x1="132" y1="200" x2="424" y2="200" class="solid bob-stroke a bob-flow" style="fill:none; ;--o:2.4px;--s:1"></line>
   <polygon points="424,196 432,200 424,204" class="filled bob-stroke a"></polygon>
   <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 32px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
 @keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed-alternate { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 96px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
 .svgbob .bob-flow { animation: bob-flow 1s linear infinite; }
-.svgbob .bob-flow.bob-dashed { animation-name: bob-flow-dashed; }
 .svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate 3s linear infinite alternate; }
-.svgbob .bob-flow.bob-dashed.bob-alternate { animation-name: bob-flow-dashed-alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide 1s linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate 1s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

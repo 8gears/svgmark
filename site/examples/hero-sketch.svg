@@ -181,12 +181,12 @@
   <path d="M352.21,198.53 C369.32,199.75 385.05,198.57 432.65,198.53 M352.34,200.04 C379.38,199.78 407.21,199.36 431.92,199.45" style="fill:none; fill:none;" class="solid bob-stroke q"></path>
   <path d="M437.85,196.17 C437.39,197.19 436.21,198.52 435.24,199.17 C434.26,199.82 432.55,199.92 432.01,200.08 M437.86,196.02 C437.40,197.02 436.01,197.60 435.04,198.27 C434.06,198.95 432.51,199.78 432.01,200.08" style="fill:none; fill:none;" class="bob-stroke q"></path>
   <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 32px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
 @keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed-alternate { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 96px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
 .svgbob .bob-flow { animation: bob-flow 1s linear infinite; }
-.svgbob .bob-flow.bob-dashed { animation-name: bob-flow-dashed; }
 .svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate 3s linear infinite alternate; }
-.svgbob .bob-flow.bob-dashed.bob-alternate { animation-name: bob-flow-dashed-alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide 1s linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate 1s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

@@ -280,7 +280,7 @@ impl Mark {
 fn short(v: f32) -> String {
     let v = format!("{v:.3}");
     let v = v.trim_end_matches('0').trim_end_matches('.');
-    if v.is_empty() || v == "-" {
+    if v.is_empty() || v == "-" || v == "-0" {
         "0".to_string()
     } else {
         v.to_string()
@@ -1256,56 +1256,69 @@ fn other_end(edge: &(usize, usize, usize), n: usize) -> usize {
 /// line: `--o` places the line on the pattern and `--s` says which way its path runs.
 fn flow(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String) {
     let (routes, legs) = arrows(items, geo);
-    let solid = (geo.cell.max(1.0), (geo.cell * 0.6).max(1.0));
-    // the dashes of a dashed line are a cell long and a cell apart; dashing them again
-    // with a pattern twice that size keeps every other one lit instead of breaking all
-    // of them into dots
-    let dashed = (2.0 * geo.cell, 2.0 * geo.cell);
+    let (dash, gap) = (geo.cell.max(1.0), (geo.cell * 0.6).max(1.0));
+    let period = dash + gap;
+    // the dashes of a dashed line are already dashes: dashing them again only switches
+    // them on and off, so they slide along the line instead, one dash and gap per cycle
+    let slot = 2.0 * geo.cell;
     let marks = (0..items.len())
         .map(|i| {
             let leg = legs.get(&i)?;
-            let (dash, gap) = if leg.dashed { dashed } else { solid };
-            let period = dash + gap;
-            let (o, s) = if leg.forward() {
-                (-leg.start, 1)
-            } else {
-                (leg.start + dash, -1)
-            };
             let mut class = String::from("bob-flow");
-            if leg.dashed {
-                class.push_str(" bob-dashed");
-            }
+            let style = if leg.dashed {
+                class.push_str(" bob-slide");
+                let item = &items[i];
+                let (a, b) = if leg.forward() {
+                    (item.start(), item.end())
+                } else {
+                    (item.end(), item.start())
+                };
+                let len = dist(a, b).max(1e-3);
+                format!(
+                    "--x:{}px;--y:{}px",
+                    short((b.0 - a.0) / len * slot),
+                    short((b.1 - a.1) / len * slot)
+                )
+            } else {
+                let (o, s) = if leg.forward() {
+                    (-leg.start, 1)
+                } else {
+                    (leg.start + dash, -1)
+                };
+                format!("--o:{}px;--s:{s}", short(o.rem_euclid(period)))
+            };
             if routes[leg.route].alternate {
                 class.push_str(" bob-alternate");
             }
-            Some(Mark {
-                class,
-                style: format!("--o:{}px;--s:{s}", short(o.rem_euclid(period))),
-                path_length: None,
-            })
+            Some(Mark { class, style, path_length: None })
         })
         .collect();
-    let keyframes = |name: &str, (dash, gap): (f32, f32), periods: f32| {
-        let pattern = format!("stroke-dasharray: {} {};", short(dash), short(gap));
+    let pattern = format!("stroke-dasharray: {} {};", short(dash), short(gap));
+    let march = |name: &str, periods: f32| {
         format!(
             "@keyframes {name} {{ from {{ {pattern} stroke-dashoffset: calc(var(--o) + var(--s) * {}px); }} \
              to {{ {pattern} stroke-dashoffset: var(--o); }} }}",
-            short((dash + gap) * periods)
+            short(period * periods)
         )
     };
-    // `alternate` runs three periods out and back, as Excalidraw Animate does
+    let slide = |name: &str, from: f32, to: f32| {
+        let at = |k: f32| format!("transform: translate(calc({k} * var(--x)), calc({k} * var(--y)));");
+        format!("@keyframes {name} {{ from {{ {} }} to {{ {} }} }}", at(from), at(to))
+    };
+    // `alternate` runs three periods out and back, as Excalidraw Animate does; a sliding
+    // dash goes one slot out and back, so it stays clear of its neighbours' places
     let css = [
-        keyframes("bob-flow", solid, 1.0),
-        keyframes("bob-flow-dashed", dashed, 1.0),
-        keyframes("bob-flow-alternate", solid, 3.0),
-        keyframes("bob-flow-dashed-alternate", dashed, 3.0),
+        march("bob-flow", 1.0),
+        march("bob-flow-alternate", 3.0),
+        slide("bob-slide", 0.0, 1.0),
+        slide("bob-slide-alternate", -0.5, 0.5),
         format!(
-            ".svgbob .bob-flow {{ animation: bob-flow {} linear infinite; }}\n\
-             .svgbob .bob-flow.bob-dashed {{ animation-name: bob-flow-dashed; }}\n\
-             .svgbob .bob-flow.bob-alternate {{ animation: bob-flow-alternate {} linear infinite alternate; }}\n\
-             .svgbob .bob-flow.bob-dashed.bob-alternate {{ animation-name: bob-flow-dashed-alternate; }}",
-            secs(seconds),
-            secs(seconds * 3.0)
+            ".svgbob .bob-flow {{ animation: bob-flow {t} linear infinite; }}\n\
+             .svgbob .bob-flow.bob-alternate {{ animation: bob-flow-alternate {t3} linear infinite alternate; }}\n\
+             .svgbob .bob-flow.bob-slide {{ animation: bob-slide {t} linear infinite; }}\n\
+             .svgbob .bob-flow.bob-slide.bob-alternate {{ animation: bob-slide-alternate {t} ease-in-out infinite alternate; }}",
+            t = secs(seconds),
+            t3 = secs(seconds * 3.0)
         ),
     ]
     .join("\n");
@@ -1335,13 +1348,10 @@ fn pulse(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, Strin
 
 /// share of a `draw` cycle the arrow takes to draw itself; the rest it holds
 const DRAW_SHARE: f32 = 0.7;
-/// `draw` back and forth: drawn by 40% of the cycle, held, erased from 60% on
-const ALTERNATE_DRAWN: f32 = 0.4;
-const ALTERNATE_ERASE: f32 = 0.6;
 
-/// `draw`: each arrow draws itself from its far end to its head, holds, and starts again.
-/// An arrow with a head at both ends draws, holds, and erases from where it started.
-/// Its heads show while it is whole.
+/// `draw`: each arrow draws itself from its far end to its head, its heads appear when it
+/// is whole, it holds, and starts again. An arrow with a head at both ends starts in its
+/// middle and grows towards both heads at once.
 ///
 /// A line of an arrow draws while the front passes over it, so it gets keyframes of its
 /// own; lines that lie alike share them.
@@ -1351,33 +1361,10 @@ fn draw(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
     let mut marks: Vec<Option<Mark>> = (0..items.len())
         .map(|i| {
             let leg = legs.get(&i)?;
-            let route = &routes[leg.route];
             let item = &items[i];
-            let length = route.length.max(1e-3);
-            let window = if route.alternate { ALTERNATE_DRAWN } else { DRAW_SHARE };
-            // the front reaches the far end of the line, then its near end
-            let reach = |d: f32| (length - d) / length;
-            let (t1, t2) = (reach(leg.far()) * window, reach(leg.near()) * window);
-            // grows from the side the front comes from
-            let hidden = if leg.forward() { 1.0 } else { -1.0 };
-            let mut offsets = vec![(0.0, hidden), (t1, hidden), (t2, 0.0)];
-            if route.alternate {
-                let span = 1.0 - ALTERNATE_ERASE;
-                offsets.push((ALTERNATE_ERASE + reach(leg.far()) * span, 0.0));
-                offsets.push((ALTERNATE_ERASE + reach(leg.near()) * span, -hidden));
-                offsets.push((1.0, -hidden));
-            } else {
-                offsets.push((1.0, 0.0));
-            }
+            let stops = reveal_stops(leg, &routes[leg.route]);
             let markers = item.classes.iter().any(|c| c.contains("_marked_"));
-            let shown = |t: f32| {
-                if route.alternate {
-                    (ALTERNATE_DRAWN..=ALTERNATE_ERASE).contains(&t)
-                } else {
-                    t >= DRAW_SHARE
-                }
-            };
-            let body = keyframe_stops(&offsets, markers.then_some(&shown), item);
+            let body = keyframe_stops(&stops, markers, item);
             let count = frames.len();
             let name = frames
                 .entry(body)
@@ -1391,30 +1378,20 @@ fn draw(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
         })
         .collect();
     for route in &routes {
-        let name = if route.alternate { "bob-head-alternate" } else { "bob-head" };
         for head in &route.heads {
             marks[*head] = Some(Mark {
                 class: "bob-draw".to_string(),
-                style: format!("animation-name:{name}"),
+                style: "animation-name:bob-head".to_string(),
                 path_length: None,
             });
         }
     }
     let pct = |t: f32| format!("{}%", short(t * 100.0));
-    let mut css = vec![
-        format!(
-            "@keyframes bob-head {{ 0%, {} {{ opacity: 0; }} {}, 100% {{ opacity: 1; }} }}",
-            pct(DRAW_SHARE - 0.001),
-            pct(DRAW_SHARE)
-        ),
-        format!(
-            "@keyframes bob-head-alternate {{ 0%, {} {{ opacity: 0; }} {}, {} {{ opacity: 1; }} {}, 100% {{ opacity: 0; }} }}",
-            pct(ALTERNATE_DRAWN - 0.001),
-            pct(ALTERNATE_DRAWN),
-            pct(ALTERNATE_ERASE),
-            pct(ALTERNATE_ERASE + 0.001)
-        ),
-    ];
+    let mut css = vec![format!(
+        "@keyframes bob-head {{ 0%, {} {{ opacity: 0; }} {}, 100% {{ opacity: 1; }} }}",
+        pct(DRAW_SHARE - 0.001),
+        pct(DRAW_SHARE)
+    )];
     css.extend(frames.into_iter().map(|(body, name)| format!("@keyframes {name} {{ {body} }}")));
     css.push(format!(
         ".svgbob .bob-draw {{ animation-duration: {}; animation-timing-function: linear; animation-iteration-count: infinite; }}",
@@ -1423,32 +1400,100 @@ fn draw(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
     (marks, css.join("\n"))
 }
 
-/// The stops of a line's `draw` keyframes: its dash offset at the given times, linear in
-/// between, and its markers hidden except where `shown`. A discrete property flips
-/// halfway between two stops, so a flip of the markers gets two stops close together.
-fn keyframe_stops(
-    offsets: &[(f32, f32)],
-    shown: Option<&dyn Fn(f32) -> bool>,
-    item: &Item,
-) -> String {
-    let mut times: Vec<f32> = offsets.iter().map(|o| o.0).collect();
-    if shown.is_some() {
-        times.extend([DRAW_SHARE - 0.001, DRAW_SHARE]);
-        times.extend([ALTERNATE_DRAWN - 0.001, ALTERNATE_DRAWN]);
-        times.extend([ALTERNATE_ERASE, ALTERNATE_ERASE + 0.001]);
-    }
-    times.sort_by(f32::total_cmp);
-    times.dedup_by(|a, b| (*a - *b).abs() < 1e-5);
-    let offset_at = |t: f32| {
-        let k = offsets.iter().rposition(|o| o.0 <= t).unwrap_or(0);
-        match offsets.get(k + 1) {
-            Some(next) if next.0 > offsets[k].0 => {
-                let f = (t - offsets[k].0) / (next.0 - offsets[k].0);
-                offsets[k].1 + (next.1 - offsets[k].1) * f
-            }
-            _ => offsets[k].1,
+/// How much of a line shows over a `draw` cycle: `(time, from, to)`, the part of its path
+/// between the fractions `from` and `to`. An empty part has `from == to` at the point
+/// where the line starts to show.
+fn reveal_stops(leg: &Leg, route: &Route) -> Vec<(f32, f32, f32)> {
+    let length = route.length.max(1e-3);
+    let (near, far) = (leg.near(), leg.far());
+    let span = (far - near).max(1e-3);
+    // where a distance from the arrowhead lies on the path, as a fraction
+    let at = |d: f32| {
+        let f = ((d - near) / span).clamp(0.0, 1.0);
+        if leg.forward() {
+            1.0 - f
+        } else {
+            f
         }
     };
+    // the drawing grows from `origin`, the far end or the middle, and reaches every
+    // point of the arrow when the radius is `total`
+    let origin = if route.alternate { length / 2.0 } else { length };
+    let total = if route.alternate { length / 2.0 } else { length };
+    let entry = if (near..=far).contains(&origin) {
+        origin
+    } else if (origin - far).abs() < (origin - near).abs() {
+        far
+    } else {
+        near
+    };
+    let mut radii = vec![0.0, total];
+    for d in [near, far] {
+        radii.push((origin - d).abs());
+    }
+    radii.retain(|r| (0.0..=total).contains(r));
+    radii.sort_by(f32::total_cmp);
+    radii.dedup_by(|a, b| (*a - *b).abs() < 1e-4);
+    let mut stops: Vec<(f32, f32, f32)> = radii
+        .into_iter()
+        .map(|r| {
+            let lo = (origin - r).max(near);
+            let hi = (if route.alternate { origin + r } else { length }).min(far);
+            let t = r / total * DRAW_SHARE;
+            if hi - lo > 1e-4 {
+                let (a, b) = (at(lo), at(hi));
+                (t, a.min(b), a.max(b))
+            } else {
+                (t, at(entry), at(entry))
+            }
+        })
+        .collect();
+    stops.push((1.0, 0.0, 1.0));
+    stops
+}
+
+/// The stops of a line's `draw` keyframes. The part `from..to` of the path shows as one
+/// dash of a pattern longer than the path. Lines have round caps, so even a zero-length
+/// dash shows as a dot: until its turn, a line's dash waits off the path, and it jumps to
+/// the point where the line starts just before it grows. The markers show once the arrow
+/// is whole; a discrete property flips halfway between two stops, so every flip gets two
+/// stops close together.
+fn keyframe_stops(stops: &[(f32, f32, f32)], markers: bool, item: &Item) -> String {
+    const STEP: f32 = 0.001;
+    let hidden = (0.0001, 1.5);
+    // (time, dash, offset) as css interpolates them, linearly in between
+    let mut frames: Vec<(f32, f32, f32)> = vec![];
+    for (k, &(t, from, to)) in stops.iter().enumerate() {
+        if to > from {
+            frames.push((t, to - from, -from));
+            continue;
+        }
+        let grows_next = stops.get(k + 1).is_some_and(|n| n.2 > n.1);
+        if grows_next {
+            if t >= STEP {
+                frames.push((t - STEP, hidden.0, hidden.1));
+            }
+            frames.push((t, hidden.0, -from));
+        } else {
+            frames.push((t, hidden.0, hidden.1));
+        }
+    }
+    let at = |t: f32, frames: &[(f32, f32, f32)]| {
+        let k = frames.iter().rposition(|f| f.0 <= t).unwrap_or(0);
+        match frames.get(k + 1) {
+            Some(n) if n.0 > frames[k].0 => {
+                let f = (t - frames[k].0) / (n.0 - frames[k].0);
+                (t, frames[k].1 + (n.1 - frames[k].1) * f, frames[k].2 + (n.2 - frames[k].2) * f)
+            }
+            _ => (t, frames[k].1, frames[k].2),
+        }
+    };
+    if markers {
+        let extra = [at(DRAW_SHARE - STEP, &frames), at(DRAW_SHARE, &frames)];
+        frames.extend(extra);
+    }
+    frames.sort_by(|a, b| a.0.total_cmp(&b.0));
+    frames.dedup_by(|a, b| (a.0 - b.0).abs() < 1e-5);
     let markers_on: String = item
         .classes
         .iter()
@@ -1458,18 +1503,19 @@ fn keyframe_stops(
         })
         .collect::<Vec<_>>()
         .join(" ");
-    times
+    frames
         .into_iter()
-        .map(|t| {
-            let markers = match shown {
-                Some(shown) if shown(t) => markers_on.as_str(),
-                Some(_) => MARKERS_OFF,
-                None => "",
+        .map(|(t, dash, offset)| {
+            let marker = match (markers, t >= DRAW_SHARE) {
+                (false, _) => "",
+                (true, true) => markers_on.as_str(),
+                (true, false) => MARKERS_OFF,
             };
             format!(
-                "{}% {{ stroke-dasharray: 1 2; stroke-dashoffset: {}; {markers} }}",
+                "{}% {{ stroke-dasharray: {} 3; stroke-dashoffset: {}; {marker} }}",
                 short(t * 100.0),
-                short(offset_at(t))
+                if dash < 0.001 { "0.0001".to_string() } else { short(dash) },
+                short(offset)
             )
         })
         .collect::<Vec<_>>()
@@ -1685,7 +1731,7 @@ mod tests {
         let dashes = row(&svg, "8");
         assert!(dashes.len() >= 8, "{svg}");
         for dash in &dashes {
-            assert!(dash.contains("bob-flow bob-dashed bob-alternate"), "{dash}");
+            assert!(dash.contains("bob-flow bob-slide bob-alternate"), "{dash}");
         }
         // one pattern along the whole arrow: on each side of the label the dashes run
         // the same way
@@ -1693,7 +1739,7 @@ mod tests {
             dashes
                 .iter()
                 .filter(|d| (x(d, "x1") < 112.0) == left)
-                .map(|d| d.contains("--s:1"))
+                .map(|d| d.contains("--x:16px"))
                 .collect::<Vec<_>>()
         };
         for side in [runs(true), runs(false)] {
@@ -1717,11 +1763,13 @@ mod tests {
         assert!(line.contains("pathLength=\"1\""), "{line}");
         assert!(line.contains("animation-name:bob-draw-0"), "{line}");
         assert!(svg.contains("@keyframes bob-draw-0 { 0% {"), "{svg}");
-        assert!(svg.contains("70% { stroke-dasharray: 1 2; stroke-dashoffset: 0;"), "{svg}");
+        assert!(svg.contains("0% { stroke-dasharray: 0.0001 3; stroke-dashoffset: 0;"), "{svg}");
+        assert!(svg.contains("70% { stroke-dasharray: 1 3; stroke-dashoffset: 0;"), "{svg}");
         assert!(svg.contains("animation-name:bob-head\""), "{svg}");
         assert!(svg.contains("animation-iteration-count: infinite"));
+        // two heads: from the middle towards both
         let both = render("+--+      +--+\n|  |<---->|  |\n+--+      +--+\n", "draw", 0.0);
-        assert!(both.contains("animation-name:bob-head-alternate"), "{both}");
+        assert!(both.contains("{ 0% { stroke-dasharray: 0.0001 3; stroke-dashoffset: -0.5;"), "{both}");
     }
 
     #[test]

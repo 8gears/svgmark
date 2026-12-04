@@ -145,7 +145,8 @@ svgmark diagram.bob --animate reveal -o diagram.svg   # the whole diagram draws 
 
 `flow`, `draw` and `pulse` loop on the arrows, as
 [Excalidraw Animate](https://github.com/8gears/excalidraw-animate) does: each arrow moves
-towards its head, and an arrow with a head at both ends moves back and forth. A dashed
+towards its head; an arrow with a head at both ends flows back and forth, and draws from
+its middle towards both heads. A dashed
 line, and a line split by its label, count as one arrow. Boxes and text stay still.
 `reveal` strokes the whole diagram once in reading order, as a hand would. A legend line
 `animate: flow` does the same as the option. The animation is CSS inside the svg, without

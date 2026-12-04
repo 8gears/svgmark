@@ -135,8 +135,8 @@
   <polygon points="88,116 80,120 88,124" class="filled"></polygon>
   <polygon points="416,148 424,152 416,156" class="filled"></polygon>
   <polygon points="88,180 80,184 88,188" class="filled"></polygon>
-  <line x1="88" y1="184" x2="96" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="408" y1="184" x2="416" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
+  <line x1="88" y1="184" x2="96" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="408" y1="184" x2="416" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
   <polygon points="416,180 424,184 416,188" class="filled"></polygon>
   <polygon points="88,212 80,216 88,220" class="filled"></polygon>
   <path d="M 240,208 A 16,16 0,0,1 240,224" class="nofill"></path>
@@ -145,25 +145,25 @@
   <polygon points="256,324 248,328 256,332" class="filled"></polygon>
   <polygon points="600,356 608,360 600,364" class="filled"></polygon>
   <polygon points="256,388 248,392 256,396" class="filled"></polygon>
-  <line x1="104" y1="184" x2="112" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="120" y1="184" x2="128" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="136" y1="184" x2="144" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="152" y1="184" x2="160" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="168" y1="184" x2="176" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="184" y1="184" x2="192" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="200" y1="184" x2="208" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="216" y1="184" x2="224" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="232" y1="184" x2="256" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
+  <line x1="104" y1="184" x2="112" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="120" y1="184" x2="128" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="136" y1="184" x2="144" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="152" y1="184" x2="160" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="168" y1="184" x2="176" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="184" y1="184" x2="192" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="200" y1="184" x2="208" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="216" y1="184" x2="224" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="232" y1="184" x2="256" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
   <path d="M 240,176 A 16,16 0,0,1 240,192" class="nofill"></path>
-  <line x1="264" y1="184" x2="272" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="280" y1="184" x2="288" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="296" y1="184" x2="304" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="312" y1="184" x2="320" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="328" y1="184" x2="336" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="344" y1="184" x2="352" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="360" y1="184" x2="368" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
-  <line x1="376" y1="184" x2="384" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></line>
-  <line x1="392" y1="184" x2="400" y2="184" class="solid bob-flow bob-dashed bob-alternate" style=";--o:0px;--s:-1"></line>
+  <line x1="264" y1="184" x2="272" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="280" y1="184" x2="288" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="296" y1="184" x2="304" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="312" y1="184" x2="320" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="328" y1="184" x2="336" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="344" y1="184" x2="352" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="360" y1="184" x2="368" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="376" y1="184" x2="384" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
+  <line x1="392" y1="184" x2="400" y2="184" class="solid bob-flow bob-slide bob-alternate" style=";--x:-16px;--y:0px"></line>
   <text x="44" y="444" text-anchor="middle" textLength="40" >front</text>
   <text x="104" y="444" text-anchor="middle" textLength="64" >channel,</text>
   <text x="172" y="444" text-anchor="middle" textLength="56" >through</text>
@@ -292,28 +292,28 @@
   <line x1="76" y1="152" x2="416" y2="152" class="solid bob-stroke b bob-flow" style="fill:none; ;--o:5.6px;--s:1"></line>
   <polygon points="416,148 424,152 416,156" class="filled bob-stroke b"></polygon>
   <polygon points="88,180 80,184 88,188" class="filled bob-stroke b"></polygon>
-  <line x1="88" y1="184" x2="96" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="104" y1="184" x2="112" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="120" y1="184" x2="128" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="136" y1="184" x2="144" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="152" y1="184" x2="160" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="168" y1="184" x2="176" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="184" y1="184" x2="192" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="200" y1="184" x2="208" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="216" y1="184" x2="224" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="232" y1="184" x2="256" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <path d="M 240,176 A 16,16 0,0,1 240,192" class="nofill bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></path>
-  <line x1="264" y1="184" x2="272" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="280" y1="184" x2="288" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="296" y1="184" x2="304" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="312" y1="184" x2="320" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="328" y1="184" x2="336" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="344" y1="184" x2="352" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="360" y1="184" x2="368" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="376" y1="184" x2="384" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <line x1="392" y1="184" x2="400" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:0px;--s:-1"></line>
-  <line x1="408" y1="184" x2="416" y2="184" class="solid bob-stroke b bob-flow bob-dashed bob-alternate" style="fill:none; ;--o:16px;--s:-1"></line>
-  <polygon points="416,180 424,184 416,188" class="filled bob-stroke b bob-flow bob-dashed bob-alternate" style=";--o:16px;--s:-1"></polygon>
+  <line x1="88" y1="184" x2="96" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="104" y1="184" x2="112" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="120" y1="184" x2="128" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="136" y1="184" x2="144" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="152" y1="184" x2="160" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="168" y1="184" x2="176" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="184" y1="184" x2="192" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="200" y1="184" x2="208" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="216" y1="184" x2="224" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="232" y1="184" x2="256" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <path d="M 240,176 A 16,16 0,0,1 240,192" class="nofill bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:0px;--y:-16px"></path>
+  <line x1="264" y1="184" x2="272" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="280" y1="184" x2="288" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="296" y1="184" x2="304" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="312" y1="184" x2="320" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="328" y1="184" x2="336" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="344" y1="184" x2="352" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="360" y1="184" x2="368" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="376" y1="184" x2="384" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="392" y1="184" x2="400" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <line x1="408" y1="184" x2="416" y2="184" class="solid bob-stroke b bob-flow bob-slide bob-alternate" style="fill:none; ;--x:-16px;--y:0px"></line>
+  <polygon points="416,180 424,184 416,188" class="filled bob-stroke b bob-flow bob-slide bob-alternate" style=";--x:0px;--y:0px"></polygon>
   <polygon points="88,212 80,216 88,220" class="filled bob-stroke b"></polygon>
   <line x1="88" y1="216" x2="428" y2="216" class="solid bob-stroke b bob-flow" style="fill:none; ;--o:8px;--s:-1"></line>
   <path d="M 240,208 A 16,16 0,0,1 240,224" class="nofill bob-stroke b" style="fill:none;"></path>
@@ -331,12 +331,12 @@
   <text x="268" y="444" text-anchor="middle" textLength="56" class="bob-text b">browser</text>
   <text x="592" y="444" text-anchor="middle" textLength="48" class="bob-text k">server</text>
   <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 32px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
 @keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
-@keyframes bob-flow-dashed-alternate { from { stroke-dasharray: 16 16; stroke-dashoffset: calc(var(--o) + var(--s) * 96px); } to { stroke-dasharray: 16 16; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
 .svgbob .bob-flow { animation: bob-flow 1s linear infinite; }
-.svgbob .bob-flow.bob-dashed { animation-name: bob-flow-dashed; }
 .svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate 3s linear infinite alternate; }
-.svgbob .bob-flow.bob-dashed.bob-alternate { animation-name: bob-flow-dashed-alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide 1s linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate 1s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

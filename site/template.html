@@ -155,9 +155,10 @@ c = { fill: gold; }         # raw css, applied as is to .c</pre>
   <h3 id="animation">Animation</h3>
   <p>An <code>animate:</code> line in the legend, or <code>--animate</code>, makes the
   arrows move, as <a href="https://github.com/8gears/excalidraw-animate">Excalidraw
-  Animate</a> does. Each arrow moves towards its head; an arrow with a head at both ends,
-  such as <code>&lt;- - data - -&gt;</code>, moves back and forth. A line split by its
-  label is one arrow. Boxes and text stay still.</p>
+  Animate</a> does. Each arrow moves towards its head. An arrow with a head at both ends,
+  such as <code>&lt;- - data - -&gt;</code>, flows back and forth and draws from its
+  middle towards both heads. A line split by its label is one arrow. Boxes and text stay
+  still.</p>
   <pre class="ascii"># Legend:
 animate: flow               # marching dashes, 1s per dash
 animate: draw 3s            # each arrow draws itself, holds, and starts again

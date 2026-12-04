@@ -44,7 +44,8 @@ Read it before your first diagram.
    Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
    Animated: add `--animate flow` (dashes march along the arrows), `draw` (each arrow draws
    itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. An arrow with a
-   head at both ends moves back and forth. Review the static render.
+   head at both ends flows back and forth and draws from its middle. Review the static
+   render.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
    means a tag was ignored. Each warning names the line and column of the tag. Fix it and
    check again until there are none.

@@ -15,7 +15,7 @@ whole diagram once.
 |---|---|---|
 | `none` | a static drawing, the default | |
 | `flow` | dashes march along each arrow, towards its head | 1 s per dash |
-| `draw` | each arrow draws itself from its tail, its head appears when it is whole, it holds, and starts again | 2 s |
+| `draw` | each arrow draws itself from its tail, or from its middle when it has two heads; its heads appear when it is whole, it holds, and starts again | 2 s |
 | `pulse` | each arrow, head included, fades to a quarter and back | 1.5 s |
 | `reveal` | the whole diagram is drawn once in reading order, top to bottom and left to right | 3 s |
 
@@ -45,15 +45,15 @@ How it behaves:
 - An arrow is the lines that lead to an arrowhead, walked back from it. A line that runs
   into a junction is followed straight on only. Shape outlines, text, and lines without an
   arrowhead stay still.
-- An arrow with a head at both ends moves back and forth: `flow` marches three dashes out
-  and back, `draw` draws it, holds, and erases it from where it started. Its heads show
-  while it is whole.
+- An arrow with a head at both ends goes both ways: `flow` marches three dashes towards
+  one head and back towards the other, `draw` starts in its middle and grows towards both
+  heads at once.
 - The dashes of a dashed line, `- - ->`, and the two halves of a line around its label,
   `<-- data -->`, are one arrow. An arrowhead needs to touch its line: `- ->`, not `- >`.
   Arrows that meet at an arrowhead, as in `A --> B --> C`, stay apart.
-- `flow` lays one dash pattern along the whole arrow, so its pieces move as one line. A
-  dashed line marches with a pattern twice the size of its own dashes, which keeps every
-  other dash lit.
+- `flow` lays one dash pattern along the whole arrow, so its pieces move as one line. The
+  dashes of a dashed line are already dashes, so they slide along it instead, one dash and
+  gap per cycle, or back and forth on a two-headed arrow.
 - `reveal` moves its pen on to what a line touches before returning to reading order, so
   a box is drawn as one stroke and an arrow ends in its head. Each stroke takes time in
   proportion to its length. A colored fill and tagged text fade in right after their

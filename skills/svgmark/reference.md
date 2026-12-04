@@ -332,7 +332,7 @@ svgmark --strict diagram.bob -o diagram.svg  # render, fail on warnings
 | `--fill-color C` | black | color of solid markers |
 | `--background C` | white | background color |
 | `--scale N` | 1 | scales the whole svg |
-| `--animate A` | none | looping on the arrows, as Excalidraw Animate: `flow` marching dashes (1 s per dash), `draw` each arrow draws itself and holds (2 s), `pulse` fades (1.5 s); a two-headed arrow moves back and forth. `reveal` draws the whole diagram once (3 s). A duration such as `draw 3s` sets the cycle (0.1 to 20 s; reveal 0.5 to 30 s); svg only, png/jpeg/webp stay static |
+| `--animate A` | none | looping on the arrows, as Excalidraw Animate: `flow` marching dashes (1 s per dash), `draw` each arrow draws itself and holds (2 s), `pulse` fades (1.5 s); a two-headed arrow flows back and forth and draws from its middle. `reveal` draws the whole diagram once (3 s). A duration such as `draw 3s` sets the cycle (0.1 to 20 s; reveal 0.5 to 30 s); svg only, png/jpeg/webp stay static |
 
 Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `--check` or
 `--strict`; without them warnings exit 0).
