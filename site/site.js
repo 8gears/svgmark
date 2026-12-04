@@ -16,12 +16,6 @@ function sync(figure) {
   }
 }
 
-function replay(figure) {
-  // An SVG in <img> runs its animation once; a new URL gives it a fresh timeline.
-  const img = figure.querySelector(".view-radio.r-animated:checked ~ .view-panels .p-animated img");
-  if (img) img.src = img.src.split("#")[0] + "#t=" + Date.now();
-}
-
 function addCopy(panel) {
   const pre = panel.querySelector("pre");
   const button = document.createElement("button");
@@ -75,10 +69,7 @@ function upgrade(figure) {
       if (tab) select(document.getElementById(tab.htmlFor), false);
     }
   });
-  figure.addEventListener("change", () => {
-    sync(figure);
-    replay(figure);
-  });
+  figure.addEventListener("change", () => sync(figure));
   sync(figure);
 }
 

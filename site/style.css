@@ -188,8 +188,7 @@ figure.views {
 .r-source:checked ~ .view-tabs .t-source,
 .r-precise:checked ~ .view-tabs .t-precise,
 .r-sketch:checked ~ .view-tabs .t-sketch,
-.r-comic:checked ~ .view-tabs .t-comic,
-.r-animated:checked ~ .view-tabs .t-animated {
+.r-comic:checked ~ .view-tabs .t-comic {
   color: var(--ink);
   background: var(--paper);
   border-color: var(--line);
@@ -200,7 +199,6 @@ figure.views {
 .r-precise:focus-visible ~ .view-tabs .t-precise,
 .r-sketch:focus-visible ~ .view-tabs .t-sketch,
 .r-comic:focus-visible ~ .view-tabs .t-comic,
-.r-animated:focus-visible ~ .view-tabs .t-animated,
 .view-tab:focus-visible,
 .view-panel:focus-visible {
   outline: 2px solid var(--accent);
@@ -229,13 +227,11 @@ figure.views {
 .r-source:checked ~ .view-panels .p-source,
 .r-precise:checked ~ .view-panels .p-precise,
 .r-sketch:checked ~ .view-panels .p-sketch,
-.r-comic:checked ~ .view-panels .p-comic,
-.r-animated:checked ~ .view-panels .p-animated { visibility: visible; }
+.r-comic:checked ~ .view-panels .p-comic { visibility: visible; }
 
 .r-precise:checked ~ .view-panels .p-precise img,
 .r-sketch:checked ~ .view-panels .p-sketch img,
-.r-comic:checked ~ .view-panels .p-comic img,
-.r-animated:checked ~ .view-panels .p-animated img { display: block; }
+.r-comic:checked ~ .view-panels .p-comic img { display: block; }
 
 .view-frame {
   display: block;

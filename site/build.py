@@ -4,8 +4,8 @@
     python3 site/build.py                 # render SVGs, regenerate site/index.html
     python3 site/build.py --out _site     # also assemble a deployable directory
 
-Each example is rendered once per view in VIEWS, as NAME.svg, NAME-sketch.svg, NAME-comic.svg
-and NAME-animated.svg. Which flags a view uses depends on what `svgmark --help` lists, so the
+Each example is rendered once per view in VIEWS, as NAME.svg, NAME-sketch.svg and
+NAME-comic.svg. Which flags a view uses depends on what `svgmark --help` lists, so the
 site builds with older and newer CLIs alike. Any warning the CLI prints fails the build.
 """
 
@@ -48,7 +48,6 @@ VIEWS = (
     View("precise", "Precise", "", ((),)),
     View("sketch", "Sketch", "-sketch", (("--style", "sketch"),)),
     View("comic", "Comic", "-comic", (("--style", "comic"),)),
-    View("animated", "Animated", "-animated", (("--animate", "draw"),)),
 )
 
 DEFAULT_VIEW = "precise"
