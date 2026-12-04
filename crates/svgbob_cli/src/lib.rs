@@ -2,5 +2,6 @@
 //! `svgmark --service` starts. A library so the service's integration tests can build the
 //! router without a network socket.
 
+pub mod markdown;
 pub mod output;
 pub mod service;

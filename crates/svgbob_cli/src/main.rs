@@ -1,10 +1,11 @@
-use clap::{Args, Parser, Subcommand};
+use clap::{Args, Parser, Subcommand, ValueEnum};
 use std::error::Error;
 use std::fs;
 use std::io::{self, IsTerminal, Read, Write};
 use std::net::IpAddr;
 use std::path::{Path, PathBuf};
 use std::process::exit;
+use svgmark::markdown::{self, Embed};
 use svgmark::output::{self, Format};
 use svgmark::service;
 use svgmark_core::{Animation, Settings, Style, EXCALIFONT};
@@ -125,6 +126,50 @@ struct ConvertArgs {
 enum Command {
     /// Batch convert files to svg.
     Build(BuildArgs),
+    /// Render the ```svgmark diagrams in Markdown files and put each image under its source,
+    /// which is kept in an HTML comment.
+    Md(MdArgs),
+}
+
+#[derive(Args)]
+struct MdArgs {
+    /// the Markdown files to update
+    #[arg(required = true)]
+    files: Vec<PathBuf>,
+
+    /// how each image is attached: an svg file next to the Markdown file, the svg inline
+    /// (GitHub does not show inline svg), or a link to a kroki-compatible service
+    /// [default: url with --url, else file]
+    #[arg(long)]
+    embed: Option<EmbedKind>,
+
+    /// the service's base for --embed url, the diagram encoded after it, as kroki does:
+    /// https://kroki.io/svgbob/svg
+    #[arg(long)]
+    url: Option<String>,
+
+    /// precise, sketch or comic [default: each diagram's legend `style:`, else precise]
+    #[arg(long, value_parser = style_parser())]
+    style: Option<Style>,
+
+    /// animate the images, as --animate [default: each diagram's legend `animate:`]
+    #[arg(long, value_name = "none|flow|draw|pulse|reveal [Ns]")]
+    animate: Option<Animation>,
+
+    /// change nothing; exit with code 3 if a file is not up to date or a diagram warns
+    #[arg(long)]
+    check: bool,
+
+    /// exit with code 3 if a diagram produced warnings (the files are still written)
+    #[arg(long)]
+    strict: bool,
+}
+
+#[derive(Clone, Copy, ValueEnum)]
+enum EmbedKind {
+    File,
+    Inline,
+    Url,
 }
 
 #[derive(Args)]
@@ -160,6 +205,7 @@ fn main() {
                 1
             }
         },
+        Some(Command::Md(args)) => update_markdown(&args),
         None => convert(&cli.convert),
     };
     exit(code);
@@ -395,4 +441,87 @@ fn convert_file(input: &Path, output: &Path) -> Result<bool, Box<dyn Error>> {
     let warned = print_warnings(&warnings, Some(input));
     fs::write(output, &svg)?;
     Ok(warned)
+}
+
+/// `svgmark md`: renders the diagrams in each Markdown file and writes what changed.
+fn update_markdown(args: &MdArgs) -> i32 {
+    let embed = match (args.embed, &args.url) {
+        (Some(EmbedKind::Url) | None, Some(url)) => Embed::Url(url.clone()),
+        (Some(EmbedKind::Url), None) => {
+            eprintln!("--embed url needs --url, such as https://kroki.io/svgbob/svg");
+            return 1;
+        }
+        (Some(_), Some(_)) => {
+            eprintln!("--url is only for --embed url");
+            return 1;
+        }
+        (Some(EmbedKind::Inline), None) => Embed::Inline,
+        (Some(EmbedKind::File) | None, None) => Embed::File,
+    };
+    let settings = Settings {
+        style: args.style,
+        animation: args.animate,
+        ..Settings::default()
+    };
+    let (mut warned, mut stale, mut failed) = (false, false, false);
+    for file in &args.files {
+        match update_markdown_file(file, &embed, &settings, args.check) {
+            Ok((w, s)) => {
+                warned |= w;
+                stale |= s;
+            }
+            Err(e) => {
+                eprintln!("svgmark: {}: {e}", file.display());
+                failed = true;
+            }
+        }
+    }
+    if failed {
+        1
+    } else if stale || (warned && (args.strict || args.check)) {
+        EXIT_WARNINGS
+    } else {
+        0
+    }
+}
+
+/// Returns whether a diagram warned and, with `check`, whether the file is out of date.
+fn update_markdown_file(
+    file: &Path,
+    embed: &Embed,
+    settings: &Settings,
+    check: bool,
+) -> Result<(bool, bool), Box<dyn Error>> {
+    let text = fs::read_to_string(file)?;
+    let stem = file.file_stem().and_then(|s| s.to_str()).unwrap_or("diagram");
+    let dir = file.parent().unwrap_or(Path::new(""));
+    let rendered = markdown::render(&text, stem, embed, settings);
+    for (line, warning) in &rendered.warnings {
+        eprintln!("svgmark: {}:{line}: {warning}", file.display());
+    }
+    let mut changed: Vec<PathBuf> = rendered
+        .files
+        .iter()
+        .filter(|(name, svg)| fs::read_to_string(dir.join(name)).ok().as_deref() != Some(svg))
+        .map(|(name, _)| dir.join(name))
+        .collect();
+    if rendered.text != text {
+        changed.push(file.to_path_buf());
+    }
+    for path in &changed {
+        if check {
+            eprintln!("svgmark: {} is not up to date, run `svgmark md`", path.display());
+        } else {
+            println!("updated {}", path.display());
+        }
+    }
+    if !check {
+        for (name, svg) in &rendered.files {
+            fs::write(dir.join(name), svg)?;
+        }
+        if rendered.text != text {
+            fs::write(file, &rendered.text)?;
+        }
+    }
+    Ok((!rendered.warnings.is_empty(), check && !changed.is_empty()))
 }
