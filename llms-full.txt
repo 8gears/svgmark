@@ -329,7 +329,7 @@ c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 |---|---|
 | `a = COLOR` | outline, line and text in COLOR; fill a light tint of COLOR's hue |
 | `a = STROKE/FILL` | outline, line and text in STROKE; fill in FILL |
-| `a = STROKE/FILL/animate: A` | as above, and what is tagged `a` animates with `none`, `flow`, `draw` or `pulse`, over what `animate:` and `--animate` say; no fill: `a = STROKE/animate: A` |
+| `a = STROKE/FILL/animate: A` | as above, and what is tagged `a` animates with `none`, `flow`, `draw` or `pulse`, over what `animate:` and `--animate` say; no fill: `a = STROKE/animate: A` or `a = STROKE//animate: A` |
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
 | `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
 | `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
