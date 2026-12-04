@@ -151,6 +151,22 @@ c = { fill: gold; }         # raw css, applied as is to .c</pre>
   <p>The shorthand values are any CSS color. Raw css goes to every element with the
   class, lines and text included, so keep it to properties that make sense for all of
   them.</p>
+
+  <h3 id="animation">Animation</h3>
+  <p>An <code>animate:</code> line in the legend, or <code>--animate</code>, makes the
+  arrows move, as <a href="https://github.com/8gears/excalidraw-animate">Excalidraw
+  Animate</a> does. Each arrow moves towards its head; an arrow with a head at both ends,
+  such as <code>&lt;- - data - -&gt;</code>, moves back and forth. A line split by its
+  label is one arrow. Boxes and text stay still.</p>
+  <pre class="ascii"># Legend:
+animate: flow               # marching dashes, 1s per dash
+animate: draw 3s            # each arrow draws itself, holds, and starts again
+animate: pulse              # arrows fade out and in</pre>
+  {{animations:tcp-handshake}}
+  <p>It is CSS in the svg's own <code>&lt;style&gt;</code>, so it plays in an
+  <code>&lt;img&gt;</code> tag and on GitHub. Readers who ask for reduced motion, and png,
+  jpeg and webp output, get the static drawing. <code>animate: reveal</code> draws the
+  whole diagram once, stroke by stroke.</p>
 </section>
 
 <section id="cli">
@@ -173,6 +189,7 @@ svgmark build -i 'docs/*.bob' -o docs/svg</pre>
       <tr><td><code>--embed-font &lt;file&gt;</code></td><td>embed a ttf, otf, woff or woff2 file and use it first, so the svg looks the same without the font installed</td><td></td></tr>
       <tr><td><code>--font-size &lt;n&gt;</code></td><td>text size</td><td>14</td></tr>
       <tr><td><code>--scale &lt;n&gt;</code></td><td>scale the whole svg</td><td>1</td></tr>
+      <tr><td><code>--animate &lt;name [Ns]&gt;</code></td><td><code>flow</code>, <code>draw</code> or <code>pulse</code> loop on the arrows, <code>reveal</code> draws the diagram once, <code>none</code>; overrides the legend's <code>animate:</code></td><td>none</td></tr>
       <tr><td><code>--strict</code></td><td>write the svg, exit 3 if a tag produced a warning (svgmark only)</td><td></td></tr>
       <tr><td><code>--check</code></td><td>only report tag warnings, exit 3 if any (svgmark only)</td><td></td></tr>
     </tbody>

@@ -293,7 +293,7 @@ mod tests {
                 rasterize(&svg, settings, Format::Png, 1.0, None).unwrap()
             };
             let expected = png(&still);
-            for animation in ["draw", "flow"] {
+            for animation in ["reveal", "draw", "flow", "pulse"] {
                 let animated = Settings { animation: Some(animation.parse().unwrap()), ..still.clone() };
                 assert!(svg(bob, &animated).0.contains("@keyframes"));
                 assert!(png(&animated) == expected, "{animation} at sloppiness {sloppiness}");
@@ -303,8 +303,8 @@ mod tests {
 
     #[test]
     fn raster_formats_drop_the_animation() {
-        let s = Settings { animation: Some(svgmark_core::Animation::Flow), ..Settings::default() };
-        assert_eq!(still(&s, Format::Svg).animation, Some(svgmark_core::Animation::Flow));
+        let s = Settings { animation: Some(svgmark_core::Animation::Flow { seconds: 1.0 }), ..Settings::default() };
+        assert_eq!(still(&s, Format::Svg).animation, Some(svgmark_core::Animation::Flow { seconds: 1.0 }));
         assert_eq!(still(&s, Format::Png).animation, Some(svgmark_core::Animation::None));
     }
 

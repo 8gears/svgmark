@@ -42,9 +42,9 @@ Read it before your first diagram.
    If `svgmark` is not installed, install it with `cargo install --git
    https://github.com/container-registry/svgmark svgmark`.
    Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
-   Animated: add `--animate draw` (draws itself once) or `--animate flow` (dashes run
-   along the arrows), or put `animate: flow` in the legend; review the static render,
-   which is also the animation's last frame.
+   Animated: add `--animate flow` (dashes march along the arrows), `draw` (each arrow draws
+   itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. An arrow with a
+   head at both ends moves back and forth. Review the static render.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
    means a tag was ignored. Each warning names the line and column of the tag. Fix it and
    check again until there are none.

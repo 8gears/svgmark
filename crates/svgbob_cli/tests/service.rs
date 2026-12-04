@@ -634,13 +634,13 @@ async fn editor_health_and_metrics() {
 #[tokio::test]
 async fn animate_option_animates_svg_and_is_ignored_by_png() {
     let draw = svgmark_core::Settings {
-        animation: Some("draw 4s".parse().unwrap()),
+        animation: Some("reveal 4s".parse().unwrap()),
         ..Default::default()
     };
-    let res = send(config(), post("/svgmark/svg?animate=draw%204s", TAGGED)).await;
+    let res = send(config(), post("/svgmark/svg?animate=reveal%204s", TAGGED)).await;
     assert_eq!(res.status, StatusCode::OK, "{}", res.text());
     assert_eq!(res.body, expected(TAGGED, &draw, Format::Svg));
-    assert!(res.text().contains("@keyframes bob-draw"));
+    assert!(res.text().contains("@keyframes bob-reveal"));
 
     let header = Request::post("/svgmark/png")
         .header(header::CONTENT_TYPE, "text/plain")

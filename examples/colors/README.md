@@ -59,7 +59,7 @@ are made by changing the lightness, which keeps the hue:
 # Legend:
 style: sketch            # precise, sketch or comic
 font: Virgil, cursive    # letters, digits, spaces and , ' " - _ . only
-animate: draw 4s         # kept for animation
+animate: flow            # flow, draw, pulse or reveal
 db = blue/blue(95%)
 ```
 
