@@ -1,18 +1,22 @@
-.--------.  https  .---------.         .------.
-| client |--{e}--->|   api   |--{e}--->| auth |
-|  {c}   |         |   {a}   |         | {k}  |
-'--------'         '----+----'         '------'
-                        |
-                       {e}
-                        v
-                   .---------.
-                  ( postgres  )
-                  (   {d}     )
-                   '---------'
+  .----------.        .-------------.        .------------.
+  |          |        |             |        |            |
+  |  client  |---{e}->|   gateway   |---{e}->|  service   |
+  |   {c}    |        |     {g}     |        |    {s}     |
+  '----------'        '------+------'        '-----+------'
+                             |                     |
+                            {a}                   {q}
+                             v                     v
+                      .-------------.          .----------.
+                      |             |         /          /
+                      |    auth     |        /  queue   /
+                      |     {a}     |       /   {q}    /
+                      '-------------'      '----------'
 
 # Legend:
+animate: flow
 c = royalblue
-a = seagreen
-k = mediumvioletred
-d = chocolate
-e = blueviolet
+g = blueviolet
+s = seagreen
+a = darkorange
+q = mediumvioletred
+e = royalblue

@@ -16,28 +16,32 @@ beautiful SVGs when desired.
 <td>
 
 <pre>
-.--------.  https  .---------.         .------.
-| client |--{e}--->|   api   |--{e}--->| auth |
-|  {c}   |         |   {a}   |         | {k}  |
-'--------'         '----+----'         '------'
-                        |
-                       {e}
-                        v
-                   .---------.
-                  ( postgres  )
-                  (   {d}     )
-                   '---------'
+  .----------.        .-------------.        .------------.
+  |          |        |             |        |            |
+  |  client  |---{e}->|   gateway   |---{e}->|  service   |
+  |   {c}    |        |     {g}     |        |    {s}     |
+  '----------'        '------+------'        '-----+------'
+                             |                     |
+                            {a}                   {q}
+                             v                     v
+                      .-------------.          .----------.
+                      |             |         /          /
+                      |    auth     |        /  queue   /
+                      |     {a}     |       /   {q}    /
+                      '-------------'      '----------'
 
 # Legend:
+animate: flow
 c = royalblue
-a = seagreen
-k = mediumvioletred
-d = chocolate
-e = blueviolet
+g = blueviolet
+s = seagreen
+a = darkorange
+q = mediumvioletred
+e = royalblue
 </pre>
 
 </td>
-<td><img src="https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero.svg" width="384" alt="Rendered diagram: client, api, auth and postgres boxes in color, joined by purple arrows"></td>
+<td><img src="https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero.svg" width="480" alt="Rendered diagram: client, gateway, service, auth and queue in color, with arrows flowing between them"></td>
 </tr>
 </table>
 
