@@ -125,26 +125,26 @@
   <polygon points="144,148 136,152 144,156" class="filled"></polygon>
   <polygon points="424,196 432,200 424,204" class="filled"></polygon>
   <polygon points="144,244 136,248 144,252" class="filled"></polygon>
-  <line x1="144" y1="248" x2="152" y2="248" class="solid bob-flow bob-flow-back"></line>
-  <text x="428" y="252" text-anchor="middle" >&gt;</text>
+  <line x1="144" y1="248" x2="152" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.150s"></line>
+  <line x1="416" y1="248" x2="424" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.150s"></line>
+  <polygon points="424,244 432,248 424,252" class="filled"></polygon>
   <text x="80" y="76" text-anchor="middle" textLength="48" >CLOSED</text>
   <text x="488" y="76" text-anchor="middle" textLength="48" >LISTEN</text>
   <text x="60" y="220" text-anchor="middle" textLength="88" >ESTABLISHED</text>
   <text x="508" y="220" text-anchor="middle" textLength="88" >ESTABLISHED</text>
-  <line x1="160" y1="248" x2="168" y2="248" class="solid"></line>
-  <line x1="176" y1="248" x2="184" y2="248" class="solid"></line>
-  <line x1="192" y1="248" x2="200" y2="248" class="solid"></line>
-  <line x1="208" y1="248" x2="216" y2="248" class="solid"></line>
-  <line x1="224" y1="248" x2="232" y2="248" class="solid"></line>
-  <line x1="240" y1="248" x2="248" y2="248" class="solid"></line>
+  <line x1="160" y1="248" x2="168" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.750s"></line>
+  <line x1="176" y1="248" x2="184" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-1.350s"></line>
+  <line x1="192" y1="248" x2="200" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-1.950s"></line>
+  <line x1="208" y1="248" x2="216" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.150s"></line>
+  <line x1="224" y1="248" x2="232" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.750s"></line>
+  <line x1="240" y1="248" x2="248" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-1.350s"></line>
   <text x="280" y="252" text-anchor="middle" textLength="32" >data</text>
-  <line x1="312" y1="248" x2="320" y2="248" class="solid"></line>
-  <line x1="328" y1="248" x2="336" y2="248" class="solid"></line>
-  <line x1="344" y1="248" x2="352" y2="248" class="solid"></line>
-  <line x1="360" y1="248" x2="368" y2="248" class="solid"></line>
-  <line x1="376" y1="248" x2="384" y2="248" class="solid"></line>
-  <line x1="392" y1="248" x2="400" y2="248" class="solid"></line>
-  <line x1="408" y1="248" x2="416" y2="248" class="solid"></line>
+  <line x1="320" y1="248" x2="328" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-1.350s"></line>
+  <line x1="336" y1="248" x2="344" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.750s"></line>
+  <line x1="352" y1="248" x2="360" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.150s"></line>
+  <line x1="368" y1="248" x2="376" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-1.950s"></line>
+  <line x1="384" y1="248" x2="392" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-1.350s"></line>
+  <line x1="400" y1="248" x2="408" y2="248" class="solid bob-flow bob-flow-dashed" style=";animation-delay:-0.750s"></line>
   <text x="264" y="92" text-anchor="middle" textLength="80" >SYN  seq=x</text>
   <text x="64" y="124" text-anchor="middle" textLength="64" >SYN-SENT</text>
   <text x="284" y="140" text-anchor="middle" textLength="184" >SYN+ACK  seq=y  ack=x+1</text>
@@ -160,8 +160,8 @@
     <line x1="104" y1="40" x2="168" y2="40" class="solid"></line>
     <line x1="132" y1="40" x2="132" y2="272" class="solid"></line>
     <path d="M 172,36 A 4,4 0,0,1 168,40" class="nofill"></path>
-    <line x1="132" y1="104" x2="424" y2="104" class="solid bob-flow"></line>
-    <line x1="132" y1="200" x2="424" y2="200" class="solid bob-flow"></line>
+    <line x1="132" y1="104" x2="424" y2="104" class="solid bob-flow" style=";animation-delay:-0.487s"></line>
+    <line x1="132" y1="200" x2="424" y2="200" class="solid bob-flow" style=";animation-delay:-0.487s"></line>
   </g>
   <g>
     <path d="M 408,8 A 4,4 0,0,0 404,12" class="nofill"></path>
@@ -173,7 +173,7 @@
     <line x1="408" y1="40" x2="472" y2="40" class="solid"></line>
     <line x1="436" y1="40" x2="436" y2="272" class="solid"></line>
     <path d="M 476,36 A 4,4 0,0,1 472,40" class="nofill"></path>
-    <line x1="144" y1="152" x2="436" y2="152" class="solid bob-flow bob-flow-back"></line>
+    <line x1="144" y1="152" x2="436" y2="152" class="solid bob-flow bob-flow-back" style=";animation-delay:-0.375s"></line>
   </g>
   <path d="M 104,8 A 4,4 0,0,0 100,12" class="nofill bob-stroke c" style="fill:none;"></path>
   <line x1="100" y1="12" x2="100" y2="36" class="solid bob-stroke c" style="fill:none;"></line>
@@ -191,14 +191,16 @@
   <path d="M 404,36 A 4,4 0,0,0 408,40" class="nofill bob-stroke s" style="fill:none;"></path>
   <line x1="408" y1="40" x2="472" y2="40" class="solid bob-stroke s" style="fill:none;"></line>
   <path d="M 476,36 A 4,4 0,0,1 472,40" class="nofill bob-stroke s" style="fill:none;"></path>
-  <line x1="132" y1="104" x2="424" y2="104" class="solid bob-stroke y bob-flow" style="fill:none;"></line>
+  <line x1="132" y1="104" x2="424" y2="104" class="solid bob-stroke y bob-flow" style="fill:none; ;animation-delay:-0.487s"></line>
   <polygon points="424,100 432,104 424,108" class="filled bob-stroke y"></polygon>
   <polygon points="144,148 136,152 144,156" class="filled bob-stroke k"></polygon>
-  <line x1="144" y1="152" x2="436" y2="152" class="solid bob-stroke k bob-flow bob-flow-back" style="fill:none;"></line>
-  <line x1="132" y1="200" x2="424" y2="200" class="solid bob-stroke a bob-flow" style="fill:none;"></line>
+  <line x1="144" y1="152" x2="436" y2="152" class="solid bob-stroke k bob-flow bob-flow-back" style="fill:none; ;animation-delay:-0.375s"></line>
+  <line x1="132" y1="200" x2="424" y2="200" class="solid bob-stroke a bob-flow" style="fill:none; ;animation-delay:-0.487s"></line>
   <polygon points="424,196 432,200 424,204" class="filled bob-stroke a"></polygon>
   <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: 12.8; } to { stroke-dasharray: 8 4.8; stroke-dashoffset: 0; } }
 .svgbob .bob-flow { animation: bob-flow 0.6s linear infinite; }
+@keyframes bob-flow-dashed { 50% { opacity: 0.2; } }
+.svgbob .bob-flow-dashed { animation: bob-flow-dashed 2.4s ease-in-out infinite; }
 .svgbob .bob-flow-back { animation-direction: reverse; }
 @media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

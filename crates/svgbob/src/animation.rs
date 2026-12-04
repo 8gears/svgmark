@@ -120,9 +120,19 @@ impl Scale {
     }
 }
 
+/// One cycle of `flow`, in seconds.
+const FLOW_SECONDS: f32 = 0.6;
+
+/// How many dashes of a dashed line one wave of `flow` spans.
+const WAVE_DASHES: f32 = 4.0;
+
+/// The dash and the gap of `flow`, in pixels.
+fn flow_pattern(geo: &Scale) -> (f32, f32) {
+    (geo.cell.max(1.0), (geo.cell * 0.6).max(1.0))
+}
+
 fn css(settings: &Settings, geo: &Scale) -> String {
-    let dash = (geo.cell).max(1.0);
-    let gap = (geo.cell * 0.6).max(1.0);
+    let (dash, gap) = flow_pattern(geo);
     // markers are not dashed, so they would sit at the end of a line still being drawn;
     // a discrete property flips halfway between keyframes, hence the 99.9% step
     let marker_hide = "marker-start: none; marker-end: none;";
@@ -138,9 +148,12 @@ fn css(settings: &Settings, geo: &Scale) -> String {
         Animation::Flow => format!(
             "@keyframes bob-flow {{ from {{ stroke-dasharray: {dash} {gap}; stroke-dashoffset: {period}; }} \
              to {{ stroke-dasharray: {dash} {gap}; stroke-dashoffset: 0; }} }}\n\
-             .svgbob .bob-flow {{ animation: bob-flow 0.6s linear infinite; }}\n\
+             .svgbob .bob-flow {{ animation: bob-flow {FLOW_SECONDS}s linear infinite; }}\n\
+             @keyframes bob-flow-dashed {{ 50% {{ opacity: 0.2; }} }}\n\
+             .svgbob .bob-flow-dashed {{ animation: bob-flow-dashed {wave}s ease-in-out infinite; }}\n\
              .svgbob .bob-flow-back {{ animation-direction: reverse; }}",
-            period = dash + gap
+            period = dash + gap,
+            wave = WAVE_DASHES * FLOW_SECONDS,
         ),
         Animation::None => String::new(),
     };
@@ -223,6 +236,9 @@ impl Item {
 struct Mark {
     class: &'static str,
     timing: Option<(f32, f32)>,
+    /// a negative `animation-delay` in seconds, so that the dashes of the lines that make
+    /// up one arrow line up and move as one
+    phase: Option<f32>,
     /// `pathLength` that makes the longest subpath one unit long
     path_length: f32,
 }
@@ -237,6 +253,9 @@ impl Mark {
                 "style",
                 format!(";--t:{};--d:{}", secs(delay), secs(duration)),
             ));
+        }
+        if let Some(phase) = self.phase {
+            attrs.push(attr("style", format!(";animation-delay:{phase:.3}s")));
         }
         if self.class == "bob-draw" {
             let length = format!("{:.3}", self.path_length);
@@ -862,6 +881,7 @@ fn draw(items: &[Item], geo: &Scale, seconds: f32) -> Vec<Option<Mark>> {
                 1.0
             };
             Some(Mark {
+                phase: None,
                 class,
                 timing,
                 path_length,
@@ -956,10 +976,26 @@ fn flow(items: &[Item], geo: &Scale) -> Vec<Option<Mark>> {
                 nodes.len() - 1
             }
         };
-    let edges: Vec<(usize, usize, usize)> = lines
+    let mut edges: Vec<(usize, usize, usize)> = lines
         .iter()
         .map(|i| (*i, node_of(items[*i].start()), node_of(items[*i].end())))
         .collect();
+    let bridges = dash_bridges(items, &lines, geo);
+    let mut dashed: Vec<usize> =
+        bridges.iter().flat_map(|(x, y, _, _)| [*x, *y]).collect();
+    edges.extend(
+        bridges
+            .iter()
+            .map(|(_, _, a, b)| (BRIDGE, node_of(*a), node_of(*b))),
+    );
+    let length = |e: usize| {
+        let (i, a, b) = edges[e];
+        if i == BRIDGE {
+            dist(nodes[a], nodes[b])
+        } else {
+            items[i].length
+        }
+    };
     let mut incident: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
     for (e, (_, a, b)) in edges.iter().enumerate() {
         incident.entry(*a).or_default().push(e);
@@ -981,7 +1017,7 @@ fn flow(items: &[Item], geo: &Scale) -> Vec<Option<Mark>> {
             .min_by(|a, b| dist(nodes[*a], c).total_cmp(&dist(nodes[*b], c)));
         tips.extend(found);
     }
-    for (i, a, b) in &edges {
+    for (i, a, b) in edges.iter().filter(|e| e.0 != BRIDGE) {
         if items[*i].has("start_marked_arrow") {
             tips.push(*a);
         }
@@ -994,6 +1030,8 @@ fn flow(items: &[Item], geo: &Scale) -> Vec<Option<Mark>> {
     let mut toward: Vec<Option<usize>> = vec![None; edges.len()];
     let mut queue: Vec<usize> = tips.clone();
     let mut entered: Vec<Option<P>> = vec![None; nodes.len()];
+    // how far each node is from the arrowhead its line leads to
+    let mut from_tip: Vec<f32> = vec![0.0; nodes.len()];
     while let Some(n) = queue.pop() {
         let around = incident.get(&n).cloned().unwrap_or_default();
         let free: Vec<usize> = around
@@ -1029,16 +1067,40 @@ fn flow(items: &[Item], geo: &Scale) -> Vec<Option<Mark>> {
             let len = (v.0 * v.0 + v.1 * v.1).sqrt().max(1e-3);
             if entered[from].is_none() && !tips.contains(&from) {
                 entered[from] = Some((v.0 / len, v.1 / len));
+                from_tip[from] = from_tip[n] + length(e);
                 queue.push(from);
             }
         }
     }
 
+    // A dash pattern runs from the start of its path. Shifting each line's cycle by how
+    // far its start is from the arrowhead puts all of them on one pattern, so a line
+    // drawn in pieces, such as a dashed one, moves as one line.
+    let (dash, gap) = flow_pattern(geo);
     let mut back: BTreeMap<usize, bool> = BTreeMap::new();
-    for (e, (i, _, b)) in edges.iter().enumerate() {
-        if let Some(t) = toward[e] {
-            back.insert(*i, t != *b);
+    let mut phase: BTreeMap<usize, f32> = BTreeMap::new();
+    for (e, (i, a, b)) in edges.iter().enumerate() {
+        let Some(t) = toward[e] else { continue };
+        if *i == BRIDGE {
+            continue;
         }
+        let rev = t != *b;
+        back.insert(*i, rev);
+        if dashed.contains(i) {
+            // dashing the dashes of a dashed line again breaks them into dots; a wave of
+            // brightness runs along them towards the arrowhead instead
+            let wave = WAVE_DASHES * 2.0 * geo.cell;
+            let at = from_tip[t] + length(e) / 2.0;
+            phase.insert(*i, -(at / wave).rem_euclid(1.0) * WAVE_DASHES * FLOW_SECONDS);
+            continue;
+        }
+        let period = dash + gap;
+        let shift = if rev {
+            -from_tip[*a] - dash
+        } else {
+            -from_tip[*a]
+        };
+        phase.insert(*i, (shift.rem_euclid(period) / period - 1.0) * FLOW_SECONDS);
     }
     for (shadow, owners) in &shadows {
         let item = &items[*shadow];
@@ -1053,21 +1115,86 @@ fn flow(items: &[Item], geo: &Scale) -> Vec<Option<Mark>> {
             );
             let same = v.0 * w.0 + v.1 * w.1 >= 0.0;
             back.insert(*shadow, rev == same);
+            let wave = dashed.contains(&o);
+            if same || wave {
+                if let Some(p) = phase.get(&o).copied() {
+                    phase.insert(*shadow, p);
+                }
+            }
+            if wave {
+                dashed.push(*shadow);
+            }
         }
     }
     (0..items.len())
         .map(|i| {
             back.get(&i).map(|rev| Mark {
-                class: if *rev {
-                    "bob-flow bob-flow-back"
-                } else {
-                    "bob-flow"
+                phase: phase.get(&i).copied(),
+                class: match (dashed.contains(&i), *rev) {
+                    (false, false) => "bob-flow",
+                    (false, true) => "bob-flow bob-flow-back",
+                    (true, _) => "bob-flow bob-flow-dashed",
                 },
                 timing: None,
                 path_length: 1.0,
             })
         })
         .collect()
+}
+
+/// The item of an edge that joins two dashes of one dashed line.
+const BRIDGE: usize = usize::MAX;
+
+/// The gaps of dashed lines: the two lines and the two points to join.
+///
+/// `- - ->` draws every `-` as a line of its own. Two straight lines continue each other
+/// when they lie on one line, one of them is a single dash, and at most one cell is
+/// empty between them.
+fn dash_bridges(
+    items: &[Item],
+    lines: &[usize],
+    geo: &Scale,
+) -> Vec<(usize, usize, P, P)> {
+    let straight: Vec<(usize, &Item)> = lines
+        .iter()
+        .map(|i| (*i, &items[*i]))
+        .filter(|(_, it)| it.lines.len() == 1 && it.lines[0].len() == 2)
+        .collect();
+    let dir = |it: &Item| {
+        let (a, b) = (it.start(), it.end());
+        let len = dist(a, b).max(1e-3);
+        ((b.0 - a.0) / len, (b.1 - a.1) / len)
+    };
+    let mut bridges = vec![];
+    for (k, (xi, x)) in straight.iter().enumerate() {
+        for (yi, y) in &straight[k + 1..] {
+            if x.length.min(y.length) > geo.cell * 1.05 {
+                continue;
+            }
+            let (dx, dy) = (dir(x), dir(y));
+            if (dx.0 * dy.1 - dx.1 * dy.0).abs() > 0.05 {
+                continue;
+            }
+            let ends = [
+                (x.start(), y.start()),
+                (x.start(), y.end()),
+                (x.end(), y.start()),
+                (x.end(), y.end()),
+            ];
+            let (p, q) = ends
+                .into_iter()
+                .min_by(|a, b| dist(a.0, a.1).total_cmp(&dist(b.0, b.1)))
+                .expect("four pairs");
+            let gap = dist(p, q);
+            let across = ((q.0 - p.0) * dx.1 - (q.1 - p.1) * dx.0).abs();
+            // the cell a vertical gap spans is twice as high as it is wide
+            let reach = geo.cell * (1.05 + dx.1.abs());
+            if gap > geo.near && gap <= reach && across <= geo.near {
+                bridges.push((*xi, *yi, p, q));
+            }
+        }
+    }
+    bridges
 }
 
 fn other_end(edge: &(usize, usize, usize), n: usize) -> usize {
@@ -1262,6 +1389,21 @@ mod tests {
                 "{style}"
             );
         }
+    }
+
+    #[test]
+    fn flow_runs_along_every_dash_of_a_dashed_arrow() {
+        let svg = render("|<- - - - -  data  - - - - ->|\n", "flow", 0.0);
+        let dashes: Vec<&str> = svg
+            .lines()
+            .filter(|l| l.trim_start().starts_with("<line") && l.contains("y1=\"8\""))
+            .collect();
+        assert!(dashes.len() >= 8, "{svg}");
+        for dash in &dashes {
+            assert!(dash.contains("bob-flow-dashed"), "{dash}");
+            assert!(dash.contains("animation-delay:-"), "{dash}");
+        }
+        assert!(svg.contains("@keyframes bob-flow-dashed"));
     }
 
     #[test]
