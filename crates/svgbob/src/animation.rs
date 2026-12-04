@@ -68,7 +68,13 @@ impl FromStr for Animation {
         let (name, duration) = match words.as_slice() {
             [name] => (*name, None),
             [name, duration] => (*name, Some(*duration)),
-            _ => return Err(format!("unknown animation {:?}, use {}", s.trim(), Self::NAMES)),
+            _ => {
+                return Err(format!(
+                    "unknown animation {:?}, use {}",
+                    s.trim(),
+                    Self::NAMES
+                ))
+            }
         };
         let (default, min, max) = match name {
             "none" if duration.is_none() => return Ok(Animation::None),
@@ -77,10 +83,28 @@ impl FromStr for Animation {
                 Self::MIN_REVEAL_SECONDS,
                 Self::MAX_REVEAL_SECONDS,
             ),
-            "draw" => (Self::DEFAULT_DRAW_SECONDS, Self::MIN_CYCLE_SECONDS, Self::MAX_CYCLE_SECONDS),
-            "flow" => (Self::DEFAULT_FLOW_SECONDS, Self::MIN_CYCLE_SECONDS, Self::MAX_CYCLE_SECONDS),
-            "pulse" => (Self::DEFAULT_PULSE_SECONDS, Self::MIN_CYCLE_SECONDS, Self::MAX_CYCLE_SECONDS),
-            _ => return Err(format!("unknown animation {:?}, use {}", s.trim(), Self::NAMES)),
+            "draw" => (
+                Self::DEFAULT_DRAW_SECONDS,
+                Self::MIN_CYCLE_SECONDS,
+                Self::MAX_CYCLE_SECONDS,
+            ),
+            "flow" => (
+                Self::DEFAULT_FLOW_SECONDS,
+                Self::MIN_CYCLE_SECONDS,
+                Self::MAX_CYCLE_SECONDS,
+            ),
+            "pulse" => (
+                Self::DEFAULT_PULSE_SECONDS,
+                Self::MIN_CYCLE_SECONDS,
+                Self::MAX_CYCLE_SECONDS,
+            ),
+            _ => {
+                return Err(format!(
+                    "unknown animation {:?}, use {}",
+                    s.trim(),
+                    Self::NAMES
+                ))
+            }
         };
         let seconds = match duration {
             None => default,
@@ -129,7 +153,9 @@ pub(crate) fn apply<MSG>(svg: &mut Node<MSG>, settings: &Settings) {
     collect(svg, &mut vec![], &mut items, settings);
     let geo = Scale::new(settings);
     let (marks, rules) = match animation {
-        Animation::Reveal { seconds } => (reveal(&items, &geo, seconds), reveal_css()),
+        Animation::Reveal { seconds } => {
+            (reveal(&items, &geo, seconds), reveal_css())
+        }
         Animation::Draw { seconds } => draw(&items, &geo, seconds),
         Animation::Flow { seconds } => flow(&items, &geo, seconds),
         Animation::Pulse { seconds } => pulse(&items, &geo, seconds),
@@ -145,8 +171,11 @@ pub(crate) fn apply<MSG>(svg: &mut Node<MSG>, settings: &Settings) {
     let css = format!(
         "{rules}\n@media (prefers-reduced-motion: reduce) {{ .svgbob * {{ animation: none !important; }} }}"
     );
-    svg.add_children([sauron::html::tags::style([], [sauron::html::text(css)])])
-        .ok();
+    svg.add_children([sauron::html::tags::style(
+        [],
+        [sauron::html::text(css)],
+    )])
+    .ok();
 }
 
 /// Sizes in pixels, from the settings.
@@ -366,7 +395,7 @@ fn item<MSG>(
         "polygon" | "polyline" => {
             let n = numbers(&get("points").unwrap_or_default());
             let mut pts: Vec<P> =
-                n.chunks_exact(2).map(|c| (c[0], c[1])).collect();
+                n.as_chunks::<2>().0.iter().map(|c| (c[0], c[1])).collect();
             if tag == "polygon" && !pts.is_empty() {
                 pts.push(pts[0]);
             }
@@ -520,7 +549,7 @@ fn parse_path(d: &str) -> Vec<Vec<P>> {
         };
         match cmd.to_ascii_uppercase() {
             'M' => {
-                for (i, c) in n.chunks_exact(2).enumerate() {
+                for (i, c) in n.as_chunks::<2>().0.iter().enumerate() {
                     pos = at(pos, c[0], c[1]);
                     if i == 0 {
                         finish(&mut cur, &mut subpaths);
@@ -530,7 +559,7 @@ fn parse_path(d: &str) -> Vec<Vec<P>> {
                 }
             }
             'L' | 'T' => {
-                for c in n.chunks_exact(2) {
+                for c in n.as_chunks::<2>().0 {
                     pos = at(pos, c[0], c[1]);
                     cur.push(pos);
                 }
@@ -554,7 +583,9 @@ fn parse_path(d: &str) -> Vec<Vec<P>> {
                 };
                 for c in n.chunks_exact(k) {
                     let pts: Vec<P> = c
-                        .chunks_exact(2)
+                        .as_chunks::<2>()
+                        .0
+                        .iter()
                         .map(|p| at(pos, p[0], p[1]))
                         .collect();
                     let mut ctrl = vec![pos];
@@ -566,7 +597,7 @@ fn parse_path(d: &str) -> Vec<Vec<P>> {
                 }
             }
             'A' => {
-                for c in n.chunks_exact(7) {
+                for c in n.as_chunks::<7>().0 {
                     let to = at(pos, c[5], c[6]);
                     cur.extend(arc(
                         pos,
@@ -893,7 +924,8 @@ fn reveal(items: &[Item], geo: &Scale, seconds: f32) -> Vec<Option<Mark>> {
                 1.0
             };
             Some(Mark {
-                class: if stroke { "bob-reveal" } else { "bob-fade" }.to_string(),
+                class: if stroke { "bob-reveal" } else { "bob-fade" }
+                    .to_string(),
                 style: format!("--t:{};--d:{}", secs(delay), secs(duration)),
                 path_length: stroke.then_some(path_length),
             })
@@ -1017,7 +1049,9 @@ fn node_of(nodes: &mut Vec<P>, p: P, near: f32) -> usize {
 fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
     let shadows = shadows(items, geo);
     let lines: Vec<usize> = (0..items.len())
-        .filter(|i| items[*i].kind != Kind::Text && items[*i].kind != Kind::Fill)
+        .filter(|i| {
+            items[*i].kind != Kind::Text && items[*i].kind != Kind::Fill
+        })
         .filter(|i| {
             !items[*i].has("filled")
                 && !items[*i].is_outline(geo)
@@ -1124,7 +1158,10 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
                 free.into_iter()
                     .filter(|e| {
                         let other = other_end(&edges[*e], n);
-                        let v = (nodes[other].0 - nodes[n].0, nodes[other].1 - nodes[n].1);
+                        let v = (
+                            nodes[other].0 - nodes[n].0,
+                            nodes[other].1 - nodes[n].1,
+                        );
                         let len = (v.0 * v.0 + v.1 * v.1).sqrt().max(1e-3);
                         (v.0 * dir.0 + v.1 * dir.1) / len < -0.9
                     })
@@ -1142,12 +1179,17 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
                     if route_of[from].is_none() {
                         route_of[from] = Some(r);
                         routes[r].alternate = true;
-                        routes[r].heads.extend(heads.get(&from).cloned().unwrap_or_default());
+                        routes[r].heads.extend(
+                            heads.get(&from).cloned().unwrap_or_default(),
+                        );
                     }
                     continue;
                 }
                 if entered[from].is_none() {
-                    let v = (nodes[n].0 - nodes[from].0, nodes[n].1 - nodes[from].1);
+                    let v = (
+                        nodes[n].0 - nodes[from].0,
+                        nodes[n].1 - nodes[from].1,
+                    );
                     let len = (v.0 * v.0 + v.1 * v.1).sqrt().max(1e-3);
                     entered[from] = Some((v.0 / len, v.1 / len));
                     from_tip[from] = far;
@@ -1160,23 +1202,46 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
 
     let mut legs: BTreeMap<usize, Leg> = BTreeMap::new();
     for (e, (i, a, b)) in edges.iter().enumerate() {
-        let (Some(n), true) = (toward[e], *i != BRIDGE) else { continue };
+        let (Some(n), true) = (toward[e], *i != BRIDGE) else {
+            continue;
+        };
         let Some(route) = route_of[n] else { continue };
         let near = from_tip[n];
         let far = near + items[*i].length;
         let (start, end) = if n == *b { (far, near) } else { (near, far) };
         let _ = a;
-        legs.insert(*i, Leg { route, start, end, dashed: dashed.contains(i) });
+        legs.insert(
+            *i,
+            Leg {
+                route,
+                start,
+                end,
+                dashed: dashed.contains(i),
+            },
+        );
     }
     // a colored copy moves with the line under it
     for (shadow, owners) in &shadows {
         let item = &items[*shadow];
         let v = (item.end().0 - item.start().0, item.end().1 - item.start().1);
-        if let Some((o, leg)) = owners.iter().find_map(|o| legs.get(o).map(|l| (*o, *l))) {
+        if let Some((o, leg)) =
+            owners.iter().find_map(|o| legs.get(o).map(|l| (*o, *l)))
+        {
             let owner = &items[o];
-            let w = (owner.end().0 - owner.start().0, owner.end().1 - owner.start().1);
+            let w = (
+                owner.end().0 - owner.start().0,
+                owner.end().1 - owner.start().1,
+            );
             let same = v.0 * w.0 + v.1 * w.1 >= 0.0;
-            let leg = if same { leg } else { Leg { start: leg.end, end: leg.start, ..leg } };
+            let leg = if same {
+                leg
+            } else {
+                Leg {
+                    start: leg.end,
+                    end: leg.start,
+                    ..leg
+                }
+            };
             legs.insert(*shadow, leg);
         }
     }
@@ -1188,13 +1253,18 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
 /// `- - ->` draws every `-` as a line of its own, and a label splits the line it sits on.
 /// Two straight lines continue each other when they lie on one line and between them is
 /// one empty cell, when one of them is a single dash, or text.
-fn bridges(items: &[Item], lines: &[usize], geo: &Scale) -> Vec<(usize, usize, P, P, bool)> {
+fn bridges(
+    items: &[Item],
+    lines: &[usize],
+    geo: &Scale,
+) -> Vec<(usize, usize, P, P, bool)> {
     let straight: Vec<(usize, &Item)> = lines
         .iter()
         .map(|i| (*i, &items[*i]))
         .filter(|(_, it)| it.lines.len() == 1 && it.lines[0].len() == 2)
         .collect();
-    let texts: Vec<&Item> = items.iter().filter(|it| it.kind == Kind::Text).collect();
+    let texts: Vec<&Item> =
+        items.iter().filter(|it| it.kind == Kind::Text).collect();
     let dir = |it: &Item| {
         let (a, b) = (it.start(), it.end());
         let len = dist(a, b).max(1e-3);
@@ -1223,7 +1293,8 @@ fn bridges(items: &[Item], lines: &[usize], geo: &Scale) -> Vec<(usize, usize, P
             }
             // the cell a vertical gap spans is twice as high as it is wide
             let reach = geo.cell * (1.05 + dx.1.abs());
-            let dash = x.length.min(y.length) <= geo.cell * 1.05 && gap <= reach;
+            let dash =
+                x.length.min(y.length) <= geo.cell * 1.05 && gap <= reach;
             let labelled = dx.1.abs() < 0.05
                 && texts.iter().any(|t| {
                     let (lo, hi) = (p.0.min(q.0), p.0.max(q.0));
@@ -1254,7 +1325,11 @@ fn other_end(edge: &(usize, usize, usize), n: usize) -> usize {
 /// Every line of an arrow takes its dashes from one pattern laid along the arrow from
 /// its head, so the pieces of an arrow, the dashes of a dashed one included, move as one
 /// line: `--o` places the line on the pattern and `--s` says which way its path runs.
-fn flow(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String) {
+fn flow(
+    items: &[Item],
+    geo: &Scale,
+    seconds: f32,
+) -> (Vec<Option<Mark>>, String) {
     let (routes, legs) = arrows(items, geo);
     let (dash, gap) = (geo.cell.max(1.0), (geo.cell * 0.6).max(1.0));
     let period = dash + gap;
@@ -1290,7 +1365,11 @@ fn flow(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
             if routes[leg.route].alternate {
                 class.push_str(" bob-alternate");
             }
-            Some(Mark { class, style, path_length: None })
+            Some(Mark {
+                class,
+                style,
+                path_length: None,
+            })
         })
         .collect();
     let pattern = format!("stroke-dasharray: {} {};", short(dash), short(gap));
@@ -1302,8 +1381,14 @@ fn flow(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
         )
     };
     let slide = |name: &str, from: f32, to: f32| {
-        let at = |k: f32| format!("transform: translate(calc({k} * var(--x)), calc({k} * var(--y)));");
-        format!("@keyframes {name} {{ from {{ {} }} to {{ {} }} }}", at(from), at(to))
+        let at = |k: f32| {
+            format!("transform: translate(calc({k} * var(--x)), calc({k} * var(--y)));")
+        };
+        format!(
+            "@keyframes {name} {{ from {{ {} }} to {{ {} }} }}",
+            at(from),
+            at(to)
+        )
     };
     // `alternate` runs three periods out and back, as Excalidraw Animate does; a sliding
     // dash goes one slot out and back, so it stays clear of its neighbours' places
@@ -1326,9 +1411,16 @@ fn flow(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
 }
 
 /// `pulse`: each arrow fades out and in.
-fn pulse(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String) {
+fn pulse(
+    items: &[Item],
+    geo: &Scale,
+    seconds: f32,
+) -> (Vec<Option<Mark>>, String) {
     let (routes, legs) = arrows(items, geo);
-    let heads: Vec<usize> = routes.iter().flat_map(|r| r.heads.iter().copied()).collect();
+    let heads: Vec<usize> = routes
+        .iter()
+        .flat_map(|r| r.heads.iter().copied())
+        .collect();
     let marks = (0..items.len())
         .map(|i| {
             (legs.contains_key(&i) || heads.contains(&i)).then(|| Mark {
@@ -1355,7 +1447,11 @@ const DRAW_SHARE: f32 = 0.7;
 ///
 /// A line of an arrow draws while the front passes over it, so it gets keyframes of its
 /// own; lines that lie alike share them.
-fn draw(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String) {
+fn draw(
+    items: &[Item],
+    geo: &Scale,
+    seconds: f32,
+) -> (Vec<Option<Mark>>, String) {
     let (routes, legs) = arrows(items, geo);
     let mut frames: BTreeMap<String, String> = BTreeMap::new();
     let mut marks: Vec<Option<Mark>> = (0..items.len())
@@ -1373,7 +1469,11 @@ fn draw(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
             Some(Mark {
                 class: "bob-draw".to_string(),
                 style: format!("animation-name:{name}"),
-                path_length: Some(if item.longest > 0.0 { item.length / item.longest } else { 1.0 }),
+                path_length: Some(if item.longest > 0.0 {
+                    item.length / item.longest
+                } else {
+                    1.0
+                }),
             })
         })
         .collect();
@@ -1392,7 +1492,11 @@ fn draw(items: &[Item], geo: &Scale, seconds: f32) -> (Vec<Option<Mark>>, String
         pct(DRAW_SHARE - 0.001),
         pct(DRAW_SHARE)
     )];
-    css.extend(frames.into_iter().map(|(body, name)| format!("@keyframes {name} {{ {body} }}")));
+    css.extend(
+        frames
+            .into_iter()
+            .map(|(body, name)| format!("@keyframes {name} {{ {body} }}")),
+    );
     css.push(format!(
         ".svgbob .bob-draw {{ animation-duration: {}; animation-timing-function: linear; animation-iteration-count: infinite; }}",
         secs(seconds)
@@ -1418,8 +1522,16 @@ fn reveal_stops(leg: &Leg, route: &Route) -> Vec<(f32, f32, f32)> {
     };
     // the drawing grows from `origin`, the far end or the middle, and reaches every
     // point of the arrow when the radius is `total`
-    let origin = if route.alternate { length / 2.0 } else { length };
-    let total = if route.alternate { length / 2.0 } else { length };
+    let origin = if route.alternate {
+        length / 2.0
+    } else {
+        length
+    };
+    let total = if route.alternate {
+        length / 2.0
+    } else {
+        length
+    };
     let entry = if (near..=far).contains(&origin) {
         origin
     } else if (origin - far).abs() < (origin - near).abs() {
@@ -1438,7 +1550,8 @@ fn reveal_stops(leg: &Leg, route: &Route) -> Vec<(f32, f32, f32)> {
         .into_iter()
         .map(|r| {
             let lo = (origin - r).max(near);
-            let hi = (if route.alternate { origin + r } else { length }).min(far);
+            let hi =
+                (if route.alternate { origin + r } else { length }).min(far);
             let t = r / total * DRAW_SHARE;
             if hi - lo > 1e-4 {
                 let (a, b) = (at(lo), at(hi));
@@ -1458,7 +1571,11 @@ fn reveal_stops(leg: &Leg, route: &Route) -> Vec<(f32, f32, f32)> {
 /// the point where the line starts just before it grows. The markers show once the arrow
 /// is whole; a discrete property flips halfway between two stops, so every flip gets two
 /// stops close together.
-fn keyframe_stops(stops: &[(f32, f32, f32)], markers: bool, item: &Item) -> String {
+fn keyframe_stops(
+    stops: &[(f32, f32, f32)],
+    markers: bool,
+    item: &Item,
+) -> String {
     const STEP: f32 = 0.001;
     let hidden = (0.0001, 1.5);
     // (time, dash, offset) as css interpolates them, linearly in between
@@ -1483,7 +1600,11 @@ fn keyframe_stops(stops: &[(f32, f32, f32)], markers: bool, item: &Item) -> Stri
         match frames.get(k + 1) {
             Some(n) if n.0 > frames[k].0 => {
                 let f = (t - frames[k].0) / (n.0 - frames[k].0);
-                (t, frames[k].1 + (n.1 - frames[k].1) * f, frames[k].2 + (n.2 - frames[k].2) * f)
+                (
+                    t,
+                    frames[k].1 + (n.1 - frames[k].1) * f,
+                    frames[k].2 + (n.2 - frames[k].2) * f,
+                )
             }
             _ => (t, frames[k].1, frames[k].2),
         }
@@ -1535,7 +1656,8 @@ mod tests {
         assert_eq!("reveal".parse(), Ok(Animation::Reveal { seconds: 3.0 }));
         assert_eq!("draw 4s".parse(), Ok(Animation::Draw { seconds: 4.0 }));
         assert_eq!("flow 0.5".parse(), Ok(Animation::Flow { seconds: 0.5 }));
-        for value in ["none", "flow 1s", "draw 4s", "pulse 2.5s", "reveal 2.5s"] {
+        for value in ["none", "flow 1s", "draw 4s", "pulse 2.5s", "reveal 2.5s"]
+        {
             let a: Animation = value.parse().unwrap();
             assert_eq!(a.to_string(), value);
         }
@@ -1580,7 +1702,11 @@ mod tests {
     fn render(art: &str, animation: &str, sloppiness: f32) -> String {
         let settings = Settings {
             animation: Some(animation.parse().unwrap()),
-            style: Some(if sloppiness > 0.0 { crate::Style::Sketch } else { crate::Style::Precise }),
+            style: Some(if sloppiness > 0.0 {
+                crate::Style::Sketch
+            } else {
+                crate::Style::Precise
+            }),
             ..Settings::default()
         };
         crate::to_svg_with_settings(art, &settings)
@@ -1615,8 +1741,14 @@ mod tests {
     fn none_adds_nothing() {
         let plain = crate::to_svg_with_settings(STACK, &Settings::default());
         assert_eq!(render(STACK, "none", 0.0), plain);
-        for word in ["@keyframes", "bob-draw", "bob-flow", "bob-pulse", "pathLength", "--t:"]
-        {
+        for word in [
+            "@keyframes",
+            "bob-draw",
+            "bob-flow",
+            "bob-pulse",
+            "pathLength",
+            "--t:",
+        ] {
             assert!(!plain.contains(word), "{word}");
         }
     }
@@ -1625,9 +1757,15 @@ mod tests {
     fn legend_animate_applies_unless_an_option_is_given() {
         let art = "+--+   +--+\n|  |-->|  |\n+--+   +--+\n\n# Legend:\nanimate: flow\n";
         assert!(crate::to_svg(art).contains("bob-flow"));
-        let none = Settings { animation: Some(Animation::None), ..Settings::default() };
+        let none = Settings {
+            animation: Some(Animation::None),
+            ..Settings::default()
+        };
         assert!(!crate::to_svg_with_settings(art, &none).contains("@keyframes"));
-        let pulse = Settings { animation: Some(Animation::Pulse { seconds: 2.0 }), ..Settings::default() };
+        let pulse = Settings {
+            animation: Some(Animation::Pulse { seconds: 2.0 }),
+            ..Settings::default()
+        };
         let svg = crate::to_svg_with_settings(art, &pulse);
         assert!(svg.contains("bob-pulse") && !svg.contains("bob-flow"));
     }
@@ -1716,13 +1854,22 @@ mod tests {
     fn row(svg: &str, y: &str) -> Vec<String> {
         svg.lines()
             .map(str::trim)
-            .filter(|l| l.starts_with("<line") && l.contains(&format!("y1=\"{y}\"")))
+            .filter(|l| {
+                l.starts_with("<line") && l.contains(&format!("y1=\"{y}\""))
+            })
             .map(String::from)
             .collect()
     }
 
     fn x(line: &str, key: &str) -> f32 {
-        line.split(&format!("{key}=\"")).nth(1).unwrap().split('"').next().unwrap().parse().unwrap()
+        line.split(&format!("{key}=\""))
+            .nth(1)
+            .unwrap()
+            .split('"')
+            .next()
+            .unwrap()
+            .parse()
+            .unwrap()
     }
 
     #[test]
@@ -1731,7 +1878,10 @@ mod tests {
         let dashes = row(&svg, "8");
         assert!(dashes.len() >= 8, "{svg}");
         for dash in &dashes {
-            assert!(dash.contains("bob-flow bob-slide bob-alternate"), "{dash}");
+            assert!(
+                dash.contains("bob-flow bob-slide bob-alternate"),
+                "{dash}"
+            );
         }
         // one pattern along the whole arrow: on each side of the label the dashes run
         // the same way
@@ -1745,39 +1895,87 @@ mod tests {
         for side in [runs(true), runs(false)] {
             assert!(side.windows(2).all(|w| w[0] == w[1]), "{side:?}");
         }
-        assert!(svg.contains("animation: bob-flow-alternate 3s linear infinite alternate"), "{svg}");
+        assert!(
+            svg.contains(
+                "animation: bob-flow-alternate 3s linear infinite alternate"
+            ),
+            "{svg}"
+        );
     }
 
     #[test]
     fn arrows_on_one_row_stay_apart() {
-        let svg = render("+-+     +-+     +-+\n|A|---->|B|---->|C|\n+-+     +-+     +-+\n", "flow", 0.0);
-        let lines: Vec<String> = row(&svg, "24").into_iter().filter(|l| l.contains("bob-flow")).collect();
+        let svg = render(
+            "+-+     +-+     +-+\n|A|---->|B|---->|C|\n+-+     +-+     +-+\n",
+            "flow",
+            0.0,
+        );
+        let lines: Vec<String> = row(&svg, "24")
+            .into_iter()
+            .filter(|l| l.contains("bob-flow"))
+            .collect();
         assert_eq!(lines.len(), 2, "{svg}");
-        assert!(lines.iter().all(|l| !l.contains("bob-alternate")), "{lines:?}");
+        assert!(
+            lines.iter().all(|l| !l.contains("bob-alternate")),
+            "{lines:?}"
+        );
     }
 
     #[test]
     fn draw_loops_each_arrow_and_shows_its_head_when_whole() {
-        let svg = render("+--+      +--+\n|  |----->|  |\n+--+      +--+\n", "draw", 0.0);
-        let line = row(&svg, "24").into_iter().find(|l| l.contains("bob-draw")).expect("draws");
+        let svg = render(
+            "+--+      +--+\n|  |----->|  |\n+--+      +--+\n",
+            "draw",
+            0.0,
+        );
+        let line = row(&svg, "24")
+            .into_iter()
+            .find(|l| l.contains("bob-draw"))
+            .expect("draws");
         assert!(line.contains("pathLength=\"1\""), "{line}");
         assert!(line.contains("animation-name:bob-draw-0"), "{line}");
         assert!(svg.contains("@keyframes bob-draw-0 { 0% {"), "{svg}");
-        assert!(svg.contains("0% { stroke-dasharray: 0.0001 3; stroke-dashoffset: 0;"), "{svg}");
-        assert!(svg.contains("70% { stroke-dasharray: 1 3; stroke-dashoffset: 0;"), "{svg}");
+        assert!(
+            svg.contains(
+                "0% { stroke-dasharray: 0.0001 3; stroke-dashoffset: 0;"
+            ),
+            "{svg}"
+        );
+        assert!(
+            svg.contains("70% { stroke-dasharray: 1 3; stroke-dashoffset: 0;"),
+            "{svg}"
+        );
         assert!(svg.contains("animation-name:bob-head\""), "{svg}");
         assert!(svg.contains("animation-iteration-count: infinite"));
         // two heads: from the middle towards both
-        let both = render("+--+      +--+\n|  |<---->|  |\n+--+      +--+\n", "draw", 0.0);
-        assert!(both.contains("{ 0% { stroke-dasharray: 0.0001 3; stroke-dashoffset: -0.5;"), "{both}");
+        let both = render(
+            "+--+      +--+\n|  |<---->|  |\n+--+      +--+\n",
+            "draw",
+            0.0,
+        );
+        assert!(
+            both.contains(
+                "{ 0% { stroke-dasharray: 0.0001 3; stroke-dashoffset: -0.5;"
+            ),
+            "{both}"
+        );
     }
 
     #[test]
     fn pulse_fades_arrows_and_their_heads() {
-        let svg = render("+--+      +--+\n|  |----->|  |\n+--+      +--+\n", "pulse", 0.0);
-        let pulsing: Vec<&str> = svg.lines().filter(|l| l.contains("class=\"") && l.contains("bob-pulse")).collect();
+        let svg = render(
+            "+--+      +--+\n|  |----->|  |\n+--+      +--+\n",
+            "pulse",
+            0.0,
+        );
+        let pulsing: Vec<&str> = svg
+            .lines()
+            .filter(|l| l.contains("class=\"") && l.contains("bob-pulse"))
+            .collect();
         assert_eq!(pulsing.len(), 2, "{svg}");
-        assert!(pulsing.iter().any(|l| l.trim_start().starts_with("<polygon")));
+        assert!(pulsing
+            .iter()
+            .any(|l| l.trim_start().starts_with("<polygon")));
         assert!(svg.contains("animation: bob-pulse 1.5s"), "{svg}");
     }
 
