@@ -4,8 +4,11 @@
 [![docs.rs](https://img.shields.io/docsrs/svgmark-core)](https://docs.rs/svgmark-core)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/container-registry/svgmark/blob/master/LICENSE)
 
-svgmark turns ASCII diagrams into SVG, with inline color tags and a hand-drawn style.
-It is a fork of [svgbob](https://github.com/ivanceras/svgbob).
+**Beautiful Diagrams for Humans and AI Who Prefer Plain Text for Everything.**
+
+svgmark converts plain text ASCII diagrams into colorful or animated SVGs. Plain text,
+in-place diagrams, easy to read, edit and keep current, which on top can turn into
+beautiful SVGs when desired.
 
 <table>
 <tr><th>diagram.bob</th><th>svgmark diagram.bob -o diagram.svg</th></tr>
@@ -157,6 +160,35 @@ JavaScript or SMIL, so it plays in an `<img>` tag and on GitHub. Readers who ask
 reduced motion, viewers without CSS animation, and png, jpeg and webp output get the
 static drawing.
 More in [examples/animation](https://github.com/container-registry/svgmark/blob/master/examples/animation/README.md).
+
+### Diagrams in Markdown
+
+`svgmark md` renders every ` ```svgmark ` block in Markdown files (` ```svgbob ` works too)
+and puts the image under it. The source stays in the file, hidden in an HTML comment, so
+it is edited where it is used and re-rendered on the next run:
+
+````markdown
+<!--
+```svgmark
+.---.    .---.
+| a |--–>| b |
+'---'    '---'
+```
+-->
+![diagram](README-1.svg)
+````
+
+```sh
+svgmark md docs/*.md                                    # svg files next to each .md
+svgmark md --check docs/*.md                            # CI: exit 3 if anything is stale
+svgmark md --url https://kroki.io/svgbob/svg docs/*.md  # link a kroki-compatible service
+svgmark md --embed inline docs/*.md                     # the svg in the page (not on GitHub)
+```
+
+A fence that is not in a comment yet is put in one. `-->` inside a diagram would end the
+comment, so it is written as `-–>` (an en dash in the middle) and rendered as `-->`.
+Notes after the fence inside the comment and the image's alt text are kept. Running it
+twice changes nothing.
 
 ### Output formats
 
