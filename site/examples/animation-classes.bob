@@ -1,0 +1,23 @@
+  .---------.         .---------.         .----------.
+  |         |         |         |         |          |
+  |  build  |--{e}--->|  test   |--{e}--->|  deploy  |
+  |   {b}   |         |   {t}   |         |   {d}    |
+  '---------'         '---------'         '----+-----'
+                                               |
+                                              {w}
+                                               |
+                                               v
+                                          .----------.
+                                          |          |
+                                          |   prod   |
+                                          |   {p}    |
+                                          '----------'
+
+# Legend:
+animate: flow
+b = royalblue/lavender
+e = royalblue
+t = seagreen/honeydew/animate: pulse
+d = darkorange(60%)/oldlace/animate: draw 3s
+w = crimson/animate: draw 3s
+p = crimson/mistyrose/animate: draw 3s
