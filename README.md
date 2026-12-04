@@ -1,4 +1,4 @@
-# svgmark
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="site/logo-dark.svg"><img alt="svgmark" src="site/logo.svg" width="420"></picture></h1>
 
 [![crates.io](https://img.shields.io/crates/v/svgmark.svg)](https://crates.io/crates/svgmark)
 [![docs.rs](https://img.shields.io/docsrs/svgmark-core)](https://docs.rs/svgmark-core)

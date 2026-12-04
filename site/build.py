@@ -31,7 +31,14 @@ EXTRA_FILES = {
     "skills/svgmark/SKILL.md": "skill/SKILL.md",
 }
 
-STATIC = ["index.html", "style.css", "site.js", "favicon.svg"]
+LOGO = SITE / "logo.bob"
+# the logo on a light and on a dark page, without a backdrop so it sits on either
+LOGOS = {
+    "logo.svg": ("--background", "transparent", "--stroke-color", "#0f172a", "--fill-color", "#0f172a", "--stroke-width", "4"),
+    "logo-dark.svg": ("--background", "transparent", "--stroke-color", "#e2e8f0", "--fill-color", "#e2e8f0", "--stroke-width", "4"),
+}
+
+STATIC = ["index.html", "style.css", "site.js", "favicon.svg", *LOGOS]
 
 
 @dataclass(frozen=True)
@@ -245,6 +252,10 @@ def main():
     template = TEMPLATE.read_text()
     MARKER.sub(page.collect, template)
     failures = render_all(cli, page.views, page.used)
+    for name, extra in LOGOS.items():
+        problems = render(cli, LOGO, SITE / name, extra)
+        if problems:
+            failures.append(f"{LOGO.name} {name}: {problems}")
     if failures:
         print("warnings from the CLI:", *failures, sep="\n  ", file=sys.stderr)
         sys.exit(1)

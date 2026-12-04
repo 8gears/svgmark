@@ -53,6 +53,8 @@ code {
 .top a { color: var(--ink); text-decoration: none; font-size: 0.95rem; }
 .top a:hover { color: var(--accent); }
 .top .brand { font: 700 1.15rem var(--mono); margin-right: auto; }
+.top .brand { align-self: center; }
+.top .brand img { display: block; height: 1.75rem; width: auto; }
 
 main, footer {
   max-width: 1180px;
