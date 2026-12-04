@@ -57,6 +57,19 @@ impl Rect {
 
     /// reorder the end points swap end points such that
     /// start < end
+    /// whether `line` lies along one of this rect's straight sides
+    pub(crate) fn has_on_side(&self, line: &crate::fragment::Line) -> bool {
+        let (a, b) = (line.start, line.end);
+        let within = |v: f32, lo: f32, hi: f32| v >= lo && v <= hi;
+        let along_x = |y: f32| {
+            a.y == y && b.y == y && within(a.x, self.start.x, self.end.x) && within(b.x, self.start.x, self.end.x)
+        };
+        let along_y = |x: f32| {
+            a.x == x && b.x == x && within(a.y, self.start.y, self.end.y) && within(b.y, self.start.y, self.end.y)
+        };
+        along_x(self.start.y) || along_x(self.end.y) || along_y(self.start.x) || along_y(self.end.x)
+    }
+
     pub(crate) fn sort_reorder_end_points(&mut self) {
         if self.start > self.end {
             std::mem::swap(&mut self.start, &mut self.end);

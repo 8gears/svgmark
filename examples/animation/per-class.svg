@@ -179,7 +179,7 @@
   <path d="M 96,24 A 20,16 0,0,1 96,56" class="nofill bob-stroke c" style="fill:none;"></path>
   <line x1="32" y1="56" x2="96" y2="56" class="solid bob-stroke c" style="fill:none;"></line>
   <line x1="120" y1="40" x2="160" y2="40" class="solid bob-stroke e bob-flow" style="fill:none; ;--o:11.2px;--s:1;--c:1s"></line>
-  <polygon points="160,36 168,40 160,44" class="filled bob-stroke e bob-flow" style=";--o:11.2px;--s:1;--c:1s"></polygon>
+  <polygon points="160,36 168,40 160,44" class="filled bob-stroke e"></polygon>
   <path d="M 176,8 A 4,4 0,0,0 172,12" class="nofill bob-stroke g bob-pulse" style="fill:none; ;--c:1.5s"></path>
   <line x1="172" y1="12" x2="172" y2="68" class="solid bob-stroke g bob-pulse" style="fill:none; ;--c:1.5s"></line>
   <line x1="176" y1="8" x2="272" y2="8" class="solid bob-stroke g bob-pulse" style="fill:none; ;--c:1.5s"></line>
@@ -191,7 +191,7 @@
   <line x1="276" y1="40" x2="352" y2="40" class="solid bob-stroke e bob-flow" style="fill:none; ;--o:0.8px;--s:1;--c:1s"></line>
   <polygon points="352,36 360,40 352,44" class="filled bob-stroke e"></polygon>
   <line x1="412" y1="80" x2="412" y2="108" class="solid bob-stroke v bob-flow" style="fill:none; ;--o:10.4px;--s:1;--c:1s"></line>
-  <polygon points="408,106 416,106 412,118" class="filled bob-stroke v bob-flow" style=";--o:10.4px;--s:1;--c:1s"></polygon>
+  <polygon points="408,106 416,106 412,118" class="filled bob-stroke v"></polygon>
   <line x1="56" y1="128" x2="128" y2="128" class="solid bob-stroke q bob-draw" style="fill:none; ;animation-name:bob-draw-1;--c:2s" pathLength="1"></line>
   <line x1="56" y1="128" x2="32" y2="176" class="solid bob-stroke q bob-draw" style="fill:none; ;animation-name:bob-draw-2;--c:2s" pathLength="1"></line>
   <line x1="128" y1="128" x2="104" y2="176" class="solid bob-stroke q bob-draw" style="fill:none; ;animation-name:bob-draw-3;--c:2s" pathLength="1"></line>

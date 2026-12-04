@@ -202,7 +202,9 @@
   <g>
     <line x1="284" y1="100" x2="284" y2="128" class="solid"></line>
     <path d="M 284,128 A 12,12 0,0,1 284,144" class="nofill"></path>
-    <line x1="284" y1="144" x2="284" y2="232" class="solid"></line>
+    <line x1="284" y1="144" x2="284" y2="230" class="solid"></line>
+  </g>
+  <g>
     <path d="M 144,232 A 4,4 0,0,0 140,236" class="nofill"></path>
     <line x1="140" y1="236" x2="140" y2="288" class="solid"></line>
     <line x1="144" y1="232" x2="432" y2="232" class="solid"></line>
@@ -241,7 +243,7 @@
   <polygon points="280,102 284,90 288,102" class="filled bob-stroke w"></polygon>
   <line x1="284" y1="100" x2="284" y2="128" class="solid bob-stroke w" style="fill:none;"></line>
   <path d="M 284,128 A 12,12 0,0,1 284,144" class="nofill bob-stroke w" style="fill:none;"></path>
-  <line x1="284" y1="144" x2="284" y2="232" class="solid bob-stroke w" style="fill:none;"></line>
+  <line x1="284" y1="144" x2="284" y2="230" class="solid bob-stroke w" style="fill:none;"></line>
   <path d="M 144,232 A 4,4 0,0,0 140,236" class="nofill bob-stroke w" style="fill:none;"></path>
   <line x1="140" y1="236" x2="140" y2="288" class="solid bob-stroke w" style="fill:none;"></line>
   <line x1="144" y1="232" x2="432" y2="232" class="solid bob-stroke w" style="fill:none;"></line>

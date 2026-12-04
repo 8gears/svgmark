@@ -279,12 +279,40 @@ pub static ASCII_PROPERTIES: Lazy<BTreeMap<char, Property>> = Lazy::new(|| {
                       bottom,
                       bottom_right| {
                     vec![
+                        // a line leaving an edge starts past the edge's stroke, so a colored line
+                        // does not paint over the edge it leaves
+                        //  |
+                        // -+-
+                        (
+                            top.line_overlap(r, w)
+                                && !bottom.line_overlap(c, h)
+                                && (left.line_overlap(n, o) && right.line_overlap(k, l)),
+                            vec![line(c, m.adjust_y(-1.0))],
+                        ),
+                        // -+-
+                        //  |
+                        (
+                            bottom.line_overlap(c, h)
+                                && !top.line_overlap(r, w)
+                                && (left.line_overlap(n, o) && right.line_overlap(k, l)),
+                            vec![line(m.adjust_y(1.0), w)],
+                        ),
                         //  |
                         //  +
-                        (top.line_overlap(r, w), vec![line(c, m)]),
+                        (
+                            top.line_overlap(r, w)
+                                && (bottom.line_overlap(c, h)
+                                    || !(left.line_overlap(n, o) && right.line_overlap(k, l))),
+                            vec![line(c, m)],
+                        ),
                         //  +
                         //  |
-                        (bottom.line_overlap(c, h), vec![line(m, w)]),
+                        (
+                            bottom.line_overlap(c, h)
+                                && (top.line_overlap(r, w)
+                                    || !(left.line_overlap(n, o) && right.line_overlap(k, l))),
+                            vec![line(m, w)],
+                        ),
                         // -+
                         (left.line_overlap(n, o), vec![line(k, m)]),
                         //  +-

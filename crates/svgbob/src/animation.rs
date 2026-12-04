@@ -1236,8 +1236,11 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
     for (shadow, owners) in &shadows {
         let item = &items[*shadow];
         let v = (item.end().0 - item.start().0, item.end().1 - item.start().1);
-        if let Some((o, leg)) =
-            owners.iter().find_map(|o| legs.get(o).map(|l| (*o, *l)))
+        // a colored arrowhead lies over the shaft's end too, but is no part of the line
+        if let Some((o, leg)) = owners
+            .iter()
+            .filter(|o| items[**o].tag == item.tag)
+            .find_map(|o| legs.get(o).map(|l| (*o, *l)))
         {
             let owner = &items[o];
             let w = (
@@ -2542,6 +2545,13 @@ mod tests {
                 r#"<polygon points="24,54 28,42 32,54" class="filled"></polygon>"#
             ]
         );
+        // and leaves the box it starts from past the box's stroke, without redrawing its side
+        for (svg, shaft, box_top) in [(&down, r#"y1="42""#, 8), (&up, r#"y2="86""#, 88)] {
+            assert!(svg.contains(&format!(r#"<rect x="4" y="{box_top}" width="48" height="32""#)), "{svg}");
+            let lines: Vec<&str> = svg.lines().filter(|l| l.trim_start().starts_with("<line")).collect();
+            assert_eq!(lines.len(), 1, "{svg}");
+            assert!(lines[0].contains(shaft), "{svg}");
+        }
         let free = plain("  |\n  v\n");
         assert_eq!(
             heads(&free),
@@ -2549,6 +2559,18 @@ mod tests {
                 r#"<polygon points="16,20 24,20 20,32" class="filled"></polygon>"#
             ]
         );
+    }
+
+    #[test]
+    fn a_colored_arrowhead_does_not_flow_with_its_shaft() {
+        let svg = render(
+            ".-----.\n| a   |\n'--+--'\n   |\n  {v}\n   v\n.-----.\n| b   |\n'-----'\n\n# Legend:\nv = red\n",
+            "flow",
+            0.0,
+        );
+        let heads: Vec<&str> = svg.lines().filter(|l| l.contains("<polygon") && l.contains("filled")).collect();
+        assert_eq!(heads.len(), 2, "{svg}");
+        assert!(heads.iter().all(|l| !l.contains("bob-flow")), "{svg}");
     }
 
     #[test]

@@ -5,7 +5,7 @@ use crate::{
         fragment_buffer::{FragmentSpan, FragmentTree},
         Fragment, StringBuffer,
     },
-    fragment::CellText,
+    fragment::{CellText, Rect},
     util::parser::{self, LegendValue},
     Animation, LegendSettings, Merge, Settings,
 };
@@ -256,19 +256,36 @@ impl CellBuffer {
                 .flatten()
                 .partition(move |contacts| contacts.0.len() == 1);
 
+        let endorsed_fragments: Vec<FragmentSpan> = endorsed_fragments.into_iter().flatten().collect();
+        // a junction cell left over beside a rect, such as the `+` an arrow leaves the rect
+        // from, is parsed again with its neighbours and draws a piece of the rect's side twice
+        let rects: Vec<&Rect> = endorsed_fragments
+            .iter()
+            .filter_map(|fs| match &fs.fragment {
+                Fragment::Rect(rect) => Some(rect),
+                _ => None,
+            })
+            .collect();
+        let not_on_a_rect = |fs: &FragmentSpan| match &fs.fragment {
+            Fragment::Line(line) => !rects.iter().any(|rect| rect.has_on_side(line)),
+            _ => true,
+        };
+
         let single_member_fragments: Vec<FragmentSpan> = single_member
             .into_iter()
             .flat_map(|contact| contact.as_ref().to_vec())
+            .filter(not_on_a_rect)
             .collect();
 
         let rejects: Vec<Vec<FragmentSpan>> = vec_groups
             .into_iter()
-            .map(|contact| contact.as_ref().to_vec())
+            .map(|contact| contact.as_ref().iter().filter(|fs| not_on_a_rect(fs)).cloned().collect())
+            .filter(|group: &Vec<FragmentSpan>| !group.is_empty())
             .collect();
 
         let accepted: Vec<FragmentSpan> = endorsed_fragments
-            .into_iter()
-            .flatten()
+            .iter()
+            .cloned()
             .chain(single_member_fragments.into_iter())
             .collect();
         Endorse { accepted, rejects }
