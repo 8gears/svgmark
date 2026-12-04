@@ -30,6 +30,8 @@ allow = [
     # jpeg-encoder; requires the attribution in NOTICE
     "IJG",
     "MIT",
+    # Excalifont, bundled in svgmark-core and compiled into svgmark
+    "OFL-1.1",
     "Unicode-3.0",
     "Unicode-DFS-2016",
     "Zlib",

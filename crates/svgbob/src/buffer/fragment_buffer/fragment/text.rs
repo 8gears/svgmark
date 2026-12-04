@@ -3,7 +3,7 @@ use crate::{
     fragment::Bounds,
     FragmentSpan, Point,
 };
-use sauron::{html::attributes::attr, html::*, svg, svg::attributes::*, Node};
+use sauron::{html::attributes::attr, html::*, svg, svg::attributes::*, Attribute, Node};
 use std::{borrow::Cow, cmp::Ordering, fmt};
 
 /// A horizontal cell text
@@ -128,7 +128,8 @@ pub struct Text {
     pub text: String,
     /// the width of the cells the text covers; it is drawn centered on them and
     /// stretched or squeezed to fill them, so it lines up with the drawing whatever
-    /// the width of the font the viewer ends up using
+    /// the width of the font the viewer ends up using; the hand-drawn styles keep the
+    /// proportional font at its own width instead, see `proportional_node`
     length: f32,
 }
 
@@ -182,22 +183,65 @@ impl fmt::Display for Text {
     }
 }
 
+/// Advance widths in hundredths of an em of the printable ASCII characters, from space to
+/// `~`: the wider of Excalifont and Comic Sans MS.
+const PROPORTIONAL_ADVANCE: [u8; 95] = [
+    40, 31, 42, 84, 72, 93, 72, 39, 44, 40, 53, 55, 28, 42, 27, 56, 66, 45, 70, 61, 61, 62, 64,
+    61, 64, 63, 30, 30, 55, 55, 55, 52, 93, 73, 76, 63, 78, 71, 66, 78, 77, 55, 67, 61, 55, 88,
+    80, 80, 70, 88, 74, 69, 86, 74, 65, 104, 72, 64, 83, 47, 59, 50, 58, 67, 60, 58, 59, 51, 60,
+    55, 51, 56, 58, 28, 40, 54, 27, 78, 53, 60, 54, 54, 48, 54, 55, 55, 52, 69, 59, 53, 57, 50,
+    42, 54, 67,
+];
+
+impl Text {
+    /// the x of the middle of the cells the text was typed in
+    fn middle(&self) -> f32 {
+        let chars = self.text.chars().count().max(1) as f32;
+        // `start` sits a quarter cell into the first cell (`CellGrid::q`)
+        let left = self.start.x - CellGrid::q().x * self.length / chars;
+        left + self.length / 2.0
+    }
+
+    /// estimated width in ems in the proportional fonts of the hand-drawn styles
+    fn proportional_width(&self) -> f32 {
+        use unicode_width::UnicodeWidthChar;
+        self.text
+            .chars()
+            .map(|c| match (c as usize).checked_sub(32).and_then(|i| PROPORTIONAL_ADVANCE.get(i)) {
+                Some(advance) => *advance as f32 / 100.0,
+                None => 0.55 * c.width().unwrap_or(1) as f32,
+            })
+            .sum()
+    }
+
+    /// The text in a proportional font: at its own width, centered on its cells, and set
+    /// smaller when it would overhang them by more than half a cell on each side. A
+    /// `textLength` would push capitals into each other and pull short words apart.
+    pub(crate) fn proportional_node<MSG>(&self, font_size: f32) -> Node<MSG> {
+        let chars = self.text.chars().count().max(1) as f32;
+        let room = self.length * (chars + 1.0) / chars;
+        let width = self.proportional_width() * font_size;
+        let fitted = (width > room)
+            .then(|| attr("style", format!("font-size:{:.2}px;", font_size * room / width)));
+        self.node([x(self.middle()), y(self.start.y), attr("text-anchor", "middle")].into_iter().chain(fitted))
+    }
+
+    fn node<MSG>(&self, attrs: impl IntoIterator<Item = Attribute<MSG>>) -> Node<MSG> {
+        svg::tags::text(
+            attrs,
+            #[cfg(not(feature = "with-dom"))]
+            [text(escape_html_text(&self.text))],
+            #[cfg(feature = "with-dom")]
+            [text(&self.text)],
+        )
+    }
+}
+
 impl<MSG> From<Text> for Node<MSG> {
     fn from(t: Text) -> Node<MSG> {
-        let chars = t.text.chars().count().max(1) as f32;
-        // `start` sits a quarter cell into the first cell (`CellGrid::q`)
-        let left = t.start.x - CellGrid::q().x * t.length / chars;
         // one glyph has no gaps for the viewer to stretch, so a length would do nothing
-        let length = (chars > 1.0).then(|| attr("textLength", t.length));
-        svg::tags::text(
-            [x(left + t.length / 2.0), y(t.start.y), attr("text-anchor", "middle")]
-                .into_iter()
-                .chain(length),
-            #[cfg(not(feature = "with-dom"))]
-            [text(escape_html_text(&t.text))],
-            #[cfg(feature = "with-dom")]
-            [text(&t.text)],
-        )
+        let length = (t.text.chars().count() > 1).then(|| attr("textLength", t.length));
+        t.node([x(t.middle()), y(t.start.y), attr("text-anchor", "middle")].into_iter().chain(length))
     }
 }
 
@@ -241,6 +285,20 @@ mod tests {
         fragment::CellText,
         Settings,
     };
+
+    #[test]
+    fn proportional_text_keeps_its_width_and_shrinks_only_when_it_overhangs() {
+        let render = |s: &str| {
+            let node: Node<()> = Text::new(Point::new(0.0, 0.0), s.to_string()).scale(8.0).proportional_node(14.0);
+            node.render_to_string()
+        };
+        let lower = render("Client");
+        assert!(!lower.contains("textLength") && !lower.contains("font-size"), "{lower}");
+        let caps = render("ESTABLISHED");
+        assert!(!caps.contains("textLength") && caps.contains("font-size:"), "{caps}");
+        let grid: Node<()> = Text::new(Point::new(0.0, 0.0), "Client".into()).scale(8.0).into();
+        assert!(grid.render_to_string().contains("textLength"));
+    }
 
     #[test]
     fn test_cell_text_absolute_position() {

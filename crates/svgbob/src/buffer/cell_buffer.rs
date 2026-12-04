@@ -1,12 +1,13 @@
 use crate::buffer::fragment_buffer::sketch::{self, Sketch};
 use crate::{
+    css_color,
     buffer::{
         fragment_buffer::{FragmentSpan, FragmentTree},
         Fragment, StringBuffer,
     },
     fragment::CellText,
     util::parser::{self, LegendValue},
-    Merge, Settings,
+    LegendSettings, Merge, Settings,
 };
 pub use cell::{Cell, CellGrid};
 pub use color::ColorLayer;
@@ -47,6 +48,7 @@ pub struct CellBuffer {
     /// .class { styles }
     /// ```
     css_styles: Vec<(String, LegendValue)>,
+    legend_settings: LegendSettings,
     escaped_text: Vec<(Cell, String)>,
     color_layer: ColorLayer,
 }
@@ -78,7 +80,17 @@ impl CellBuffer {
         &self.color_layer
     }
 
-    /// problems found while applying `{tag}`s
+    /// the `key: value` settings of the `# Legend:`
+    pub fn legend_settings(&self) -> &LegendSettings {
+        &self.legend_settings
+    }
+
+    /// `settings` with the legend's settings filled in, as the diagram is rendered with
+    pub fn resolve_settings(&self, settings: &Settings) -> Settings {
+        settings.resolve(&self.legend_settings)
+    }
+
+    /// problems found while applying `{tag}`s and the legend's settings
     pub fn warnings(&self) -> &[String] {
         &self.color_layer.warnings
     }
@@ -140,13 +152,14 @@ impl CellBuffer {
         w: f32,
         h: f32,
     ) -> Node<MSG> {
+        let settings = &self.resolve_settings(settings);
         let legend_css = self.legend_css(settings);
         let (group_nodes, mut fragments) = self.group_nodes_and_fragments(settings);
         if Sketch::from_settings(settings).is_some() {
             fragments.retain(|span| !self.color_layer.covers(&span.fragment));
         }
 
-        Self::fragments_to_node_layered(
+        let mut svg = Self::fragments_to_node_layered(
             fragments,
             legend_css,
             settings,
@@ -156,7 +169,9 @@ impl CellBuffer {
             &self.color_layer.shape_tags(settings),
         )
         .with_children(group_nodes)
-        .with_children(self.color_layer.over_nodes(settings))
+        .with_children(self.color_layer.over_nodes(settings));
+        crate::animation::apply(&mut svg, settings);
+        svg
     }
 
     /// return the fragments that are (close objects, touching grouped fragments)
@@ -294,17 +309,21 @@ impl CellBuffer {
                 format!(".svgbob .{}{{ {} }}", class, styles)
             }
             LegendValue::Color { stroke, fill } => {
-                // a single color fills translucently so the text on top stays readable
-                let (fill, opacity) = match fill {
-                    Some(fill) => (fill, 1.0),
-                    None => (stroke, 0.25),
+                let Ok(swatch) = css_color::swatch(stroke, fill.as_deref()) else {
+                    return String::new();
                 };
+                let text = css_color::parse(&settings.stroke_color).unwrap_or(BLACK);
+                let background = css_color::parse(&settings.background).unwrap_or(WHITE);
+                let label = swatch.stroke.readable_on(background, css_color::MIN_TEXT_CONTRAST);
                 format!(
                     ".svgbob .bob-stroke.{c}, .svgbob .bob-outline.{c}{{ stroke: {stroke}; }}\n\
                      .svgbob polygon.bob-stroke.{c}, .svgbob circle.bob-stroke.filled.{c}{{ fill: {stroke}; }}\n\
-                     .svgbob text.{c}{{ fill: {stroke}; }}\n\
-                     .svgbob .bob-fill.{c}{{ fill: {fill}; fill-opacity: {opacity}; }}",
-                    c = class
+                     .svgbob text.{c}{{ fill: {label}; }}\n\
+                     .svgbob .bob-fill.{c}{{ fill: {fill}; }}",
+                    c = class,
+                    stroke = swatch.stroke.to_hex(),
+                    label = label.to_hex(),
+                    fill = swatch.fill(text).to_hex(),
                 )
             }
         });
@@ -667,33 +686,77 @@ fn legend_source(legend: &str) -> String {
         .collect()
 }
 
-/// A legend value goes into the SVG's `<style>` as is, so it must not be able to
-/// close that element or break the XML: `<`, `>` and `&` are refused, and a color
-/// shorthand takes only what a CSS color is written with.
-fn legend_value_is_safe(value: &LegendValue) -> bool {
-    let color = |c: &str| {
-        !c.is_empty() && c.chars().all(|ch| ch.is_ascii_alphanumeric() || "#(),.%-".contains(ch))
-    };
-    match value {
-        LegendValue::Css(css) => !css.contains(['<', '>', '&']),
-        LegendValue::Color { stroke, fill } => color(stroke) && fill.as_deref().map_or(true, color),
+/// The `key: value` setting lines of a legend apart from the rest, which is left to the
+/// class entry parser.
+fn split_settings(legend: &str) -> (Vec<(String, String)>, String) {
+    let mut settings = vec![];
+    let mut entries = String::new();
+    for line in legend.lines() {
+        match parser::parse_legend_setting(line) {
+            Some(setting) => settings.push(setting),
+            None => {
+                entries.push_str(line);
+                entries.push('\n');
+            }
+        }
     }
+    (settings, entries)
+}
+
+const BLACK: css_color::Oklch = css_color::Oklch { l: 0.0, c: 0.0, h: 0.0 };
+const WHITE: css_color::Oklch = css_color::Oklch { l: 1.0, c: 0.0, h: 0.0 };
+
+/// Why a legend entry is refused, if it is. Raw css goes into the SVG's `<style>` as is,
+/// so it must not be able to close that element or break the XML. A color shorthand must
+/// parse; the SVG gets the hex computed from it, never the token.
+fn legend_value_problem(value: &LegendValue) -> Option<String> {
+    match value {
+        LegendValue::Css(css) => css
+            .contains(['<', '>', '&'])
+            .then(|| "contains `<`, `>` or `&`".to_string()),
+        LegendValue::Color { stroke, fill } => css_color::swatch(stroke, fill.as_deref()).err(),
+    }
+}
+
+/// Readability warnings for the color shorthand entries, for black text on white, the
+/// default; the colors are used as given.
+fn legend_contrast_warnings(entries: &[(String, LegendValue)]) -> Vec<String> {
+    entries
+        .iter()
+        .filter_map(|(name, value)| match value {
+            LegendValue::Color { stroke, fill } => {
+                let swatch = css_color::swatch(stroke, fill.as_deref()).ok()?;
+                Some(swatch.problems(stroke, BLACK).into_iter().map(move |p| format!("legend entry `{name}`: {p}")))
+            }
+            LegendValue::Css(_) => None,
+        })
+        .flatten()
+        .collect()
 }
 
 impl From<&str> for CellBuffer {
     fn from(input: &str) -> Self {
+        let mut setting_lines = vec![];
         let legend = find_section(input, "# Legend:").and_then(|loc| {
-            parser::parse_css_legend(&legend_source(&input[loc..]))
-                .ok()
-                .map(|css| (loc, css))
+            let (settings, entries) = split_settings(&legend_source(&input[loc..]));
+            setting_lines = settings;
+            parser::parse_css_legend(&entries).ok().map(|css| (loc, css))
         });
+        let (legend_settings, setting_warnings) = LegendSettings::parse(&setting_lines);
         let diagram_end = legend.as_ref().map_or(input.len(), |(loc, _)| *loc);
 
         let (css_styles, unsafe_entries): (Vec<_>, Vec<_>) = legend
             .map(|(_, css)| css)
             .unwrap_or_default()
             .into_iter()
-            .partition(|(_, value)| legend_value_is_safe(value));
+            .map(|(name, value)| {
+                let problem = legend_value_problem(&value);
+                (name, value, problem)
+            })
+            .partition(|(_, _, problem)| problem.is_none());
+        let css_styles: Vec<(String, LegendValue)> =
+            css_styles.into_iter().map(|(name, value, _)| (name, value)).collect();
+        let contrast_warnings = legend_contrast_warnings(&css_styles);
         let defined: Vec<String> = css_styles.iter().map(|(name, _)| name.clone()).collect();
 
         let mut ops = vec![];
@@ -710,15 +773,18 @@ impl From<&str> for CellBuffer {
         }
 
         buffer.add_css_styles(css_styles);
+        buffer.legend_settings = legend_settings;
         for name in color::keep_defined_classes(&mut ops, &defined) {
             if !undefined.contains(&name) {
                 undefined.push(name);
             }
         }
         buffer.color_layer = ColorLayer::build(&mut buffer, ops);
-        buffer.color_layer.warnings.extend(unsafe_entries.into_iter().map(|(name, _)| {
-            format!("legend entry `{name}` contains `<`, `>`, `&` or a character a color cannot have; ignored")
+        buffer.color_layer.warnings.extend(unsafe_entries.into_iter().map(|(name, _, problem)| {
+            format!("legend entry `{name}`: {}; ignored", problem.unwrap_or_default())
         }));
+        buffer.color_layer.warnings.extend(setting_warnings);
+        buffer.color_layer.warnings.extend(contrast_warnings);
         // an unstyled class would draw the fill in the default black
         buffer.color_layer.warnings.extend(undefined.into_iter().map(|name| {
             format!("tag class `{name}` is not defined in the `# Legend:`; ignored")
@@ -976,6 +1042,100 @@ mod legend_tests {
         assert_eq!(names, ["c"]);
         assert!(buffer.warnings().iter().any(|w| w.contains("legend entry `a`")));
         assert!(buffer.warnings().iter().any(|w| w.contains("legend entry `b`")));
+    }
+
+    #[test]
+    fn legend_settings_sit_between_the_class_entries() {
+        let input = "+------+\n| {db} |\n+------+\n\n# Legend:\n\
+                     style: sketch   # hand-drawn\n\
+                     db = #2563eb/#dbeafe\n\
+                     \n\
+                     font: Virgil, cursive\n\
+                     animate: draw 4s\n\
+                     a = { fill: red; }\n";
+        let buffer = CellBuffer::from(input);
+        assert!(buffer.warnings().is_empty(), "{:?}", buffer.warnings());
+        assert_eq!(
+            buffer.legend_settings(),
+            &LegendSettings {
+                style: Some(crate::Style::Sketch),
+                font: Some("Virgil, cursive".into()),
+                animate: Some(crate::Animation::Draw { seconds: 4.0 }),
+            }
+        );
+        let names: Vec<&str> = buffer.css_styles.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["db", "a"]);
+    }
+
+    #[test]
+    fn settings_only_legend_is_not_drawn() {
+        let buffer = CellBuffer::from("+--+\n|  |\n+--+\n\n# Legend:\nstyle: comic\n");
+        assert_eq!(buffer.bounds().unwrap().1.y, 2);
+        assert_eq!(buffer.legend_settings().style, Some(crate::Style::Comic));
+    }
+
+    #[test]
+    fn bad_legend_settings_warn() {
+        let input = "+--+\n\n# Legend:\nstyle: wobbly\nfont: x</style><script>\ncolour: red\n";
+        let buffer = CellBuffer::from(input);
+        assert_eq!(buffer.legend_settings(), &LegendSettings::default());
+        assert_eq!(buffer.warnings().len(), 3, "{:?}", buffer.warnings());
+        let svg = crate::to_svg(input);
+        assert!(!svg.contains("<script>"));
+    }
+
+    #[test]
+    fn legend_settings_apply_to_the_svg_unless_set_explicitly() {
+        let input = "+--+\n\n# Legend:\nstyle: sketch\n";
+        let svg = |settings: &Settings| crate::to_svg_with_settings(input, settings);
+        let from_legend = svg(&Settings::default());
+        assert!(from_legend.contains("font-family: svgbob-embedded, Excalifont"), "{from_legend}");
+        assert!(from_legend.contains("<path"), "drawn by hand");
+        let precise = svg(&Settings { style: Some(crate::Style::Precise), ..Default::default() });
+        assert!(precise.contains("Iosevka Fixed") && !precise.contains("@font-face"));
+        let font = svg(&Settings { font_family: Some("serif".into()), ..Default::default() });
+        assert!(font.contains("font-family: serif") && !font.contains("@font-face"));
+    }
+
+    #[test]
+    fn color_tokens_reach_the_style_only_as_hex() {
+        let input = "+--+\n|{a}|\n+--+\n\n# Legend:\n\
+                     a = teal\n\
+                     b = rgb(0 0 255)/blue(95%)\n\
+                     c = gold\n\
+                     d = expression(alert)\n\
+                     e = red/url(#x)\n";
+        let buffer = CellBuffer::from(input);
+        let names: Vec<&str> = buffer.css_styles.iter().map(|(n, _)| n.as_str()).collect();
+        assert_eq!(names, ["a", "b", "c"]);
+        for name in ["d", "e"] {
+            let refused = format!("legend entry `{name}`: ");
+            assert!(buffer.warnings().iter().any(|w| w.starts_with(&refused) && w.ends_with("; ignored")));
+        }
+        let css = buffer.legend_css(&Settings::default());
+        assert!(css.contains(".svgbob .bob-stroke.a, .svgbob .bob-outline.a{ stroke: #008080; }"), "{css}");
+        assert!(!css.contains("fill-opacity") && !css.contains("teal") && !css.contains("rgb("), "{css}");
+        let fill_of = |class: &str| {
+            let rule = format!(".svgbob .bob-fill.{class}{{ fill: ");
+            let at = css.find(&rule).unwrap() + rule.len();
+            css[at..at + 7].to_string()
+        };
+        let teal_tint = css_color::parse(&fill_of("a")).unwrap();
+        assert!((teal_tint.l - 0.94).abs() < 0.005 && (teal_tint.h - 194.8).abs() < 2.0, "{teal_tint:?}");
+        assert_eq!(fill_of("b"), css_color::parse("blue(95%)").unwrap().to_hex());
+        let gold_text = css.split(".svgbob text.c{ fill: ").nth(1).unwrap()[..7].to_string();
+        let gold_text = css_color::parse(&gold_text).unwrap();
+        assert!(gold_text.contrast(WHITE) >= css_color::MIN_TEXT_CONTRAST, "{css}");
+    }
+
+    #[test]
+    fn unreadable_explicit_fill_warns_and_is_still_used() {
+        let input = "+--+\n|{a}|\n+--+\n\n# Legend:\na = navy/midnightblue\nb = blue/blue(95%)\n";
+        let buffer = CellBuffer::from(input);
+        let warnings: Vec<&String> = buffer.warnings().iter().filter(|w| w.contains("contrast")).collect();
+        assert_eq!(warnings.len(), 2, "{warnings:?}");
+        assert!(warnings.iter().all(|w| w.starts_with("legend entry `a`: ")));
+        assert!(buffer.legend_css(&Settings::default()).contains("fill: #191970;"));
     }
 
     #[test]

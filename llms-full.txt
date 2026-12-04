@@ -1,6 +1,6 @@
 # svgmark
 
-> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, and hand-drawn rendering (`--sloppiness`). This file is the complete reference for writing correct diagrams.
+> svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, legend settings (`style:`, `font:`), and hand-drawn styles (`--style sketch`, `--style comic`). This file is the complete reference for writing correct diagrams.
 
 Homepage: https://container-registry.github.io/svgmark/
 Source: https://github.com/container-registry/svgmark
@@ -20,11 +20,14 @@ Source: https://github.com/container-registry/svgmark
    - a tag on plain text in open space has nothing to color and warns; for a color key,
      tag a sample line `---{e}--->` or a small box
    - define every tag name in the legend, the last block of the file, one per line;
-     comments need a space on both sides of the `#`:
+     comments need a space on both sides of the `#`. A color is a CSS name, `#hex`,
+     `rgb()`, `hsl()` or `oklch()`; one color fills with a light tint of it, `COLOR/FILL`
+     sets the fill, and `blue(95%)` is blue at 95 % lightness:
      ```
      # Legend:
-     db = #b45309/#fef3c7
-     e = #dc2626         # arrows
+     db = chocolate
+     q = blue/blue(95%)
+     e = crimson         # arrows
      ```
 3. **Check, then render**.
    ```sh
@@ -33,7 +36,10 @@ Source: https://github.com/container-registry/svgmark
    ```
    If `svgmark` is not installed, install it with `cargo install --git
    https://github.com/container-registry/svgmark svgmark`.
-   Hand-drawn: add `--sloppiness 1`.
+   Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
+   Animated: add `--animate draw` (draws itself once) or `--animate flow` (dashes run
+   along the arrows), or put `animate: flow` in the legend; review the static render,
+   which is also the animation's last frame.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
    means a tag was ignored. Each warning names the line and column of the tag. Fix it and
    check again until there are none.
@@ -244,9 +250,9 @@ colored arrow stops at the box.
                                       v          v
 
 # Legend:
-a = #059669/#d1fae5
-c = #2563eb
-e = #dc2626
+a = seagreen
+c = royalblue
+e = crimson
 ```
 
 ### Coloring a box with an arrow attached
@@ -258,9 +264,9 @@ e = #dc2626
 +-----------+          +-----------+
 
 # Legend:
-c = #2563eb/#dbeafe
-s = #059669/#d1fae5
-e = #dc2626
+c = royalblue
+s = seagreen
+e = crimson
 ```
 
 ### Nested shapes
@@ -280,9 +286,9 @@ background.
 +------------------------------+
 
 # Legend:
-outer = #64748b/#f1f5f9
-a = #2563eb/#dbeafe
-d = #b45309/#fef3c7
+outer = slategray
+a = royalblue
+d = chocolate
 ```
 
 ### Table cells
@@ -295,8 +301,8 @@ A tag against a wall shared by two cells colors its own cell.
 +----------+----------+----------+
 
 # Legend:
-w = #16a34a
-r = #f59e0b/#fef3c7
+w = forestgreen
+r = orange
 ```
 
 ## 7. Legend
@@ -309,20 +315,41 @@ The legend is the last block of the file:
 +-----+   +-----+   +-----+
 
 # Legend:
-a = #dc2626                 # errors
+style: sketch               # hand-drawn
+a = crimson                 # errors
 
-b = #2563eb/#dbeafe         # services
+b = royalblue/royalblue(90%) # services
 c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 ```
 
 | Form | Effect |
 |---|---|
-| `a = COLOR` | outline, line and text in COLOR; fill in COLOR at 25 % opacity |
+| `a = COLOR` | outline, line and text in COLOR; fill a light tint of COLOR's hue |
 | `a = STROKE/FILL` | outline, line and text in STROKE; fill in FILL |
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
+| `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
+| `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
+| `animate: VALUE` | stored for animation; the value is kept as written |
 
-- COLOR is any CSS color without spaces or `/`: `#2563eb`, `red`, `rgb(37,99,235)`.
-- The header is `# Legend:`. Then one `name = value` per line.
+- COLOR is one of the 148 CSS color names (`steelblue`, `tomato`), `#hex`, `rgb()`,
+  `hsl()` or `oklch(L C H)`: `royalblue`, `#2563eb`, `rgb(37 99 235)`, `oklch(55% 0.2 262)`.
+  Transparency is not supported; use `{ css }` for it.
+- `COLOR(L%)` is COLOR at OKLCH lightness L, the same hue mixed toward white or black:
+  `blue(95%)` is a pale blue, `gold(45%)` a dark gold. `db = blue/blue(95%)` is a typical
+  box.
+- The tint of a single color is its hue at lightness 94 % and low chroma, so black text
+  on it stays readable. Text tagged with the class is drawn in COLOR, darkened as far as
+  needed for 4.5:1 contrast against the background.
+- An explicit FILL is used as given, but warns when the outline has less than 3:1 contrast
+  against it, or black text less than 4.5:1. `a = gold/lightyellow` warns
+  ``legend entry `a`: outline `gold` against its fill has contrast 1.4:1, below 3:1; try `gold(65%)` ``.
+  Text inside a filled shape keeps the diagram's text color: pick a light fill for it.
+- Colors are computed in OKLCH and written to the svg as `#rrggbb`.
+- The header is `# Legend:`. Then one `name = value` or `key: value` per line, in any order.
+- `key: value` lines set the whole diagram. A flag on the command line (`--style`,
+  `--font-family`) wins over them. An unknown key or a bad value warns, for example
+  ``legend setting `style`: unknown style "wobbly", use precise, sketch or comic; ignored``,
+  and is ignored. A `font:` turns off the Excalifont that `sketch` embeds.
 - Blank lines are allowed. A comment goes at the end of an entry and needs a space on both
   sides of the `#`: `a = red   # errors`. `a = red #errors` is not a comment: it ends the
   legend there, and the entries after it are lost.
@@ -345,20 +372,22 @@ svgmark --strict diagram.bob -o diagram.svg  # render, fail on warnings
 | `--strict` | | write the svg, then exit 3 if there are warnings |
 | `-s` | | read the diagram from the argument, `\n` for new lines |
 | (no input) | | read the diagram from stdin |
-| `--sloppiness N` | 0 | hand-drawn strokes: 0 exact, 1 artist, 2 cartoonist |
+| `--style S` | `precise` | `precise` exact lines; `sketch` hand-drawn with Excalifont embedded; `comic` looser strokes with Comic Sans. Overrides the legend's `style:` |
 | `--stroke-width N` | 2 | line width |
-| `--font-family F` | `Iosevka Fixed, monospace` | text font; with `--sloppiness` > 0 the default is `Excalifont, Virgil, 'Comic Sans MS', 'Comic Neue', cursive` |
+| `--font-family F` | the style's | text font; overrides the legend's `font:`. Defaults: precise `Iosevka Fixed, monospace`, sketch `Excalifont, Virgil, cursive`, comic `'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive` |
 | `--embed-font FILE` | | embed a ttf, otf, woff or woff2 in the svg so it renders the same everywhere |
 | `--font-size N` | 14 | text size |
 | `--stroke-color C` | black | color of uncolored lines |
 | `--fill-color C` | black | color of solid markers |
 | `--background C` | white | background color |
 | `--scale N` | 1 | scales the whole svg |
+| `--animate A` | none | `draw` draws the diagram once in reading order (3 s; `draw 5s` sets 0.5 to 30 s), `flow` runs dashes along the arrows; svg only, png/jpeg/webp stay static |
 
 Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `--check` or
 `--strict`; without them warnings exit 0).
 
-- Problems with color tags are printed to stderr, one line each, and the tag is ignored:
+- Problems with color tags and legend settings are printed to stderr, one line each, and
+  the tag or setting is ignored:
   ```
   svgmark: tag `{x}` at line 19, column 88 touches 2 different shapes or lines; move it so it touches one; ignored
   svgmark: tag `{a}` at line 9, column 3 is not inside a closed shape; ignored
@@ -467,8 +496,8 @@ branch, tag the branch itself.
 +-------------+
 
 # Legend:
-a = #dc2626
-b = #2563eb
+a = crimson
+b = royalblue
 ```
 
 ### Legend entries lost
@@ -503,10 +532,10 @@ above the arrow. Responses are dashed.
      |                 |
 
 # Legend:
-c = #2563eb/#dbeafe
-s = #059669/#d1fae5
-r = #2563eb
-p = #dc2626
+c = royalblue
+s = seagreen
+r = royalblue
+p = crimson
 ```
 
 ### Arrows between boxes, and a color key
@@ -530,9 +559,9 @@ box. A color key is a tagged sample line or box with a label beside it.
                        +---+
 
 # Legend:
-w = #2563eb/#dbeafe
-a = #7c3aed/#ede9fe
-h = #2563eb
+w = royalblue
+a = blueviolet
+h = royalblue
 ```
 
 ### State machine
@@ -553,6 +582,6 @@ with `'` corners; one tag colors all of it.
                                 return
 
 # Legend:
-f = #2563eb
-b = #b45309
+f = royalblue
+b = chocolate
 ```

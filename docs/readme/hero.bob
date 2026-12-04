@@ -11,8 +11,8 @@
                    '---------'
 
 # Legend:
-c = #2563eb/#dbeafe
-a = #059669/#d1fae5
-k = #db2777/#fce7f3
-d = #b45309/#fef3c7
-e = #7c3aed
+c = royalblue
+a = seagreen
+k = mediumvioletred
+d = chocolate
+e = blueviolet

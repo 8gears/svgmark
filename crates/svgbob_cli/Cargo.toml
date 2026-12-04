@@ -11,7 +11,8 @@ homepage = "https://github.com/container-registry/svgmark"
 readme = "../../README.md"
 keywords = ["ascii", "diagram", "svg", "svgbob", "cli"]
 categories = ["command-line-utilities", "graphics", "visualization"]
-license = "Apache-2.0"
+# the binary embeds svgmark-core's Excalifont, OFL-1.1
+license = "Apache-2.0 AND OFL-1.1"
 edition = "2021"
 # tests read examples/ from the repository root, which is not in the package
 exclude = ["screenshots/", "tests/"]

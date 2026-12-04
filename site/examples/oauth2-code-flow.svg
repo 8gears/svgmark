@@ -79,34 +79,34 @@
 
 .svgbob .nofill{ fill: none; }
 .svgbob .bob-stroke{ stroke-width: 2.6; }
-.svgbob .bob-stroke.u, .svgbob .bob-outline.u{ stroke: #475569; }
-.svgbob polygon.bob-stroke.u, .svgbob circle.bob-stroke.filled.u{ fill: #475569; }
-.svgbob text.u{ fill: #475569; }
-.svgbob .bob-fill.u{ fill: #e2e8f0; fill-opacity: 1; }
-.svgbob .bob-stroke.c, .svgbob .bob-outline.c{ stroke: #2563eb; }
-.svgbob polygon.bob-stroke.c, .svgbob circle.bob-stroke.filled.c{ fill: #2563eb; }
-.svgbob text.c{ fill: #2563eb; }
-.svgbob .bob-fill.c{ fill: #dbeafe; fill-opacity: 1; }
-.svgbob .bob-stroke.a, .svgbob .bob-outline.a{ stroke: #d97706; }
-.svgbob polygon.bob-stroke.a, .svgbob circle.bob-stroke.filled.a{ fill: #d97706; }
-.svgbob text.a{ fill: #d97706; }
-.svgbob .bob-fill.a{ fill: #fef3c7; fill-opacity: 1; }
-.svgbob .bob-stroke.r, .svgbob .bob-outline.r{ stroke: #059669; }
-.svgbob polygon.bob-stroke.r, .svgbob circle.bob-stroke.filled.r{ fill: #059669; }
-.svgbob text.r{ fill: #059669; }
-.svgbob .bob-fill.r{ fill: #d1fae5; fill-opacity: 1; }
-.svgbob .bob-stroke.b, .svgbob .bob-outline.b{ stroke: #475569; }
-.svgbob polygon.bob-stroke.b, .svgbob circle.bob-stroke.filled.b{ fill: #475569; }
-.svgbob text.b{ fill: #475569; }
-.svgbob .bob-fill.b{ fill: #475569; fill-opacity: 0.25; }
-.svgbob .bob-stroke.k, .svgbob .bob-outline.k{ stroke: #d97706; }
-.svgbob polygon.bob-stroke.k, .svgbob circle.bob-stroke.filled.k{ fill: #d97706; }
-.svgbob text.k{ fill: #d97706; }
-.svgbob .bob-fill.k{ fill: #d97706; fill-opacity: 0.25; }
-.svgbob .bob-stroke.g, .svgbob .bob-outline.g{ stroke: #059669; }
-.svgbob polygon.bob-stroke.g, .svgbob circle.bob-stroke.filled.g{ fill: #059669; }
-.svgbob text.g{ fill: #059669; }
-.svgbob .bob-fill.g{ fill: #059669; fill-opacity: 0.25; }</style>
+.svgbob .bob-stroke.u, .svgbob .bob-outline.u{ stroke: #708090; }
+.svgbob polygon.bob-stroke.u, .svgbob circle.bob-stroke.filled.u{ fill: #708090; }
+.svgbob text.u{ fill: #687786; }
+.svgbob .bob-fill.u{ fill: #e6ecf2; }
+.svgbob .bob-stroke.c, .svgbob .bob-outline.c{ stroke: #4169e1; }
+.svgbob polygon.bob-stroke.c, .svgbob circle.bob-stroke.filled.c{ fill: #4169e1; }
+.svgbob text.c{ fill: #4169e1; }
+.svgbob .bob-fill.c{ fill: #e2ebff; }
+.svgbob .bob-stroke.a, .svgbob .bob-outline.a{ stroke: #ff8c00; }
+.svgbob polygon.bob-stroke.a, .svgbob circle.bob-stroke.filled.a{ fill: #ff8c00; }
+.svgbob text.a{ fill: #b36100; }
+.svgbob .bob-fill.a{ fill: #ffe6d3; }
+.svgbob .bob-stroke.r, .svgbob .bob-outline.r{ stroke: #2e8b57; }
+.svgbob polygon.bob-stroke.r, .svgbob circle.bob-stroke.filled.r{ fill: #2e8b57; }
+.svgbob text.r{ fill: #2c8654; }
+.svgbob .bob-fill.r{ fill: #d7f4e0; }
+.svgbob .bob-stroke.b, .svgbob .bob-outline.b{ stroke: #708090; }
+.svgbob polygon.bob-stroke.b, .svgbob circle.bob-stroke.filled.b{ fill: #708090; }
+.svgbob text.b{ fill: #687786; }
+.svgbob .bob-fill.b{ fill: #e6ecf2; }
+.svgbob .bob-stroke.k, .svgbob .bob-outline.k{ stroke: #ff8c00; }
+.svgbob polygon.bob-stroke.k, .svgbob circle.bob-stroke.filled.k{ fill: #ff8c00; }
+.svgbob text.k{ fill: #b36100; }
+.svgbob .bob-fill.k{ fill: #ffe6d3; }
+.svgbob .bob-stroke.g, .svgbob .bob-outline.g{ stroke: #2e8b57; }
+.svgbob polygon.bob-stroke.g, .svgbob circle.bob-stroke.filled.g{ fill: #2e8b57; }
+.svgbob text.g{ fill: #2c8654; }
+.svgbob .bob-fill.g{ fill: #d7f4e0; }</style>
   <defs>
     <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <polygon points="0,0 0,4 4,2 0,0"></polygon>
@@ -135,8 +135,8 @@
   <polygon points="88,116 80,120 88,124" class="filled"></polygon>
   <polygon points="416,148 424,152 416,156" class="filled"></polygon>
   <polygon points="88,180 80,184 88,188" class="filled"></polygon>
-  <line x1="88" y1="184" x2="96" y2="184" class="solid"></line>
-  <line x1="408" y1="184" x2="416" y2="184" class="solid"></line>
+  <line x1="88" y1="184" x2="96" y2="184" class="solid bob-flow bob-flow-back"></line>
+  <line x1="408" y1="184" x2="416" y2="184" class="solid bob-flow"></line>
   <polygon points="416,180 424,184 416,188" class="filled"></polygon>
   <polygon points="88,212 80,216 88,220" class="filled"></polygon>
   <path d="M 240,208 A 16,16 0,0,1 240,224" class="nofill"></path>
@@ -195,9 +195,9 @@
     <line x1="32" y1="40" x2="120" y2="40" class="solid"></line>
     <line x1="76" y1="40" x2="76" y2="416" class="solid"></line>
     <path d="M 124,36 A 4,4 0,0,1 120,40" class="nofill"></path>
-    <line x1="76" y1="88" x2="232" y2="88" class="solid"></line>
-    <line x1="76" y1="152" x2="416" y2="152" class="solid"></line>
-    <line x1="76" y1="248" x2="232" y2="248" class="solid"></line>
+    <line x1="76" y1="88" x2="232" y2="88" class="solid bob-flow"></line>
+    <line x1="76" y1="152" x2="416" y2="152" class="solid bob-flow"></line>
+    <line x1="76" y1="248" x2="232" y2="248" class="solid bob-flow"></line>
   </g>
   <g>
     <path d="M 200,8 A 4,4 0,0,0 196,12" class="nofill"></path>
@@ -220,7 +220,7 @@
     <line x1="368" y1="40" x2="488" y2="40" class="solid"></line>
     <line x1="428" y1="40" x2="428" y2="272" class="solid"></line>
     <path d="M 492,36 A 4,4 0,0,1 488,40" class="nofill"></path>
-    <line x1="88" y1="216" x2="428" y2="216" class="solid"></line>
+    <line x1="88" y1="216" x2="428" y2="216" class="solid bob-flow bob-flow-back"></line>
   </g>
   <g>
     <path d="M 552,8 A 4,4 0,0,0 548,12" class="nofill"></path>
@@ -232,20 +232,20 @@
     <line x1="552" y1="40" x2="672" y2="40" class="solid"></line>
     <line x1="612" y1="40" x2="612" y2="416" class="solid"></line>
     <path d="M 676,36 A 4,4 0,0,1 672,40" class="nofill"></path>
-    <line x1="256" y1="392" x2="612" y2="392" class="solid"></line>
+    <line x1="256" y1="392" x2="612" y2="392" class="solid bob-flow bob-flow-back"></line>
   </g>
   <g>
-    <line x1="88" y1="120" x2="244" y2="120" class="solid"></line>
+    <line x1="88" y1="120" x2="244" y2="120" class="solid bob-flow bob-flow-back"></line>
     <line x1="244" y1="112" x2="244" y2="144" class="solid"></line>
   </g>
   <g>
     <line x1="244" y1="240" x2="244" y2="416" class="solid"></line>
-    <line x1="244" y1="296" x2="416" y2="296" class="solid"></line>
-    <line x1="244" y1="360" x2="600" y2="360" class="solid"></line>
+    <line x1="244" y1="296" x2="416" y2="296" class="solid bob-flow"></line>
+    <line x1="244" y1="360" x2="600" y2="360" class="solid bob-flow"></line>
   </g>
   <g>
     <line x1="428" y1="288" x2="428" y2="336" class="solid"></line>
-    <line x1="256" y1="328" x2="428" y2="328" class="solid"></line>
+    <line x1="256" y1="328" x2="428" y2="328" class="solid bob-flow bob-flow-back"></line>
   </g>
   <g>
     <line x1="428" y1="368" x2="428" y2="384" class="solid"></line>
@@ -284,15 +284,15 @@
   <path d="M 548,36 A 4,4 0,0,0 552,40" class="nofill bob-stroke r" style="fill:none;"></path>
   <line x1="552" y1="40" x2="672" y2="40" class="solid bob-stroke r" style="fill:none;"></line>
   <path d="M 676,36 A 4,4 0,0,1 672,40" class="nofill bob-stroke r" style="fill:none;"></path>
-  <line x1="76" y1="88" x2="232" y2="88" class="solid bob-stroke b" style="fill:none;"></line>
+  <line x1="76" y1="88" x2="232" y2="88" class="solid bob-stroke b bob-flow" style="fill:none;"></line>
   <polygon points="232,84 240,88 232,92" class="filled bob-stroke b"></polygon>
   <polygon points="88,116 80,120 88,124" class="filled bob-stroke b"></polygon>
-  <line x1="88" y1="120" x2="244" y2="120" class="solid bob-stroke b" style="fill:none;"></line>
-  <line x1="244" y1="112" x2="244" y2="144" class="solid bob-stroke b" style="fill:none;"></line>
-  <line x1="76" y1="152" x2="416" y2="152" class="solid bob-stroke b" style="fill:none;"></line>
+  <line x1="88" y1="120" x2="244" y2="120" class="solid bob-stroke b bob-flow bob-flow-back" style="fill:none;"></line>
+  <line x1="244" y1="112" x2="244" y2="144" class="solid bob-stroke b bob-flow bob-flow-back" style="fill:none;"></line>
+  <line x1="76" y1="152" x2="416" y2="152" class="solid bob-stroke b bob-flow" style="fill:none;"></line>
   <polygon points="416,148 424,152 416,156" class="filled bob-stroke b"></polygon>
   <polygon points="88,180 80,184 88,188" class="filled bob-stroke b"></polygon>
-  <line x1="88" y1="184" x2="96" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
+  <line x1="88" y1="184" x2="96" y2="184" class="solid bob-stroke b bob-flow bob-flow-back" style="fill:none;"></line>
   <line x1="104" y1="184" x2="112" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
   <line x1="120" y1="184" x2="128" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
   <line x1="136" y1="184" x2="144" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
@@ -312,22 +312,26 @@
   <line x1="360" y1="184" x2="368" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
   <line x1="376" y1="184" x2="384" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
   <line x1="392" y1="184" x2="400" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
-  <line x1="408" y1="184" x2="416" y2="184" class="solid bob-stroke b" style="fill:none;"></line>
-  <polygon points="416,180 424,184 416,188" class="filled bob-stroke b"></polygon>
+  <line x1="408" y1="184" x2="416" y2="184" class="solid bob-stroke b bob-flow" style="fill:none;"></line>
+  <polygon points="416,180 424,184 416,188" class="filled bob-stroke b bob-flow"></polygon>
   <polygon points="88,212 80,216 88,220" class="filled bob-stroke b"></polygon>
-  <line x1="88" y1="216" x2="428" y2="216" class="solid bob-stroke b" style="fill:none;"></line>
+  <line x1="88" y1="216" x2="428" y2="216" class="solid bob-stroke b bob-flow bob-flow-back" style="fill:none;"></line>
   <path d="M 240,208 A 16,16 0,0,1 240,224" class="nofill bob-stroke b" style="fill:none;"></path>
-  <line x1="76" y1="248" x2="232" y2="248" class="solid bob-stroke b" style="fill:none;"></line>
+  <line x1="76" y1="248" x2="232" y2="248" class="solid bob-stroke b bob-flow" style="fill:none;"></line>
   <polygon points="232,244 240,248 232,252" class="filled bob-stroke b"></polygon>
-  <line x1="244" y1="296" x2="416" y2="296" class="solid bob-stroke k" style="fill:none;"></line>
+  <line x1="244" y1="296" x2="416" y2="296" class="solid bob-stroke k bob-flow" style="fill:none;"></line>
   <polygon points="416,292 424,296 416,300" class="filled bob-stroke k"></polygon>
   <line x1="428" y1="288" x2="428" y2="336" class="solid bob-stroke k" style="fill:none;"></line>
   <polygon points="256,324 248,328 256,332" class="filled bob-stroke k"></polygon>
-  <line x1="256" y1="328" x2="428" y2="328" class="solid bob-stroke k" style="fill:none;"></line>
-  <line x1="244" y1="360" x2="600" y2="360" class="solid bob-stroke g" style="fill:none;"></line>
+  <line x1="256" y1="328" x2="428" y2="328" class="solid bob-stroke k bob-flow bob-flow-back" style="fill:none;"></line>
+  <line x1="244" y1="360" x2="600" y2="360" class="solid bob-stroke g bob-flow" style="fill:none;"></line>
   <polygon points="600,356 608,360 600,364" class="filled bob-stroke g"></polygon>
   <polygon points="256,388 248,392 256,396" class="filled bob-stroke g"></polygon>
-  <line x1="256" y1="392" x2="612" y2="392" class="solid bob-stroke g" style="fill:none;"></line>
+  <line x1="256" y1="392" x2="612" y2="392" class="solid bob-stroke g bob-flow bob-flow-back" style="fill:none;"></line>
   <text x="268" y="444" text-anchor="middle" textLength="56" class="bob-text b">browser</text>
   <text x="592" y="444" text-anchor="middle" textLength="48" class="bob-text k">server</text>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: 12.8; } to { stroke-dasharray: 8 4.8; stroke-dashoffset: 0; } }
+.svgbob .bob-flow { animation: bob-flow 0.6s linear infinite; }
+.svgbob .bob-flow-back { animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

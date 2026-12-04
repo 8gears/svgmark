@@ -12,7 +12,8 @@ documentation = "https://docs.rs/svgmark-core"
 readme = "../../README.md"
 keywords = ["ascii", "diagram", "svg", "svgbob", "text"]
 categories = ["graphics", "text-processing", "visualization"]
-license = "Apache-2.0"
+# fonts/Excalifont-Regular.woff2 is OFL-1.1, see fonts/Excalifont-LICENSE.txt
+license = "Apache-2.0 AND OFL-1.1"
 edition = "2021"
 
 [lib]

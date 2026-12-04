@@ -26,11 +26,11 @@ It is a fork of [svgbob](https://github.com/ivanceras/svgbob).
                    '---------'
 
 # Legend:
-c = #2563eb/#dbeafe
-a = #059669/#d1fae5
-k = #db2777/#fce7f3
-d = #b45309/#fef3c7
-e = #7c3aed
+c = royalblue
+a = seagreen
+k = mediumvioletred
+d = chocolate
+e = blueviolet
 </pre>
 
 </td>
@@ -89,32 +89,66 @@ Put `{name}` on a line, inside a box or right after a word, and define `name` in
 '-------'         '-------'
 
 # Legend:
-b = #2563eb/#dbeafe
-s = #059669
-ok = #16a34a
+b = royalblue
+s = seagreen
+ok = forestgreen
 ```
 
 ![Two colored boxes, build and ship, joined by a green arrow](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/colors.svg)
 
-`#outline/#fill` sets both colors, a single color fills at 25 %, `{ ... }` takes raw CSS.
+A color is any of the 148 CSS color names, `#hex`, `rgb()`, `hsl()` or `oklch()`. A
+single color outlines in that color and fills with a light tint of its hue, `outline/fill`
+sets both, `blue(95%)` is blue at OKLCH lightness 95 %, and `{ ... }` takes raw CSS. The
+colors are computed in OKLCH, so tints keep the hue, and written to the SVG as hex. An
+outline or text that loses contrast against an explicit fill prints a warning.
 A tag that touches two things colors nothing and prints a warning. All placement rules:
 [examples/colors](https://github.com/container-registry/svgmark/blob/master/examples/colors/README.md).
 
 ### Hand-drawn
 
 ```sh
-svgmark diagram.bob --sloppiness 1 -o diagram.svg
-svgmark diagram.bob --sloppiness 1 --embed-font excalifont -o diagram.svg
+svgmark diagram.bob --style sketch -o diagram.svg
+svgmark diagram.bob --style comic -o diagram.svg
 ```
 
 ![The diagram above, drawn by hand](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-sketch.svg)
 
-`--sloppiness` is 0 exact, 1 artist, 2 cartoonist, as in Excalidraw. The strokes come
-from a port of rough.js, seeded from the shape, so the output is reproducible. Text uses
-Excalidraw's fonts when the viewer has them installed; `--embed-font excalifont` puts the
-bundled Excalifont in the svg so it looks the same everywhere, and `--embed-font` also
-takes a ttf, otf, woff or woff2 file. Text is fitted to the
-grid, so any font keeps the alignment.
+`--style` is `precise` (the default), `sketch` or `comic`. `sketch` draws like
+Excalidraw's artist setting and embeds the bundled Excalifont (25 KB), so the svg looks
+the same everywhere. `comic` draws looser and uses Comic Sans where the viewer has it.
+The strokes come from a port of rough.js, seeded from the shape, so the output is
+reproducible. `--font-family` replaces the style's font and turns the embedding off;
+`--embed-font` takes a ttf, otf, woff or woff2 file. Text is fitted to the grid, so any
+font keeps the alignment.
+
+A diagram can carry its own settings as `key: value` lines in the legend. Flags given on
+the command line win over them:
+
+```text
+# Legend:
+style: sketch
+font: Virgil, cursive
+b = #2563eb/#dbeafe
+```
+
+### Animation
+
+```sh
+svgmark diagram.bob --animate draw -o diagram.svg     # draws itself once, in 3 s
+svgmark diagram.bob --animate "draw 5s" -o diagram.svg
+svgmark diagram.bob --animate flow -o diagram.svg     # dashes run along the arrows
+```
+
+![A request flowing from a client through a gateway and an API to Postgres and a queue, drawing itself](https://raw.githubusercontent.com/container-registry/svgmark/master/examples/animation/request-flow-draw.svg)
+
+`draw` strokes the diagram in reading order, as a hand would, and keeps the lines of one
+shape together; fills and text fade in once their outline is drawn. `flow` moves dashes
+along every line that ends in an arrowhead, towards it, and keeps shapes and text still.
+The animation is CSS inside the svg, without JavaScript or SMIL, so it plays in an `<img>`
+tag and on GitHub. It runs once, ends on the full drawing, and stays still for readers who
+ask for reduced motion. Viewers without CSS animation, and png, jpeg and webp output, show
+the static drawing.
+[examples/animation](https://github.com/container-registry/svgmark/blob/master/examples/animation/README.md).
 
 ### Output formats
 
@@ -141,14 +175,14 @@ an alias), formats are `svg`, `png`, `jpeg` and `webp`.
 | `POST /` | JSON `{"diagram_source", "diagram_type", "output_format", "diagram_options"}` |
 
 CLI flags become query parameters or `Kroki-Diagram-Options-*` headers in kebab case:
-`?sloppiness=1&stroke-width=3`. `GET /` is a live editor, `/healthz` and `/metrics` are
+`?style=sketch&stroke-width=3&animate=draw`. `GET /` is a live editor, `/healthz` and `/metrics` are
 for operations. Limits, errors and deployment:
 [docs/service.md](https://github.com/container-registry/svgmark/blob/master/docs/service.md).
 
 ```sh
 svgmark --service --port 3000 &
 curl -s --data-binary @diagram.bob -H 'Content-Type: text/plain' \
-  'http://localhost:3000/svgmark/svg?sloppiness=1' > diagram.svg
+  'http://localhost:3000/svgmark/svg?style=sketch' > diagram.svg
 ```
 
 In Markdown, the encoded form works as an image link. Encode with
@@ -187,7 +221,7 @@ cargo add svgmark-core
 ```
 
 ```rust
-use svgmark_core::{color_warnings, to_svg, to_svg_with_settings, Settings};
+use svgmark_core::{color_warnings, to_svg, to_svg_with_settings, Settings, Style};
 
 // one string per line: rustdoc would hide a code line that starts with `# `
 let diagram = concat!(
@@ -205,12 +239,11 @@ let svg = to_svg(diagram);
 let sketch = to_svg_with_settings(
     diagram,
     &Settings {
-        sloppiness: 1.0,
-        font_family: Settings::HAND_DRAWN_FONT_FAMILY.into(),
+        style: Some(Style::Sketch),
         ..Settings::default()
     },
 );
-assert!(svg.starts_with("<svg") && sketch.starts_with("<svg"));
+assert!(svg.starts_with("<svg") && sketch.contains("@font-face"));
 ```
 
 ## Contributing

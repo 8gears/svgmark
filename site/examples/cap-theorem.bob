@@ -17,10 +17,10 @@
        during a network partition, pick consistency or availability
 
 # Legend:
-t = #64748b/#f1f5f9
-c = #2563eb
-a = #059669
-p = #d97706
-cp = #2563eb
-ap = #059669
-ca = #94a3b8
+t = slategray
+c = royalblue
+a = seagreen
+p = darkorange
+cp = royalblue
+ap = seagreen
+ca = lightslategray

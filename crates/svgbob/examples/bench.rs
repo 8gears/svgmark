@@ -8,7 +8,7 @@ use std::{
     path::{Path, PathBuf},
     time::{Duration, Instant},
 };
-use svgmark_core::Settings;
+use svgmark_core::{Settings, Style};
 
 struct Input {
     name: String,
@@ -181,9 +181,9 @@ fn inputs() -> Vec<Input> {
     v
 }
 
-fn settings(sloppiness: f32) -> Settings {
+fn settings(style: Style) -> Settings {
     Settings {
-        sloppiness,
+        style: Some(style),
         ..Settings::default()
     }
 }
@@ -213,9 +213,9 @@ fn main() {
     if let Some(dir) = dump {
         fs::create_dir_all(&dir).expect("create dump dir");
         for input in &inputs {
-            for s in [0.0, 1.0] {
+            for s in [Style::Precise, Style::Sketch] {
                 let svg = svgmark_core::to_svg_with_settings(&input.bob, &settings(s));
-                fs::write(dir.join(format!("{}.s{}.svg", input.name, s)), svg).expect("write");
+                fs::write(dir.join(format!("{}.{}.svg", input.name, s)), svg).expect("write");
             }
             fs::write(dir.join(format!("{}.compressed.svg", input.name)), svgmark_core::to_svg_string_compressed(&input.bob))
                 .expect("write");
@@ -223,11 +223,11 @@ fn main() {
         return;
     }
 
-    println!("{:<32} {:>8} {:>12} {:>12} {:>6}", "input", "bytes", "s=0 median", "s=1 median", "iters");
+    println!("{:<32} {:>8} {:>12} {:>12} {:>6}", "input", "bytes", "precise", "sketch", "iters");
     for input in &inputs {
         let mut cols = vec![];
         let mut ran = 0;
-        for s in [0.0, 1.0] {
+        for s in [Style::Precise, Style::Sketch] {
             let settings = settings(s);
             let mut times = vec![];
             let started = Instant::now();

@@ -4,8 +4,9 @@
     python3 site/build.py                 # render SVGs, regenerate site/index.html
     python3 site/build.py --out _site     # also assemble a deployable directory
 
-Every example is rendered twice: crisp (<name>.svg) and with --sloppiness 1
-(<name>-sketch.svg). Any warning the CLI prints fails the build.
+Each example is rendered once per view in VIEWS, as NAME.svg, NAME-sketch.svg and
+NAME-comic.svg. Which flags a view uses depends on what `svgmark --help` lists, so the
+site builds with older and newer CLIs alike. Any warning the CLI prints fails the build.
 """
 
 import argparse
@@ -14,6 +15,7 @@ import re
 import shutil
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent
@@ -29,9 +31,27 @@ EXTRA_FILES = {
     "skills/svgmark/SKILL.md": "skill/SKILL.md",
 }
 
-STATIC = ["index.html", "style.css", "favicon.svg"]
+STATIC = ["index.html", "style.css", "site.js", "favicon.svg"]
 
-STACK_ABOVE_PX = 600
+
+@dataclass(frozen=True)
+class View:
+    key: str
+    label: str
+    suffix: str
+    # Each candidate is used only when the CLI lists all of its --flags; the first that fits
+    # wins, and a view with no fitting candidate is left off the page.
+    candidates: tuple
+
+
+VIEWS = (
+    View("precise", "Precise", "", ((),)),
+    View("sketch", "Sketch", "-sketch", (("--style", "sketch"),)),
+    View("comic", "Comic", "-comic", (("--style", "comic"),)),
+)
+
+DEFAULT_VIEW = "precise"
+SOURCE = "source"
 
 
 def find_cli(explicit):
@@ -46,6 +66,21 @@ def find_cli(explicit):
     sys.exit("no svgmark binary; run: cargo build --release")
 
 
+def resolve_views(cli):
+    """Map each view the CLI can render to its arguments."""
+    help_text = subprocess.run([str(cli), "--help"], capture_output=True, text=True, check=True).stdout
+    supported = set(re.findall(r"--[a-z][a-z-]*", help_text))
+    resolved = {}
+    for view in VIEWS:
+        for args in view.candidates:
+            if all(a in supported for a in args if a.startswith("--")):
+                resolved[view.key] = list(args)
+                break
+        else:
+            print(f"view {view.key}: the CLI supports none of its flags, left out")
+    return resolved
+
+
 def render(cli, bob, svg, extra):
     result = subprocess.run(
         [str(cli), str(bob), "-o", str(svg), *extra],
@@ -58,59 +93,151 @@ def render(cli, bob, svg, extra):
     return problems
 
 
-def render_all(cli):
+def svg_path(name, view):
+    return EXAMPLES / f"{name}{view.suffix}.svg"
+
+
+def render_all(cli, views, wanted):
+    """Render every (example, view) pair in wanted and delete renders nothing uses anymore."""
     failures = []
-    bobs = sorted(EXAMPLES.glob("*.bob"))
-    for bob in bobs:
-        for suffix, extra in (("", []), ("-sketch", ["--sloppiness", "1"])):
-            svg = bob.with_name(f"{bob.stem}{suffix}.svg")
-            problems = render(cli, bob, svg, extra)
+    keep = set()
+    for name, keys in sorted(wanted.items()):
+        bob = EXAMPLES / f"{name}.bob"
+        for view in VIEWS:
+            if view.key not in keys or view.key not in views:
+                continue
+            svg = svg_path(name, view)
+            keep.add(svg)
+            problems = render(cli, bob, svg, views[view.key])
             if problems:
-                failures.append(f"{bob.name}{suffix}: {problems}")
-    print(f"rendered {len(bobs)} examples with {cli.name}")
+                failures.append(f"{bob.name} {view.key}: {problems}")
+    for stale in set(EXAMPLES.glob("*.svg")) - keep:
+        stale.unlink()
+        print(f"removed unused {stale.name}")
+    print(f"rendered {len(keep)} SVGs of {len(wanted)} examples with {cli.name}")
     return failures
 
 
-def figure(name, sketch_only=False):
-    bob = EXAMPLES / f"{name}.bob"
-    if not bob.exists():
-        sys.exit(f"template refers to missing example {bob.name}")
-    alt = f"{name} diagram"
-    crisp = (
-        f'<figure><a href="examples/{name}.svg"><img src="examples/{name}.svg" alt="{alt}, crisp" loading="lazy"></a>'
-        f"<figcaption>crisp</figcaption></figure>"
-    )
-    sketch = (
-        f'<figure><a href="examples/{name}-sketch.svg"><img src="examples/{name}-sketch.svg" alt="{alt}, hand-drawn" loading="lazy"></a>'
-        f"<figcaption>--sloppiness 1</figcaption></figure>"
-    )
-    source = html.escape(bob.read_text())
-    # Side by side would shrink wide diagrams below readable size, so stack those.
-    width = re.search(r'<svg[^>]*\swidth="([\d.]+)"', (EXAMPLES / f"{name}.svg").read_text())
-    layout = "pair stack" if width and float(width.group(1)) > STACK_ABOVE_PX else "pair"
-    return (
-        f'<div class="{layout}">{crisp}{sketch}</div>'
-        f'<details><summary>source: {bob.name}</summary><pre class="src">{source}</pre></details>'
-    )
+def svg_size(path):
+    head = path.read_text()[:400]
+    width = re.search(r'<svg[^>]*\swidth="([\d.]+)"', head)
+    height = re.search(r'<svg[^>]*\sheight="([\d.]+)"', head)
+    return round(float(width.group(1))), round(float(height.group(1)))
 
 
-def expand(match):
-    kind, name = match.group(1), match.group(2)
-    if kind == "figure":
-        return figure(name)
-    if kind == "source":
-        return html.escape((EXAMPLES / f"{name}.bob").read_text().rstrip("\n"))
-    if kind == "img":
-        return f'<img src="examples/{name}.svg" alt="{name} rendered" loading="lazy">'
-    if kind == "sketch":
-        return f'<img src="examples/{name}-sketch.svg" alt="{name} hand-drawn" loading="lazy">'
-    sys.exit(f"unknown template marker {match.group(0)}")
+def command(name, args):
+    quoted = [f'"{a}"' if any(c in a for c in " ',") else a for a in args]
+    return " ".join(["svgmark", f"{name}.bob", *quoted])
 
 
-def build_index():
-    text = TEMPLATE.read_text()
-    out = re.sub(r"\{\{(\w+):([\w-]+)\}\}", expand, text)
-    INDEX.write_text(out)
+class Page:
+    def __init__(self, views):
+        self.views = views
+        self.used = {}
+
+    def need(self, name, keys):
+        if not (EXAMPLES / f"{name}.bob").exists():
+            sys.exit(f"template refers to missing example {name}.bob")
+        self.used.setdefault(name, set()).update(keys)
+
+    def collect(self, match):
+        kind, name = match.group(1), match.group(2)
+        if kind in ("figure", "render", "img"):
+            self.need(name, [v.key for v in VIEWS] if kind != "img" else [DEFAULT_VIEW])
+        elif kind == "source":
+            self.need(name, [])
+        else:
+            sys.exit(f"unknown template marker {match.group(0)}")
+        return ""
+
+    def expand(self, match):
+        kind, name = match.group(1), match.group(2)
+        if kind == "figure":
+            return self.switcher(name, with_source=True)
+        if kind == "render":
+            return self.switcher(name, with_source=False)
+        if kind == "source":
+            return html.escape((EXAMPLES / f"{name}.bob").read_text().rstrip("\n"))
+        width, height = svg_size(EXAMPLES / f"{name}.svg")
+        return (
+            f'<img src="examples/{name}.svg" width="{width}" height="{height}" '
+            f'alt="{name} rendered" loading="lazy">'
+        )
+
+    def switcher(self, name, with_source):
+        """One figure, one view visible at a time, switched by CSS radio tabs.
+
+        The radios work without JavaScript; site.js upgrades them to an ARIA tablist.
+        """
+        tabs = [(SOURCE, "Source")] if with_source else []
+        tabs += [(v.key, v.label) for v in VIEWS if v.key in self.views]
+        group = f"v-{name}"
+        radios, labels, panels = [], [], []
+        for key, label in tabs:
+            rid = f"{group}-{key}"
+            checked = " checked" if key == DEFAULT_VIEW else ""
+            radios.append(
+                f'<input type="radio" class="view-radio r-{key}" name="{group}" id="{rid}" '
+                f'value="{key}"{checked}>'
+            )
+            labels.append(f'<label for="{rid}" class="view-tab t-{key}" id="{rid}-tab">{label}</label>')
+            panels.append(self.panel(name, key, label, rid))
+        return (
+            f'<figure class="views" data-example="{name}">'
+            + "".join(radios)
+            + f'<div class="view-tabs" role="radiogroup" aria-label="{name} view">'
+            + "".join(labels)
+            + '</div><div class="view-panels">'
+            + "".join(panels)
+            + "</div>"
+            + "</figure>"
+        )
+
+    def panel(self, name, key, label, rid):
+        attrs = f'class="view-panel p-{key}" id="{rid}-panel" data-view="{key}"'
+        if key == SOURCE:
+            bob = EXAMPLES / f"{name}.bob"
+            source = html.escape(bob.read_text().rstrip("\n"))
+            return (
+                f"<div {attrs}>"
+                f'<pre class="src">{source}</pre>'
+                f'<div class="view-caption"><a href="examples/{bob.name}" download>{bob.name}</a></div>'
+                f"</div>"
+            )
+        view = next(v for v in VIEWS if v.key == key)
+        svg = svg_path(name, view)
+        width, height = svg_size(svg)
+        cmd = html.escape(command(name, self.views[key]))
+        return (
+            f'<div {attrs}>'
+            f'<a class="view-frame" href="examples/{svg.name}" style="aspect-ratio:{width}/{height};max-width:{width}px">'
+            f'<img src="examples/{svg.name}" width="{width}" height="{height}" '
+            f'alt="{name} diagram, {label.lower()}" loading="lazy"></a>'
+            f'<div class="view-caption"><code>{cmd}</code></div>'
+            f"</div>"
+        )
+
+
+MARKER = re.compile(r"\{\{(\w+):([\w-]+)\}\}")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--cli", help="path to the svgmark binary")
+    parser.add_argument("--out", type=Path, help="assemble the deployable site here")
+    args = parser.parse_args()
+
+    cli = find_cli(args.cli)
+    page = Page(resolve_views(cli))
+    template = TEMPLATE.read_text()
+    MARKER.sub(page.collect, template)
+    failures = render_all(cli, page.views, page.used)
+    if failures:
+        print("warnings from the CLI:", *failures, sep="\n  ", file=sys.stderr)
+        sys.exit(1)
+    INDEX.write_text(MARKER.sub(page.expand, template))
+    if args.out:
+        assemble(args.out.resolve())
 
 
 def assemble(out):
@@ -130,21 +257,6 @@ def assemble(out):
         else:
             print(f"skipped {src}: not in this checkout")
     (out / ".nojekyll").touch()
-
-
-def main():
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--cli", help="path to the svgmark binary")
-    parser.add_argument("--out", type=Path, help="assemble the deployable site here")
-    args = parser.parse_args()
-
-    failures = render_all(find_cli(args.cli))
-    if failures:
-        print("warnings from the CLI:", *failures, sep="\n  ", file=sys.stderr)
-        sys.exit(1)
-    build_index()
-    if args.out:
-        assemble(args.out.resolve())
 
 
 if __name__ == "__main__":

@@ -17,9 +17,9 @@
                        '----------------'
 
 # Legend:
-us = #475569/#e2e8f0
-vw = #2563eb/#dbeafe
-ct = #7c3aed/#ede9fe
-md = #059669/#d1fae5
-s = #2563eb
-i = #7c3aed
+us = slategray
+vw = royalblue
+ct = blueviolet
+md = seagreen
+s = royalblue
+i = blueviolet

@@ -16,14 +16,14 @@
      +-----------------------+          +-----------------------+
 
 # Legend:
-l7 = #7c3aed/#ede9fe
-l6 = #7c3aed/#ede9fe
-l5 = #7c3aed/#ede9fe
-ap = #7c3aed/#ede9fe
-l4 = #2563eb/#dbeafe
-tr = #2563eb/#dbeafe
-l3 = #059669/#d1fae5
-in = #059669/#d1fae5
-l2 = #d97706/#fef3c7
-li = #d97706/#fef3c7
-l1 = #475569/#e2e8f0
+l7 = blueviolet
+l6 = blueviolet
+l5 = blueviolet
+ap = blueviolet
+l4 = royalblue
+tr = royalblue
+l3 = seagreen
+in = seagreen
+l2 = darkorange
+li = darkorange
+l1 = slategray

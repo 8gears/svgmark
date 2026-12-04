@@ -2,17 +2,21 @@
 #![allow(unused)]
 #![deny(clippy::all)]
 
+mod animation;
 pub mod buffer;
+mod css_color;
 pub mod map;
 mod merge;
 mod point;
 mod settings;
+mod style;
 pub mod util;
 
 pub use buffer::{
     fragment, fragment::Fragment, Cell, CellBuffer, Direction, FragmentBuffer,
     FragmentSpan, Property, Signal,
 };
+pub use animation::Animation;
 pub use merge::Merge;
 pub use nalgebra;
 pub use point::Point;
@@ -20,6 +24,7 @@ pub use point::Point;
 pub use sauron;
 pub use sauron::Node;
 pub use settings::Settings;
+pub use style::{is_safe_font_family, LegendSettings, Style, EXCALIFONT};
 
 // Runs the README's Rust snippet as a doctest. cfg(doctest) keeps the path, which is
 // outside the published crate, out of normal and packaged builds.
@@ -56,7 +61,7 @@ pub fn to_svg_with_settings(ascii: &str, settings: &Settings) -> String {
     buffer
 }
 
-/// problems with `{tag}`s, which are otherwise skipped silently
+/// problems with `{tag}`s and legend settings, which are otherwise skipped silently
 pub fn color_warnings(ascii: &str) -> Vec<String> {
     CellBuffer::from(ascii).warnings().to_vec()
 }

@@ -13,7 +13,7 @@ RUN --mount=type=cache,target=/usr/local/cargo/registry \
     && cp target/release/svgmark /svgmark
 
 # png, jpeg and webp output draw text with installed fonts, and distroless has none.
-# Excalifont, for sloppiness > 0, is compiled into the binary.
+# Excalifont, for --style sketch, is compiled into the binary.
 FROM debian:12-slim AS fonts
 RUN apt-get update && apt-get install -y --no-install-recommends fonts-dejavu-core \
     && mkdir /fonts && cp /usr/share/fonts/truetype/dejavu/DejaVuSans*.ttf /fonts/ \
@@ -23,7 +23,7 @@ FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /svgmark /usr/local/bin/svgmark
 COPY --from=fonts /fonts/ /usr/share/fonts/dejavu/
 # The OFL requires Excalifont's licence to travel with the binary that embeds it.
-COPY crates/svgbob_cli/fonts/Excalifont-LICENSE.txt /usr/share/doc/svgmark/Excalifont-LICENSE.txt
+COPY crates/svgbob/fonts/Excalifont-LICENSE.txt /usr/share/doc/svgmark/Excalifont-LICENSE.txt
 ENV PORT=3000
 EXPOSE 3000
 USER nonroot:nonroot

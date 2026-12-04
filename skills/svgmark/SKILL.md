@@ -25,11 +25,14 @@ Read it before your first diagram.
    - a tag on plain text in open space has nothing to color and warns; for a color key,
      tag a sample line `---{e}--->` or a small box
    - define every tag name in the legend, the last block of the file, one per line;
-     comments need a space on both sides of the `#`:
+     comments need a space on both sides of the `#`. A color is a CSS name, `#hex`,
+     `rgb()`, `hsl()` or `oklch()`; one color fills with a light tint of it, `COLOR/FILL`
+     sets the fill, and `blue(95%)` is blue at 95 % lightness:
      ```
      # Legend:
-     db = #b45309/#fef3c7
-     e = #dc2626         # arrows
+     db = chocolate
+     q = blue/blue(95%)
+     e = crimson         # arrows
      ```
 3. **Check, then render**.
    ```sh
@@ -38,7 +41,10 @@ Read it before your first diagram.
    ```
    If `svgmark` is not installed, install it with `cargo install --git
    https://github.com/container-registry/svgmark svgmark`.
-   Hand-drawn: add `--sloppiness 1`.
+   Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
+   Animated: add `--animate draw` (draws itself once) or `--animate flow` (dashes run
+   along the arrows), or put `animate: flow` in the legend; review the static render,
+   which is also the animation's last frame.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
    means a tag was ignored. Each warning names the line and column of the tag. Fix it and
    check again until there are none.
@@ -72,10 +78,10 @@ end of [reference.md](reference.md). Worked diagrams: [examples/](examples/).
                        +-----------+
 
 # Legend:
-c = #2563eb/#dbeafe
-a = #7c3aed/#ede9fe
-d = #b45309/#fef3c7
-k = #dc2626/#fee2e2
-h = #2563eb
-q = #64748b
+c = royalblue
+a = blueviolet
+d = chocolate
+k = crimson
+h = royalblue
+q = slategray
 ```

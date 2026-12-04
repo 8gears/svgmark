@@ -5,6 +5,9 @@
   --paper: #ffffff;
   --tint: #f8fafc;
   --accent: #2563eb;
+  --soft: #334155;
+  --bar: rgba(255, 255, 255, 0.95);
+  --drawing: #ffffff;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -33,7 +36,7 @@ code {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--bar);
   border-bottom: 1px solid var(--line);
 }
 
@@ -64,7 +67,7 @@ h1 { font-size: 2.2rem; line-height: 1.2; margin: 1rem 0 0.75rem; }
 h2 { font-size: 1.6rem; margin: 0 0 0.75rem; }
 h3 { font-size: 1.15rem; margin: 2rem 0 0.5rem; }
 
-.lead { font-size: 1.1rem; max-width: 52rem; color: #334155; }
+.lead { font-size: 1.1rem; max-width: 52rem; color: var(--soft); }
 p, ol { max-width: 52rem; }
 
 pre {
@@ -84,7 +87,7 @@ pre {
 .cmd { margin: 1rem 0; background: #0f172a; color: #e2e8f0; border-color: #0f172a; }
 
 .render {
-  background: #fff;
+  background: var(--drawing);
   border: 1px solid var(--line);
   border-radius: 8px;
   padding: 0.75rem;
@@ -136,43 +139,177 @@ td code { white-space: normal; }
 }
 
 .card h3 { margin-top: 0; }
-.card > p { color: #334155; margin-top: 0; }
+.card > p { color: var(--soft); margin-top: 0; }
 
-.pair {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 1rem;
-}
+/* View switcher: one radio per view drives which panel shows. All panels share one grid cell,
+   so the box keeps the size of the largest view and switching never moves the page. */
 
-.pair.stack { grid-template-columns: minmax(0, 1fr); }
-
-figure {
+figure.views {
+  position: relative;
   margin: 0;
+  min-width: 0;
   border: 1px solid var(--line);
   border-radius: 8px;
-  padding: 0.75rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-  min-width: 0;
+  background: var(--paper);
 }
 
-figcaption { font: 12px var(--mono); color: var(--muted); margin-top: 0.5rem; }
+.view-radio {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  pointer-events: none;
+}
 
-details { margin: 0.75rem 0; }
-summary { cursor: pointer; font: 13px var(--mono); color: var(--muted); }
-details pre { margin-top: 0.5rem; }
+.view-tabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  overflow-x: auto;
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px 8px 0 0;
+}
+
+.view-tab {
+  font: 13px var(--mono);
+  padding: 0.3rem 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.view-tab:hover { color: var(--ink); }
+
+.r-source:checked ~ .view-tabs .t-source,
+.r-precise:checked ~ .view-tabs .t-precise,
+.r-sketch:checked ~ .view-tabs .t-sketch,
+.r-comic:checked ~ .view-tabs .t-comic {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+
+.r-source:focus-visible ~ .view-tabs .t-source,
+.r-precise:focus-visible ~ .view-tabs .t-precise,
+.r-sketch:focus-visible ~ .view-tabs .t-sketch,
+.r-comic:focus-visible ~ .view-tabs .t-comic,
+.view-tab:focus-visible,
+.view-panel:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.view-panels {
+  display: grid;
+  padding: 0.75rem;
+}
+
+.view-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  visibility: hidden;
+}
+
+/* display:none, not only visibility, so lazy images of hidden views are not fetched. */
+.view-panel img { display: none; }
+
+.r-source:checked ~ .view-panels .p-source,
+.r-precise:checked ~ .view-panels .p-precise,
+.r-sketch:checked ~ .view-panels .p-sketch,
+.r-comic:checked ~ .view-panels .p-comic { visibility: visible; }
+
+.r-precise:checked ~ .view-panels .p-precise img,
+.r-sketch:checked ~ .view-panels .p-sketch img,
+.r-comic:checked ~ .view-panels .p-comic img { display: block; }
+
+.view-frame {
+  display: block;
+  width: 100%;
+  background: var(--drawing);
+  border-radius: 4px;
+}
+
+.view-frame img { width: 100%; height: auto; }
+
+/* The drawings set the box height; a longer source scrolls instead of padding every drawing
+   with empty space. */
+.p-source { align-items: stretch; contain: size; min-height: 18rem; }
+.p-source pre { flex: 1 1 auto; min-height: 0; overflow: auto; }
+
+.view-caption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+
+.view-caption code { white-space: normal; overflow-wrap: anywhere; }
+
+.copy, .view-all button {
+  font: 12px var(--mono);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  cursor: pointer;
+}
+
+.view-all {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 1rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.view-all[hidden] { display: none; }
+.view-all button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.copy:focus-visible, .view-all button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 footer { padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: 0.9rem; }
 
 @media (max-width: 900px) {
-  .before-after, .spec, .pair { grid-template-columns: minmax(0, 1fr); }
+  .before-after, .spec { grid-template-columns: minmax(0, 1fr); }
   h1 { font-size: 1.7rem; }
 }
 
 @media (max-width: 480px) {
   main, footer, .top nav { padding-left: 0.85rem; padding-right: 0.85rem; }
   pre { font-size: 11px; }
+  .view-tabs { gap: 0.1rem; }
+  .view-tab { font-size: 12px; padding: 0.25rem 0.45rem; }
+  .view-panels { padding: 0.5rem; }
   .top nav { gap: 0.1rem 0.8rem; }
+}
+
+/* The SVGs carry their own white backdrop, so drawings stay on white in dark mode. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e2e8f0;
+    --muted: #94a3b8;
+    --line: #334155;
+    --paper: #0f172a;
+    --tint: #1e293b;
+    --accent: #60a5fa;
+    --soft: #cbd5e1;
+    --bar: rgba(15, 23, 42, 0.95);
+  }
+  .cmd { background: #020617; border-color: var(--line); }
 }

@@ -11,5 +11,5 @@
   "git switch -c feature"       "git commit"         "git merge feature"
 
 # Legend:
-f = #7c3aed
-m = #2563eb
+f = blueviolet
+m = royalblue

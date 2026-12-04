@@ -219,9 +219,15 @@ pub mod parser {
         list(class_and_value(), new_line())
     }
 
-    /// `red` or `red/mistyrose`: a stroke color with an optional fill color
+    /// `red` or `red/mistyrose`: a stroke color with an optional fill color. Inside
+    /// parentheses a token may have spaces and `/`: `rgb(0 0 0 / 1)`, `blue(90%)`.
     fn color_shorthand<'a>() -> Parser<'a, char, LegendValue> {
-        let token = || none_of(" \t\r\n{}/").repeat(1..).map(String::from_iter);
+        let plain = || none_of(" \t\r\n{}/()").repeat(1..).map(String::from_iter);
+        let group = || {
+            (sym('(') * none_of("(){}\r\n").repeat(0..) - sym(')'))
+                .map(|inner| format!("({})", String::from_iter(inner)))
+        };
+        let token = || (plain() | group()).repeat(1..).map(|parts| parts.concat());
         (token() + (sym('/') * token()).opt())
             .map(|(stroke, fill)| LegendValue::Color { stroke, fill })
     }
@@ -266,6 +272,20 @@ pub mod parser {
         css_legend_with_padding().parse(input)
     }
 
+    /// `style: sketch`, a diagram setting next to the class entries of the legend
+    fn legend_setting<'a>() -> Parser<'a, char, (String, String)> {
+        (space() * ident() - space() - sym(':') - space())
+            + none_of("\r\n").repeat(0..).map(String::from_iter)
+            - pom::parser::end()
+    }
+
+    /// the key and value of a legend line that is a setting rather than a class entry
+    pub(crate) fn parse_legend_setting(line: &str) -> Option<(String, String)> {
+        let chars: Vec<char> = line.chars().collect();
+        let setting = legend_setting().parse(&chars).ok();
+        setting
+    }
+
     fn escape_string<'a>() -> pom::parser::Parser<'a, char, (usize, usize)> {
         let escape_sequence = sym('\\') * sym('"'); //escape sequence \"
         let char_string = escape_sequence | none_of("\"");
@@ -283,6 +303,18 @@ pub mod parser {
     #[cfg(test)]
     mod tests {
         use super::*;
+
+        #[test]
+        fn legend_settings_are_key_colon_value() {
+            assert_eq!(
+                parse_legend_setting("  font: 'Comic Neue', cursive"),
+                Some(("font".to_string(), "'Comic Neue', cursive".to_string()))
+            );
+            assert_eq!(parse_legend_setting("animate:"), Some(("animate".to_string(), String::new())));
+            for not_a_setting in ["a = {fill: red;}", "# Legend:", "a b: c", "db = #2563eb/#dbeafe"] {
+                assert_eq!(parse_legend_setting(not_a_setting), None, "{not_a_setting}");
+            }
+        }
 
         #[test]
         fn test_escaped_string() {
@@ -396,6 +428,30 @@ pub mod parser {
                 ]
             );
         }
+        #[test]
+        fn test_legend_color_functions_keep_spaces_and_slashes() {
+            let input = "# Legend:\n\
+                    a = blue/blue(95%)\n\
+                    b = rgb(0 128 128 / 1)/oklch(95% 0.02 200)\n\
+                    c = steelblue\n";
+            let input_chars: Vec<char> = input.chars().collect();
+            let css = css_legend_with_padding()
+                .parse(&input_chars)
+                .expect("should parse");
+            let color = |stroke: &str, fill: Option<&str>| LegendValue::Color {
+                stroke: stroke.into(),
+                fill: fill.map(Into::into),
+            };
+            assert_eq!(
+                css,
+                vec![
+                    ("a".to_string(), color("blue", Some("blue(95%)"))),
+                    ("b".to_string(), color("rgb(0 128 128 / 1)", Some("oklch(95% 0.02 200)"))),
+                    ("c".to_string(), color("steelblue", None)),
+                ]
+            );
+        }
+
         #[test]
         fn test_legend_color_shorthand() {
             let input = "# Legend:\n\

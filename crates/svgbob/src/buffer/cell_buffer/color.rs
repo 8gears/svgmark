@@ -1024,7 +1024,8 @@ impl ColorLayer {
             }
         }
         for (names, text) in &self.texts {
-            let node: Node<MSG> = Fragment::CellText(text.clone()).scale(scale).into();
+            let text = Fragment::CellText(text.clone()).scale(scale);
+            let node: Node<MSG> = sketch::to_node(text, Sketch::from_settings(settings));
             nodes.push(node.merge_attributes([classes(role_classes("bob-text", names))]));
         }
         nodes

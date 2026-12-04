@@ -64,7 +64,7 @@ impl Default for Config {
             cache_max_age: 432_000,
             fonts: Arc::new(BTreeMap::from([(
                 "excalifont".to_string(),
-                crate::output::EXCALIFONT.to_vec(),
+                svgmark_core::EXCALIFONT.to_vec(),
             )])),
             worker: std::env::current_exe().unwrap_or_default(),
         }

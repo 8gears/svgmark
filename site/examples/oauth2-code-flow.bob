@@ -28,10 +28,11 @@
    front channel, through the browser{b}       back channel, server to server{k}
 
 # Legend:
-u = #475569/#e2e8f0
-c = #2563eb/#dbeafe
-a = #d97706/#fef3c7
-r = #059669/#d1fae5
-b = #475569
-k = #d97706
-g = #059669
+animate: flow
+u = slategray
+c = royalblue
+a = darkorange
+r = seagreen
+b = slategray
+k = darkorange
+g = seagreen
