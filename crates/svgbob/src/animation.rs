@@ -2528,7 +2528,7 @@ mod tests {
         assert_eq!(
             heads(&down),
             [
-                r#"<polygon points="24,76 32,76 28,88" class="filled"></polygon>"#
+                r#"<polygon points="24,74 32,74 28,86" class="filled"></polygon>"#
             ]
         );
         let up = plain(".-----.\n| b   |\n'-----'\n   ^\n   |\n.--+--.\n| a   |\n'-----'\n");
@@ -2539,7 +2539,7 @@ mod tests {
         assert_eq!(
             heads(&up),
             [
-                r#"<polygon points="24,52 28,40 32,52" class="filled"></polygon>"#
+                r#"<polygon points="24,54 28,42 32,54" class="filled"></polygon>"#
             ]
         );
         let free = plain("  |\n  v\n");

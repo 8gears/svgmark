@@ -141,7 +141,7 @@
   <polygon points="352,36 360,40 352,44" class="filled bob-fade" style=";--t:1.42s;--d:0.02s"></polygon>
   <line x1="32" y1="56" x2="96" y2="56" class="solid bob-reveal" style=";--t:1.15s;--d:0.09s" pathLength="1"></line>
   <line x1="412" y1="80" x2="412" y2="108" class="solid bob-reveal" style=";--t:1.44s;--d:0.04s" pathLength="1"></line>
-  <polygon points="408,108 416,108 412,120" class="filled bob-fade" style=";--t:1.48s;--d:0.02s"></polygon>
+  <polygon points="408,106 416,106 412,118" class="filled bob-fade" style=";--t:1.48s;--d:0.02s"></polygon>
   <text x="84" y="140" text-anchor="middle" textLength="40" class="bob-fade" style=";--t:2.47s;--d:0.36s">Queue</text>
   <polygon points="128,148 120,152 128,156" class="filled bob-fade" style=";--t:2.04s;--d:0.02s"></polygon>
   <text x="212" y="44" text-anchor="middle" textLength="56" class="bob-fade" style=";--t:0.46s;--d:0.36s">Gateway</text>
@@ -191,7 +191,7 @@
   <line x1="276" y1="40" x2="352" y2="40" class="solid bob-stroke e bob-reveal" style="fill:none; ;--t:0.24s;--d:1.2s" pathLength="1"></line>
   <polygon points="352,36 360,40 352,44" class="filled bob-stroke e bob-fade" style=";--t:1.42s;--d:0.02s"></polygon>
   <line x1="412" y1="80" x2="412" y2="108" class="solid bob-stroke v bob-reveal" style="fill:none; ;--t:1.44s;--d:0.04s" pathLength="1"></line>
-  <polygon points="408,108 416,108 412,120" class="filled bob-stroke v bob-fade" style=";--t:1.44s;--d:0.06s"></polygon>
+  <polygon points="408,106 416,106 412,118" class="filled bob-stroke v bob-fade" style=";--t:1.44s;--d:0.06s"></polygon>
   <line x1="56" y1="128" x2="128" y2="128" class="solid bob-stroke q bob-reveal" style="fill:none; ;--t:2.37s;--d:0.1s" pathLength="1"></line>
   <line x1="56" y1="128" x2="32" y2="176" class="solid bob-stroke q bob-reveal" style="fill:none; ;--t:2.3s;--d:0.17s" pathLength="1"></line>
   <line x1="128" y1="128" x2="104" y2="176" class="solid bob-stroke q bob-reveal" style="fill:none; ;--t:2.37s;--d:0.17s" pathLength="1"></line>
@@ -200,7 +200,7 @@
   <line x1="128" y1="152" x2="364" y2="152" class="solid bob-stroke q bob-reveal" style="fill:none; ;--t:1.64s;--d:0.42s" pathLength="1"></line>
   <path d="M 368,120 A 4,4 0,0,0 364,124" class="nofill bob-stroke p bob-reveal" style="fill:none; ;--t:1.63s;--d:0.01s" pathLength="1"></path>
   <line x1="364" y1="124" x2="364" y2="180" class="solid bob-stroke p bob-reveal" style="fill:none; ;--t:1.63s;--d:0.09s" pathLength="1"></line>
-  <line x1="368" y1="120" x2="464" y2="120" class="solid bob-stroke p bob-reveal" style="fill:none; ;--t:1.48s;--d:0.16s" pathLength="1"></line>
+  <line x1="368" y1="120" x2="464" y2="120" class="solid bob-stroke p bob-reveal" style="fill:none; ;--t:1.5s;--d:0.14s" pathLength="1"></line>
   <path d="M 464,120 A 4,4 0,0,1 468,124" class="nofill bob-stroke p bob-reveal" style="fill:none; ;--t:1.5s;--d:0.57s" pathLength="1"></path>
   <line x1="468" y1="124" x2="468" y2="180" class="solid bob-stroke p bob-reveal" style="fill:none; ;--t:2.06s;--d:0.09s" pathLength="1"></line>
   <path d="M 364,180 A 4,4 0,0,0 368,184" class="nofill bob-stroke p bob-reveal" style="fill:none; ;--t:1.64s;--d:0.66s" pathLength="1"></path>

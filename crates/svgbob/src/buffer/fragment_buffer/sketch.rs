@@ -185,9 +185,22 @@ impl Sketch {
     fn polygon<MSG>(&self, pl: &Polygon) -> Node<MSG> {
         let corners: Vec<P> = pl.points.iter().map(pt).collect();
         let mut pen = self.pen(&corners, self.roughness);
-        let moved: Vec<P> =
-            corners.iter().map(|(x, y)| (x + pen.offset(0.4), y + pen.offset(0.4))).collect();
-        let is_head = moved.len() == 3 && pl.tags.iter().any(|t| t.direction().is_some());
+        let is_head = corners.len() == 3 && pl.tags.iter().any(|t| t.direction().is_some());
+        // the tip stays put: it is placed to end flush with what the arrow points at
+        let tip = is_head.then(|| {
+            (0..3).min_by(|&i, &k| {
+                let side = |v: usize| dist(corners[(v + 1) % 3], corners[(v + 2) % 3]);
+                side(i).total_cmp(&side(k))
+            })
+        });
+        let moved: Vec<P> = corners
+            .iter()
+            .enumerate()
+            .map(|(i, (x, y))| {
+                let (dx, dy) = (pen.offset(0.4), pen.offset(0.4));
+                if tip == Some(Some(i)) { (*x, *y) } else { (x + dx, y + dy) }
+            })
+            .collect();
         if !is_head {
             let points = moved.iter().map(|(x, y)| Point::new(*x, *y)).collect();
             return Polygon { points, ..pl.clone() }.into();
@@ -207,7 +220,9 @@ impl Sketch {
             }
         }
         let node: Node<MSG> = Polygon { points, ..pl.clone() }.into();
-        merge_attributes(node, vec![class("arrowhead")])
+        // the bows can narrow the tip below the default miter limit of 4, which would bevel it
+        // off and leave a gap before the edge it points at
+        merge_attributes(node, vec![class("arrowhead"), attr("stroke-miterlimit", 10)])
     }
 }
 

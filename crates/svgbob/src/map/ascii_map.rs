@@ -1520,14 +1520,15 @@ pub static ASCII_PROPERTIES: Lazy<BTreeMap<char, Property>> = Lazy::new(|| {
                                 line(c, h),
                             ],
                         ),
-                        // the edge below sits half a cell lower: the head reaches it
+                        // the edge below sits half a cell lower: the head reaches it, stopping short by
+                        // the stroke's miter so the tip ends flush with the edge like the shaft's start
                         // |
                         // v
                         // -
                         (
                             top.line_overlap(r, w) && bottom.line_overlap(k, o),
                             vec![
-                                polygon(vec![p, t, w.adjust_y(4.0)], true, vec![ArrowBottom]),
+                                polygon(vec![p.adjust_y(-1.0), t.adjust_y(-1.0), w.adjust_y(3.0)], true, vec![ArrowBottom]),
                                 line(c, r),
                             ],
                         ),
@@ -1626,7 +1627,7 @@ pub static ASCII_PROPERTIES: Lazy<BTreeMap<char, Property>> = Lazy::new(|| {
                         (
                             bottom.line_overlap(c, h) && top.line_overlap(k, o),
                             vec![
-                                polygon(vec![f, c.adjust_y(-4.0), j], true, vec![ArrowTop]),
+                                polygon(vec![f.adjust_y(1.0), c.adjust_y(-3.0), j.adjust_y(1.0)], true, vec![ArrowTop]),
                                 line(h, w),
                             ],
                         ),

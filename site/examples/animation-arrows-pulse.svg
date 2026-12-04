@@ -131,7 +131,7 @@
   <text x="556" y="156" text-anchor="middle" textLength="56" >replica</text>
   <polygon points="144,36 152,40 144,44" class="filled bob-pulse" style=";--c:1.5s"></polygon>
   <polygon points="288,36 296,40 288,44" class="filled bob-pulse" style=";--c:1.5s"></polygon>
-  <polygon points="328,108 336,108 332,120" class="filled bob-pulse" style=";--c:1.5s"></polygon>
+  <polygon points="328,106 336,106 332,118" class="filled bob-pulse" style=";--c:1.5s"></polygon>
   <polygon points="144,132 152,136 144,140" class="filled bob-pulse" style=";--c:1.5s"></polygon>
   <polygon points="376,148 368,152 376,156" class="filled bob-pulse" style=";--c:1.5s"></polygon>
   <line x1="376" y1="152" x2="384" y2="152" class="solid bob-pulse" style=";--c:1.5s"></line>

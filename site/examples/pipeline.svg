@@ -147,7 +147,7 @@
   <polygon points="512,20 520,24 512,28" class="filled"></polygon>
   <text x="540" y="28" text-anchor="middle" >3</text>
   <text x="588" y="28" text-anchor="middle" textLength="72" >fragments</text>
-  <polygon points="568,108 576,108 572,120" class="filled"></polygon>
+  <polygon points="568,106 576,106 572,118" class="filled"></polygon>
   <polygon points="136,132 128,136 136,140" class="filled"></polygon>
   <text x="212" y="140" text-anchor="middle" >6</text>
   <text x="248" y="140" text-anchor="middle" textLength="48" >sketch</text>
@@ -252,7 +252,7 @@
   <line x1="528" y1="56" x2="624" y2="56" class="solid bob-stroke f" style="fill:none;"></line>
   <path d="M 628,52 A 4,4 0,0,1 624,56" class="nofill bob-stroke f" style="fill:none;"></path>
   <line x1="572" y1="56" x2="572" y2="108" class="solid bob-stroke a" style="fill:none;"></line>
-  <polygon points="568,108 576,108 572,120" class="filled bob-stroke a"></polygon>
+  <polygon points="568,106 576,106 572,118" class="filled bob-stroke a"></polygon>
   <polygon points="136,132 128,136 136,140" class="filled bob-stroke a"></polygon>
   <line x1="136" y1="136" x2="196" y2="136" class="solid bob-stroke a" style="fill:none;"></line>
   <polygon points="312,132 304,136 312,140" class="filled bob-stroke a"></polygon>
