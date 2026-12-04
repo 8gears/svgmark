@@ -10,12 +10,11 @@ svgmark converts plain text ASCII diagrams into colorful or animated SVGs. Plain
 in-place diagrams, easy to read, edit and keep current, which on top can turn into
 beautiful SVGs when desired.
 
-<table>
-<tr><th>diagram.bob</th><th>svgmark diagram.bob -o diagram.svg</th></tr>
-<tr>
-<td>
+<img src="https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero.svg" width="480" alt="Rendered diagram: client, gateway, service, auth and queue in color, with arrows flowing between them">
 
-<pre>
+Rendered with `svgmark diagram.bob -o diagram.svg` from this plain text:
+
+```text
   .----------.        .-------------.        .------------.
   |          |        |             |        |            |
   |  client  |---{e}->|   gateway   |---{e}->|  service   |
@@ -38,12 +37,7 @@ s = seagreen
 a = darkorange
 q = mediumvioletred
 e = royalblue
-</pre>
-
-</td>
-<td><img src="https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero.svg" width="480" alt="Rendered diagram: client, gateway, service, auth and queue in color, with arrows flowing between them"></td>
-</tr>
-</table>
+```
 
 [Homepage and gallery](https://container-registry.github.io/svgmark/) ·
 [Color syntax](https://github.com/container-registry/svgmark/blob/master/examples/colors/README.md) ·
