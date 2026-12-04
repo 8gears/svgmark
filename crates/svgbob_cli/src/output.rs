@@ -282,6 +282,13 @@ mod tests {
         assert!(err.contains("the limit is 100 pixels"), "{err}");
     }
 
+    /// how many channel values of two pngs differ, and the largest difference
+    fn pixel_diff(a: &[u8], b: &[u8]) -> (usize, u8) {
+        let (a, b) = (tiny_skia::Pixmap::decode_png(a).unwrap(), tiny_skia::Pixmap::decode_png(b).unwrap());
+        assert_eq!((a.width(), a.height()), (b.width(), b.height()));
+        a.data().iter().zip(b.data()).filter(|(x, y)| x != y).fold((0, 0), |(n, m), (x, y)| (n + 1, m.max(x.abs_diff(*y))))
+    }
+
     #[test]
     fn animated_svg_rasterizes_to_the_static_drawing() {
         let bob = include_str!("../../../examples/colors/harbor-architecture.bob");
@@ -296,7 +303,10 @@ mod tests {
             for animation in ["reveal", "draw", "flow", "pulse"] {
                 let animated = Settings { animation: Some(animation.parse().unwrap()), ..still.clone() };
                 assert!(svg(bob, &animated).0.contains("@keyframes"));
-                assert!(png(&animated) == expected, "{animation} at sloppiness {sloppiness}");
+                let (count, most) = pixel_diff(&png(&animated), &expected);
+                // a line cut in two for the animation draws its antialiased edge twice where
+                // the halves meet; anything left hidden would differ by far more
+                assert!(count <= 64 && most <= 48, "{animation} at sloppiness {sloppiness}: {count} differ, by up to {most}");
             }
         }
     }

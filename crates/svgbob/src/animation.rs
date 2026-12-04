@@ -278,11 +278,10 @@ fn split_at_tees<MSG>(svg: &mut Node<MSG>, settings: &Settings, geo: &Scale) {
             sauron::svg::line(attrs, [])
         };
         let pieces: Vec<Node<MSG>> = cuts.windows(2).map(|w| piece(w[0], w[1])).collect();
-        let mut pieces = pieces.into_iter();
-        if let (Some(first), Some(children)) = (pieces.next(), parent.children_mut()) {
-            children[index[0]] = first;
+        // in a group where the line was, so they are drawn in its turn
+        if let Some(children) = parent.children_mut() {
+            children[index[0]] = sauron::svg::g([], pieces);
         }
-        parent.add_children(pieces).ok();
     }
 }
 
