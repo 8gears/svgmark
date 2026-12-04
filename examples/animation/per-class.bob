@@ -1,0 +1,22 @@
+                     .------------.          .------------.
+  .----------.       |            |          |            |
+ ( Client {c} )-{e}->| Gateway {g}|---{e}--->|  API {a}   |
+  '----------'       |            |          |            |
+                     '------------'          '------------'
+                                                  {v}
+                                                   v
+       _________                             .------------.
+      / Queue  /                             |            |
+     / {q}    /<-----------{q}---------------|  Postgres  |
+    /________/                               |    {p}     |
+                                             '------------'
+
+# Legend:
+animate: flow
+c = #2563eb/#dbeafe
+g = #7c3aed/#ede9fe/animate: pulse
+a = #059669/#d1fae5
+p = #b45309/#fef3c7/animate: draw 3s
+q = #db2777/#fce7f3/animate: draw
+e = #2563eb
+v = #7c3aed

@@ -253,7 +253,8 @@ c = { fill: cornsilk; stroke: darkorange; stroke-dasharray: 6 3; }</pre><div cla
   <pre class="ascii"># Legend:
 animate: flow               # marching dashes, 1s per dash
 animate: draw 3s            # each arrow draws itself, holds, and starts again
-animate: pulse              # arrows fade out and in</pre>
+animate: pulse              # arrows fade out and in
+db = royalblue/lavender/animate: draw 3s   # what is tagged {db}, box or arrow, draws itself</pre>
   <figure class="views" data-example="tcp-handshake"><input type="radio" class="view-radio r-source" name="a-tcp-handshake" id="a-tcp-handshake-source" value="source"><input type="radio" class="view-radio r-flow" name="a-tcp-handshake" id="a-tcp-handshake-flow" value="flow" checked><input type="radio" class="view-radio r-draw" name="a-tcp-handshake" id="a-tcp-handshake-draw" value="draw"><input type="radio" class="view-radio r-pulse" name="a-tcp-handshake" id="a-tcp-handshake-pulse" value="pulse"><div class="view-tabs" role="radiogroup" aria-label="tcp-handshake view"><label for="a-tcp-handshake-source" class="view-tab t-source" id="a-tcp-handshake-source-tab">Source</label><label for="a-tcp-handshake-flow" class="view-tab t-flow" id="a-tcp-handshake-flow-tab">Flow</label><label for="a-tcp-handshake-draw" class="view-tab t-draw" id="a-tcp-handshake-draw-tab">Draw</label><label for="a-tcp-handshake-pulse" class="view-tab t-pulse" id="a-tcp-handshake-pulse-tab">Pulse</label></div><div class="view-panels"><div class="view-panel p-source" id="a-tcp-handshake-source-panel" data-view="source"><pre class="src">            .--------.                            .--------.
             | Client |{c}                         | Server |{s}
             &#x27;---+----&#x27;                            &#x27;---+----&#x27;
@@ -282,7 +283,8 @@ a = blueviolet</pre><div class="view-caption"><a href="examples/tcp-handshake.bo
   <p>It is CSS in the svg's own <code>&lt;style&gt;</code>, so it plays in an
   <code>&lt;img&gt;</code> tag and on GitHub. Readers who ask for reduced motion, and png,
   jpeg and webp output, get the static drawing. <code>animate: reveal</code> draws the
-  whole diagram once, stroke by stroke.</p>
+  whole diagram once, stroke by stroke. A color entry's own <code>animate:</code> wins over
+  the diagram's on what its class is on, boxes included, and works without one.</p>
 </section>
 
 <section id="cli">

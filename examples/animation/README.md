@@ -40,6 +40,34 @@ A duration sets the cycle: `--animate "draw 3s"`, `flow 0.5s` (0.1 to 20 s; `rev
 
 ![reveal, hand-drawn](request-flow-sketch-reveal.svg)
 
+## Per class
+
+A color entry in the legend can animate its own class, boxes included. It wins over
+`animate:` and `--animate`, which move the arrows only, and works without them.
+[per-class.bob](per-class.bob) flows its arrows, pulses the gateway, and draws Postgres and
+the queue with the arrow tagged `{q}`:
+
+```
+# Legend:
+animate: flow
+g = #7c3aed/#ede9fe/animate: pulse
+p = #b45309/#fef3c7/animate: draw 3s
+q = #db2777/#fce7f3/animate: draw
+```
+
+![per class](per-class.svg)
+
+![per class, comic](per-class-comic.svg)
+
+- The value is `none`, `flow`, `draw` or `pulse`, with an optional duration. Without a fill
+  it is `c = red/animate: flow` or `c = red//animate: flow`. `none` keeps what is tagged
+  still under a diagram-wide `animate:`.
+- A tagged line takes its whole arrow along, head included.
+- A tagged shape's outline marches with `flow`, draws itself as one pen stroke with `draw`,
+  and fades with `pulse`. Its fill and the text in it show once it is whole, or fade with
+  it.
+- `reveal` is for the whole diagram only; on a class it warns and the entry is ignored.
+
 How it behaves:
 
 - An arrow is the lines that lead to an arrowhead, walked back from it. A line that runs

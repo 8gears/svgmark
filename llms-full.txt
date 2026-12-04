@@ -38,7 +38,8 @@ Source: https://github.com/container-registry/svgmark
    https://github.com/container-registry/svgmark svgmark`.
    Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
    Animated: add `--animate flow` (dashes march along the arrows), `draw` (each arrow draws
-   itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. An arrow with a
+   itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. To move one box
+   or arrow differently, give its class its own: `db = royalblue/lavender/animate: draw`. An arrow with a
    head at both ends flows back and forth and draws from its middle. Review the static
    render.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)
@@ -328,10 +329,17 @@ c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 |---|---|
 | `a = COLOR` | outline, line and text in COLOR; fill a light tint of COLOR's hue |
 | `a = STROKE/FILL` | outline, line and text in STROKE; fill in FILL |
+| `a = STROKE/FILL/animate: A` | as above, and what is tagged `a` animates with `none`, `flow`, `draw` or `pulse`, whatever `--animate` says; no fill: `a = STROKE/animate: A` |
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
 | `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
 | `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
 | `animate: A` | as `--animate`: `flow`, `draw`, `pulse`, `reveal` or `none`, with an optional duration such as `draw 3s` |
+
+`animate:` and `--animate` move the arrows only. A class's own `animate:` moves what the
+class is on, and wins: a tagged arrow line takes its whole arrow along; a tagged shape's
+outline marches (`flow`), draws itself as one pen stroke (`draw`) or fades (`pulse`), and
+its fill and the text in it show when it is whole or fade with it. `reveal` is for the
+whole diagram, not a class.
 
 - COLOR is one of the 148 CSS color names (`steelblue`, `tomato`), `#hex`, `rgb()`,
   `hsl()` or `oklch(L C H)`: `royalblue`, `#2563eb`, `rgb(37 99 235)`, `oklch(55% 0.2 262)`.

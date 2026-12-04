@@ -162,12 +162,14 @@ c = { fill: gold; }         # raw css, applied as is to .c</pre>
   <pre class="ascii"># Legend:
 animate: flow               # marching dashes, 1s per dash
 animate: draw 3s            # each arrow draws itself, holds, and starts again
-animate: pulse              # arrows fade out and in</pre>
+animate: pulse              # arrows fade out and in
+db = royalblue/lavender/animate: draw 3s   # what is tagged {db}, box or arrow, draws itself</pre>
   {{animations:tcp-handshake}}
   <p>It is CSS in the svg's own <code>&lt;style&gt;</code>, so it plays in an
   <code>&lt;img&gt;</code> tag and on GitHub. Readers who ask for reduced motion, and png,
   jpeg and webp output, get the static drawing. <code>animate: reveal</code> draws the
-  whole diagram once, stroke by stroke.</p>
+  whole diagram once, stroke by stroke. A color entry's own <code>animate:</code> wins over
+  the diagram's on what its class is on, boxes included, and works without one.</p>
 </section>
 
 <section id="cli">

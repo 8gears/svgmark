@@ -43,7 +43,8 @@ Read it before your first diagram.
    https://github.com/container-registry/svgmark svgmark`.
    Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
    Animated: add `--animate flow` (dashes march along the arrows), `draw` (each arrow draws
-   itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. An arrow with a
+   itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. To move one box
+   or arrow differently, give its class its own: `db = royalblue/lavender/animate: draw`. An arrow with a
    head at both ends flows back and forth and draws from its middle. Review the static
    render.
 4. **Treat any warning as a failure.** A warning on stderr (exit 3 with `--check`/`--strict`)

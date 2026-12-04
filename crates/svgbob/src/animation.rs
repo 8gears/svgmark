@@ -144,23 +144,24 @@ impl fmt::Display for Animation {
 }
 
 /// Adds the animation to `svg`, the root that `CellBuffer` builds.
-pub(crate) fn apply<MSG>(svg: &mut Node<MSG>, settings: &Settings) {
-    let animation = settings.animation.unwrap_or(Animation::None);
-    if animation == Animation::None || !settings.include_styles {
+pub(crate) fn apply<MSG>(
+    svg: &mut Node<MSG>,
+    settings: &Settings,
+    classes: &[(String, Animation)],
+) {
+    let global = settings.animation.unwrap_or(Animation::None);
+    if !settings.include_styles
+        || (global == Animation::None && classes.is_empty())
+    {
         return;
     }
     let mut items = vec![];
     collect(svg, &mut vec![], &mut items, settings);
     let geo = Scale::new(settings);
-    let (marks, rules) = match animation {
-        Animation::Reveal { seconds } => {
-            (reveal(&items, &geo, seconds), reveal_css())
-        }
-        Animation::Draw { seconds } => draw(&items, &geo, seconds),
-        Animation::Flow { seconds } => flow(&items, &geo, seconds),
-        Animation::Pulse { seconds } => pulse(&items, &geo, seconds),
-        Animation::None => return,
-    };
+    let (marks, rules) = plan(&items, &geo, global, classes);
+    if rules.is_empty() {
+        return;
+    }
     for (item, mark) in items.iter().zip(marks) {
         if let Some(mark) = mark {
             if let Some(node) = node_at(svg, &item.path) {
@@ -1371,58 +1372,402 @@ fn other_end(edge: &(usize, usize, usize), n: usize) -> usize {
     }
 }
 
-/// `flow`: dashes march along each arrow towards its head.
-///
-/// Every line of an arrow takes its dashes from one pattern laid along the arrow from
-/// its head, so the pieces of an arrow, the dashes of a dashed one included, move as one
-/// line: `--o` places the line on the pattern and `--s` says which way its path runs.
-fn flow(
+/// What each element does: the diagram's animation on its arrows, or `reveal` on all of
+/// it, and a legend class's own `animate:` on what the class is on, which wins. An arrow
+/// with one line in such a class moves as that class says; a shape in it takes the fill
+/// and text inside along.
+fn plan(
     items: &[Item],
     geo: &Scale,
-    seconds: f32,
+    global: Animation,
+    classes: &[(String, Animation)],
 ) -> (Vec<Option<Mark>>, String) {
+    let own = |i: usize| {
+        items[i]
+            .color_classes()
+            .find_map(|c| classes.iter().find(|(k, _)| k == c).map(|(_, a)| *a))
+    };
+    let mut css = Rules::default();
+    let mut marks: Vec<Option<Mark>> = match global {
+        Animation::Reveal { seconds } => {
+            css.reveal = true;
+            reveal(items, geo, seconds)
+        }
+        _ => (0..items.len()).map(|_| None).collect(),
+    };
+    let looping = !matches!(global, Animation::None | Animation::Reveal { .. });
     let (routes, legs) = arrows(items, geo);
-    let (dash, gap) = (geo.cell.max(1.0), (geo.cell * 0.6).max(1.0));
-    let period = dash + gap;
-    // the dashes of a dashed line are already dashes: dashing them again only switches
-    // them on and off, so they slide along the line instead, one dash and gap per cycle
-    let slot = 2.0 * geo.cell;
-    let marks = (0..items.len())
-        .map(|i| {
-            let leg = legs.get(&i)?;
+    let mut taken = vec![false; items.len()];
+    for (r, route) in routes.iter().enumerate() {
+        let members: Vec<usize> = legs
+            .iter()
+            .filter(|(_, leg)| leg.route == r)
+            .map(|(i, _)| *i)
+            .chain(route.heads.iter().copied())
+            .collect();
+        let chosen = members.iter().find_map(|i| own(*i));
+        let Some(animation) = chosen.or(looping.then_some(global)) else {
+            continue;
+        };
+        for i in members {
+            taken[i] = true;
+            marks[i] = match legs.get(&i) {
+                Some(leg) => {
+                    arrow_mark(animation, items, i, leg, route, geo, &mut css)
+                }
+                None => head_mark(animation, &mut css),
+            };
+        }
+    }
+    let mut shape: Vec<Option<Animation>> = (0..items.len())
+        .map(|i| if taken[i] { None } else { own(i) })
+        .collect();
+    // a colored stroke is drawn over a plain one, which has to go along
+    let shadows = shadows(items, geo);
+    for (colored, owners) in &shadows {
+        if let Some(animation) = shape[*colored] {
+            for owner in owners.iter().filter(|o| !taken[**o]) {
+                shape[*owner] = Some(animation);
+            }
+        }
+    }
+    // fills, then text: a box of four lines holds nothing, its fill holds the text
+    for kind in [Kind::Fill, Kind::Text] {
+        let around: Vec<(usize, Animation)> = (0..items.len())
+            .filter_map(|i| Some((i, shape[i]?)))
+            .filter(|(i, _)| items[*i].kind != Kind::Text)
+            .collect();
+        for i in 0..items.len() {
+            if taken[i] || shape[i].is_some() || items[i].kind != kind {
+                continue;
+            }
+            let c = center(&items[i]);
+            shape[i] = around
+                .iter()
+                .find(|(o, _)| *o != i && encloses(&items[*o], c))
+                .map(|(_, a)| *a);
+        }
+    }
+    let windows = draw_windows(items, &shape, &shadows, geo);
+    for (i, animation) in shape.into_iter().enumerate() {
+        if let Some(animation) = animation {
+            marks[i] = shape_mark(animation, &items[i], windows[i], &mut css);
+        }
+    }
+    (marks, css.render(geo))
+}
+
+/// The css the marks need: shared keyframes and rules once, a line's own `draw`
+/// keyframes once for all the lines that lie alike.
+#[derive(Default)]
+struct Rules {
+    reveal: bool,
+    flow: bool,
+    pulse: bool,
+    draw: bool,
+    /// keyframes body to name
+    frames: BTreeMap<String, String>,
+}
+
+impl Rules {
+    fn draw_frames(&mut self, body: String) -> String {
+        self.draw = true;
+        let count = self.frames.len();
+        self.frames
+            .entry(body)
+            .or_insert_with(|| format!("bob-draw-{count}"))
+            .clone()
+    }
+
+    fn render(&self, geo: &Scale) -> String {
+        let mut css = vec![];
+        if self.reveal {
+            css.push(reveal_css());
+        }
+        if self.flow {
+            css.push(flow_css(geo));
+        }
+        if self.pulse {
+            css.push(
+                "@keyframes bob-pulse { 50% { opacity: 0.25; } }\n\
+                 .svgbob .bob-pulse { animation: bob-pulse var(--c) cubic-bezier(0.4, 0, 0.6, 1) infinite; }"
+                    .to_string(),
+            );
+        }
+        if self.draw {
+            let pct = |t: f32| format!("{}%", short(t * 100.0));
+            css.push(format!(
+                "@keyframes bob-head {{ 0%, {} {{ opacity: 0; }} {}, 100% {{ opacity: 1; }} }}",
+                pct(DRAW_SHARE - 0.001),
+                pct(DRAW_SHARE)
+            ));
+            css.extend(
+                self.frames.iter().map(|(body, name)| {
+                    format!("@keyframes {name} {{ {body} }}")
+                }),
+            );
+            css.push(
+                ".svgbob .bob-draw { animation-duration: var(--c); animation-timing-function: linear; animation-iteration-count: infinite; }"
+                    .to_string(),
+            );
+        }
+        css.join("\n")
+    }
+}
+
+/// the flow pattern of a solid line: a cell of dash, a little over half of gap
+fn flow_pattern(geo: &Scale) -> (f32, f32) {
+    (geo.cell.max(1.0), (geo.cell * 0.6).max(1.0))
+}
+
+/// the length a sliding dash moves: a dash and a gap of a dashed line
+fn slide_slot(geo: &Scale) -> f32 {
+    2.0 * geo.cell
+}
+
+/// `flow`: dashes march along each arrow, towards its head; an arrow with a head at both
+/// ends marches three dashes out and back. The dashes of a dashed line are dashes already:
+/// dashing them again only switches them on and off, so they slide along the line
+/// instead, one dash and gap per cycle.
+///
+/// `draw`: each arrow draws itself from its far end to its head, its heads appear when it
+/// is whole, it holds, and starts again. An arrow with a head at both ends starts in its
+/// middle and grows towards both heads at once. A line draws while the front passes over
+/// it, so it gets keyframes of its own.
+///
+/// `pulse`: each arrow fades out and in.
+fn arrow_mark(
+    animation: Animation,
+    items: &[Item],
+    i: usize,
+    leg: &Leg,
+    route: &Route,
+    geo: &Scale,
+    css: &mut Rules,
+) -> Option<Mark> {
+    let item = &items[i];
+    match animation {
+        Animation::Flow { seconds } => {
+            css.flow = true;
             let mut class = String::from("bob-flow");
             let style = if leg.dashed {
                 class.push_str(" bob-slide");
-                let item = &items[i];
                 let (a, b) = if leg.forward() {
                     (item.start(), item.end())
                 } else {
                     (item.end(), item.start())
                 };
                 let len = dist(a, b).max(1e-3);
+                let slot = slide_slot(geo);
                 format!(
                     "--x:{}px;--y:{}px",
                     short((b.0 - a.0) / len * slot),
                     short((b.1 - a.1) / len * slot)
                 )
             } else {
+                let (dash, gap) = flow_pattern(geo);
                 let (o, s) = if leg.forward() {
                     (-leg.start, 1)
                 } else {
                     (leg.start + dash, -1)
                 };
-                format!("--o:{}px;--s:{s}", short(o.rem_euclid(period)))
+                format!("--o:{}px;--s:{s}", short(o.rem_euclid(dash + gap)))
             };
-            if routes[leg.route].alternate {
+            if route.alternate {
                 class.push_str(" bob-alternate");
             }
             Some(Mark {
                 class,
-                style,
+                style: format!("{style};--c:{}", secs(seconds)),
                 path_length: None,
             })
-        })
+        }
+        Animation::Draw { seconds } => {
+            let markers = item.classes.iter().any(|c| c.contains("_marked_"));
+            let name = css.draw_frames(keyframe_stops(
+                &reveal_stops(leg, route),
+                markers,
+                item,
+            ));
+            Some(draw_mark(&name, seconds, Some(item)))
+        }
+        Animation::Pulse { seconds } => Some(pulse_mark(seconds, css)),
+        Animation::None | Animation::Reveal { .. } => None,
+    }
+}
+
+/// An arrowhead shows once its arrow is drawn and fades with it; dashes do not flow on it.
+fn head_mark(animation: Animation, css: &mut Rules) -> Option<Mark> {
+    match animation {
+        Animation::Draw { seconds } => {
+            css.draw = true;
+            Some(draw_mark("bob-head", seconds, None))
+        }
+        Animation::Pulse { seconds } => Some(pulse_mark(seconds, css)),
+        _ => None,
+    }
+}
+
+/// A shape in a class with an animation of its own: its outline marches, draws itself or
+/// fades as an arrow does; what has no length to draw shows when the outline is whole,
+/// and text fades in place of flowing.
+fn shape_mark(
+    animation: Animation,
+    item: &Item,
+    window: Option<Window>,
+    css: &mut Rules,
+) -> Option<Mark> {
+    let stroke = item.kind == Kind::Stroke && item.tag != "polygon";
+    match animation {
+        Animation::Flow { seconds } if stroke => {
+            css.flow = true;
+            Some(Mark {
+                class: "bob-flow".to_string(),
+                style: format!("--o:0px;--s:1;--c:{}", secs(seconds)),
+                path_length: None,
+            })
+        }
+        Animation::Flow { seconds } if item.kind == Kind::Text => {
+            Some(pulse_mark(seconds, css))
+        }
+        Animation::Draw { seconds }
+            if stroke && !matches!(window, Some(Window::Whole)) =>
+        {
+            let markers = item.classes.iter().any(|c| c.contains("_marked_"));
+            let (from, to, reversed) = match window {
+                Some(Window::Stroke { from, to, reversed }) => {
+                    (from, to, reversed)
+                }
+                _ => (0.0, DRAW_SHARE, false),
+            };
+            // nothing yet, at the end the pen enters
+            let empty = if reversed { 1.0 } else { 0.0 };
+            let mut stops = vec![];
+            if from > 0.0 {
+                stops.push((0.0, empty, empty));
+            }
+            stops.extend([
+                (from, empty, empty),
+                (to, 0.0, 1.0),
+                (1.0, 0.0, 1.0),
+            ]);
+            let name = css.draw_frames(keyframe_stops(&stops, markers, item));
+            Some(draw_mark(&name, seconds, Some(item)))
+        }
+        Animation::Draw { seconds } => {
+            css.draw = true;
+            Some(draw_mark("bob-head", seconds, None))
+        }
+        Animation::Pulse { seconds } => Some(pulse_mark(seconds, css)),
+        _ => None,
+    }
+}
+
+/// When a stroke of a shape that `draw`s itself draws.
+#[derive(Debug, Clone, Copy)]
+enum Window {
+    /// over this share of the cycle; `reversed` from its end
+    Stroke { from: f32, to: f32, reversed: bool },
+    /// once the shape is whole: a plain stroke under a colored one, which would run
+    /// ahead of it where one colored stroke covers several plain ones
+    Whole,
+}
+
+/// The strokes that touch go one after the other, as one pen stroke, like `reveal` does,
+/// done by the time an arrow is.
+fn draw_windows(
+    items: &[Item],
+    shape: &[Option<Animation>],
+    shadows: &BTreeMap<usize, Vec<usize>>,
+    geo: &Scale,
+) -> Vec<Option<Window>> {
+    let drawn = |i: usize| {
+        matches!(shape[i], Some(Animation::Draw { .. }))
+            && items[i].kind == Kind::Stroke
+            && items[i].tag != "polygon"
+    };
+    let mut windows = vec![None; items.len()];
+    for (colored, owners) in shadows {
+        if drawn(*colored) {
+            for o in owners.iter().filter(|o| drawn(**o)) {
+                windows[*o] = Some(Window::Whole);
+            }
+        }
+    }
+    let strokes: Vec<usize> = (0..items.len())
+        .filter(|i| drawn(*i) && windows[*i].is_none())
         .collect();
+    let mut done = vec![false; items.len()];
+    for first in &strokes {
+        if done[*first] {
+            continue;
+        }
+        // the strokes that touch it, of the same animation
+        let mut group = vec![*first];
+        done[*first] = true;
+        let mut k = 0;
+        while k < group.len() {
+            let at = group[k];
+            for s in &strokes {
+                if !done[*s]
+                    && shape[*s] == shape[at]
+                    && touch(&items[at], &items[*s], geo.near)
+                {
+                    done[*s] = true;
+                    group.push(*s);
+                }
+            }
+            k += 1;
+        }
+        let order = drawing_order(items, &group, geo);
+        let weight = |i: usize| items[i].longest.max(geo.cell);
+        let total: f32 = order.iter().map(|i| weight(*i)).sum::<f32>().max(1.0);
+        let mut clock = 0.0;
+        // the pen goes on from where it is: a stroke whose end is nearer draws backwards
+        let mut pen: Option<P> = None;
+        for i in order {
+            let next = clock + weight(i) / total * DRAW_SHARE;
+            let (a, b) = (items[i].start(), items[i].end());
+            let reversed = pen.is_some_and(|p| dist(p, b) < dist(p, a));
+            windows[i] = Some(Window::Stroke {
+                from: clock,
+                to: next,
+                reversed,
+            });
+            pen = Some(if reversed { a } else { b });
+            clock = next;
+        }
+    }
+    windows
+}
+
+/// `line` draws along its path; without one the element shows at once when its name says
+fn draw_mark(name: &str, seconds: f32, line: Option<&Item>) -> Mark {
+    Mark {
+        class: "bob-draw".to_string(),
+        style: format!("animation-name:{name};--c:{}", secs(seconds)),
+        path_length: line.map(|item| {
+            if item.longest > 0.0 {
+                item.length / item.longest
+            } else {
+                1.0
+            }
+        }),
+    }
+}
+
+fn pulse_mark(seconds: f32, css: &mut Rules) -> Mark {
+    css.pulse = true;
+    Mark {
+        class: "bob-pulse".to_string(),
+        style: format!("--c:{}", secs(seconds)),
+        path_length: None,
+    }
+}
+
+fn flow_css(geo: &Scale) -> String {
+    let (dash, gap) = flow_pattern(geo);
+    let period = dash + gap;
     let pattern = format!("stroke-dasharray: {} {};", short(dash), short(gap));
     let march = |name: &str, periods: f32| {
         format!(
@@ -1443,117 +1788,22 @@ fn flow(
     };
     // `alternate` runs three periods out and back, as Excalidraw Animate does; a sliding
     // dash goes one slot out and back, so it stays clear of its neighbours' places
-    let css = [
+    [
         march("bob-flow", 1.0),
         march("bob-flow-alternate", 3.0),
         slide("bob-slide", 0.0, 1.0),
         slide("bob-slide-alternate", -0.5, 0.5),
-        format!(
-            ".svgbob .bob-flow {{ animation: bob-flow {t} linear infinite; }}\n\
-             .svgbob .bob-flow.bob-alternate {{ animation: bob-flow-alternate {t3} linear infinite alternate; }}\n\
-             .svgbob .bob-flow.bob-slide {{ animation: bob-slide {t} linear infinite; }}\n\
-             .svgbob .bob-flow.bob-slide.bob-alternate {{ animation: bob-slide-alternate {t} ease-in-out infinite alternate; }}",
-            t = secs(seconds),
-            t3 = secs(seconds * 3.0)
-        ),
+        ".svgbob .bob-flow { animation: bob-flow var(--c) linear infinite; }\n\
+         .svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate; }\n\
+         .svgbob .bob-flow.bob-slide { animation: bob-slide var(--c) linear infinite; }\n\
+         .svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate var(--c) ease-in-out infinite alternate; }"
+            .to_string(),
     ]
-    .join("\n");
-    (marks, css)
-}
-
-/// `pulse`: each arrow fades out and in.
-fn pulse(
-    items: &[Item],
-    geo: &Scale,
-    seconds: f32,
-) -> (Vec<Option<Mark>>, String) {
-    let (routes, legs) = arrows(items, geo);
-    let heads: Vec<usize> = routes
-        .iter()
-        .flat_map(|r| r.heads.iter().copied())
-        .collect();
-    let marks = (0..items.len())
-        .map(|i| {
-            (legs.contains_key(&i) || heads.contains(&i)).then(|| Mark {
-                class: "bob-pulse".to_string(),
-                style: String::new(),
-                path_length: None,
-            })
-        })
-        .collect();
-    let css = format!(
-        "@keyframes bob-pulse {{ 50% {{ opacity: 0.25; }} }}\n\
-         .svgbob .bob-pulse {{ animation: bob-pulse {} cubic-bezier(0.4, 0, 0.6, 1) infinite; }}",
-        secs(seconds)
-    );
-    (marks, css)
+    .join("\n")
 }
 
 /// share of a `draw` cycle the arrow takes to draw itself; the rest it holds
 const DRAW_SHARE: f32 = 0.7;
-
-/// `draw`: each arrow draws itself from its far end to its head, its heads appear when it
-/// is whole, it holds, and starts again. An arrow with a head at both ends starts in its
-/// middle and grows towards both heads at once.
-///
-/// A line of an arrow draws while the front passes over it, so it gets keyframes of its
-/// own; lines that lie alike share them.
-fn draw(
-    items: &[Item],
-    geo: &Scale,
-    seconds: f32,
-) -> (Vec<Option<Mark>>, String) {
-    let (routes, legs) = arrows(items, geo);
-    let mut frames: BTreeMap<String, String> = BTreeMap::new();
-    let mut marks: Vec<Option<Mark>> = (0..items.len())
-        .map(|i| {
-            let leg = legs.get(&i)?;
-            let item = &items[i];
-            let stops = reveal_stops(leg, &routes[leg.route]);
-            let markers = item.classes.iter().any(|c| c.contains("_marked_"));
-            let body = keyframe_stops(&stops, markers, item);
-            let count = frames.len();
-            let name = frames
-                .entry(body)
-                .or_insert_with(|| format!("bob-draw-{count}"))
-                .clone();
-            Some(Mark {
-                class: "bob-draw".to_string(),
-                style: format!("animation-name:{name}"),
-                path_length: Some(if item.longest > 0.0 {
-                    item.length / item.longest
-                } else {
-                    1.0
-                }),
-            })
-        })
-        .collect();
-    for route in &routes {
-        for head in &route.heads {
-            marks[*head] = Some(Mark {
-                class: "bob-draw".to_string(),
-                style: "animation-name:bob-head".to_string(),
-                path_length: None,
-            });
-        }
-    }
-    let pct = |t: f32| format!("{}%", short(t * 100.0));
-    let mut css = vec![format!(
-        "@keyframes bob-head {{ 0%, {} {{ opacity: 0; }} {}, 100% {{ opacity: 1; }} }}",
-        pct(DRAW_SHARE - 0.001),
-        pct(DRAW_SHARE)
-    )];
-    css.extend(
-        frames
-            .into_iter()
-            .map(|(body, name)| format!("@keyframes {name} {{ {body} }}")),
-    );
-    css.push(format!(
-        ".svgbob .bob-draw {{ animation-duration: {}; animation-timing-function: linear; animation-iteration-count: infinite; }}",
-        secs(seconds)
-    ));
-    (marks, css.join("\n"))
-}
 
 /// How much of a line shows over a `draw` cycle: `(time, from, to)`, the part of its path
 /// between the fractions `from` and `to`. An empty part has `from == to` at the point
@@ -1948,10 +2198,11 @@ mod tests {
         }
         assert!(
             svg.contains(
-                "animation: bob-flow-alternate 3s linear infinite alternate"
+                "animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate"
             ),
             "{svg}"
         );
+        assert!(dashes.iter().all(|d| d.contains("--c:1s")), "{dashes:?}");
     }
 
     #[test]
@@ -1996,7 +2247,7 @@ mod tests {
             svg.contains("70% { stroke-dasharray: 1 3; stroke-dashoffset: 0;"),
             "{svg}"
         );
-        assert!(svg.contains("animation-name:bob-head\""), "{svg}");
+        assert!(svg.contains("animation-name:bob-head;--c:2s\""), "{svg}");
         assert!(svg.contains("animation-iteration-count: infinite"));
         // two heads: from the middle towards both
         let both = render(
@@ -2027,7 +2278,10 @@ mod tests {
         assert!(pulsing
             .iter()
             .any(|l| l.trim_start().starts_with("<polygon")));
-        assert!(svg.contains("animation: bob-pulse 1.5s"), "{svg}");
+        assert!(
+            pulsing.iter().all(|l| l.contains("--c:1.5s")),
+            "{pulsing:?}"
+        );
     }
 
     #[test]
@@ -2094,6 +2348,135 @@ mod tests {
                 5,
                 "{style:?} {svg}"
             );
+        }
+    }
+
+    fn plain(art: &str) -> String {
+        crate::to_svg_with_settings(art, &Settings::default())
+    }
+
+    fn element_lines<'a>(svg: &'a str, class: &str) -> Vec<&'a str> {
+        svg.lines()
+            .filter(|l| {
+                let l = l.trim_start();
+                l.starts_with('<')
+                    && !l.starts_with("<style")
+                    && l.contains(class)
+            })
+            .collect()
+    }
+
+    #[test]
+    fn a_class_animation_wins_over_the_diagram_on_its_arrow() {
+        let svg = plain(
+            "+---+         +---+\n\
+             | A |---{d}-->| B |\n\
+             +---+         +---+\n\
+             \n\
+             +---+         +---+\n\
+             | C |-------->| D |\n\
+             +---+         +---+\n\
+             \n\
+             # Legend:\n\
+             animate: flow\n\
+             d = crimson/animate: pulse 2s\n",
+        );
+        // the tagged arrow pulses, the other one flows; the boxes stay still
+        let pulsing = element_lines(&svg, "bob-pulse");
+        assert!(
+            !pulsing.is_empty()
+                && pulsing
+                    .iter()
+                    .all(|l| l.contains("y1=\"24\"") || l.contains("<polygon")),
+            "{svg}"
+        );
+        assert!(pulsing.iter().all(|l| l.contains("--c:2s")), "{pulsing:?}");
+        let flowing = element_lines(&svg, "bob-flow");
+        assert!(
+            !flowing.is_empty()
+                && flowing.iter().all(|l| l.contains("y1=\"88\"")),
+            "{svg}"
+        );
+    }
+
+    #[test]
+    fn a_class_animation_plays_without_one_for_the_diagram() {
+        let svg = plain(
+            "+-----+\n\
+             | API |{c}\n\
+             +-----+\n\
+             \n\
+             # Legend:\n\
+             c = royalblue/lavender/animate: draw 3s\n",
+        );
+        // the outline draws, its fill and the text in it show when it is whole
+        assert!(
+            element_lines(&svg, "animation-name:bob-draw-")
+                .iter()
+                .any(|l| l.contains("bob-outline")),
+            "{svg}"
+        );
+        let shown = element_lines(&svg, "animation-name:bob-head;--c:3s");
+        assert!(shown.iter().any(|l| l.contains("bob-fill")), "{svg}");
+        assert!(shown.iter().any(|l| l.contains(">API<")), "{svg}");
+        assert!(svg.contains("@keyframes bob-head"), "{svg}");
+    }
+
+    #[test]
+    fn a_class_with_animate_none_keeps_its_arrow_still() {
+        let svg = plain(
+            "+---+         +---+\n\
+             | A |---{s}-->| B |\n\
+             +---+         +---+\n\
+             \n\
+             # Legend:\n\
+             animate: flow\n\
+             s = gray/animate: none\n",
+        );
+        assert!(
+            !svg.contains("class=\"bob-flow") && !svg.contains(" bob-flow"),
+            "{svg}"
+        );
+    }
+
+    #[test]
+    fn one_tagged_line_moves_its_whole_arrow() {
+        let svg = plain(
+            "+---+\n\
+             | A |---+\n\
+             +---+   |{c}\n\
+             \x20       |\n\
+             \x20       v\n\
+             \x20     +---+\n\
+             \x20     | B |\n\
+             \x20     +---+\n\
+             \n\
+             # Legend:\n\
+             c = teal/animate: pulse\n",
+        );
+        // the horizontal piece is untagged and pulses with the tagged vertical one
+        let pulsing = element_lines(&svg, "bob-pulse");
+        assert!(
+            pulsing
+                .iter()
+                .any(|l| l.contains("y1=\"24\"") && l.contains("y2=\"24\"")),
+            "{svg}"
+        );
+        assert!(pulsing.iter().any(|l| l.contains("<polygon")), "{svg}");
+    }
+
+    #[test]
+    fn a_bad_class_animation_is_ignored_with_a_warning() {
+        for (value, says) in
+            [("reveal", "whole diagram"), ("spin", "unknown animation")]
+        {
+            let art = format!("{{c}}+--+\n|  |\n+--+\n\n# Legend:\nc = red/animate: {value}\n");
+            let warnings = crate::color_warnings(&art);
+            assert!(
+                warnings.iter().any(|w| w.contains("legend entry `c`") && w.contains(says)),
+                "{value}: {warnings:?}"
+            );
+            assert!(!plain(&art).contains("@keyframes"), "{value}");
         }
     }
 }

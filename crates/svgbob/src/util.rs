@@ -99,8 +99,13 @@ pub mod parser {
     pub enum LegendValue {
         /// `a = { fill: red; }`, applied as is to the `.a` class
         Css(String),
-        /// `a = red` or `a = red/mistyrose`
-        Color { stroke: String, fill: Option<String> },
+        /// `a = red`, `a = red/mistyrose`, `a = red/mistyrose/animate: draw 3s`
+        Color {
+            stroke: String,
+            fill: Option<String>,
+            /// the text after `animate:`, as written
+            animate: Option<String>,
+        },
     }
 
     use pom::parser::{is_a, list, none_of, one_of, sym, tag, Parser};
@@ -219,8 +224,10 @@ pub mod parser {
         list(class_and_value(), new_line())
     }
 
-    /// `red` or `red/mistyrose`: a stroke color with an optional fill color. Inside
-    /// parentheses a token may have spaces and `/`: `rgb(0 0 0 / 1)`, `blue(90%)`.
+    /// `red` or `red/mistyrose`: a stroke color with an optional fill color, then an
+    /// optional `/animate: draw 3s`, which takes the rest of the line. Without a fill it
+    /// is `red/animate: flow` or `red//animate: flow`. Inside parentheses a token may have
+    /// spaces and `/`: `rgb(0 0 0 / 1)`, `blue(90%)`.
     fn color_shorthand<'a>() -> Parser<'a, char, LegendValue> {
         let plain = || none_of(" \t\r\n{}/()").repeat(1..).map(String::from_iter);
         let group = || {
@@ -228,8 +235,18 @@ pub mod parser {
                 .map(|inner| format!("({})", String::from_iter(inner)))
         };
         let token = || (plain() | group()).repeat(1..).map(|parts| parts.concat());
-        (token() + (sym('/') * token()).opt())
-            .map(|(stroke, fill)| LegendValue::Color { stroke, fill })
+        let animate = || {
+            sym('/') * one_of(" \t").repeat(0..) * tag("animate") * one_of(" \t").repeat(0..)
+                * sym(':')
+                * none_of("\r\n").repeat(0..).map(|v| String::from_iter(v).trim().to_string())
+        };
+        let rest = animate().map(|a| (None, Some(a)))
+            | ((sym('/') * token().opt()).opt().map(Option::flatten) + animate().opt());
+        (token() + rest).map(|(stroke, (fill, animate))| LegendValue::Color {
+            stroke,
+            fill,
+            animate,
+        })
     }
 
     fn class_and_value<'a>() -> Parser<'a, char, (String, LegendValue)> {
@@ -441,6 +458,7 @@ pub mod parser {
             let color = |stroke: &str, fill: Option<&str>| LegendValue::Color {
                 stroke: stroke.into(),
                 fill: fill.map(Into::into),
+                animate: None,
             };
             assert_eq!(
                 css,
@@ -448,6 +466,35 @@ pub mod parser {
                     ("a".to_string(), color("blue", Some("blue(95%)"))),
                     ("b".to_string(), color("rgb(0 128 128 / 1)", Some("oklch(95% 0.02 200)"))),
                     ("c".to_string(), color("steelblue", None)),
+                ]
+            );
+        }
+
+        #[test]
+        fn test_legend_color_shorthand_animate() {
+            let input = "# Legend:\n\
+                    a = royalblue/lavender/animate: draw 3s\n\
+                    b = red/animate:flow\n\
+                    c = red//animate: pulse\n\
+                    d = rgb(0 0 0 / 1)/ animate : none\n\
+                    e = red/mistyrose\n";
+            let input_chars: Vec<char> = input.chars().collect();
+            let css = css_legend_with_padding()
+                .parse(&input_chars)
+                .expect("should parse");
+            let color = |stroke: &str, fill: Option<&str>, animate: &str| LegendValue::Color {
+                stroke: stroke.into(),
+                fill: fill.map(Into::into),
+                animate: (!animate.is_empty()).then(|| animate.into()),
+            };
+            assert_eq!(
+                css,
+                vec![
+                    ("a".to_string(), color("royalblue", Some("lavender"), "draw 3s")),
+                    ("b".to_string(), color("red", None, "flow")),
+                    ("c".to_string(), color("red", None, "pulse")),
+                    ("d".to_string(), color("rgb(0 0 0 / 1)", None, "none")),
+                    ("e".to_string(), color("red", Some("mistyrose"), "")),
                 ]
             );
         }
@@ -467,13 +514,14 @@ pub mod parser {
                 vec![
                     (
                         "r".to_string(),
-                        LegendValue::Color { stroke: "red".into(), fill: None }
+                        LegendValue::Color { stroke: "red".into(), fill: None, animate: None }
                     ),
                     (
                         "g".to_string(),
                         LegendValue::Color {
                             stroke: "#2a2".into(),
-                            fill: Some("#dfd".into())
+                            fill: Some("#dfd".into()),
+                            animate: None,
                         }
                     ),
                     ("b".to_string(), LegendValue::Css("stroke: blue;".into())),

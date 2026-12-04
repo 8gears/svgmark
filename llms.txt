@@ -19,6 +19,6 @@ Diagrams are drawn on a monospace grid: one character per column, spaces only. B
 ## Optional
 
 - [Color examples](https://github.com/container-registry/svgmark/tree/master/examples/colors): every tag placement, a sequence diagram and an architecture diagram, with rendered SVGs
-- [Animation example](https://github.com/container-registry/svgmark/tree/master/examples/animation): `--animate flow`, `draw`, `pulse` (looping on the arrows) and `reveal`, CSS animations that play in an `<img>` tag
+- [Animation example](https://github.com/container-registry/svgmark/tree/master/examples/animation): `--animate flow`, `draw`, `pulse` (looping on the arrows) and `reveal`, and per class `c = red/animate: draw`, CSS animations that play in an `<img>` tag
 - [Skill test diagrams](https://github.com/container-registry/svgmark/tree/master/skills/svgmark/examples): a login sequence, a 3-tier architecture and a state machine written from the skill alone
 - [Upstream svgbob](https://github.com/ivanceras/svgbob): the base syntax, without colors or hand-drawn rendering

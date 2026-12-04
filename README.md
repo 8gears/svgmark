@@ -149,7 +149,10 @@ towards its head; an arrow with a head at both ends flows back and forth, and dr
 its middle towards both heads. A dashed
 line, and a line split by its label, count as one arrow. Boxes and text stay still.
 `reveal` strokes the whole diagram once in reading order, as a hand would. A legend line
-`animate: flow` does the same as the option. The animation is CSS inside the svg, without
+`animate: flow` does the same as the option. A color entry can animate its own class,
+whatever the diagram does, boxes included: `db = royalblue/lavender/animate: draw 3s`,
+`q = crimson/animate: pulse` or `s = gray/animate: none`. A tagged line takes its whole
+arrow along. The animation is CSS inside the svg, without
 JavaScript or SMIL, so it plays in an `<img>` tag and on GitHub. Readers who ask for
 reduced motion, viewers without CSS animation, and png, jpeg and webp output get the
 static drawing.

@@ -59,8 +59,9 @@ are made by changing the lightness, which keeps the hue:
 # Legend:
 style: sketch            # precise, sketch or comic
 font: Virgil, cursive    # letters, digits, spaces and , ' " - _ . only
-animate: flow            # flow, draw, pulse or reveal
+animate: flow            # flow, draw, pulse or reveal, on the arrows
 db = blue/blue(95%)
+q = crimson/animate: pulse   # what is tagged {q} pulses instead
 ```
 
 `--style` and `--font-family` on the command line win over these lines, which win over the

@@ -136,14 +136,14 @@
   <path d="M 32,24 A 20,16 0,0,0 32,56" class="nofill"></path>
   <line x1="32" y1="24" x2="96" y2="24" class="solid"></line>
   <text x="48" y="44" text-anchor="middle" textLength="48" >Client</text>
-  <line x1="120" y1="40" x2="160" y2="40" class="solid bob-pulse"></line>
-  <polygon points="160,36 168,40 160,44" class="filled bob-pulse"></polygon>
-  <polygon points="352,36 360,40 352,44" class="filled bob-pulse"></polygon>
+  <line x1="120" y1="40" x2="160" y2="40" class="solid bob-pulse" style=";--c:1.5s"></line>
+  <polygon points="160,36 168,40 160,44" class="filled bob-pulse" style=";--c:1.5s"></polygon>
+  <polygon points="352,36 360,40 352,44" class="filled bob-pulse" style=";--c:1.5s"></polygon>
   <line x1="32" y1="56" x2="96" y2="56" class="solid"></line>
-  <line x1="412" y1="80" x2="412" y2="100" class="solid bob-pulse"></line>
-  <polygon points="408,100 416,100 412,112" class="filled bob-pulse"></polygon>
+  <line x1="412" y1="80" x2="412" y2="100" class="solid bob-pulse" style=";--c:1.5s"></line>
+  <polygon points="408,100 416,100 412,112" class="filled bob-pulse" style=";--c:1.5s"></polygon>
   <text x="84" y="140" text-anchor="middle" textLength="40" >Queue</text>
-  <polygon points="128,148 120,152 128,156" class="filled bob-pulse"></polygon>
+  <polygon points="128,148 120,152 128,156" class="filled bob-pulse" style=";--c:1.5s"></polygon>
   <text x="212" y="44" text-anchor="middle" textLength="56" >Gateway</text>
   <text x="416" y="156" text-anchor="middle" textLength="64" >Postgres</text>
   <g>
@@ -152,7 +152,7 @@
     <line x1="176" y1="8" x2="272" y2="8" class="solid"></line>
     <path d="M 272,8 A 4,4 0,0,1 276,12" class="nofill"></path>
     <line x1="276" y1="12" x2="276" y2="68" class="solid"></line>
-    <line x1="276" y1="40" x2="352" y2="40" class="solid bob-pulse"></line>
+    <line x1="276" y1="40" x2="352" y2="40" class="solid bob-pulse" style=";--c:1.5s"></line>
     <path d="M 172,68 A 4,4 0,0,0 176,72" class="nofill"></path>
     <line x1="176" y1="72" x2="272" y2="72" class="solid"></line>
     <path d="M 276,68 A 4,4 0,0,1 272,72" class="nofill"></path>
@@ -169,7 +169,7 @@
     <line x1="368" y1="120" x2="464" y2="120" class="solid"></line>
     <path d="M 464,120 A 4,4 0,0,1 468,124" class="nofill"></path>
     <line x1="468" y1="124" x2="468" y2="180" class="solid"></line>
-    <line x1="128" y1="152" x2="364" y2="152" class="solid bob-pulse"></line>
+    <line x1="128" y1="152" x2="364" y2="152" class="solid bob-pulse" style=";--c:1.5s"></line>
     <path d="M 364,180 A 4,4 0,0,0 368,184" class="nofill"></path>
     <line x1="368" y1="184" x2="464" y2="184" class="solid"></line>
     <path d="M 468,180 A 4,4 0,0,1 464,184" class="nofill"></path>
@@ -178,8 +178,8 @@
   <line x1="32" y1="24" x2="96" y2="24" class="solid bob-stroke c" style="fill:none;"></line>
   <path d="M 96,24 A 20,16 0,0,1 96,56" class="nofill bob-stroke c" style="fill:none;"></path>
   <line x1="32" y1="56" x2="96" y2="56" class="solid bob-stroke c" style="fill:none;"></line>
-  <line x1="120" y1="40" x2="160" y2="40" class="solid bob-stroke e bob-pulse" style="fill:none;"></line>
-  <polygon points="160,36 168,40 160,44" class="filled bob-stroke e bob-pulse"></polygon>
+  <line x1="120" y1="40" x2="160" y2="40" class="solid bob-stroke e bob-pulse" style="fill:none; ;--c:1.5s"></line>
+  <polygon points="160,36 168,40 160,44" class="filled bob-stroke e bob-pulse" style=";--c:1.5s"></polygon>
   <path d="M 176,8 A 4,4 0,0,0 172,12" class="nofill bob-stroke g" style="fill:none;"></path>
   <line x1="172" y1="12" x2="172" y2="68" class="solid bob-stroke g" style="fill:none;"></line>
   <line x1="176" y1="8" x2="272" y2="8" class="solid bob-stroke g" style="fill:none;"></line>
@@ -188,16 +188,16 @@
   <path d="M 172,68 A 4,4 0,0,0 176,72" class="nofill bob-stroke g" style="fill:none;"></path>
   <line x1="176" y1="72" x2="272" y2="72" class="solid bob-stroke g" style="fill:none;"></line>
   <path d="M 276,68 A 4,4 0,0,1 272,72" class="nofill bob-stroke g" style="fill:none;"></path>
-  <line x1="276" y1="40" x2="352" y2="40" class="solid bob-stroke e bob-pulse" style="fill:none;"></line>
-  <polygon points="352,36 360,40 352,44" class="filled bob-stroke e bob-pulse"></polygon>
-  <line x1="412" y1="80" x2="412" y2="100" class="solid bob-stroke v bob-pulse" style="fill:none;"></line>
-  <polygon points="408,100 416,100 412,112" class="filled bob-stroke v bob-pulse"></polygon>
+  <line x1="276" y1="40" x2="352" y2="40" class="solid bob-stroke e bob-pulse" style="fill:none; ;--c:1.5s"></line>
+  <polygon points="352,36 360,40 352,44" class="filled bob-stroke e bob-pulse" style=";--c:1.5s"></polygon>
+  <line x1="412" y1="80" x2="412" y2="100" class="solid bob-stroke v bob-pulse" style="fill:none; ;--c:1.5s"></line>
+  <polygon points="408,100 416,100 412,112" class="filled bob-stroke v bob-pulse" style=";--c:1.5s"></polygon>
   <line x1="56" y1="128" x2="128" y2="128" class="solid bob-stroke q" style="fill:none;"></line>
   <line x1="56" y1="128" x2="32" y2="176" class="solid bob-stroke q" style="fill:none;"></line>
   <line x1="128" y1="128" x2="104" y2="176" class="solid bob-stroke q" style="fill:none;"></line>
   <line x1="32" y1="176" x2="104" y2="176" class="solid bob-stroke q" style="fill:none;"></line>
-  <polygon points="128,148 120,152 128,156" class="filled bob-stroke q bob-pulse"></polygon>
-  <line x1="128" y1="152" x2="364" y2="152" class="solid bob-stroke q bob-pulse" style="fill:none;"></line>
+  <polygon points="128,148 120,152 128,156" class="filled bob-stroke q bob-pulse" style=";--c:1.5s"></polygon>
+  <line x1="128" y1="152" x2="364" y2="152" class="solid bob-stroke q bob-pulse" style="fill:none; ;--c:1.5s"></line>
   <path d="M 368,120 A 4,4 0,0,0 364,124" class="nofill bob-stroke p" style="fill:none;"></path>
   <line x1="364" y1="124" x2="364" y2="180" class="solid bob-stroke p" style="fill:none;"></line>
   <line x1="368" y1="120" x2="464" y2="120" class="solid bob-stroke p" style="fill:none;"></line>
@@ -207,6 +207,6 @@
   <line x1="368" y1="184" x2="464" y2="184" class="solid bob-stroke p" style="fill:none;"></line>
   <path d="M 468,180 A 4,4 0,0,1 464,184" class="nofill bob-stroke p" style="fill:none;"></path>
   <style>@keyframes bob-pulse { 50% { opacity: 0.25; } }
-.svgbob .bob-pulse { animation: bob-pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+.svgbob .bob-pulse { animation: bob-pulse var(--c) cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 @media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

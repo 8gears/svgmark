@@ -7,7 +7,7 @@ use crate::{
     },
     fragment::CellText,
     util::parser::{self, LegendValue},
-    LegendSettings, Merge, Settings,
+    Animation, LegendSettings, Merge, Settings,
 };
 pub use cell::{Cell, CellGrid};
 pub use color::ColorLayer;
@@ -86,6 +86,19 @@ impl CellBuffer {
     }
 
     /// `settings` with the legend's settings filled in, as the diagram is rendered with
+    /// the legend classes with an `animate:` of their own
+    fn class_animations(&self) -> Vec<(String, Animation)> {
+        self.css_styles
+            .iter()
+            .filter_map(|(class, value)| match value {
+                LegendValue::Color { animate: Some(a), .. } => {
+                    Some((class.clone(), class_animation(a).ok()?))
+                }
+                _ => None,
+            })
+            .collect()
+    }
+
     pub fn resolve_settings(&self, settings: &Settings) -> Settings {
         settings.resolve(&self.legend_settings)
     }
@@ -170,7 +183,7 @@ impl CellBuffer {
         )
         .with_children(group_nodes)
         .with_children(self.color_layer.over_nodes(settings));
-        crate::animation::apply(&mut svg, settings);
+        crate::animation::apply(&mut svg, settings, &self.class_animations());
         svg
     }
 
@@ -308,7 +321,7 @@ impl CellBuffer {
             LegendValue::Css(styles) => {
                 format!(".svgbob .{}{{ {} }}", class, styles)
             }
-            LegendValue::Color { stroke, fill } => {
+            LegendValue::Color { stroke, fill, .. } => {
                 let Ok(swatch) = css_color::swatch(stroke, fill.as_deref()) else {
                     return String::new();
                 };
@@ -709,12 +722,26 @@ const WHITE: css_color::Oklch = css_color::Oklch { l: 1.0, c: 0.0, h: 0.0 };
 /// Why a legend entry is refused, if it is. Raw css goes into the SVG's `<style>` as is,
 /// so it must not be able to close that element or break the XML. A color shorthand must
 /// parse; the SVG gets the hex computed from it, never the token.
+/// The animation of a legend entry's `animate:`: `reveal` draws the whole diagram once,
+/// so it is not one for a class.
+fn class_animation(value: &str) -> Result<Animation, String> {
+    match value.parse::<Animation>() {
+        Ok(Animation::Reveal { .. }) => {
+            Err("`animate: reveal` is for the whole diagram, a class takes none, flow, draw or pulse".to_string())
+        }
+        Ok(animation) => Ok(animation),
+        Err(e) => Err(format!("animate: {e}")),
+    }
+}
+
 fn legend_value_problem(value: &LegendValue) -> Option<String> {
     match value {
         LegendValue::Css(css) => css
             .contains(['<', '>', '&'])
             .then(|| "contains `<`, `>` or `&`".to_string()),
-        LegendValue::Color { stroke, fill } => css_color::swatch(stroke, fill.as_deref()).err(),
+        LegendValue::Color { stroke, fill, animate } => css_color::swatch(stroke, fill.as_deref())
+            .err()
+            .or_else(|| animate.as_deref().and_then(|a| class_animation(a).err())),
     }
 }
 
@@ -724,7 +751,7 @@ fn legend_contrast_warnings(entries: &[(String, LegendValue)]) -> Vec<String> {
     entries
         .iter()
         .filter_map(|(name, value)| match value {
-            LegendValue::Color { stroke, fill } => {
+            LegendValue::Color { stroke, fill, .. } => {
                 let swatch = css_color::swatch(stroke, fill.as_deref()).ok()?;
                 Some(swatch.problems(stroke, BLACK).into_iter().map(move |p| format!("legend entry `{name}`: {p}")))
             }
