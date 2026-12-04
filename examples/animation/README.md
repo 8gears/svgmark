@@ -43,7 +43,8 @@ A duration sets the cycle: `--animate "draw 3s"`, `flow 0.5s` (0.1 to 20 s; `rev
 ## Per class
 
 A color entry in the legend can animate its own class, boxes included. It wins over
-`animate:` and `--animate`, which move the arrows only, and works without them.
+`animate:` and `--animate`, which move the arrows only (`reveal` the whole diagram), and
+works without them.
 [per-class.bob](per-class.bob) flows its arrows, pulses the gateway, and draws Postgres and
 the queue with the arrow tagged `{q}`:
 

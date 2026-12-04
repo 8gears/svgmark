@@ -1385,7 +1385,10 @@ fn plan(
     let own = |i: usize| {
         items[i]
             .color_classes()
-            .find_map(|c| classes.iter().find(|(k, _)| k == c).map(|(_, a)| *a))
+            // the last entry of a class wins, as in the css
+            .find_map(|c| {
+                classes.iter().rev().find(|(k, _)| k == c).map(|(_, a)| *a)
+            })
     };
     let mut css = Rules::default();
     let mut marks: Vec<Option<Mark>> = match global {
@@ -1431,6 +1434,7 @@ fn plan(
             }
         }
     }
+    let mut inside = vec![false; items.len()];
     // fills, then text: a box of four lines holds nothing, its fill holds the text
     for kind in [Kind::Fill, Kind::Text] {
         let around: Vec<(usize, Animation)> = (0..items.len())
@@ -1442,6 +1446,7 @@ fn plan(
                 continue;
             }
             let c = center(&items[i]);
+            inside[i] = true;
             shape[i] = around
                 .iter()
                 .find(|(o, _)| *o != i && encloses(&items[*o], c))
@@ -1451,7 +1456,9 @@ fn plan(
     let windows = draw_windows(items, &shape, &shadows, geo);
     for (i, animation) in shape.into_iter().enumerate() {
         if let Some(animation) = animation {
-            marks[i] = shape_mark(animation, &items[i], windows[i], &mut css);
+            marks[i] = shape_mark(
+                animation, &items[i], inside[i], windows[i], &mut css,
+            );
         }
     }
     (marks, css.render(geo))
@@ -1610,10 +1617,11 @@ fn head_mark(animation: Animation, css: &mut Rules) -> Option<Mark> {
 
 /// A shape in a class with an animation of its own: its outline marches, draws itself or
 /// fades as an arrow does; what has no length to draw shows when the outline is whole,
-/// and text fades in place of flowing.
+/// and text tagged on its own fades in place of flowing.
 fn shape_mark(
     animation: Animation,
     item: &Item,
+    inside: bool,
     window: Option<Window>,
     css: &mut Rules,
 ) -> Option<Mark> {
@@ -1627,7 +1635,8 @@ fn shape_mark(
                 path_length: None,
             })
         }
-        Animation::Flow { seconds } if item.kind == Kind::Text => {
+        // text tagged on its own; in a box it stays, as the fill does
+        Animation::Flow { seconds } if item.kind == Kind::Text && !inside => {
             Some(pulse_mark(seconds, css))
         }
         Animation::Draw { seconds }
@@ -2478,5 +2487,28 @@ mod tests {
             );
             assert!(!plain(&art).contains("@keyframes"), "{value}");
         }
+    }
+
+    #[test]
+    fn the_last_entry_of_a_class_wins() {
+        let svg = plain(
+            "+---+         +---+\n\
+             | A |---{d}-->| B |\n\
+             +---+         +---+\n\
+             \n\
+             # Legend:\n\
+             d = crimson/animate: pulse\n\
+             d = teal/animate: draw\n",
+        );
+        assert!(
+            svg.contains("bob-draw") && !svg.contains("class=\"bob-pulse"),
+            "{svg}"
+        );
+        assert!(
+            !element_lines(&svg, "bob-pulse")
+                .iter()
+                .any(|l| l.contains("--c")),
+            "{svg}"
+        );
     }
 }

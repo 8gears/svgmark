@@ -240,13 +240,16 @@ pub mod parser {
                 * sym(':')
                 * none_of("\r\n").repeat(0..).map(|v| String::from_iter(v).trim().to_string())
         };
+        // an empty fill is only for `red//animate: …`; a bare `red/` is a typo
         let rest = animate().map(|a| (None, Some(a)))
-            | ((sym('/') * token().opt()).opt().map(Option::flatten) + animate().opt());
-        (token() + rest).map(|(stroke, (fill, animate))| LegendValue::Color {
-            stroke,
-            fill,
-            animate,
-        })
+            | (sym('/') * animate()).map(|a| (None, Some(a)))
+            | (sym('/') * token() + animate().opt()).map(|(fill, a)| (Some(fill), a));
+        (token() + rest.opt().map(Option::unwrap_or_default) + sym('/').opt()).convert(
+            |((stroke, (fill, animate)), slash)| match slash {
+                Some(_) => Err("a `/` with nothing after it"),
+                None => Ok(LegendValue::Color { stroke, fill, animate }),
+            },
+        )
     }
 
     fn class_and_value<'a>() -> Parser<'a, char, (String, LegendValue)> {
@@ -478,6 +481,11 @@ pub mod parser {
                     c = red//animate: pulse\n\
                     d = rgb(0 0 0 / 1)/ animate : none\n\
                     e = red/mistyrose\n";
+            for bad in ["a = red/\n", "a = red//\n"] {
+                let chars: Vec<char> = format!("# Legend:\n{bad}").chars().collect();
+                let parsed = css_legend_with_padding().parse(&chars);
+                assert!(parsed.as_ref().map_or(true, Vec::is_empty), "{bad:?} {parsed:?}");
+            }
             let input_chars: Vec<char> = input.chars().collect();
             let css = css_legend_with_padding()
                 .parse(&input_chars)

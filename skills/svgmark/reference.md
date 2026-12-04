@@ -277,13 +277,14 @@ c = { fill: gold; stroke: brown; stroke-dasharray: 4 2; }
 |---|---|
 | `a = COLOR` | outline, line and text in COLOR; fill a light tint of COLOR's hue |
 | `a = STROKE/FILL` | outline, line and text in STROKE; fill in FILL |
-| `a = STROKE/FILL/animate: A` | as above, and what is tagged `a` animates with `none`, `flow`, `draw` or `pulse`, whatever `--animate` says; no fill: `a = STROKE/animate: A` |
+| `a = STROKE/FILL/animate: A` | as above, and what is tagged `a` animates with `none`, `flow`, `draw` or `pulse`, over what `animate:` and `--animate` say; no fill: `a = STROKE/animate: A` |
 | `a = { css }` | raw CSS for class `.a`, applied to fills, strokes and text alike |
 | `style: STYLE` | `precise`, `sketch` or `comic`, as `--style` |
 | `font: FAMILY` | text font, as `--font-family`; letters, digits, spaces and `, ' " - _ .` only |
 | `animate: A` | as `--animate`: `flow`, `draw`, `pulse`, `reveal` or `none`, with an optional duration such as `draw 3s` |
 
-`animate:` and `--animate` move the arrows only. A class's own `animate:` moves what the
+`animate:` and `--animate` move the arrows only, except `reveal`, which draws the whole
+diagram. A class's own `animate:` moves what the
 class is on, and wins: a tagged arrow line takes its whole arrow along; a tagged shape's
 outline marches (`flow`), draws itself as one pen stroke (`draw`) or fades (`pulse`), and
 its fill and the text in it show when it is whole or fade with it. `reveal` is for the
