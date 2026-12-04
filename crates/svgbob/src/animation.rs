@@ -276,8 +276,9 @@ impl Item {
     fn is_outline(&self, geo: &Scale) -> bool {
         !matches!(self.tag.as_str(), "line" | "path" | "polyline")
             || self.lines.len() > 2
+            // closed: a short hand-drawn dash ends within `near` of where it starts too
             || (self.lines[0].len() > 2
-                && dist(self.start(), self.end()) <= geo.near)
+                && dist(self.start(), self.end()) <= geo.near.min(self.longest * 0.25))
     }
 }
 
@@ -1035,6 +1036,12 @@ impl Leg {
 const BRIDGE: usize = usize::MAX;
 
 /// the node at `p`, added if no node is near
+/// How close an end of `item` has to be to another to touch it: `near`, but a short
+/// hand-drawn dash would touch itself.
+fn end_reach(item: &Item, geo: &Scale) -> f32 {
+    geo.near.min(item.longest * 0.4)
+}
+
 fn node_of(nodes: &mut Vec<P>, p: P, near: f32) -> usize {
     match nodes.iter().position(|n| dist(*n, p) <= near) {
         Some(n) => n,
@@ -1063,8 +1070,9 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
     let mut nodes: Vec<P> = vec![];
     let mut edges: Vec<(usize, usize, usize)> = vec![];
     for i in &lines {
-        let a = node_of(&mut nodes, items[*i].start(), geo.near);
-        let b = node_of(&mut nodes, items[*i].end(), geo.near);
+        let near = end_reach(&items[*i], geo);
+        let a = node_of(&mut nodes, items[*i].start(), near);
+        let b = node_of(&mut nodes, items[*i].end(), near);
         edges.push((*i, a, b));
     }
 
@@ -1099,8 +1107,9 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
     // a gap ending at an arrowhead is between two arrows, as in `A --> B --> C`
     let mut dashed: Vec<usize> = vec![];
     for (x, y, p, q, dash) in bridges(items, &lines, geo) {
-        let a = node_of(&mut nodes, p, geo.near);
-        let b = node_of(&mut nodes, q, geo.near);
+        // the node each end joined, not the first one within `near`
+        let a = node_of(&mut nodes, p, end_reach(&items[x], geo));
+        let b = node_of(&mut nodes, q, end_reach(&items[y], geo));
         if tips.contains(&a) || tips.contains(&b) {
             continue;
         }
@@ -1114,7 +1123,7 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
         if i == BRIDGE {
             dist(nodes[a], nodes[b])
         } else {
-            items[i].length
+            items[i].longest
         }
     };
     let mut incident: BTreeMap<usize, Vec<usize>> = BTreeMap::new();
@@ -1207,7 +1216,7 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
         };
         let Some(route) = route_of[n] else { continue };
         let near = from_tip[n];
-        let far = near + items[*i].length;
+        let far = near + items[*i].longest;
         let (start, end) = if n == *b { (far, near) } else { (near, far) };
         let _ = a;
         legs.insert(
@@ -1253,6 +1262,18 @@ fn arrows(items: &[Item], geo: &Scale) -> (Vec<Route>, BTreeMap<usize, Leg>) {
 /// `- - ->` draws every `-` as a line of its own, and a label splits the line it sits on.
 /// Two straight lines continue each other when they lie on one line and between them is
 /// one empty cell, when one of them is a single dash, or text.
+/// A line whose every pass runs close along the chord of its first one: a straight line,
+/// or one drawn by hand.
+fn straight_line(item: &Item, geo: &Scale) -> bool {
+    let (a, b) = (item.start(), item.end());
+    let len = dist(a, b);
+    len > 1e-3
+        && item.lines.iter().flatten().all(|r| {
+            ((r.0 - a.0) * (b.1 - a.1) - (r.1 - a.1) * (b.0 - a.0)).abs() / len
+                <= geo.near
+        })
+}
+
 fn bridges(
     items: &[Item],
     lines: &[usize],
@@ -1261,7 +1282,7 @@ fn bridges(
     let straight: Vec<(usize, &Item)> = lines
         .iter()
         .map(|i| (*i, &items[*i]))
-        .filter(|(_, it)| it.lines.len() == 1 && it.lines[0].len() == 2)
+        .filter(|(_, it)| straight_line(it, geo))
         .collect();
     let texts: Vec<&Item> =
         items.iter().filter(|it| it.kind == Kind::Text).collect();
@@ -1273,10 +1294,7 @@ fn bridges(
     let mut found = vec![];
     for (k, (xi, x)) in straight.iter().enumerate() {
         for (yi, y) in &straight[k + 1..] {
-            let (dx, dy) = (dir(x), dir(y));
-            if (dx.0 * dy.1 - dx.1 * dy.0).abs() > 0.05 {
-                continue;
-            }
+            let dx = dir(x);
             let (p, q) = [
                 (x.start(), y.start()),
                 (x.start(), y.end()),
@@ -1287,15 +1305,48 @@ fn bridges(
             .min_by(|a, b| dist(a.0, a.1).total_cmp(&dist(b.0, b.1)))
             .expect("four pairs");
             let gap = dist(p, q);
-            let across = ((q.0 - p.0) * dx.1 - (q.1 - p.1) * dx.0).abs();
-            if gap <= geo.near || across > geo.near {
+            if gap <= end_reach(x, geo).min(end_reach(y, geo)) {
                 continue;
             }
+            // hand-drawn dashes wobble too much for their angles to compare, so all
+            // four ends have to lie along the line through the outer two
+            let other = |it: &Item, r: P| {
+                if it.start() == r {
+                    it.end()
+                } else {
+                    it.start()
+                }
+            };
+            let (u, v) = (other(x, p), other(y, q));
+            let span = dist(u, v).max(1e-3);
+            let off = |r: P| {
+                ((r.0 - u.0) * (v.1 - u.1) - (r.1 - u.1) * (v.0 - u.0)).abs()
+                    / span
+            };
+            if [x.start(), x.end(), y.start(), y.end()]
+                .into_iter()
+                .any(|r| off(r) > geo.near)
+            {
+                continue;
+            }
+            let between = |r: P| {
+                let t = ((r.0 - p.0) * (q.0 - p.0) + (r.1 - p.1) * (q.1 - p.1))
+                    / (gap * gap);
+                t > 0.0 && t < 1.0 && off(r) <= geo.near
+            };
             // the cell a vertical gap spans is twice as high as it is wide
-            let reach = geo.cell * (1.05 + dx.1.abs());
-            let dash =
-                x.length.min(y.length) <= geo.cell * 1.05 && gap <= reach;
-            let labelled = dx.1.abs() < 0.05
+            // and a hand-drawn dash may overshoot its cell or stop short of it
+            let slack = geo.near - geo.cell * 0.25;
+            let reach = geo.cell * (1.05 + (v.1 - u.1).abs() / span) + slack;
+            let dash = x.longest.min(y.longest) <= geo.cell * 1.05 + slack
+                && gap <= reach;
+            let labelled = (q.1 - p.1).abs() <= geo.near
+                && (v.1 - u.1).abs() / span < 0.05
+                && !straight.iter().any(|(zi, z)| {
+                    zi != xi
+                        && zi != yi
+                        && (between(z.start()) || between(z.end()))
+                })
                 && texts.iter().any(|t| {
                     let (lo, hi) = (p.0.min(q.0), p.0.max(q.0));
                     let mid = (t.bbox.0 .1 + t.bbox.1 .1) / 2.0;
@@ -2025,5 +2076,24 @@ mod tests {
             .parse()
             .unwrap();
         assert_eq!(line.contains("--s:-1"), x1 < x2, "{line}");
+    }
+
+    #[test]
+    fn hand_drawn_dashes_around_a_label_are_one_arrow() {
+        for style in [crate::Style::Sketch, crate::Style::Comic] {
+            let settings = Settings {
+                animation: Some("flow".parse().unwrap()),
+                style: Some(style),
+                ..Settings::default()
+            };
+            let art = "+--+                +--+\n|  |<- - - data - ->|  |\n+--+                +--+\n";
+            let svg = crate::to_svg_with_settings(art, &settings);
+            // `<-`, three dashes and `->`, all going both ways
+            assert_eq!(
+                svg.matches("bob-alternate\"").count(),
+                5,
+                "{style:?} {svg}"
+            );
+        }
     }
 }
