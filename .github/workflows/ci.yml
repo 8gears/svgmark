@@ -135,9 +135,18 @@ jobs:
       - name: Read the pinned actionlint version
         id: pin
         run: echo "version=$(grep '^ACTIONLINT_VERSION=' versions.env | cut -d= -f2)" >> "$GITHUB_OUTPUT"
-      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a  # v2.90.12
-        with:
-          tool: actionlint@${{ steps.pin.outputs.version }}
+      # install-action has no actionlint manifest, so it falls back to cargo-binstall and fails.
+      - name: Install actionlint
+        env:
+          VERSION: ${{ steps.pin.outputs.version }}
+        run: |
+          base="https://github.com/rhysd/actionlint/releases/download/v${VERSION}"
+          file="actionlint_${VERSION}_linux_amd64.tar.gz"
+          cd "$RUNNER_TEMP"
+          curl -sSfL -O "$base/$file" -O "$base/actionlint_${VERSION}_checksums.txt"
+          grep " ${file}\$" "actionlint_${VERSION}_checksums.txt" | sha256sum -c -
+          tar -xzf "$file" actionlint
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
       - run: task lint:actions
 
   zizmor:
