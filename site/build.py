@@ -158,7 +158,7 @@ class Page:
 
     def collect(self, match):
         kind, name = match.group(1), match.group(2)
-        if kind in ("figure", "render", "img"):
+        if kind in ("figure", "render", "sketch", "img"):
             self.need(name, [v.key for v in VIEWS] if kind != "img" else [DEFAULT_VIEW])
         elif kind == "animations":
             self.need(name, [v.key for v in ANIMATIONS])
@@ -174,6 +174,8 @@ class Page:
             return self.switcher(name, with_source=True)
         if kind == "render":
             return self.switcher(name, with_source=False)
+        if kind == "sketch":
+            return self.switcher(name, with_source=False, default="sketch")
         if kind == "animations":
             return self.switcher(name, with_source=True, views=ANIMATIONS, default="flow", group="a")
         if kind == "source":

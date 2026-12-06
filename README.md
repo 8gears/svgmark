@@ -10,32 +10,25 @@ svgmark converts plain text ASCII diagrams into colorful or animated SVGs. Plain
 in-place diagrams, easy to read, edit and keep current, which on top can turn into
 beautiful SVGs when desired.
 
-<img src="https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero.svg" width="480" alt="Rendered diagram: client, gateway, service, auth and queue in color, with arrows flowing between them">
+<img src="https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-sketch.svg" width="528" alt="Hand-drawn diagram: a plain text box holding a small ASCII diagram, an arrow to svgmark, an arrow to svg">
 
-Rendered with `svgmark diagram.bob -o diagram.svg` from this plain text:
+Rendered with `svgmark diagram.bob --style sketch -o diagram.svg` from this plain text:
 
 ```text
-  .----------.        .-------------.        .------------.
-  |          |        |             |        |            |
-  |  client  |---{e}->|   gateway   |---{e}->|  service   |
-  |   {c}    |        |     {g}     |        |    {s}     |
-  '----------'        '------+------'        '-----+------'
-                             |                     |
-                            {a}                   {q}
-                             v                     v
-                      .-------------.          .----------.
-                      |             |         /          /
-                      |    auth     |        /  queue   /
-                      |     {a}     |       /   {q}    /
-                      '-------------'      '----------'
+  .------------------.
+  |    plain text    |        .-----------.        .------------.
+  |                  |        |           |        |            |
+  | "+---+    +---+" |--{e}-->|  svgmark  |--{e}-->|    svg     |
+  | "| a |--->| b |" |        |    {m}    |        |    {s}     |
+  | "+---+    +---+" |        '-----------'        '------------'
+  |       {t}        |
+  '------------------'
 
 # Legend:
 animate: flow
-c = royalblue
-g = blueviolet
+t = slategray
+m = blueviolet
 s = seagreen
-a = darkorange
-q = mediumvioletred
 e = royalblue
 ```
 
@@ -112,7 +105,7 @@ svgmark diagram.bob --style sketch -o diagram.svg
 svgmark diagram.bob --style comic -o diagram.svg
 ```
 
-![The diagram above, drawn by hand](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-sketch.svg)
+![The diagram above in the comic style](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-comic.svg)
 
 `--style` is `precise` (the default), `sketch` or `comic`. `sketch` draws like
 Excalidraw's artist setting and embeds the bundled Excalifont (25 KB), so the svg looks

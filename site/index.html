@@ -31,32 +31,25 @@
   <div class="before-after">
     <div class="pane">
       <div class="pane-label">diagram.bob</div>
-      <pre class="ascii">  .----------.        .-------------.        .------------.
-  |          |        |             |        |            |
-  |  client  |---{e}-&gt;|   gateway   |---{e}-&gt;|  service   |
-  |   {c}    |        |     {g}     |        |    {s}     |
-  &#x27;----------&#x27;        &#x27;------+------&#x27;        &#x27;-----+------&#x27;
-                             |                     |
-                            {a}                   {q}
-                             v                     v
-                      .-------------.          .----------.
-                      |             |         /          /
-                      |    auth     |        /  queue   /
-                      |     {a}     |       /   {q}    /
-                      &#x27;-------------&#x27;      &#x27;----------&#x27;
+      <pre class="ascii">  .------------------.
+  |    plain text    |        .-----------.        .------------.
+  |                  |        |           |        |            |
+  | &quot;+---+    +---+&quot; |--{e}--&gt;|  svgmark  |--{e}--&gt;|    svg     |
+  | &quot;| a |---&gt;| b |&quot; |        |    {m}    |        |    {s}     |
+  | &quot;+---+    +---+&quot; |        &#x27;-----------&#x27;        &#x27;------------&#x27;
+  |       {t}        |
+  &#x27;------------------&#x27;
 
 # Legend:
 animate: flow
-c = royalblue
-g = blueviolet
+t = slategray
+m = blueviolet
 s = seagreen
-a = darkorange
-q = mediumvioletred
 e = royalblue</pre>
     </div>
     <div class="pane">
       <div class="pane-label">diagram.svg</div>
-      <figure class="views" data-example="hero"><input type="radio" class="view-radio r-precise" name="v-hero" id="v-hero-precise" value="precise" checked><input type="radio" class="view-radio r-sketch" name="v-hero" id="v-hero-sketch" value="sketch"><input type="radio" class="view-radio r-comic" name="v-hero" id="v-hero-comic" value="comic"><div class="view-tabs" role="radiogroup" aria-label="hero view"><label for="v-hero-precise" class="view-tab t-precise" id="v-hero-precise-tab">Precise</label><label for="v-hero-sketch" class="view-tab t-sketch" id="v-hero-sketch-tab">Sketch</label><label for="v-hero-comic" class="view-tab t-comic" id="v-hero-comic-tab">Comic</label></div><div class="view-panels"><div class="view-panel p-precise" id="v-hero-precise-panel" data-view="precise"><a class="view-frame" href="examples/hero.svg" style="aspect-ratio:480/224;max-width:480px"><img src="examples/hero.svg" width="480" height="224" alt="hero diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark hero.bob</code></div></div><div class="view-panel p-sketch" id="v-hero-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/hero-sketch.svg" style="aspect-ratio:480/224;max-width:480px"><img src="examples/hero-sketch.svg" width="480" height="224" alt="hero diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark hero.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-hero-comic-panel" data-view="comic"><a class="view-frame" href="examples/hero-comic.svg" style="aspect-ratio:480/224;max-width:480px"><img src="examples/hero-comic.svg" width="480" height="224" alt="hero diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark hero.bob --style comic</code></div></div></div></figure>
+      <figure class="views" data-example="hero"><input type="radio" class="view-radio r-precise" name="v-hero" id="v-hero-precise" value="precise"><input type="radio" class="view-radio r-sketch" name="v-hero" id="v-hero-sketch" value="sketch" checked><input type="radio" class="view-radio r-comic" name="v-hero" id="v-hero-comic" value="comic"><div class="view-tabs" role="radiogroup" aria-label="hero view"><label for="v-hero-precise" class="view-tab t-precise" id="v-hero-precise-tab">Precise</label><label for="v-hero-sketch" class="view-tab t-sketch" id="v-hero-sketch-tab">Sketch</label><label for="v-hero-comic" class="view-tab t-comic" id="v-hero-comic-tab">Comic</label></div><div class="view-panels"><div class="view-panel p-precise" id="v-hero-precise-panel" data-view="precise"><a class="view-frame" href="examples/hero.svg" style="aspect-ratio:528/144;max-width:528px"><img src="examples/hero.svg" width="528" height="144" alt="hero diagram, precise" loading="lazy"></a><div class="view-caption"><code>svgmark hero.bob</code></div></div><div class="view-panel p-sketch" id="v-hero-sketch-panel" data-view="sketch"><a class="view-frame" href="examples/hero-sketch.svg" style="aspect-ratio:528/144;max-width:528px"><img src="examples/hero-sketch.svg" width="528" height="144" alt="hero diagram, sketch" loading="lazy"></a><div class="view-caption"><code>svgmark hero.bob --style sketch</code></div></div><div class="view-panel p-comic" id="v-hero-comic-panel" data-view="comic"><a class="view-frame" href="examples/hero-comic.svg" style="aspect-ratio:528/144;max-width:528px"><img src="examples/hero-comic.svg" width="528" height="144" alt="hero diagram, comic" loading="lazy"></a><div class="view-caption"><code>svgmark hero.bob --style comic</code></div></div></div></figure>
     </div>
   </div>
   <pre class="cmd">git clone https://github.com/container-registry/svgmark
