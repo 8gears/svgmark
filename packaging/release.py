@@ -22,7 +22,7 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BIN = "svgmark"
-REPO_URL = "https://github.com/container-registry/svgmark"
+REPO_URL = "https://github.com/8gears/svgmark"
 # Order matters: svgmark depends on svgmark-core, which must be on crates.io first.
 CRATES = [("svgmark-core", "crates/svgbob"), ("svgmark", "crates/svgbob_cli")]
 FORMULA_TARGETS = [

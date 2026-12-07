@@ -6,8 +6,8 @@ authors = [
     "Vadim Bauer <vb@container-registry.com>",
 ]
 description = "Library behind svgmark: turns ASCII diagrams into SVG, with color tags and hand-drawn rendering (fork of svgbob)"
-repository = "https://github.com/container-registry/svgmark"
-homepage = "https://github.com/container-registry/svgmark"
+repository = "https://github.com/8gears/svgmark"
+homepage = "https://github.com/8gears/svgmark"
 documentation = "https://docs.rs/svgmark-core"
 readme = "../../README.md"
 keywords = ["ascii", "diagram", "svg", "svgbob", "text"]

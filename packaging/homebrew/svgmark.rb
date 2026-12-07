@@ -1,8 +1,8 @@
 # Template: packaging/release.py formula fills the @...@ placeholders from a release's
-# SHA256SUMS and the workflow pushes the result to container-registry/homebrew-tap.
+# SHA256SUMS and the workflow pushes the result to 8gears/homebrew-tap.
 class Svgmark < Formula
   desc "Turn ASCII diagrams into SVG, with color tags and hand-drawn rendering"
-  homepage "https://github.com/container-registry/svgmark"
+  homepage "https://github.com/8gears/svgmark"
   # The binary embeds Excalifont, licensed OFL-1.1; its licence ships next to it.
   license all_of: ["Apache-2.0", "OFL-1.1"]
 

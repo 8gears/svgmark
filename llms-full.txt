@@ -2,8 +2,8 @@
 
 > svgmark renders plain-text ASCII diagrams (`.bob` files) to SVG. It is a fork of svgbob that adds inline color tags (`{name}`) defined in a `# Legend:` block, legend settings (`style:`, `font:`), and hand-drawn styles (`--style sketch`, `--style comic`). This file is the complete reference for writing correct diagrams.
 
-Homepage: https://container-registry.github.io/svgmark/
-Source: https://github.com/container-registry/svgmark
+Homepage: https://svgmark.dev/
+Source: https://github.com/8gears/svgmark
 
 ## Workflow
 
@@ -35,7 +35,7 @@ Source: https://github.com/container-registry/svgmark
    svgmark --strict diagram.bob -o diagram.svg # writes the svg; exit 3 if any warning
    ```
    If `svgmark` is not installed, install it with `cargo install --git
-   https://github.com/container-registry/svgmark svgmark`.
+   https://github.com/8gears/svgmark svgmark`.
    Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
    Animated: add `--animate flow` (dashes march along the arrows), `draw` (each arrow draws
    itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. To move one box
@@ -410,8 +410,8 @@ Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `
 - Text is fitted to its cells, so any font keeps the alignment.
 
 Install: `cargo install svgmark` (once released), `cargo install --git
-https://github.com/container-registry/svgmark svgmark`, or `brew install
-container-registry/tap/svgmark`.
+https://github.com/8gears/svgmark svgmark`, or `brew install
+8gears/tap/svgmark`.
 
 ## 9. Common mistakes
 

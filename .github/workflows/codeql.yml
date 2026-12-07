@@ -24,9 +24,9 @@ concurrency:
 jobs:
   analyze:
     name: Analyze ${{ matrix.language }}
-    # Not `!github.event.repository.fork`: container-registry/svgmark is itself a GitHub
+    # Not `!github.event.repository.fork`: 8gears/svgmark is itself a GitHub
     # fork of ivanceras/svgbob, so that guard would switch the analysis off here.
-    if: github.repository == 'container-registry/svgmark'
+    if: github.repository == '8gears/svgmark'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:

@@ -5,9 +5,9 @@ By contributing you agree that your contribution is licensed under the terms in 
 
 ## Before you start
 
-- Search [existing issues](https://github.com/container-registry/svgmark/issues) first.
+- Search [existing issues](https://github.com/8gears/svgmark/issues) first.
 - For anything larger than a bug fix, open a
-  [feature request](https://github.com/container-registry/svgmark/issues/new?template=feature_request.yml)
+  [feature request](https://github.com/8gears/svgmark/issues/new?template=feature_request.yml)
   first, so the approach is agreed before the code exists.
 - svgmark is a fork of [svgbob](https://github.com/ivanceras/svgbob). A bug that svgbob has as well,
   in code svgmark did not change, is worth reporting upstream too.

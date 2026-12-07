@@ -45,7 +45,7 @@ stale; after an intended rendering change run `task examples` and commit the SVG
   fails otherwise. Take the SHA from `git ls-remote https://github.com/O/R.git 'refs/tags/vX.Y.Z^{}'`
   (the peeled commit), not from the tag object.
 - **This repository is a GitHub fork** of ivanceras/svgbob, so `github.event.repository.fork` is
-  true here. Guard jobs with `github.repository == 'container-registry/svgmark'`, never with
+  true here. Guard jobs with `github.repository == '8gears/svgmark'`, never with
   `!github.event.repository.fork`.
 - **Never make a path-filtered workflow a required check.** Require only `required-checks` from
   `ci.yml`; add new gating jobs to its `needs`.

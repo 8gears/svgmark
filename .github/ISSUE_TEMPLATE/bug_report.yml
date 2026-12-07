@@ -5,8 +5,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Search [existing issues](https://github.com/container-registry/svgmark/issues) first.
-        Security problems go to a [private advisory](https://github.com/container-registry/svgmark/security/advisories/new), not here.
+        Search [existing issues](https://github.com/8gears/svgmark/issues) first.
+        Security problems go to a [private advisory](https://github.com/8gears/svgmark/security/advisories/new), not here.
 
   - type: textarea
     id: input

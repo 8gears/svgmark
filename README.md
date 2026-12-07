@@ -2,7 +2,7 @@
 
 [![crates.io](https://img.shields.io/crates/v/svgmark.svg)](https://crates.io/crates/svgmark)
 [![docs.rs](https://img.shields.io/docsrs/svgmark-core)](https://docs.rs/svgmark-core)
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/container-registry/svgmark/blob/master/LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/8gears/svgmark/blob/master/LICENSE)
 
 **Beautiful Diagrams for Humans and AI Who Prefer Plain Text for Everything.**
 
@@ -10,7 +10,7 @@ svgmark converts plain text ASCII diagrams into colorful or animated SVGs. Plain
 in-place diagrams, easy to read, edit and keep current, which on top can turn into
 beautiful SVGs when desired.
 
-<img src="https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-sketch.svg" width="528" alt="Hand-drawn diagram: a plain text box holding a small ASCII diagram, an arrow to svgmark, an arrow to svg">
+<img src="https://raw.githubusercontent.com/8gears/svgmark/master/docs/readme/hero-sketch.svg" width="528" alt="Hand-drawn diagram: a plain text box holding a small ASCII diagram, an arrow to svgmark, an arrow to svg">
 
 Rendered with `svgmark diagram.bob --style sketch -o diagram.svg` from this plain text:
 
@@ -32,25 +32,25 @@ s = seagreen
 e = royalblue
 ```
 
-[Homepage and gallery](https://container-registry.github.io/svgmark/) ·
-[Color syntax](https://github.com/container-registry/svgmark/blob/master/examples/colors/README.md) ·
-[Full reference](https://github.com/container-registry/svgmark/blob/master/llms-full.txt)
+[Homepage and gallery](https://svgmark.dev/) ·
+[Color syntax](https://github.com/8gears/svgmark/blob/master/examples/colors/README.md) ·
+[Full reference](https://github.com/8gears/svgmark/blob/master/llms-full.txt)
 
 ## Install
 
 ```sh
-brew install container-registry/tap/svgmark   # macOS, Linux
+brew install 8gears/tap/svgmark   # macOS, Linux
 cargo install svgmark                         # any platform with Rust
 ```
 
 Binaries for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and Windows
-(x86_64) are attached to each [release](https://github.com/container-registry/svgmark/releases)
+(x86_64) are attached to each [release](https://github.com/8gears/svgmark/releases)
 with a `SHA256SUMS` file.
 
 Docker (no published image yet, build it from the repository):
 
 ```sh
-docker build -t svgmark https://github.com/container-registry/svgmark.git
+docker build -t svgmark https://github.com/8gears/svgmark.git
 docker run --rm -p 3000:3000 svgmark                            # HTTP service
 docker run --rm -i svgmark --format png < diagram.bob > diagram.png  # CLI
 ```
@@ -88,7 +88,7 @@ s = seagreen
 ok = forestgreen
 ```
 
-![Two colored boxes, build and ship, joined by a green arrow](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/colors.svg)
+![Two colored boxes, build and ship, joined by a green arrow](https://raw.githubusercontent.com/8gears/svgmark/master/docs/readme/colors.svg)
 
 A color is any of the 148 CSS color names, `#hex`, `rgb()`, `hsl()` or `oklch()`. A
 single color outlines in that color and fills with a light tint of its hue, `outline/fill`
@@ -96,7 +96,7 @@ sets both, `blue(95%)` is blue at OKLCH lightness 95 %, and `{ ... }` takes raw 
 colors are computed in OKLCH, so tints keep the hue, and written to the SVG as hex. An
 outline or text that loses contrast against an explicit fill prints a warning.
 A tag that touches two things colors nothing and prints a warning. All placement rules:
-[examples/colors](https://github.com/container-registry/svgmark/blob/master/examples/colors/README.md).
+[examples/colors](https://github.com/8gears/svgmark/blob/master/examples/colors/README.md).
 
 ### Hand-drawn
 
@@ -105,7 +105,7 @@ svgmark diagram.bob --style sketch -o diagram.svg
 svgmark diagram.bob --style comic -o diagram.svg
 ```
 
-![The diagram above in the comic style](https://raw.githubusercontent.com/container-registry/svgmark/master/docs/readme/hero-comic.svg)
+![The diagram above in the comic style](https://raw.githubusercontent.com/8gears/svgmark/master/docs/readme/hero-comic.svg)
 
 `--style` is `precise` (the default), `sketch` or `comic`. `sketch` draws like
 Excalidraw's artist setting and embeds the bundled Excalifont (25 KB), so the svg looks
@@ -135,7 +135,7 @@ svgmark diagram.bob --animate "draw 3s" -o diagram.svg
 svgmark diagram.bob --animate reveal -o diagram.svg   # the whole diagram draws itself once
 ```
 
-![A request flowing from a client through a gateway and an API to Postgres and a queue](https://raw.githubusercontent.com/container-registry/svgmark/master/examples/animation/request-flow-flow.svg)
+![A request flowing from a client through a gateway and an API to Postgres and a queue](https://raw.githubusercontent.com/8gears/svgmark/master/examples/animation/request-flow-flow.svg)
 
 `flow`, `draw` and `pulse` loop on the arrows, as
 [Excalidraw Animate](https://github.com/8gears/excalidraw-animate) does: each arrow moves
@@ -150,7 +150,7 @@ arrow along. The animation is CSS inside the svg, without
 JavaScript or SMIL, so it plays in an `<img>` tag and on GitHub. Readers who ask for
 reduced motion, viewers without CSS animation, and png, jpeg and webp output get the
 static drawing.
-More in [examples/animation](https://github.com/container-registry/svgmark/blob/master/examples/animation/README.md).
+More in [examples/animation](https://github.com/8gears/svgmark/blob/master/examples/animation/README.md).
 
 ### Diagrams in Markdown
 
@@ -208,7 +208,7 @@ an alias), formats are `svg`, `png`, `jpeg` and `webp`.
 CLI flags become query parameters or `Kroki-Diagram-Options-*` headers in kebab case:
 `?style=sketch&stroke-width=3&animate=flow`. `GET /` is a live editor, `/healthz` and `/metrics` are
 for operations. Limits, errors and deployment:
-[docs/service.md](https://github.com/container-registry/svgmark/blob/master/docs/service.md).
+[docs/service.md](https://github.com/8gears/svgmark/blob/master/docs/service.md).
 
 ```sh
 svgmark --service --port 3000 &
@@ -229,17 +229,17 @@ svgmark reads everything svgbob reads: boxes from `+ - |` or `. ' ,` corners and
 box drawing, arrows ending in `> < ^ v`, curves, circles and dashed lines. Text that is
 not part of a shape stays text.
 
-- [Homepage](https://container-registry.github.io/svgmark/): syntax walkthrough and a gallery
-- [Color tags and legend](https://github.com/container-registry/svgmark/blob/master/examples/colors/README.md)
-- [Full reference](https://github.com/container-registry/svgmark/blob/master/llms-full.txt): every character, tag placement, legend, CLI flags, common mistakes
+- [Homepage](https://svgmark.dev/): syntax walkthrough and a gallery
+- [Color tags and legend](https://github.com/8gears/svgmark/blob/master/examples/colors/README.md)
+- [Full reference](https://github.com/8gears/svgmark/blob/master/llms-full.txt): every character, tag placement, legend, CLI flags, common mistakes
 - [svgbob specification](https://ivanceras.github.io/content/Svgbob/Specification.html): the base syntax
 
 ## For agents and LLMs
 
-- [`llms.txt`](https://container-registry.github.io/svgmark/llms.txt) and
-  [`llms-full.txt`](https://container-registry.github.io/svgmark/llms-full.txt) give a model
+- [`llms.txt`](https://svgmark.dev/llms.txt) and
+  [`llms-full.txt`](https://svgmark.dev/llms-full.txt) give a model
   the whole syntax in one self-contained file.
-- [`skills/svgmark`](https://github.com/container-registry/svgmark/tree/master/skills/svgmark)
+- [`skills/svgmark`](https://github.com/8gears/svgmark/tree/master/skills/svgmark)
   is an agent skill: draw, tag, run `svgmark --check`, fix warnings, look at the result.
   For Claude Code, copy the directory to `~/.claude/skills/svgmark`.
 
@@ -279,18 +279,18 @@ assert!(svg.starts_with("<svg") && sketch.contains("@font-face"));
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/container-registry/svgmark/blob/master/CONTRIBUTING.md)
-and the [code of conduct](https://github.com/container-registry/svgmark/blob/master/CODE_OF_CONDUCT.md).
+See [CONTRIBUTING.md](https://github.com/8gears/svgmark/blob/master/CONTRIBUTING.md)
+and the [code of conduct](https://github.com/8gears/svgmark/blob/master/CODE_OF_CONDUCT.md).
 Report vulnerabilities as described in
-[SECURITY.md](https://github.com/container-registry/svgmark/blob/master/SECURITY.md).
+[SECURITY.md](https://github.com/8gears/svgmark/blob/master/SECURITY.md).
 Maintainers cut releases with
-[RELEASING.md](https://github.com/container-registry/svgmark/blob/master/RELEASING.md).
+[RELEASING.md](https://github.com/8gears/svgmark/blob/master/RELEASING.md).
 
 ## License and credits
 
 svgmark is a fork of [svgbob](https://github.com/ivanceras/svgbob) by Jovansonlee Cesar
 and contributors, who wrote the parser and renderer it builds on. Like svgbob it is
-licensed under the [Apache License 2.0](https://github.com/container-registry/svgmark/blob/master/LICENSE);
-see [NOTICE](https://github.com/container-registry/svgmark/blob/master/NOTICE).
+licensed under the [Apache License 2.0](https://github.com/8gears/svgmark/blob/master/LICENSE);
+see [NOTICE](https://github.com/8gears/svgmark/blob/master/NOTICE).
 Excalifont, used for hand-drawn text when installed or embedded, is from
 [Excalidraw](https://github.com/excalidraw/excalidraw) under the SIL Open Font License.

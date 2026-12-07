@@ -16,41 +16,41 @@ Excalifont is part of `svgmark-core` and compiled into the binary; its license,
 
 1. crates.io: log in with the GitHub account that should own the crates, create an API
    token with the `publish-new` and `publish-update` scopes, and add it to
-   container-registry/svgmark as the Actions secret `CARGO_REGISTRY_TOKEN`:
+   8gears/svgmark as the Actions secret `CARGO_REGISTRY_TOKEN`:
 
    ```sh
-   gh secret set CARGO_REGISTRY_TOKEN -R container-registry/svgmark
+   gh secret set CARGO_REGISTRY_TOKEN -R 8gears/svgmark
    ```
 
    After the first release, restrict the token to the crates `svgmark` and `svgmark-core`
-   and add co-owners with `cargo owner --add github:container-registry:<team> svgmark`.
+   and add co-owners with `cargo owner --add github:8gears:<team> svgmark`.
 
-2. Homebrew tap: create the public repository `container-registry/homebrew-tap` with a
+2. Homebrew tap: create the public repository `8gears/homebrew-tap` with a
    README so it has an initial commit (the workflow clones it and pushes
    `Formula/svgmark.rb`):
 
    ```sh
-   gh repo create container-registry/homebrew-tap --public --add-readme \
-     --description "Homebrew formulae for container-registry tools"
+   gh repo create 8gears/homebrew-tap --public --add-readme \
+     --description "Homebrew formulae for 8gears tools"
    ```
 
 3. Create a fine-grained personal access token (or a GitHub App token) limited to
-   `container-registry/homebrew-tap` with `Contents: read and write`, and store it as
+   `8gears/homebrew-tap` with `Contents: read and write`, and store it as
    `HOMEBREW_TAP_TOKEN`:
 
    ```sh
-   gh secret set HOMEBREW_TAP_TOKEN -R container-registry/svgmark
+   gh secret set HOMEBREW_TAP_TOKEN -R 8gears/svgmark
    ```
 
 4. Release pull requests: GitHub holds every workflow run on a pull request that
    `github-actions[bot]` pushed at "action required" until a maintainer approves it, so with
    `GITHUB_TOKEN` the `required-checks` context on a release pull request never passes on its
    own. Create a GitHub App with **Contents**, **Pull requests** and **Issues** read and write,
-   install it on container-registry/svgmark, and store its ID and key:
+   install it on 8gears/svgmark, and store its ID and key:
 
    ```sh
-   gh variable set RELEASE_APP_ID -R container-registry/svgmark --body <app id>
-   gh secret set RELEASE_APP_PRIVATE_KEY -R container-registry/svgmark < app.private-key.pem
+   gh variable set RELEASE_APP_ID -R 8gears/svgmark --body <app id>
+   gh secret set RELEASE_APP_PRIVATE_KEY -R 8gears/svgmark < app.private-key.pem
    ```
 
    Without them `release-please.yml` falls back to `GITHUB_TOKEN`; approve the held runs on each
@@ -115,7 +115,7 @@ Preview the next release pull request without writing anything:
 
 ```sh
 npx release-please release-pr --dry-run --token "$(gh auth token)" \
-  --repo-url=container-registry/svgmark --target-branch=master \
+  --repo-url=8gears/svgmark --target-branch=master \
   --config-file=.release-please/config.json --manifest-file=.release-please/manifest.json
 ```
 
@@ -125,9 +125,9 @@ that both crate versions, the `svgmark-core` requirement and the manifest show t
 ## Verifying a release
 
 ```sh
-gh release download vX.Y.Z -R container-registry/svgmark
+gh release download vX.Y.Z -R 8gears/svgmark
 sha256sum -c SHA256SUMS --ignore-missing
-gh attestation verify svgmark-vX.Y.Z-x86_64-unknown-linux-musl.tar.gz -R container-registry/svgmark
+gh attestation verify svgmark-vX.Y.Z-x86_64-unknown-linux-musl.tar.gz -R 8gears/svgmark
 ```
 
 The `.spdx.json` next to each archive lists the crates compiled into that binary.

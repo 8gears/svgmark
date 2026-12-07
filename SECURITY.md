@@ -5,7 +5,7 @@
 **Do not open a public issue, discussion or pull request for a security problem.**
 
 Report it through a
-[private security advisory](https://github.com/container-registry/svgmark/security/advisories/new).
+[private security advisory](https://github.com/8gears/svgmark/security/advisories/new).
 That keeps the report, the discussion, the fix and the eventual CVE in one place.
 
 Include what you have: the affected version or commit, the input that triggers the problem,
@@ -64,6 +64,6 @@ Problems that svgbob shares, in code svgmark did not change, are also reported t
 Verify a download:
 
 ```bash
-gh attestation verify svgmark-vX.Y.Z-x86_64-unknown-linux-musl.tar.gz --repo container-registry/svgmark
+gh attestation verify svgmark-vX.Y.Z-x86_64-unknown-linux-musl.tar.gz --repo 8gears/svgmark
 sha256sum -c SHA256SUMS --ignore-missing
 ```

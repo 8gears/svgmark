@@ -27,7 +27,7 @@ jobs:
   release-please:
     # A repository check, not `!github.event.repository.fork`: this repository is a
     # GitHub fork of ivanceras/svgbob. Forks of svgmark must not open release PRs.
-    if: github.repository == 'container-registry/svgmark'
+    if: github.repository == '8gears/svgmark'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

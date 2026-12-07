@@ -358,8 +358,8 @@ Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `
 - Text is fitted to its cells, so any font keeps the alignment.
 
 Install: `cargo install svgmark` (once released), `cargo install --git
-https://github.com/container-registry/svgmark svgmark`, or `brew install
-container-registry/tap/svgmark`.
+https://github.com/8gears/svgmark svgmark`, or `brew install
+8gears/tap/svgmark`.
 
 ## 9. Common mistakes
 

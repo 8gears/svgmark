@@ -18,7 +18,7 @@ jobs:
     name: Scorecard analysis
     # A repository check, not `!github.event.repository.fork`: this repository is a
     # GitHub fork of ivanceras/svgbob.
-    if: github.repository == 'container-registry/svgmark' && github.event.repository.visibility == 'public'
+    if: github.repository == '8gears/svgmark' && github.event.repository.visibility == 'public'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

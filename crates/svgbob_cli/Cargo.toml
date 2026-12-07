@@ -6,8 +6,8 @@ authors = [
     "Vadim Bauer <vb@container-registry.com>",
 ]
 description = "Turn ASCII diagrams into SVG, PNG, JPEG or WebP, from the command line or as a kroki-compatible HTTP service (fork of svgbob)"
-repository = "https://github.com/container-registry/svgmark"
-homepage = "https://github.com/container-registry/svgmark"
+repository = "https://github.com/8gears/svgmark"
+homepage = "https://github.com/8gears/svgmark"
 readme = "../../README.md"
 keywords = ["ascii", "diagram", "svg", "svgbob", "cli"]
 categories = ["command-line-utilities", "graphics", "visualization"]
