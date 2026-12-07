@@ -1,0 +1,25 @@
+{{- /* One figure, one view visible at a time, switched by CSS radio tabs. The radios work
+without JavaScript; site.js upgrades them to an ARIA tablist. */ -}}
+{{- $name := .name -}}
+{{- $group := printf "%s-%s" .group $name -}}
+{{- $tabs := slice -}}
+{{- if .source }}{{ $tabs = $tabs | append (dict "key" "source" "label" "Source") }}{{ end -}}
+{{- range .views }}{{ if fileExists (printf "static/examples/%s%s.svg" $name .suffix) }}{{ $tabs = $tabs | append . }}{{ end }}{{ end -}}
+{{- $default := .default -}}
+<figure class="views" data-example="{{ $name }}">
+{{- range $tabs }}<input type="radio" class="view-radio r-{{ .key }}" name="{{ $group }}" id="{{ $group }}-{{ .key }}" value="{{ .key }}"{{ if eq .key $default }} checked{{ end }}>{{ end -}}
+<div class="view-tabs" role="radiogroup" aria-label="{{ $name }} view">
+{{- range $tabs }}<label for="{{ $group }}-{{ .key }}" class="view-tab t-{{ .key }}" id="{{ $group }}-{{ .key }}-tab">{{ .label }}</label>{{ end -}}
+</div><div class="view-panels">
+{{- range $tabs }}{{ $rid := printf "%s-%s" $group .key -}}
+<div class="view-panel p-{{ .key }}" id="{{ $rid }}-panel" data-view="{{ .key }}">
+{{- if eq .key "source" -}}
+<pre class="src">{{ readFile (printf "static/examples/%s.bob" $name) | strings.TrimRight "\n" }}</pre><div class="view-caption"><a href="/examples/{{ $name }}.bob" download>{{ $name }}.bob</a></div>
+{{- else -}}
+{{- $file := printf "%s%s.svg" $name .suffix }}{{ $size := partial "bob/size.html" $file -}}
+<a class="view-frame" href="/examples/{{ $file }}" style="aspect-ratio:{{ $size.w }}/{{ $size.h }};max-width:{{ $size.w }}px"><img src="/examples/{{ $file }}" width="{{ $size.w }}" height="{{ $size.h }}" alt="{{ $name }} diagram, {{ lower .label }}" loading="lazy"></a><div class="view-caption"><code>{{ trim (printf "svgmark %s.bob %s" $name .args) " " }}</code></div>
+{{- end -}}
+</div>
+{{- end -}}
+</div></figure>
+{{- /**/ -}}

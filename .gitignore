@@ -16,3 +16,5 @@ _site/
 .task/
 *.sarif
 .env
+.hugo_build.lock
+site/resources/

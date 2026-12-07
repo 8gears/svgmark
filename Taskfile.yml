@@ -79,13 +79,11 @@ tasks:
       - python3 .github/scripts/render_examples.py {{.SVGMARK}} --check
 
   site:
-    desc: Build the static site into _site (needs site/build.py)
+    desc: Render the site's SVGs and build it with Hugo into _site
     deps: [release-binary]
-    preconditions:
-      - sh: test -f site/build.py
-        msg: site/build.py does not exist on this branch
     cmds:
-      - python3 site/build.py --out _site
+      - python3 site/build.py --cli {{.SVGMARK}}
+      - hugo --source site --destination "$PWD/_site" --minify
 
   dist:
     desc: Package the host build the way release.yml does (TARGET=<triple> to cross-build)

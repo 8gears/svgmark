@@ -1,0 +1,25 @@
+baseURL = "https://svgmark.dev/"
+locale = "en"
+title = "svgmark: ASCII diagrams to SVG, with colors and a hand-drawn mode"
+disableKinds = ["taxonomy", "term", "RSS"]
+
+# the homepage is HTML, not Markdown, so its indented markup is not read as code blocks
+[security]
+allowContent = ['.*']
+
+[params]
+description = "svgmark turns ASCII diagrams into SVG. A fork of svgbob with inline color tags, a legend shorthand and a hand-drawn rendering mode."
+
+# the agent files live at the repository root, where agents and the README link to them
+[[module.mounts]]
+source = "static"
+target = "static"
+[[module.mounts]]
+source = "../llms.txt"
+target = "static/llms.txt"
+[[module.mounts]]
+source = "../llms-full.txt"
+target = "static/llms-full.txt"
+[[module.mounts]]
+source = "../skills/svgmark/SKILL.md"
+target = "static/skill/SKILL.md"

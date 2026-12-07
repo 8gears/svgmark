@@ -1,0 +1,4 @@
+{{- $svg := readFile (printf "static/examples/%s" .) -}}
+{{- $w := index (findRESubmatch `<svg[^>]*\swidth="([\d.]+)"` $svg 1) 0 1 -}}
+{{- $h := index (findRESubmatch `<svg[^>]*\sheight="([\d.]+)"` $svg 1) 0 1 -}}
+{{- return (dict "w" (math.Round (float $w)) "h" (math.Round (float $h))) -}}

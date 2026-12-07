@@ -2732,7 +2732,7 @@ mod tests {
     #[test]
     fn an_arrow_crossing_a_line_keeps_both_heads() {
         // "4 user signs in, consents" has a head at each end and hops over a lifeline
-        let art = include_str!("../../../site/examples/oauth2-code-flow.bob");
+        let art = include_str!("../../../site/static/examples/oauth2-code-flow.bob");
         for style in crate::Style::ALL {
             let settings = Settings { style: Some(style), ..Settings::default() };
             let svg = crate::to_svg_with_settings(art, &settings);

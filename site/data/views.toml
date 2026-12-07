@@ -1,0 +1,11 @@
+# The tabs of a figure; build.py renders the same views with the same arguments.
+styles = [
+  { key = "precise", label = "Precise", suffix = "", args = "" },
+  { key = "sketch", label = "Sketch", suffix = "-sketch", args = "--style sketch" },
+  { key = "comic", label = "Comic", suffix = "-comic", args = "--style comic" },
+]
+animations = [
+  { key = "flow", label = "Flow", suffix = "-flow", args = "--animate flow" },
+  { key = "draw", label = "Draw", suffix = "-draw", args = "--animate draw" },
+  { key = "pulse", label = "Pulse", suffix = "-pulse", args = "--animate pulse" },
+]
