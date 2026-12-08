@@ -25,6 +25,7 @@
    "[...]"  encrypted with application keys
 
 # Legend:
+animate: flow
 c = royalblue
 s = seagreen
 h = royalblue

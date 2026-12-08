@@ -23,6 +23,7 @@
   '-----------------------------'      '-----------------------------'
 
 # Legend:
+animate: flow
 cp = slategray/slategray(98%)
 et = darkorange
 ap = royalblue

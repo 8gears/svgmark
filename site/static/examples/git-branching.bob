@@ -11,5 +11,5 @@
   "git switch -c feature"       "git commit"         "git merge feature"
 
 # Legend:
-f = blueviolet
+f = blueviolet/animate: draw 3s once
 m = royalblue

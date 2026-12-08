@@ -26,6 +26,7 @@
                                         '----------------'
 
 # Legend:
+animate: flow
 s = seagreen
 d = royalblue
 o = darkorange

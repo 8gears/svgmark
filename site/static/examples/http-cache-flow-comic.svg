@@ -133,20 +133,20 @@
   </g>
   <text x="360" y="380" text-anchor="middle" >serve,</text>
   <text x="412" y="380" text-anchor="middle" >store</text>
-  <path d="M201.80,59.34 C198.95,71.43 204.27,80.32 204.54,95.26 M206.39,57.90 C204.60,68.29 204.24,76.89 203.07,92.88" style="fill:none;" class="solid"></path>
+  <path d="M201.80,59.34 C198.95,71.43 204.27,80.32 204.54,95.26 M206.39,57.90 C204.60,68.29 204.24,76.89 203.07,92.88" style="fill:none; ;--o:2.161px;--s:1;--c:1s" class="solid bob-flow"></path>
   <polygon points="200.5277,87.76893 202.96597,88.015915 205.45818,88.40801 207.87045,88.83422 206.79192,92.58781 205.52225,96.400215 204,100 203.27383,95.8446 201.72539,91.79047" class="filled arrowhead" stroke-miterlimit="10"></polygon>
   <text x="312" y="108" text-anchor="middle" >no</text>
   <text x="152" y="124" text-anchor="middle" >in</text>
   <text x="180" y="124" text-anchor="middle" >the</text>
   <text x="224" y="124" text-anchor="middle" >cache?</text>
   <polygon points="343.6968,115.864525 346.3012,117.50162 349.11072,118.93493 352,120 348.92514,120.66985 346.0212,122.00904 343.29715,123.54106 343.77588,121.02586 343.9542,118.418045" class="filled arrowhead" stroke-miterlimit="10"></polygon>
-  <path d="M199.96,152.14 C205.26,169.84 200.32,182.23 201.36,186.89 M203.45,153.88 C202.18,169.65 205.07,179.06 205.73,188.09" style="fill:none;" class="solid"></path>
+  <path d="M199.96,152.14 C205.26,169.84 200.32,182.23 201.36,186.89 M203.45,153.88 C202.18,169.65 205.07,179.06 205.73,188.09" style="fill:none; ;--o:3.352px;--s:1;--c:1s" class="solid bob-flow"></path>
   <text x="228" y="172" text-anchor="middle" >yes</text>
   <polygon points="200.6115,184.26372 203.36061,183.75496 206.20781,183.87457 208.9731,184.07227 206.78285,187.77948 205.1485,191.85844 204,196 202.62543,192.20105 201.31525,188.25635" class="filled arrowhead" stroke-miterlimit="10"></polygon>
   <text x="316" y="204" text-anchor="middle" >yes</text>
   <text x="164" y="220" text-anchor="middle" >still</text>
   <text x="216" y="220" text-anchor="middle" >fresh?</text>
-  <path d="M202.15,248.17 C207.25,259.92 204.66,272.29 205.38,285.06 M201.89,252.13 C203.13,258.63 204.25,269.32 205.07,282.90" style="fill:none;" class="solid"></path>
+  <path d="M202.15,248.17 C207.25,259.92 204.66,272.29 205.38,285.06 M201.89,252.13 C203.13,258.63 204.25,269.32 205.07,282.90" style="fill:none; ;--o:1.097px;--s:1;--c:1s" class="solid bob-flow"></path>
   <text x="224" y="268" text-anchor="middle" >no</text>
   <polygon points="199.74603,280.1486 202.64445,279.42612 205.61316,279.59216 208.48364,280.3172 207.15408,284.2301 205.9073,288.30884 204,292 202.7598,288.0303 201.58209,283.90442" class="filled arrowhead" stroke-miterlimit="10"></polygon>
   <text x="308" y="300" text-anchor="middle" >304</text>
@@ -157,23 +157,23 @@
   <polygon points="351.53302,343.7371 354.4109,343.46762 357.38028,343.9414 360.25824,343.68652 358.95163,347.78406 356.97937,351.7893 356,356 354.62744,351.91626 353.4341,347.6283" class="filled arrowhead" stroke-miterlimit="10"></polygon>
   <text x="228" y="364" text-anchor="middle" >200</text>
   <polygon points="312.1886,372.36902 314.8482,373.39114 317.46014,374.72025 320,376 317.08237,377.0818 314.3355,378.62894 312.04895,380.76395 312.06702,377.99316 311.97113,375.1365" class="filled arrowhead" stroke-miterlimit="10"></polygon>
-  <path d="M419.43,154.30 C417.81,202.05 424.25,245.85 418.12,343.13 M419.42,154.29 C417.93,195.39 414.17,239.12 417.80,349.04" style="fill:none;" class="solid"></path>
+  <path d="M419.43,154.30 C417.81,202.05 424.25,245.85 418.12,343.13 M419.42,154.29 C417.93,195.39 414.17,239.12 417.80,349.04" style="fill:none; ;--o:9.977px;--s:1;--c:1s" class="solid bob-flow"></path>
   <polygon points="415.0948,343.80917 417.83804,343.4175 420.56836,343.88855 423.17966,344.69772 421.58838,348.275 420.95688,352.24426 420,356 417.9435,352.15317 416.09152,348.08243" class="filled arrowhead" stroke-miterlimit="10"></polygon>
   <g>
-    <path d="M273.61,124.74 C293.95,119.87 325.77,117.07 344.24,119.09 M276.11,118.98 C300.00,120.92 326.91,118.89 344.44,119.15" style="fill:none;" class="solid"></path>
+    <path d="M273.61,124.74 C293.95,119.87 325.77,117.07 344.24,119.09 M276.11,118.98 C300.00,120.92 326.91,118.89 344.44,119.15" style="fill:none; ;--o:5.691px;--s:1;--c:1s" class="solid bob-flow"></path>
   </g>
   <g>
     <path d="M280.88,216.22 C293.44,218.10 322.68,210.50 356.16,220.32 M276.36,214.48 C301.69,216.78 327.92,216.92 352.43,217.09" style="fill:none;" class="solid"></path>
     <path d="M352.54,216.59 C353.42,216.57 354.53,216.06 355.21,216.57 C355.88,217.08 356.47,219.09 356.60,219.66 C356.73,220.23 356.09,219.94 355.98,220.00 M351.06,215.66 C351.99,215.62 353.94,215.52 354.67,216.28 C355.41,217.04 355.23,219.60 355.45,220.22 C355.67,220.84 355.90,220.04 355.98,220.00" style="fill:none;"></path>
-    <path d="M355.09,224.38 C352.47,245.50 357.72,275.77 357.18,349.87 M357.41,221.20 C360.77,260.77 357.59,297.85 354.07,346.09" style="fill:none;" class="solid"></path>
+    <path d="M355.09,224.38 C352.47,245.50 357.72,275.77 357.18,349.87 M357.41,221.20 C360.77,260.77 357.59,297.85 354.07,346.09" style="fill:none; ;--x:0.266px;--y:15.998px;--c:1s" class="solid bob-flow bob-slide"></path>
   </g>
   <g>
-    <path d="M274.67,313.76 C300.97,307.89 318.42,307.82 340.58,311.34 M274.80,310.08 C300.47,310.11 324.31,310.69 345.92,313.07" style="fill:none;" class="solid"></path>
+    <path d="M274.67,313.76 C300.97,307.89 318.42,307.82 340.58,311.34 M274.80,310.08 C300.47,310.11 324.31,310.69 345.92,313.07" style="fill:none; ;--o:5.583px;--s:1;--c:1s" class="solid bob-flow"></path>
   </g>
   <g>
     <path d="M206.73,342.54 C203.99,357.36 207.55,368.52 204.15,376.91 M206.09,348.03 C202.67,357.75 204.41,366.73 205.94,371.22" style="fill:none;" class="solid"></path>
     <path d="M208.63,376.01 C207.86,375.97 205.74,375.42 205.11,374.76 C204.48,374.09 205.04,372.46 204.86,372.00 C204.69,371.54 204.21,372.00 204.08,372.00 M208.51,375.80 C207.70,376.05 206.91,375.86 206.01,375.22 C205.11,374.57 203.43,372.46 203.11,371.92 C202.79,371.39 203.92,371.99 204.08,372.00" style="fill:none;"></path>
-    <path d="M210.26,376.97 C240.25,379.98 269.71,380.46 307.46,374.29 M206.92,375.93 C234.62,376.37 263.13,373.39 310.88,374.27" style="fill:none;" class="solid"></path>
+    <path d="M210.26,376.97 C240.25,379.98 269.71,380.46 307.46,374.29 M206.92,375.93 C234.62,376.37 263.13,373.39 310.88,374.27" style="fill:none; ;--o:11.213px;--s:1;--c:1s" class="solid bob-flow"></path>
   </g>
   <path d="M132.15,107.50 C132.06,106.87 132.01,106.52 132.60,105.83 C133.19,105.15 135.12,103.69 135.68,103.39 C136.25,103.09 135.95,103.91 136.00,104.02 M131.05,108.04 C130.87,107.07 132.61,105.83 133.39,105.14 C134.17,104.44 135.27,104.04 135.70,103.85 C136.14,103.66 135.95,103.99 136.00,104.02" style="fill:none; fill:none;" class="bob-stroke d"></path>
   <path d="M133.89,103.12 C128.92,117.28 136.65,129.72 129.82,148.84 M133.21,109.89 C128.78,120.30 133.11,138.73 132.80,150.15" style="fill:none; fill:none;" class="solid bob-stroke d"></path>
@@ -199,4 +199,13 @@
   <path d="M135.84,343.94 C135.07,344.00 134.17,343.25 133.54,342.63 C132.92,342.00 132.31,340.63 132.07,340.19 C131.84,339.76 132.13,340.03 132.15,340.00 M136.48,344.24 C136.08,344.34 135.42,344.87 134.62,344.07 C133.82,343.26 132.10,340.10 131.69,339.42 C131.27,338.74 132.07,339.90 132.15,340.00" style="fill:none; fill:none;" class="bob-stroke d"></path>
   <path d="M138.87,345.48 C177.67,345.53 220.42,338.55 275.76,340.45 M136.99,343.65 C168.39,342.32 198.35,341.86 273.29,344.37" style="fill:none; fill:none;" class="solid bob-stroke d"></path>
   <path d="M275.77,339.83 C276.00,340.63 276.26,342.63 275.81,343.23 C275.35,343.83 273.69,343.26 273.06,343.41 C272.42,343.57 272.18,344.04 272.00,344.16 M276.40,340.46 C276.54,341.41 275.30,343.36 274.82,343.89 C274.34,344.42 274.00,343.60 273.53,343.64 C273.06,343.69 272.26,344.08 272.00,344.16" style="fill:none; fill:none;" class="bob-stroke d"></path>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
+.svgbob .bob-flow { animation: bob-flow var(--c) linear infinite; }
+.svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide var(--c) linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate var(--c) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

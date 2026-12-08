@@ -158,15 +158,15 @@
   <g></g>
   <g></g>
   <g></g>
-  <path d="M84.61,57.38 C104.61,58.01 122.35,56.18 145.31,54.87 M84.01,55.37 C105.97,54.84 127.29,55.33 143.82,55.79" style="fill:none; fill:none;" class="solid bob-stroke p"></path>
+  <path d="M84.61,57.38 C104.61,58.01 122.35,56.18 145.31,54.87 M84.01,55.37 C105.97,54.84 127.29,55.33 143.82,55.79" style="fill:none; fill:none; ;--o:3.224px;--s:1;--c:1s" class="solid bob-stroke p bob-flow"></path>
   <polygon points="144.36159,51.98027 147.01498,53.054573 149.55722,54.525455 152,56 149.26414,57.331276 146.47977,58.768562 143.83672,60.276978 144.17413,57.54945 144.19238,54.718437" class="filled arrowhead bob-stroke p" stroke-miterlimit="10"></polygon>
-  <path d="M213.29,57.33 C228.64,54.38 248.69,56.91 272.08,55.47 M211.34,56.12 C224.23,55.57 237.84,55.04 271.16,55.29" style="fill:none; fill:none;" class="solid bob-stroke p"></path>
+  <path d="M213.29,57.33 C228.64,54.38 248.69,56.91 272.08,55.47 M211.34,56.12 C224.23,55.57 237.84,55.04 271.16,55.29" style="fill:none; fill:none; ;--o:4.167px;--s:1;--c:1s" class="solid bob-stroke p bob-flow"></path>
   <polygon points="271.65668,52.257298 274.4251,53.458645 277.32162,54.597916 280,56 277.3902,57.51786 274.7062,59.09062 271.97806,60.39232 271.83286,57.709305 271.64584,54.946472" class="filled arrowhead bob-stroke p" stroke-miterlimit="10"></polygon>
-  <path d="M339.28,57.09 C361.58,55.96 383.07,57.64 401.15,57.66 M340.39,55.48 C362.05,56.00 384.94,56.93 399.42,55.91" style="fill:none; fill:none;" class="solid bob-stroke p"></path>
+  <path d="M339.28,57.09 C361.58,55.96 383.07,57.64 401.15,57.66 M340.39,55.48 C362.05,56.00 384.94,56.93 399.42,55.91" style="fill:none; fill:none; ;--o:2.112px;--s:1;--c:1s" class="solid bob-stroke p bob-flow"></path>
   <polygon points="400.0737,52.218563 402.66312,53.52153 405.32407,54.87837 408,56 405.33936,57.273262 402.5389,58.463104 399.95685,59.89853 399.85626,57.362022 400.0066,54.752518" class="filled arrowhead bob-stroke p" stroke-miterlimit="10"></polygon>
-  <path d="M492.32,54.08 C507.62,57.34 525.53,55.74 551.79,55.05 M491.54,55.98 C514.24,55.51 535.37,55.78 552.61,55.45" style="fill:none; fill:none;" class="solid bob-stroke p"></path>
+  <path d="M492.32,54.08 C507.62,57.34 525.53,55.74 551.79,55.05 M491.54,55.98 C514.24,55.51 535.37,55.78 552.61,55.45" style="fill:none; fill:none; ;--o:2.927px;--s:1;--c:1s" class="solid bob-stroke p bob-flow"></path>
   <polygon points="552.3365,51.699543 554.914,53.032116 557.3968,54.713272 560,56 557.3855,57.10009 554.8215,58.49865 552.28986,59.76833 552.64716,57.107605 552.49146,54.363228" class="filled arrowhead bob-stroke p" stroke-miterlimit="10"></polygon>
-  <path d="M621.29,56.60 C639.63,55.92 659.93,56.73 678.15,57.85 M619.22,55.68 C631.85,56.95 644.00,57.25 679.80,55.32" style="fill:none; fill:none;" class="solid bob-stroke p"></path>
+  <path d="M621.29,56.60 C639.63,55.92 659.93,56.73 678.15,57.85 M619.22,55.68 C631.85,56.95 644.00,57.25 679.80,55.32" style="fill:none; fill:none; ;--o:3.358px;--s:1;--c:1s" class="solid bob-stroke p bob-flow"></path>
   <polygon points="679.9231,51.95137 682.52844,53.407227 685.38324,54.566895 688,56 685.31696,57.40646 682.5035,58.756077 679.77057,60.061485 679.8143,57.38502 680.07666,54.631542" class="filled arrowhead bob-stroke p" stroke-miterlimit="10"></polygon>
   <path d="M27.93,44.10 C27.95,43.37 28.55,42.42 29.11,41.69 C29.68,40.96 30.84,40.01 31.32,39.73 C31.80,39.45 31.89,39.94 32.00,39.99 M28.07,43.49 C27.94,42.60 28.26,41.94 28.85,41.34 C29.44,40.74 31.09,40.12 31.61,39.90 C32.14,39.67 31.94,39.97 32.00,39.99" style="fill:none; fill:none;" class="bob-stroke c"></path>
   <path d="M26.03,45.81 C25.72,58.72 25.75,70.25 26.45,82.65 M27.88,44.30 C27.61,55.80 27.45,69.57 28.59,84.89" style="fill:none; fill:none;" class="solid bob-stroke c"></path>
@@ -208,17 +208,26 @@
   <path d="M567.95,88.10 C567.17,88.14 566.34,87.61 565.67,87.07 C565.00,86.52 564.18,85.33 563.91,84.82 C563.63,84.31 563.99,84.14 564.01,84.00 M568.00,87.61 C567.11,87.64 566.21,87.53 565.53,87.06 C564.84,86.60 564.11,85.32 563.86,84.81 C563.61,84.30 563.99,84.14 564.01,84.00" style="fill:none; fill:none;" class="bob-stroke c"></path>
   <path d="M569.39,89.26 C577.94,86.06 589.88,87.06 615.23,87.75 M568.31,87.78 C584.02,88.69 599.83,86.85 616.99,88.73" style="fill:none; fill:none;" class="solid bob-stroke c"></path>
   <path d="M619.85,84.13 C619.93,84.91 619.40,85.74 618.92,86.34 C618.43,86.95 617.44,87.48 616.95,87.77 C616.47,88.05 616.16,88.00 616.00,88.04 M620.17,83.95 C620.27,84.73 619.58,85.71 619.09,86.41 C618.59,87.11 617.71,87.88 617.19,88.15 C616.68,88.42 616.20,88.06 616.00,88.04" style="fill:none; fill:none;" class="bob-stroke c"></path>
-  <path d="M51.55,88.20 C53.12,104.70 52.94,123.43 51.12,154.54 M51.24,89.11 C50.99,106.16 51.25,121.59 51.34,155.54" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M51.55,88.20 C53.12,104.70 52.94,123.43 51.12,154.54 M51.24,89.11 C50.99,106.16 51.25,121.59 51.34,155.54" style="fill:none; fill:none; ;--o:10.369px;--s:1;--c:1s" class="solid bob-stroke e bob-flow"></path>
   <polygon points="47.82249,151.81047 50.509132,151.62947 53.236977,152.0479 55.89172,152.3468 54.385498,156.11823 53.05775,160.0788 52,164 50.701023,159.95016 49.22318,155.82542" class="filled arrowhead bob-stroke e" stroke-miterlimit="10"></polygon>
-  <path d="M179.98,90.62 C180.85,105.27 180.92,124.58 178.47,157.06 M180.66,89.21 C179.48,114.75 180.13,139.62 179.80,155.09" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M179.98,90.62 C180.85,105.27 180.92,124.58 178.47,157.06 M180.66,89.21 C179.48,114.75 180.13,139.62 179.80,155.09" style="fill:none; fill:none; ;--o:10.294px;--s:1;--c:1s" class="solid bob-stroke e bob-flow"></path>
   <polygon points="175.85619,151.63477 178.62834,151.69188 181.48563,151.65761 184.25754,151.73509 182.61768,155.70099 181.21861,159.88788 180,164 178.73332,159.88571 177.25832,155.70367" class="filled arrowhead bob-stroke e" stroke-miterlimit="10"></polygon>
-  <path d="M307.51,90.87 C308.85,113.22 309.68,135.20 309.43,156.99 M307.90,89.85 C307.58,107.37 307.01,126.27 307.58,155.73" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M307.51,90.87 C308.85,113.22 309.68,135.20 309.43,156.99 M307.90,89.85 C307.58,107.37 307.01,126.27 307.58,155.73" style="fill:none; fill:none; ;--o:10.638px;--s:1;--c:1s" class="solid bob-stroke e bob-flow"></path>
   <polygon points="304.11392,152.12521 306.8236,152.2828 309.6159,152.11774 312.3258,152.13812 311.13898,156.1403 309.7423,160.20038 308,164 306.76794,160.06483 305.25836,156.08905" class="filled arrowhead bob-stroke e" stroke-miterlimit="10"></polygon>
-  <path d="M452.41,90.61 C451.25,114.82 451.41,137.95 452.48,154.54 M452.03,89.90 C452.10,113.90 452.39,136.40 451.75,156.01" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M452.41,90.61 C451.25,114.82 451.41,137.95 452.48,154.54 M452.03,89.90 C452.10,113.90 452.39,136.40 451.75,156.01" style="fill:none; fill:none; ;--o:10.686px;--s:1;--c:1s" class="solid bob-stroke e bob-flow"></path>
   <polygon points="447.60675,152.23363 450.4051,152.10905 453.27902,151.84843 456.0721,151.64806 454.6279,155.6911 453.42413,159.95033 452,164 450.22815,160.23735 448.71692,156.24333" class="filled arrowhead bob-stroke e" stroke-miterlimit="10"></polygon>
-  <path d="M586.71,89.81 C586.51,108.18 589.02,127.76 589.40,156.39 M587.31,90.19 C587.78,103.36 588.56,116.80 587.44,155.16" style="fill:none; fill:none;" class="solid bob-stroke e"></path>
+  <path d="M586.71,89.81 C586.51,108.18 589.02,127.76 589.40,156.39 M587.31,90.19 C587.78,103.36 588.56,116.80 587.44,155.16" style="fill:none; fill:none; ;--o:10.156px;--s:1;--c:1s" class="solid bob-stroke e bob-flow"></path>
   <polygon points="584.039,151.85666 586.7039,152.01889 589.44525,152.25674 592.1144,152.34991 590.84064,156.22409 589.3784,160.16277 588,164 586.6557,160.0048 585.26776,155.88954" class="filled arrowhead bob-stroke e" stroke-miterlimit="10"></polygon>
   <text x="60" y="236" text-anchor="middle" class="bob-text p">stdin</text>
   <text x="184" y="236" text-anchor="middle" class="bob-text p">stdout</text>
   <text x="312" y="236" text-anchor="middle" class="bob-text e">stderr</text>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
+.svgbob .bob-flow { animation: bob-flow var(--c) linear infinite; }
+.svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide var(--c) linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate var(--c) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

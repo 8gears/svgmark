@@ -131,7 +131,7 @@
   <polygon points="136,228 128,232 136,236" class="filled"></polygon>
   <polygon points="512,276 520,280 512,284" class="filled"></polygon>
   <polygon points="136,308 128,312 136,316" class="filled"></polygon>
-  <line x1="136" y1="312" x2="512" y2="312" class="solid"></line>
+  <line x1="136" y1="312" x2="512" y2="312" class="solid bob-flow bob-alternate" style=";--o:8px;--s:-1;--c:1s"></line>
   <polygon points="512,308 520,312 512,316" class="filled"></polygon>
   <text x="196" y="76" text-anchor="middle" textLength="88" >ClientHello</text>
   <text x="468" y="140" text-anchor="middle" textLength="88" >ServerHello</text>
@@ -159,21 +159,37 @@
   <text x="52" y="380" text-anchor="middle" textLength="40" >{...}</text>
   <text x="52" y="396" text-anchor="middle" textLength="40" >[...]</text>
   <g>
-    <line x1="124" y1="42" x2="124" y2="352" class="solid"></line>
-    <line x1="124" y1="104" x2="512" y2="104" class="solid"></line>
-    <line x1="124" y1="280" x2="512" y2="280" class="solid"></line>
+    <g>
+      <line x1="124" y1="42" x2="124" y2="104" class="solid"></line>
+      <line x1="124" y1="104" x2="124" y2="280" class="solid"></line>
+      <line x1="124" y1="280" x2="124" y2="352" class="solid"></line>
+    </g>
+    <line x1="124" y1="104" x2="512" y2="104" class="solid bob-flow" style=";--o:8.8px;--s:1;--c:1s"></line>
+    <line x1="124" y1="280" x2="512" y2="280" class="solid bob-flow" style=";--o:8.8px;--s:1;--c:1s"></line>
   </g>
   <g>
-    <line x1="524" y1="42" x2="524" y2="352" class="solid"></line>
-    <line x1="136" y1="232" x2="524" y2="232" class="solid"></line>
+    <g>
+      <line x1="524" y1="42" x2="524" y2="232" class="solid"></line>
+      <line x1="524" y1="232" x2="524" y2="352" class="solid"></line>
+    </g>
+    <line x1="136" y1="232" x2="524" y2="232" class="solid bob-flow" style=";--o:8px;--s:-1;--c:1s"></line>
   </g>
-  <line x1="124" y1="104" x2="512" y2="104" class="solid bob-stroke h" style="fill:none;"></line>
+  <line x1="124" y1="104" x2="512" y2="104" class="solid bob-stroke h bob-flow" style="fill:none; ;--o:8.8px;--s:1;--c:1s"></line>
   <polygon points="512,100 520,104 512,108" class="filled bob-stroke h"></polygon>
   <polygon points="136,228 128,232 136,236" class="filled bob-stroke k"></polygon>
-  <line x1="136" y1="232" x2="524" y2="232" class="solid bob-stroke k" style="fill:none;"></line>
-  <line x1="124" y1="280" x2="512" y2="280" class="solid bob-stroke f" style="fill:none;"></line>
+  <line x1="136" y1="232" x2="524" y2="232" class="solid bob-stroke k bob-flow" style="fill:none; ;--o:8px;--s:-1;--c:1s"></line>
+  <line x1="124" y1="280" x2="512" y2="280" class="solid bob-stroke f bob-flow" style="fill:none; ;--o:8.8px;--s:1;--c:1s"></line>
   <polygon points="512,276 520,280 512,284" class="filled bob-stroke f"></polygon>
   <polygon points="136,308 128,312 136,316" class="filled bob-stroke d"></polygon>
-  <line x1="136" y1="312" x2="512" y2="312" class="solid bob-stroke d" style="fill:none;"></line>
+  <line x1="136" y1="312" x2="512" y2="312" class="solid bob-stroke d bob-flow bob-alternate" style="fill:none; ;--o:8px;--s:-1;--c:1s"></line>
   <polygon points="512,308 520,312 512,316" class="filled bob-stroke d"></polygon>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
+.svgbob .bob-flow { animation: bob-flow var(--c) linear infinite; }
+.svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide var(--c) linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate var(--c) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

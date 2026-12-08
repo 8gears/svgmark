@@ -15,6 +15,7 @@
    0 stdin{p}     1 stdout{p}     2 stderr{e}      each process runs concurrently
 
 # Legend:
+animate: flow
 c = seagreen
 t = slategray
 p = royalblue

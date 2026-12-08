@@ -15,6 +15,7 @@
                             '---------'
 
 # Legend:
+animate: flow
 f = royalblue
 x = crimson
 p = goldenrod

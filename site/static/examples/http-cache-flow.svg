@@ -124,20 +124,20 @@
   <rect x="324" y="360" width="136" height="48" class="solid nofill bob-outline s" rx="4" style="fill:none;"></rect>
   <text x="360" y="380" text-anchor="middle" textLength="48" >serve,</text>
   <text x="412" y="380" text-anchor="middle" textLength="40" >store</text>
-  <line x1="204" y1="58" x2="204" y2="92" class="solid"></line>
+  <line x1="204" y1="58" x2="204" y2="92" class="solid bob-flow" style=";--o:4.4px;--s:1;--c:1s"></line>
   <polygon points="200,88 208,88 204,100" class="filled"></polygon>
   <text x="312" y="108" text-anchor="middle" textLength="16" >no</text>
   <text x="152" y="124" text-anchor="middle" textLength="16" >in</text>
   <text x="180" y="124" text-anchor="middle" textLength="24" >the</text>
   <text x="224" y="124" text-anchor="middle" textLength="48" >cache?</text>
   <polygon points="344,116 352,120 344,124" class="filled"></polygon>
-  <line x1="204" y1="154" x2="204" y2="188" class="solid"></line>
+  <line x1="204" y1="154" x2="204" y2="188" class="solid bob-flow" style=";--o:4.4px;--s:1;--c:1s"></line>
   <text x="228" y="172" text-anchor="middle" textLength="24" >yes</text>
   <polygon points="200,184 208,184 204,196" class="filled"></polygon>
   <text x="316" y="204" text-anchor="middle" textLength="24" >yes</text>
   <text x="164" y="220" text-anchor="middle" textLength="40" >still</text>
   <text x="216" y="220" text-anchor="middle" textLength="48" >fresh?</text>
-  <line x1="204" y1="250" x2="204" y2="284" class="solid"></line>
+  <line x1="204" y1="250" x2="204" y2="284" class="solid bob-flow" style=";--o:4.4px;--s:1;--c:1s"></line>
   <text x="224" y="268" text-anchor="middle" textLength="16" >no</text>
   <polygon points="200,280 208,280 204,292" class="filled"></polygon>
   <text x="308" y="300" text-anchor="middle" textLength="24" >304</text>
@@ -148,7 +148,7 @@
   <polygon points="352,344 360,344 356,356" class="filled"></polygon>
   <text x="228" y="364" text-anchor="middle" textLength="24" >200</text>
   <polygon points="312,372 320,376 312,380" class="filled"></polygon>
-  <line x1="420" y1="154" x2="420" y2="348" class="solid"></line>
+  <line x1="420" y1="154" x2="420" y2="348" class="solid bob-flow" style=";--o:10.8px;--s:1;--c:1s"></line>
   <polygon points="416,344 424,344 420,356" class="filled"></polygon>
   <g>
     <path d="M 136,104 A 4,4 0,0,0 132,108" class="nofill"></path>
@@ -156,7 +156,7 @@
     <line x1="136" y1="104" x2="272" y2="104" class="solid"></line>
     <path d="M 272,104 A 4,4 0,0,1 276,108" class="nofill"></path>
     <line x1="276" y1="108" x2="276" y2="148" class="solid"></line>
-    <line x1="276" y1="120" x2="344" y2="120" class="solid"></line>
+    <line x1="276" y1="120" x2="344" y2="120" class="solid bob-flow" style=";--o:8.8px;--s:1;--c:1s"></line>
     <path d="M 132,148 A 4,4 0,0,0 136,152" class="nofill"></path>
     <line x1="136" y1="152" x2="272" y2="152" class="solid"></line>
     <path d="M 276,148 A 4,4 0,0,1 272,152" class="nofill"></path>
@@ -167,9 +167,9 @@
     <line x1="136" y1="200" x2="272" y2="200" class="solid"></line>
     <path d="M 272,200 A 4,4 0,0,1 276,204" class="nofill"></path>
     <line x1="276" y1="204" x2="276" y2="244" class="solid"></line>
-    <line x1="276" y1="216" x2="352" y2="216" class="solid"></line>
-    <path d="M 352,216 A 4,4 0,0,1 356,220" class="nofill"></path>
-    <line x1="356" y1="220" x2="356" y2="348" class="solid"></line>
+    <line x1="276" y1="216" x2="352" y2="216" class="solid bob-flow" style=";--o:7.321px;--s:1;--c:1s"></line>
+    <path d="M 352,216 A 4,4 0,0,1 356,220" class="nofill bob-flow" style=";--o:6.521px;--s:1;--c:1s"></path>
+    <line x1="356" y1="220" x2="356" y2="348" class="solid bob-flow" style=";--o:0px;--s:1;--c:1s"></line>
     <path d="M 132,244 A 4,4 0,0,0 136,248" class="nofill"></path>
     <line x1="136" y1="248" x2="272" y2="248" class="solid"></line>
     <path d="M 276,244 A 4,4 0,0,1 272,248" class="nofill"></path>
@@ -180,15 +180,15 @@
     <line x1="136" y1="296" x2="272" y2="296" class="solid"></line>
     <path d="M 272,296 A 4,4 0,0,1 276,300" class="nofill"></path>
     <line x1="276" y1="300" x2="276" y2="340" class="solid"></line>
-    <line x1="276" y1="312" x2="344" y2="312" class="solid"></line>
+    <line x1="276" y1="312" x2="344" y2="312" class="solid bob-flow" style=";--o:8.8px;--s:1;--c:1s"></line>
     <path d="M 132,340 A 4,4 0,0,0 136,344" class="nofill"></path>
     <line x1="136" y1="344" x2="272" y2="344" class="solid"></line>
     <path d="M 276,340 A 4,4 0,0,1 272,344" class="nofill"></path>
   </g>
   <g>
-    <line x1="204" y1="346" x2="204" y2="372" class="solid"></line>
-    <path d="M 204,372 A 4,4 0,0,0 208,376" class="nofill"></path>
-    <line x1="208" y1="376" x2="312" y2="376" class="solid"></line>
+    <line x1="204" y1="346" x2="204" y2="372" class="solid bob-flow" style=";--o:4.521px;--s:1;--c:1s"></line>
+    <path d="M 204,372 A 4,4 0,0,0 208,376" class="nofill bob-flow" style=";--o:4.921px;--s:1;--c:1s"></path>
+    <line x1="208" y1="376" x2="312" y2="376" class="solid bob-flow" style=";--o:11.2px;--s:1;--c:1s"></line>
   </g>
   <path d="M 136,104 A 4,4 0,0,0 132,108" class="nofill bob-stroke d" style="fill:none;"></path>
   <line x1="132" y1="108" x2="132" y2="148" class="solid bob-stroke d" style="fill:none;"></line>
@@ -214,4 +214,13 @@
   <path d="M 132,340 A 4,4 0,0,0 136,344" class="nofill bob-stroke d" style="fill:none;"></path>
   <line x1="136" y1="344" x2="272" y2="344" class="solid bob-stroke d" style="fill:none;"></line>
   <path d="M 276,340 A 4,4 0,0,1 272,344" class="nofill bob-stroke d" style="fill:none;"></path>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
+.svgbob .bob-flow { animation: bob-flow var(--c) linear infinite; }
+.svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide var(--c) linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate var(--c) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

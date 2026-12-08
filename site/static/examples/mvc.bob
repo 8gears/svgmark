@@ -17,6 +17,7 @@
                        '----------------'
 
 # Legend:
+animate: flow
 us = slategray
 vw = royalblue
 ct = blueviolet

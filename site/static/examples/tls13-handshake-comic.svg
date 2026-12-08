@@ -164,13 +164,22 @@
   <g>
     <path d="M521.20,40.39 C518.24,157.71 520.67,279.83 527.52,351.73 M525.20,42.23 C528.90,140.88 528.05,236.23 524.42,353.14" style="fill:none;" class="solid"></path>
   </g>
-  <path d="M122.35,101.86 C234.28,106.96 337.33,109.19 509.14,104.67 M124.11,102.91 C204.94,108.38 285.57,109.89 511.92,104.12" style="fill:none; fill:none;" class="solid bob-stroke h"></path>
+  <path d="M122.35,101.86 C234.28,106.96 337.33,109.19 509.14,104.67 M124.11,102.91 C204.94,108.38 285.57,109.89 511.92,104.12" style="fill:none; fill:none; ;--o:8.849px;--s:1;--c:1s" class="solid bob-stroke h bob-flow"></path>
   <polygon points="512.02185,99.39916 514.951,100.403625 517.31995,102.56369 520,104 517.27716,105.81643 514.1921,107.139145 511.22305,108.472496 511.46854,105.4767 511.39612,102.36148" class="filled arrowhead bob-stroke h" stroke-miterlimit="10"></polygon>
   <polygon points="135.0922,227.57416 132.30595,228.3203 130.228,230.35931 128,232 130.88164,233.02223 133.78978,234.23361 136.64561,235.32298 136.19499,232.75343 136.03925,230.04417" class="filled arrowhead bob-stroke k" stroke-miterlimit="10"></polygon>
-  <path d="M134.88,232.04 C254.33,227.98 376.25,229.08 522.98,231.87 M136.98,232.04 C233.22,232.68 330.54,232.25 524.04,231.14" style="fill:none; fill:none;" class="solid bob-stroke k"></path>
-  <path d="M121.46,277.18 C240.37,278.18 353.17,275.28 510.11,277.72 M122.55,278.75 C248.56,281.78 371.40,280.44 512.19,281.26" style="fill:none; fill:none;" class="solid bob-stroke f"></path>
+  <path d="M134.88,232.04 C254.33,227.98 376.25,229.08 522.98,231.87 M136.98,232.04 C233.22,232.68 330.54,232.25 524.04,231.14" style="fill:none; fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-stroke k bob-flow"></path>
+  <path d="M121.46,277.18 C240.37,278.18 353.17,275.28 510.11,277.72 M122.55,278.75 C248.56,281.78 371.40,280.44 512.19,281.26" style="fill:none; fill:none; ;--o:7.144px;--s:1;--c:1s" class="solid bob-stroke f bob-flow"></path>
   <polygon points="512.3944,275.8218 515.1109,276.82443 517.69214,278.25357 520,280 517.066,281.44208 514.2823,283.4241 511.0758,284.30072 511.49515,281.50024 511.6876,278.5776" class="filled arrowhead bob-stroke f" stroke-miterlimit="10"></polygon>
   <polygon points="135.37386,308.5498 132.90533,309.61322 130.4742,310.9487 128,312 130.52977,313.14972 133.01378,314.5976 135.63487,315.551 136.19293,313.21658 135.86162,310.8452" class="filled arrowhead bob-stroke d" stroke-miterlimit="10"></polygon>
-  <path d="M136.07,312.89 C242.27,312.16 351.84,312.89 511.21,311.54 M136.64,313.51 C266.06,314.95 396.20,315.97 510.85,313.12" style="fill:none; fill:none;" class="solid bob-stroke d"></path>
+  <path d="M136.07,312.89 C242.27,312.16 351.84,312.89 511.21,311.54 M136.64,313.51 C266.06,314.95 396.20,315.97 510.85,313.12" style="fill:none; fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-stroke d bob-flow bob-alternate"></path>
   <polygon points="512.09894,307.23715 514.51025,309.1341 517.2831,310.61002 520,312 517.057,313.22528 514.1793,314.75183 511.73602,316.8318 511.10703,313.63724 511.49457,310.38504" class="filled arrowhead bob-stroke d" stroke-miterlimit="10"></polygon>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
+.svgbob .bob-flow { animation: bob-flow var(--c) linear infinite; }
+.svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide var(--c) linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate var(--c) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

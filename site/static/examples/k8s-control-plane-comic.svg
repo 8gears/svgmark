@@ -167,15 +167,15 @@
   <text x="496" y="140" text-anchor="middle" >controller-mgr</text>
   <g></g>
   <g>
-    <path d="M168.05,52.06 C177.13,59.00 195.51,55.56 201.75,57.91 M169.43,56.36 C179.59,58.09 195.25,55.39 205.14,55.55" style="fill:none;" class="solid"></path>
+    <path d="M168.05,52.06 C177.13,59.00 195.51,55.56 201.75,57.91 M169.43,56.36 C179.59,58.09 195.25,55.39 205.14,55.55" style="fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-flow"></path>
   </g>
   <g>
-    <path d="M379.30,58.19 C394.20,55.30 416.02,52.43 420.37,58.60 M382.12,58.37 C396.54,57.33 406.47,57.49 418.29,58.39" style="fill:none;" class="solid"></path>
+    <path d="M379.30,58.19 C394.20,55.30 416.02,52.43 420.37,58.60 M382.12,58.37 C396.54,57.33 406.47,57.49 418.29,58.39" style="fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-flow"></path>
   </g>
   <g>
-    <path d="M247.52,99.06 C244.06,110.59 245.58,116.24 242.27,128.55 M243.22,101.44 C242.34,109.23 246.15,121.73 245.30,131.37" style="fill:none;" class="solid"></path>
-    <path d="M247.12,136.24 C246.26,136.13 245.71,135.17 245.30,134.63 C244.89,134.09 244.91,133.42 244.68,132.98 C244.44,132.54 244.04,132.16 243.91,132.00 M248.45,135.21 C247.58,135.54 245.04,136.27 244.30,135.77 C243.56,135.27 244.08,132.82 244.02,132.19 C243.95,131.56 243.93,132.03 243.91,132.00" style="fill:none;"></path>
-    <path d="M247.66,137.53 C289.33,138.56 329.79,137.31 417.15,137.88 M245.57,137.94 C297.90,139.02 348.99,137.90 421.95,137.00" style="fill:none;" class="solid"></path>
+    <path d="M247.52,99.06 C244.06,110.59 245.58,116.24 242.27,128.55 M243.22,101.44 C242.34,109.23 246.15,121.73 245.30,131.37" style="fill:none; ;--x:2.804px;--y:-15.752px;--c:1s" class="solid bob-flow bob-slide"></path>
+    <path d="M247.12,136.24 C246.26,136.13 245.71,135.17 245.30,134.63 C244.89,134.09 244.91,133.42 244.68,132.98 C244.44,132.54 244.04,132.16 243.91,132.00 M248.45,135.21 C247.58,135.54 245.04,136.27 244.30,135.77 C243.56,135.27 244.08,132.82 244.02,132.19 C243.95,131.56 243.93,132.03 243.91,132.00" style="fill:none; ;--x:-9.658px;--y:-12.757px;--c:1s" class="bob-flow bob-slide"></path>
+    <path d="M247.66,137.53 C289.33,138.56 329.79,137.31 417.15,137.88 M245.57,137.94 C297.90,139.02 348.99,137.90 421.95,137.00" style="fill:none; ;--o:11.925px;--s:-1;--c:1s" class="solid bob-flow"></path>
   </g>
   <g></g>
   <g></g>
@@ -209,9 +209,9 @@
   <path d="M426.55,166.86 C489.84,166.71 554.01,171.93 582.93,163.58 M425.47,168.25 C455.92,166.27 487.32,163.88 581.97,168.95" style="fill:none; fill:none;" class="solid bob-stroke cm"></path>
   <path d="M588.04,164.63 C588.12,165.40 587.80,165.63 587.31,166.30 C586.82,166.97 585.66,168.38 585.11,168.65 C584.55,168.92 584.18,168.04 584.00,167.91 M588.27,164.58 C588.48,165.29 588.35,165.63 587.77,166.05 C587.18,166.47 585.40,166.81 584.77,167.12 C584.14,167.43 584.13,167.78 584.00,167.91" style="fill:none; fill:none;" class="bob-stroke cm"></path>
   <polygon points="280.77692,103.44957 281.28226,99.51405 282.34732,95.61253 284,92 284.44202,96.52297 286.5327,100.58766 288.56256,104.53257 286.01126,104.04599 283.36984,103.63703" class="filled arrowhead bob-stroke w" stroke-miterlimit="10"></polygon>
-  <path d="M280.74,98.98 C280.73,113.75 281.18,119.96 287.54,131.07 M282.17,97.65 C285.68,110.53 286.56,120.70 282.18,129.20" style="fill:none; fill:none;" class="solid bob-stroke w"></path>
-  <path d="M285.51,128.76 C287.26,130.34 287.68,133.23 287.45,135.78 C287.22,138.34 284.67,142.72 284.12,144.11 M284.91,128.83 C286.67,130.97 286.62,133.59 286.70,136.22 C286.78,138.85 285.80,143.29 285.37,144.60 C284.94,145.92 284.33,144.19 284.12,144.11" style="fill:none; fill:none;" class="bob-stroke w"></path>
-  <path d="M284.26,148.96 C285.22,158.46 285.17,175.84 282.16,229.83 M284.80,142.04 C280.76,165.46 285.21,185.53 284.47,230.59" style="fill:none; fill:none;" class="solid bob-stroke w"></path>
+  <path d="M280.74,98.98 C280.73,113.75 281.18,119.96 287.54,131.07 M282.17,97.65 C285.68,110.53 286.56,120.70 282.18,129.20" style="fill:none; fill:none; ;--o:8px;--s:-1;--c:1s" class="solid bob-stroke w bob-flow"></path>
+  <path d="M285.51,128.76 C287.26,130.34 287.68,133.23 287.45,135.78 C287.22,138.34 284.67,142.72 284.12,144.11 M284.91,128.83 C286.67,130.97 286.62,133.59 286.70,136.22 C286.78,138.85 285.80,143.29 285.37,144.60 C284.94,145.92 284.33,144.19 284.12,144.11" style="fill:none; fill:none; ;--o:2.918px;--s:-1;--c:1s" class="bob-stroke w bob-flow"></path>
+  <path d="M284.26,148.96 C285.22,158.46 285.17,175.84 282.16,229.83 M284.80,142.04 C280.76,165.46 285.21,185.53 284.47,230.59" style="fill:none; fill:none; ;--o:8.385px;--s:-1;--c:1s" class="solid bob-stroke w bob-flow"></path>
   <path d="M139.97,235.69 C139.68,234.80 140.02,233.56 140.47,233.07 C140.91,232.58 142.05,232.91 142.64,232.75 C143.23,232.59 143.77,232.23 144.00,232.13 M139.39,235.52 C139.07,234.71 140.14,234.78 140.64,234.15 C141.15,233.52 141.86,232.08 142.42,231.74 C142.98,231.40 143.74,232.06 144.00,232.13" style="fill:none; fill:none;" class="bob-stroke w"></path>
   <path d="M143.72,240.33 C136.39,257.82 141.40,269.87 136.64,290.71 M142.27,237.17 C141.43,250.96 140.53,263.91 139.41,286.32" style="fill:none; fill:none;" class="solid bob-stroke w"></path>
   <path d="M143.25,229.53 C214.40,235.87 281.32,236.96 429.93,233.24 M142.67,230.70 C201.60,236.53 261.52,233.26 433.08,230.30" style="fill:none; fill:none;" class="solid bob-stroke w"></path>
@@ -222,4 +222,13 @@
   <path d="M143.25,229.53 C214.40,235.87 281.32,236.96 429.93,233.24 M142.67,230.70 C201.60,236.53 261.52,233.26 433.08,230.30" style="fill:none; fill:none;" class="solid bob-stroke w"></path>
   <path d="M431.59,231.37 C432.39,231.35 433.54,232.75 434.18,233.37 C434.82,234.00 435.14,234.69 435.43,235.13 C435.72,235.57 435.84,235.85 435.93,236.00 M432.78,230.83 C433.85,230.74 434.42,231.99 434.97,232.60 C435.52,233.20 435.91,233.92 436.07,234.49 C436.23,235.05 435.95,235.75 435.93,236.00" style="fill:none; fill:none;" class="bob-stroke w"></path>
   <path d="M432.11,236.53 C438.22,246.54 437.07,255.53 431.25,285.74 M433.63,235.31 C437.58,249.13 437.16,265.12 438.12,286.02" style="fill:none; fill:none;" class="solid bob-stroke w"></path>
+  <style>@keyframes bob-flow { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 12.8px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-flow-alternate { from { stroke-dasharray: 8 4.8; stroke-dashoffset: calc(var(--o) + var(--s) * 38.4px); } to { stroke-dasharray: 8 4.8; stroke-dashoffset: var(--o); } }
+@keyframes bob-slide { from { transform: translate(calc(0 * var(--x)), calc(0 * var(--y))); } to { transform: translate(calc(1 * var(--x)), calc(1 * var(--y))); } }
+@keyframes bob-slide-alternate { from { transform: translate(calc(-0.5 * var(--x)), calc(-0.5 * var(--y))); } to { transform: translate(calc(0.5 * var(--x)), calc(0.5 * var(--y))); } }
+.svgbob .bob-flow { animation: bob-flow var(--c) linear infinite; }
+.svgbob .bob-flow.bob-alternate { animation: bob-flow-alternate calc(var(--c) * 3) linear infinite alternate; }
+.svgbob .bob-flow.bob-slide { animation: bob-slide var(--c) linear infinite; }
+.svgbob .bob-flow.bob-slide.bob-alternate { animation: bob-slide-alternate var(--c) ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .svgbob * { animation: none !important; } }</style>
 </svg>

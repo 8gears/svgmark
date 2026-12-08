@@ -19,3 +19,6 @@
 
         slow start, then +1 segment per round trip until a loss;
         each loss halves the window and growth starts again
+
+# Legend:
+animate: reveal 4s
