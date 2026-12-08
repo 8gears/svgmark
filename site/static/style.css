@@ -344,3 +344,8 @@ footer { padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: 0.9rem; }
   font-size: 0.9rem;
   background: var(--tint);
 }
+
+.types li:has(a) { padding: 0; border-color: var(--accent); }
+.types a { display: block; padding: 0.15rem 0.7rem; color: var(--accent); text-decoration: none; }
+.types a:hover { text-decoration: underline; }
+.card[id] { scroll-margin-top: 4.5rem; }

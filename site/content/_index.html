@@ -12,7 +12,7 @@ title: svgmark
     </div>
     <div class="pane">
       <div class="pane-label">diagram.svg</div>
-      {{< bob-render hero sketch >}}
+{{< bob-render hero sketch >}}
     </div>
   </div>
   <pre class="cmd">git clone https://github.com/8gears/svgmark
@@ -114,7 +114,7 @@ cd svgmark &amp;&amp; cargo build --release
   around them, so a colored box does not color the arrows attached to it. A tag inside a
   region that is not closed colors nothing and prints a warning. The placements gallery
   below shows each rule:</p>
-  {{< bob-figure colors-placements >}}
+{{< bob-figure colors-placements >}}
 
   <h3>Legend</h3>
   <p>Classes are defined in a <code># Legend:</code> block after the diagram, one per
@@ -139,7 +139,7 @@ animate: flow               # marching dashes, 1s per dash
 animate: draw 3s            # each arrow draws itself, holds, and starts again
 animate: pulse              # arrows fade out and in
 db = royalblue/lavender/animate: draw 3s   # what is tagged {db}, box or arrow, draws itself</pre>
-  {{< bob-animations animation-arrows >}}
+{{< bob-animations animation-arrows >}}
   <p>It is CSS in the svg's own <code>&lt;style&gt;</code>, so it plays in an
   <code>&lt;img&gt;</code> tag and on GitHub. Readers who ask for reduced motion, and png,
   jpeg and webp output, get the static drawing. <code>animate: reveal</code> draws the
@@ -151,7 +151,7 @@ db = royalblue/lavender/animate: draw 3s   # what is tagged {db}, box or arrow, 
   as one pen stroke, then its fill and text appear. Below, the arrows flow, <em>test</em>
   pulses, and <em>deploy</em>, its arrow and <em>prod</em> draw over 3 s. It works in every
   style.</p>
-  {{< bob-figure animation-classes >}}
+{{< bob-figure animation-classes >}}
 </section>
 
 <section id="cli">
@@ -194,54 +194,54 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
   columns. Sankey diagrams, polar charts and axonometric views are out of reach: they need
   bands of varying width or angles other than 45 degrees.</p>
   <ul class="types">
-    <li>Architecture</li>
+    <li><a href="#type-architecture">Architecture</a></li>
     <li>IT current-state</li>
     <li>High-level</li>
     <li>Deployment</li>
     <li>Medallion</li>
-    <li>Data flow</li>
+    <li><a href="#type-data-flow">Data flow</a></li>
     <li>DP integration</li>
     <li>Architecture delta</li>
-    <li>Flowchart</li>
-    <li>Process</li>
+    <li><a href="#type-flowchart">Flowchart</a></li>
+    <li><a href="#type-process">Process</a></li>
     <li>Swimlane</li>
     <li>Service blueprint</li>
     <li>Event modeling</li>
     <li>Steps</li>
-    <li>State machine</li>
-    <li>Sequence</li>
-    <li>Loop / flywheel</li>
-    <li>Nested</li>
-    <li>Tree</li>
+    <li><a href="#type-state-machine">State machine</a></li>
+    <li><a href="#type-sequence">Sequence</a></li>
+    <li><a href="#type-loop">Loop / flywheel</a></li>
+    <li><a href="#type-nested">Nested</a></li>
+    <li><a href="#type-tree">Tree</a></li>
     <li>Org chart</li>
-    <li>Layer stack</li>
-    <li>Pyramid / funnel</li>
+    <li><a href="#type-layer-stack">Layer stack</a></li>
+    <li><a href="#type-pyramid">Pyramid / funnel</a></li>
     <li>Fishbone</li>
-    <li>ER</li>
+    <li><a href="#type-er-data-model">ER</a></li>
     <li>UML class</li>
     <li>DB schema</li>
-    <li>Timeline</li>
+    <li><a href="#type-timeline">Timeline</a></li>
     <li>Gantt</li>
     <li>Kanban</li>
     <li>Story map</li>
     <li>Schedule network</li>
     <li>Requirement traceability</li>
     <li>Dependency graph</li>
-    <li>Git graph</li>
+    <li><a href="#type-git-graph">Git graph</a></li>
     <li>Security matrix</li>
     <li>Unit grid</li>
-    <li>Packet structure</li>
-    <li>Quadrant</li>
-    <li>Scatter plot</li>
-    <li>Bar chart</li>
+    <li><a href="#type-packet-structure">Packet structure</a></li>
+    <li><a href="#type-quadrant">Quadrant</a></li>
+    <li><a href="#type-scatter-plot">Scatter plot</a></li>
+    <li><a href="#type-bar-chart">Bar chart</a></li>
     <li>Waterfall</li>
     <li>Treemap</li>
-    <li>Line chart</li>
-    <li>Radar</li>
-    <li>Heatmap</li>
+    <li><a href="#type-line-chart">Line chart</a></li>
+    <li><a href="#type-radar">Radar</a></li>
+    <li><a href="#type-heatmap">Heatmap</a></li>
     <li>Wardley map</li>
     <li>User journey</li>
-    <li>Venn (two sets)</li>
+    <li><a href="#type-venn-two-sets">Venn (two sets)</a></li>
   </ul>
   <p>Each example below is a real diagram. Switch it between its source and the rendering
   styles; click it to open the SVG at full size.</p>
@@ -249,136 +249,136 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
     <span>Show all as</span>
   </div>
 
-  <article class="card">
+  <article class="card" id="type-architecture">
     <h3>Architecture</h3>
     <p>Kubernetes control plane</p>
-    {{< bob-figure k8s-control-plane >}}
+{{< bob-figure k8s-control-plane >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-sequence">
     <h3>Sequence</h3>
     <p>TLS 1.3 full handshake</p>
-    {{< bob-figure tls13-handshake >}}
+{{< bob-figure tls13-handshake >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-flowchart">
     <h3>Flowchart</h3>
     <p>HTTP cache lookup</p>
-    {{< bob-figure http-cache-flow >}}
+{{< bob-figure http-cache-flow >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-state-machine">
     <h3>State machine</h3>
     <p>Kubernetes pod phases</p>
-    {{< bob-figure pod-lifecycle >}}
+{{< bob-figure pod-lifecycle >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-er-data-model">
     <h3>ER / data model</h3>
     <p>Users, posts and comments of a blog</p>
-    {{< bob-figure blog-er >}}
+{{< bob-figure blog-er >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-nested">
     <h3>Nested</h3>
     <p>CPU cache hierarchy</p>
-    {{< bob-figure cpu-cache >}}
+{{< bob-figure cpu-cache >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-layer-stack">
     <h3>Layer stack</h3>
     <p>OSI and TCP/IP layers</p>
-    {{< bob-figure osi-layers >}}
+{{< bob-figure osi-layers >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-tree">
     <h3>Tree</h3>
     <p>Linux filesystem hierarchy</p>
-    {{< bob-figure linux-fhs >}}
+{{< bob-figure linux-fhs >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-loop">
     <h3>Loop</h3>
     <p>Model, View, Controller</p>
-    {{< bob-figure mvc >}}
+{{< bob-figure mvc >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-process">
     <h3>Process</h3>
     <p>CI/CD pipeline</p>
-    {{< bob-figure cicd-pipeline >}}
+{{< bob-figure cicd-pipeline >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-data-flow">
     <h3>Data flow</h3>
     <p>Unix pipeline, stdout and stderr</p>
-    {{< bob-figure unix-pipeline >}}
+{{< bob-figure unix-pipeline >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-git-graph">
     <h3>Git graph</h3>
     <p>Branch and merge</p>
-    {{< bob-figure git-branching >}}
+{{< bob-figure git-branching >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-timeline">
     <h3>Timeline</h3>
     <p>HTTP versions</p>
-    {{< bob-figure http-timeline >}}
+{{< bob-figure http-timeline >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-pyramid">
     <h3>Pyramid</h3>
     <p>Test pyramid</p>
-    {{< bob-figure test-pyramid >}}
+{{< bob-figure test-pyramid >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-quadrant">
     <h3>Quadrant</h3>
     <p>Eisenhower matrix</p>
-    {{< bob-figure eisenhower >}}
+{{< bob-figure eisenhower >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-bar-chart">
     <h3>Bar chart</h3>
     <p>Header sizes in bytes</p>
-    {{< bob-figure header-sizes >}}
+{{< bob-figure header-sizes >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-line-chart">
     <h3>Line chart</h3>
     <p>TCP congestion window</p>
-    {{< bob-figure tcp-cwnd >}}
+{{< bob-figure tcp-cwnd >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-scatter-plot">
     <h3>Scatter plot</h3>
     <p>Moore's law, transistors per chip</p>
-    {{< bob-figure moores-law >}}
+{{< bob-figure moores-law >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-packet-structure">
     <h3>Packet structure</h3>
     <p>TCP header, as in RFC 9293</p>
-    {{< bob-figure tcp-header >}}
+{{< bob-figure tcp-header >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-venn-two-sets">
     <h3>Venn, two sets</h3>
     <p>Dev and ops</p>
-    {{< bob-figure venn-devops >}}
+{{< bob-figure venn-devops >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-heatmap">
     <h3>Heatmap</h3>
     <p>Load by hour and day, sample data</p>
-    {{< bob-figure heatmap-load >}}
+{{< bob-figure heatmap-load >}}
   </article>
 
-  <article class="card">
+  <article class="card" id="type-radar">
     <h3>Radar</h3>
     <p>Trade-offs of one design, sample values</p>
-    {{< bob-figure radar-tradeoffs >}}
+{{< bob-figure radar-tradeoffs >}}
   </article>
 </section>
 
@@ -389,25 +389,25 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
   <article class="card">
     <h3>TCP three-way handshake</h3>
     <p>SYN, SYN+ACK, ACK, with the connection states on each side.</p>
-    {{< bob-figure tcp-handshake >}}
+{{< bob-figure tcp-handshake >}}
   </article>
 
   <article class="card">
     <h3>OAuth 2.0 authorization code flow with PKCE</h3>
     <p>The browser carries the code; the token exchange happens server to server.</p>
-    {{< bob-figure oauth2-code-flow >}}
+{{< bob-figure oauth2-code-flow >}}
   </article>
 
   <article class="card">
     <h3>DNS resolution</h3>
     <p>A recursive resolver walks from the root to the authoritative server.</p>
-    {{< bob-figure dns-resolution >}}
+{{< bob-figure dns-resolution >}}
   </article>
 
   <article class="card">
     <h3>CAP theorem</h3>
     <p>Partitions happen, so the real choice is between consistency and availability.</p>
-    {{< bob-figure cap-theorem >}}
+{{< bob-figure cap-theorem >}}
   </article>
 </section>
 <section id="credits">
