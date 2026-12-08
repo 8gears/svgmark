@@ -327,3 +327,20 @@ footer { padding: 2rem 1.25rem 3rem; color: var(--muted); font-size: 0.9rem; }
   }
   .cmd { background: #020617; border-color: var(--line); }
 }
+
+.types {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+}
+
+.types li {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.15rem 0.7rem;
+  font-size: 0.9rem;
+  background: var(--tint);
+}

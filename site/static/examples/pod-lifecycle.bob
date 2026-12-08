@@ -1,0 +1,23 @@
+       *
+       |
+       v
+  .---------.  scheduled,   .---------.  all containers  .-----------.
+  | Pending |--{f}--------->| Running |--{f}------------>| Succeeded |
+  |   {p}   |  images pulled|   {r}   |  exit 0          |    {s}    |
+  '----+----'               '----+----'                  '-----------'
+       |                         |
+       | cannot start            | a container
+       |                         | exits non-zero
+       |                         v
+       |                    .---------.
+       '-------{x}--------->| Failed  |
+                            |   {e}   |
+                            '---------'
+
+# Legend:
+f = royalblue
+x = crimson
+p = goldenrod
+r = royalblue
+s = seagreen
+e = crimson

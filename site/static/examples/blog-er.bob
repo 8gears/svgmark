@@ -1,0 +1,18 @@
+  .-----------------.          .-----------------.          .-----------------.
+  | users     {u}   |          | posts     {p}   |          | comments  {c}   |
+  +-----------------+          +-----------------+          +-----------------+
+  | id          PK  |<----+    | id          PK  |<----+    | id          PK  |
+  | email           |     '----| author_id   FK  |     '----| post_id     FK  |
+  | name            |          | title           |     .----| author_id   FK  |
+  | created_at      |          | body            |     |    | body            |
+  '--------+--------'          | published_at    |     |    | created_at      |
+           ^                   '-----------------'     |    '-----------------'
+           |                                           |
+           '-------------------------------------------'
+
+   one user writes many posts; a comment belongs to one post and one user
+
+# Legend:
+u = royalblue
+p = seagreen
+c = darkorange

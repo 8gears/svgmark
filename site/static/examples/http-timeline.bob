@@ -1,0 +1,6 @@
+  "HTTP/0.9"    "HTTP/1.0"     "HTTP/1.1"                    "HTTP/2"      "HTTP/3"
+  "one-line"    headers,       "keep-alive,"                 binary,       QUIC over
+  GET           status codes   Host header                   multiplexed   UDP
+     |              |              |                             |             |
+  ---*--------------*--------------*-----------------------------*-------------*--->
+   1991           1996           1997                          2015          2022

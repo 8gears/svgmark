@@ -1,0 +1,21 @@
+ cwnd ^
+      |              loss        loss        loss
+      |                |           |           |
+      |                v           v           v
+      |               /|          /|          /|
+      |              / |         / |         / |
+      |             /  |        /  |        /  |
+      |            /   |       /   |       /   |
+      |           /    |      /    |      /    |
+      |          /     |     /     |     /     |
+      |         /      |    /      |    /      |
+      |        /       '---'       '---'       '--
+      |       /
+      |      /
+      |     /
+      |    /
+      |---'
+      +-------------------------------------------------> time
+
+        slow start, then +1 segment per round trip until a loss;
+        each loss halves the window and growth starts again

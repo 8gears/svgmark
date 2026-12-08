@@ -1,0 +1,195 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="536" height="256" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="536" height="256"></rect>
+  <text x="20" y="12" text-anchor="middle" >0</text>
+  <text x="180" y="12" text-anchor="middle" >1</text>
+  <text x="340" y="12" text-anchor="middle" >2</text>
+  <text x="500" y="12" text-anchor="middle" >3</text>
+  <text x="20" y="28" text-anchor="middle" >0</text>
+  <text x="36" y="28" text-anchor="middle" >1</text>
+  <text x="52" y="28" text-anchor="middle" >2</text>
+  <text x="68" y="28" text-anchor="middle" >3</text>
+  <text x="84" y="28" text-anchor="middle" >4</text>
+  <text x="100" y="28" text-anchor="middle" >5</text>
+  <text x="116" y="28" text-anchor="middle" >6</text>
+  <text x="132" y="28" text-anchor="middle" >7</text>
+  <text x="148" y="28" text-anchor="middle" >8</text>
+  <text x="164" y="28" text-anchor="middle" >9</text>
+  <text x="180" y="28" text-anchor="middle" >0</text>
+  <text x="196" y="28" text-anchor="middle" >1</text>
+  <text x="212" y="28" text-anchor="middle" >2</text>
+  <text x="228" y="28" text-anchor="middle" >3</text>
+  <text x="244" y="28" text-anchor="middle" >4</text>
+  <text x="260" y="28" text-anchor="middle" >5</text>
+  <text x="276" y="28" text-anchor="middle" >6</text>
+  <text x="292" y="28" text-anchor="middle" >7</text>
+  <text x="308" y="28" text-anchor="middle" >8</text>
+  <text x="324" y="28" text-anchor="middle" >9</text>
+  <text x="340" y="28" text-anchor="middle" >0</text>
+  <text x="356" y="28" text-anchor="middle" >1</text>
+  <text x="372" y="28" text-anchor="middle" >2</text>
+  <text x="388" y="28" text-anchor="middle" >3</text>
+  <text x="404" y="28" text-anchor="middle" >4</text>
+  <text x="420" y="28" text-anchor="middle" >5</text>
+  <text x="436" y="28" text-anchor="middle" >6</text>
+  <text x="452" y="28" text-anchor="middle" >7</text>
+  <text x="468" y="28" text-anchor="middle" >8</text>
+  <text x="484" y="28" text-anchor="middle" >9</text>
+  <text x="500" y="28" text-anchor="middle" >0</text>
+  <text x="516" y="28" text-anchor="middle" >1</text>
+  <path d="M264.56,46.19 C269.43,53.52 267.48,64.33 272.61,67.20 M270.35,41.04 C268.72,50.36 269.85,61.80 268.31,67.52" style="fill:none;" class="solid"></path>
+  <text x="120" y="60" text-anchor="middle" >Source</text>
+  <text x="168" y="60" text-anchor="middle" >Port</text>
+  <text x="372" y="60" text-anchor="middle" >Destination</text>
+  <text x="440" y="60" text-anchor="middle" >Port</text>
+  <text x="240" y="92" text-anchor="middle" >Sequence</text>
+  <text x="304" y="92" text-anchor="middle" >Number</text>
+  <text x="232" y="124" text-anchor="middle" >Acknowledgment</text>
+  <text x="320" y="124" text-anchor="middle" >Number</text>
+  <path d="M71.07,137.92 C71.18,164.26 76.17,182.93 77.31,194.32 M76.35,139.19 C75.49,156.23 72.39,176.52 74.91,196.04" style="fill:none;" class="solid"></path>
+  <path d="M141.17,134.04 C139.35,149.88 139.97,175.17 135.59,195.97 M141.39,137.52 C141.88,157.17 139.25,172.99 139.02,199.64" style="fill:none;" class="solid"></path>
+  <path d="M158.93,141.68 C158.05,159.09 159.44,176.31 160.97,196.76 M158.06,136.40 C156.78,150.02 153.70,167.04 153.80,197.62" style="fill:none;" class="solid"></path>
+  <path d="M172.67,142.78 C175.16,164.51 174.93,185.51 176.53,196.35 M172.44,136.56 C170.76,154.16 174.51,169.64 170.71,196.95" style="fill:none;" class="solid"></path>
+  <path d="M189.04,139.82 C187.68,158.80 182.83,178.08 192.06,199.95 M189.69,137.17 C184.55,154.71 188.74,168.10 189.59,199.52" style="fill:none;" class="solid"></path>
+  <path d="M208.78,137.58 C206.39,155.04 200.80,165.97 201.07,199.03 M204.77,137.46 C202.61,148.08 206.20,160.73 202.82,197.01" style="fill:none;" class="solid"></path>
+  <path d="M219.62,136.42 C220.72,156.90 224.86,169.14 217.59,200.85 M222.40,136.80 C219.38,160.84 220.60,178.69 219.21,199.47" style="fill:none;" class="solid"></path>
+  <path d="M237.89,137.08 C236.21,155.89 242.01,174.10 239.51,199.94 M237.48,135.85 C237.24,159.78 233.52,183.06 235.88,198.19" style="fill:none;" class="solid"></path>
+  <path d="M248.03,142.20 C256.18,162.67 254.88,189.65 251.70,193.47 M252.57,138.44 C255.16,160.13 250.67,177.83 253.44,197.94" style="fill:none;" class="solid"></path>
+  <path d="M271.51,136.43 C267.06,169.48 264.16,206.86 269.11,225.12 M266.03,137.38 C268.67,161.05 266.36,181.43 268.17,227.66" style="fill:none;" class="solid"></path>
+  <text x="48" y="156" text-anchor="middle" >Data</text>
+  <text x="148" y="156" text-anchor="middle" >C</text>
+  <text x="164" y="156" text-anchor="middle" >E</text>
+  <text x="180" y="156" text-anchor="middle" >U</text>
+  <text x="196" y="156" text-anchor="middle" >A</text>
+  <text x="212" y="156" text-anchor="middle" >P</text>
+  <text x="228" y="156" text-anchor="middle" >R</text>
+  <text x="244" y="156" text-anchor="middle" >S</text>
+  <text x="260" y="156" text-anchor="middle" >F</text>
+  <text x="48" y="172" text-anchor="middle" >Offset</text>
+  <text x="148" y="172" text-anchor="middle" >W</text>
+  <text x="164" y="172" text-anchor="middle" >C</text>
+  <text x="180" y="172" text-anchor="middle" >R</text>
+  <text x="196" y="172" text-anchor="middle" >C</text>
+  <text x="212" y="172" text-anchor="middle" >S</text>
+  <text x="228" y="172" text-anchor="middle" >S</text>
+  <text x="244" y="172" text-anchor="middle" >Y</text>
+  <text x="260" y="172" text-anchor="middle" >I</text>
+  <text x="148" y="188" text-anchor="middle" >R</text>
+  <text x="164" y="188" text-anchor="middle" >E</text>
+  <text x="180" y="188" text-anchor="middle" >G</text>
+  <text x="196" y="188" text-anchor="middle" >K</text>
+  <text x="212" y="188" text-anchor="middle" >H</text>
+  <text x="228" y="188" text-anchor="middle" >T</text>
+  <text x="244" y="188" text-anchor="middle" >N</text>
+  <text x="260" y="188" text-anchor="middle" >N</text>
+  <text x="136" y="220" text-anchor="middle" >Checksum</text>
+  <text x="368" y="220" text-anchor="middle" >Urgent</text>
+  <text x="428" y="220" text-anchor="middle" >Pointer</text>
+  <text x="108" y="172" text-anchor="middle" >Rsrvd</text>
+  <text x="392" y="172" text-anchor="middle" >Window</text>
+  <g>
+    <path d="M10.14,39.49 C159.16,41.28 308.49,43.12 523.13,39.53 M11.22,39.96 C208.43,40.41 404.55,39.85 523.27,39.27" style="fill:none;" class="solid"></path>
+    <path d="M13.91,43.59 C16.89,100.24 14.29,152.35 15.99,233.39 M10.84,39.58 C13.68,93.75 16.25,149.16 12.57,230.67" style="fill:none;" class="solid"></path>
+    <path d="M528.02,40.45 C527.88,102.73 522.34,158.05 519.35,234.96 M525.61,41.64 C527.82,99.70 530.17,161.65 525.09,232.41" style="fill:none;" class="solid"></path>
+    <path d="M13.13,73.66 C205.57,70.77 399.53,66.99 522.42,71.23 M11.51,72.98 C207.76,72.83 403.43,73.30 524.96,71.37" style="fill:none;" class="solid"></path>
+    <path d="M10.88,102.60 C200.79,99.84 388.26,99.70 524.35,104.06 M11.50,104.74 C133.75,102.23 256.00,102.28 523.17,103.57" style="fill:none;" class="solid"></path>
+    <path d="M13.52,134.87 C176.60,134.26 337.28,136.98 523.18,135.78 M12.43,135.45 C171.23,131.64 332.60,132.50 523.55,136.76" style="fill:none;" class="solid"></path>
+    <path d="M10.87,198.66 C191.81,199.12 376.47,200.88 525.69,199.63 M12.16,200.64 C196.71,203.82 380.50,203.29 523.98,200.59" style="fill:none;" class="solid"></path>
+    <path d="M13.54,233.33 C192.49,228.27 375.99,227.96 525.52,232.22 M11.56,232.50 C185.83,235.56 361.02,234.69 523.85,231.90" style="fill:none;" class="solid"></path>
+  </g>
+</svg>

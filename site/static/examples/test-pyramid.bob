@@ -1,0 +1,18 @@
+                         /\
+                        /  \          few, slow, end to end
+                       / UI \
+                      /  {u} \
+                     /--------\
+                    /          \      some, test the parts together
+                   / integration\
+                  /     {i}      \
+                 /----------------\
+                /                  \  many, fast, one unit each
+               /        unit        \
+              /         {n}          \
+             '------------------------'
+
+# Legend:
+u = crimson
+i = darkorange
+n = seagreen

@@ -1,0 +1,17 @@
+            urgent                     not urgent
+         .------------------------.------------------------.
+         |  do now                |  schedule              |
+important|  outage, deadline      |  planning, learning    |
+         |         {a}            |         {b}            |
+         +------------------------+------------------------+
+         |  delegate              |  drop                  |
+   not   |  most meetings,        |  busywork,             |
+important|  some email            |  scrolling             |
+         |         {c}            |         {d}            |
+         '------------------------'------------------------'
+
+# Legend:
+a = crimson
+b = royalblue
+c = darkorange
+d = slategray

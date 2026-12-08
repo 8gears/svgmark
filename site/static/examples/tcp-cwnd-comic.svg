@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="352" class="svgbob">
+  <style>.svgbob line, .svgbob path, .svgbob circle, .svgbob rect, .svgbob polygon {
+  stroke: black;
+  stroke-width: 2;
+  stroke-opacity: 1;
+  fill-opacity: 1;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+}
+
+.svgbob text {
+  white-space: pre;
+  fill: black;
+  font-family: 'Comic Sans MS', 'Comic Neue', 'Chalkboard SE', cursive;
+  font-size: 14px;
+}
+
+.svgbob rect.backdrop {
+  stroke: none;
+  fill: white;
+}
+
+.svgbob .broken {
+  stroke-dasharray: 8;
+}
+
+.svgbob .filled {
+  fill: black;
+}
+
+.svgbob .bg_filled {
+  fill: white;
+  stroke-width: 1;
+}
+
+.svgbob .nofill {
+  fill: white;
+}
+
+.svgbob .end_marked_arrow {
+  marker-end: url(#arrow);
+}
+
+.svgbob .start_marked_arrow {
+  marker-start: url(#arrow);
+}
+
+.svgbob .end_marked_diamond {
+  marker-end: url(#diamond);
+}
+
+.svgbob .start_marked_diamond {
+  marker-start: url(#diamond);
+}
+
+.svgbob .end_marked_circle {
+  marker-end: url(#circle);
+}
+
+.svgbob .start_marked_circle {
+  marker-start: url(#circle);
+}
+
+.svgbob .end_marked_open_circle {
+  marker-end: url(#open_circle);
+}
+
+.svgbob .start_marked_open_circle {
+  marker-start: url(#open_circle);
+}
+
+.svgbob .end_marked_big_open_circle {
+  marker-end: url(#big_open_circle);
+}
+
+.svgbob .start_marked_big_open_circle {
+  marker-start: url(#big_open_circle);
+}
+
+</style>
+  <defs>
+    <marker id="arrow" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,0 0,4 4,2 0,0"></polygon>
+    </marker>
+    <marker id="diamond" viewBox="-2 -2 8 8" refX="4" refY="2" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <polygon points="0,2 2,0 4,2 2,4 0,2"></polygon>
+    </marker>
+    <marker id="circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="filled"></circle>
+    </marker>
+    <marker id="open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="2" class="bg_filled"></circle>
+    </marker>
+    <marker id="big_open_circle" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <circle cx="4" cy="4" r="3" class="bg_filled"></circle>
+    </marker>
+  </defs>
+  <rect class="backdrop" x="0" y="0" width="520" height="352"></rect>
+  <text x="24" y="12" text-anchor="middle" >cwnd</text>
+  <polygon points="48.559345,11.341304 50.19695,7.7510233 51.50146,3.9358413 52,0 52.338272,4.524653 53.38903,8.988331 55.658085,12.968351 53.360218,12.236329 51.030502,11.317259" class="filled arrowhead" stroke-miterlimit="10"></polygon>
+  <text x="184" y="28" text-anchor="middle" >loss</text>
+  <text x="280" y="28" text-anchor="middle" >loss</text>
+  <text x="376" y="28" text-anchor="middle" >loss</text>
+  <path d="M188.34,35.50 C191.66,37.22 186.48,44.69 186.16,47.89 M190.38,30.76 C189.27,35.21 190.28,44.95 187.54,53.89" style="fill:none;" class="solid"></path>
+  <path d="M284.52,27.50 C284.47,36.77 288.60,38.48 281.30,54.23 M284.96,30.74 C283.70,38.30 284.45,45.33 286.07,51.67" style="fill:none;" class="solid"></path>
+  <path d="M375.13,28.10 C379.86,40.45 377.90,39.73 375.01,48.82 M380.66,31.49 C381.76,38.77 378.00,48.94 379.65,51.14" style="fill:none;" class="solid"></path>
+  <polygon points="184.50856,52.56667 187.07822,52.494236 189.58142,51.53537 192.12828,51.32323 190.91504,55.55512 189.4519,59.845833 188,64 187.51582,60.02301 186.81644,55.986748" class="filled arrowhead" stroke-miterlimit="10"></polygon>
+  <polygon points="280.78082,52.918224 283.4361,52.057587 286.224,51.400276 288.99542,51.05051 288.24905,55.671852 285.8947,59.821644 284,64 282.60318,60.440186 281.5184,56.669548" class="filled arrowhead" stroke-miterlimit="10"></polygon>
+  <polygon points="375.58844,52.56224 378.41898,52.435112 381.33917,52.34105 384.11313,51.672115 383.80862,56.091587 382.28552,60.24148 380,64 378.44186,60.265003 376.76514,56.44436" class="filled arrowhead" stroke-miterlimit="10"></polygon>
+  <polygon points="447.6828,276.51828 450.5241,277.43643 453.4373,278.41635 456,280 453.41443,281.68573 450.53574,283.03168 447.82608,284.4916 447.91,281.85806 447.24454,279.1582" class="filled arrowhead" stroke-miterlimit="10"></polygon>
+  <text x="480" y="284" text-anchor="middle" >time</text>
+  <text x="80" y="316" text-anchor="middle" >slow</text>
+  <text x="80" y="332" text-anchor="middle" >each</text>
+  <text x="128" y="316" text-anchor="middle" >start,</text>
+  <text x="176" y="316" text-anchor="middle" >then</text>
+  <text x="120" y="332" text-anchor="middle" >loss</text>
+  <text x="168" y="332" text-anchor="middle" >halves</text>
+  <text x="208" y="316" text-anchor="middle" >+1</text>
+  <text x="252" y="316" text-anchor="middle" >segment</text>
+  <text x="212" y="332" text-anchor="middle" >the</text>
+  <text x="256" y="332" text-anchor="middle" >window</text>
+  <text x="300" y="316" text-anchor="middle" >per</text>
+  <text x="300" y="332" text-anchor="middle" >and</text>
+  <text x="340" y="316" text-anchor="middle" >round</text>
+  <text x="384" y="316" text-anchor="middle" >trip</text>
+  <text x="428" y="316" text-anchor="middle" >until</text>
+  <text x="460" y="316" text-anchor="middle" >a</text>
+  <text x="492" y="316" text-anchor="middle" >loss;</text>
+  <text x="344" y="332" text-anchor="middle" >growth</text>
+  <text x="400" y="332" text-anchor="middle" >starts</text>
+  <text x="452" y="332" text-anchor="middle" >again</text>
+  <g>
+    <path d="M51.84,15.16 C50.19,73.02 53.14,123.00 51.59,281.56 M51.68,13.15 C48.93,85.38 48.74,161.37 51.58,281.75" style="fill:none;" class="solid"></path>
+    <path d="M49.37,264.84 C59.30,268.28 62.67,266.93 75.21,264.41 M51.92,266.31 C60.41,265.34 74.91,262.53 81.18,262.98" style="fill:none;" class="solid"></path>
+    <path d="M54.75,277.31 C211.55,274.85 365.38,276.02 450.57,277.97 M53.32,279.90 C166.43,285.06 283.16,286.68 448.55,279.58" style="fill:none;" class="solid"></path>
+    <path d="M188.70,62.82 C167.84,103.43 142.10,143.51 120.31,189.79 M186.07,65.31 C167.41,89.41 151.90,117.82 118.49,193.14" style="fill:none;" class="solid"></path>
+    <path d="M121.60,187.14 C111.52,213.25 101.86,229.92 90.21,261.64 M118.64,192.29 C106.64,215.32 92.90,245.45 83.72,261.53" style="fill:none;" class="solid"></path>
+    <path d="M86.26,259.73 C85.74,260.48 83.93,261.33 82.87,261.97 C81.82,262.61 80.43,263.30 79.95,263.56 M87.26,260.50 C86.92,261.44 85.66,260.16 84.44,260.67 C83.22,261.18 80.70,263.08 79.95,263.56" style="fill:none;"></path>
+  </g>
+  <g>
+    <path d="M188.41,60.59 C188.81,92.57 194.19,125.38 185.12,182.80 M186.93,61.64 C189.93,102.17 190.59,137.97 186.95,182.31" style="fill:none;" class="solid"></path>
+    <path d="M191.36,183.48 C190.33,183.65 189.02,183.50 188.60,183.03 C188.19,182.56 188.97,181.18 188.88,180.67 C188.79,180.17 188.20,180.11 188.06,180.00 M192.68,185.17 C192.24,185.10 191.09,182.47 190.25,181.87 C189.41,181.26 188.02,181.85 187.65,181.54 C187.29,181.23 187.99,180.26 188.06,180.00" style="fill:none;"></path>
+    <path d="M189.02,179.59 C199.90,180.90 202.68,181.09 220.13,181.69 M190.84,184.17 C197.92,184.39 203.34,183.57 214.23,182.67" style="fill:none;" class="solid"></path>
+    <path d="M275.52,59.91 C253.89,109.38 237.12,152.89 220.24,180.43 M281.91,62.34 C262.32,104.29 242.01,139.11 219.81,180.33" style="fill:none;" class="solid"></path>
+    <path d="M222.46,181.35 C221.87,182.12 219.36,181.67 218.27,182.05 C217.19,182.43 216.34,183.37 215.96,183.63 M221.34,181.66 C220.31,182.88 218.20,182.83 217.30,183.16 C216.40,183.49 216.18,183.55 215.96,183.63" style="fill:none;"></path>
+  </g>
+  <g>
+    <path d="M287.62,68.41 C287.20,93.49 281.21,111.15 288.16,178.18 M281.62,66.21 C286.31,108.40 282.41,155.40 284.66,179.15" style="fill:none;" class="solid"></path>
+    <path d="M288.07,184.61 C287.29,184.82 286.61,183.67 285.98,183.14 C285.36,182.60 284.63,181.94 284.32,181.42 C284.02,180.90 284.18,180.24 284.15,180.00 M287.11,184.38 C286.31,184.30 284.90,183.75 284.26,183.28 C283.63,182.80 283.34,182.06 283.33,181.51 C283.31,180.97 284.01,180.25 284.15,180.00" style="fill:none;"></path>
+    <path d="M289.29,183.62 C292.04,181.51 305.17,184.82 313.52,184.18 M287.83,184.71 C297.30,184.76 304.06,181.42 310.99,183.86" style="fill:none;" class="solid"></path>
+    <path d="M374.20,63.63 C361.36,96.85 346.05,126.29 322.17,175.36 M375.39,64.73 C360.99,96.18 345.62,127.40 316.87,178.02" style="fill:none;" class="solid"></path>
+    <path d="M318.31,180.98 C317.82,182.25 316.46,182.41 315.41,182.89 C314.35,183.36 312.55,183.69 311.98,183.86 M318.74,178.84 C318.32,179.98 316.25,180.93 315.12,181.76 C314.00,182.60 312.51,183.51 311.98,183.86" style="fill:none;"></path>
+  </g>
+  <g>
+    <path d="M380.81,64.69 C378.84,94.91 379.40,120.64 378.80,178.99 M377.67,64.29 C383.36,90.12 382.61,113.69 381.04,180.91" style="fill:none;" class="solid"></path>
+    <path d="M384.19,183.34 C383.40,183.40 382.54,184.10 381.72,183.52 C380.90,182.94 379.55,180.43 379.27,179.84 C378.99,179.25 379.92,179.97 380.05,180.00 M383.81,184.45 C382.99,184.54 382.67,183.32 381.85,182.68 C381.03,182.04 379.19,181.04 378.89,180.60 C378.59,180.15 379.86,180.10 380.05,180.00" style="fill:none;"></path>
+    <path d="M382.14,183.24 C386.72,182.23 391.11,182.25 397.29,187.51 M385.91,183.50 C388.97,182.39 397.16,183.61 401.54,185.28" style="fill:none;" class="solid"></path>
+  </g>
+</svg>
