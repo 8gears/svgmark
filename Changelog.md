@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.1.0 (2026-12-08)
+
+
+### Features
+
+* **animate:** flow, draw and pulse per arrow, back and forth on two heads ([#4](https://github.com/8gears/svgmark/issues/4)) ([9d09572](https://github.com/8gears/svgmark/commit/9d09572297f2a2190c917eff52a76c7ad08dad90))
+* **animation:** draw once with `draw 3s once` ([ddf4cf2](https://github.com/8gears/svgmark/commit/ddf4cf2ea5d4a6bfc9fcff19837cc2d198346d7d))
+* **cli:** svgmark md renders diagrams in Markdown files ([852c557](https://github.com/8gears/svgmark/commit/852c55761b9eb3fb4f07f5516fec70aed5c8dcaa))
+* **legend:** per-class animate in color entries ([2042c1b](https://github.com/8gears/svgmark/commit/2042c1ba12d374c672096a17782aef2818e4a0b0))
+* named styles, legend settings, OKLCH colors and animation ([#3](https://github.com/8gears/svgmark/issues/3)) ([5ae9cfb](https://github.com/8gears/svgmark/commit/5ae9cfb7f0ae2be13f1253cae245a9190fb7a727))
+* svgmark, svgbob with color tags, hand-drawn rendering and a render service ([f1430d0](https://github.com/8gears/svgmark/commit/f1430d0b30df79fcc4997c8259a79e8057bbbe91))
+
+
+### Bug Fixes
+
+* **animation:** a fork flows from its stem into both branches ([7ca8739](https://github.com/8gears/svgmark/commit/7ca87394471ae1aa7f87d429cfcad0dd72ea6cea))
+* **animation:** a gap between dashes is no stem of a T ([db7e3f8](https://github.com/8gears/svgmark/commit/db7e3f8309e3ee22c5fae06405bc33ca59331b86))
+* **animation:** keep the pieces of a cut line in its place ([71a0a76](https://github.com/8gears/svgmark/commit/71a0a76f37e2ed0ccd3ab8114fd4ac7fcdca4d49))
+* **deps:** update serde_json for RUSTSEC-2026-0649 and 0650, pin-project-lite for a yank ([da281f5](https://github.com/8gears/svgmark/commit/da281f5d560f1ac43d365e531eb7e13777c6e54b))
+* **legend:** reject a bare trailing slash, last class entry wins, docs ([d37d230](https://github.com/8gears/svgmark/commit/d37d23065804381901b6a8f015aff6a8bbf83b95))
+* **render:** a line leaving a box starts past the box's stroke ([517af09](https://github.com/8gears/svgmark/commit/517af091e0833ebe7fc0efd6812dd72779e0c799))
+* **render:** an arrowhead ends on the outer side of the edge it points at ([e1f4a58](https://github.com/8gears/svgmark/commit/e1f4a58a66b6ebe362ff13e08289988944844923))
+* **render:** arrowhead tips end flush with the edge they point at ([cfce8d4](https://github.com/8gears/svgmark/commit/cfce8d416a4d3a466258111129f0ff027e869dfc))
+* **render:** arrows reach the box they point at; hand-drawn arrowheads ([8902bf0](https://github.com/8gears/svgmark/commit/8902bf003b91cd2bc8820bf0d8bbd959b980aff2))
+
+
+### Documentation
+
+* **legend:** both no-fill spellings of a class animate ([6cfc0f2](https://github.com/8gears/svgmark/commit/6cfc0f2d09380adb311ce27ff579e479459c0567))
+* match the README intro to the site, title-case the headline ([edee164](https://github.com/8gears/svgmark/commit/edee164b7ac1c5d307231c23f2f58612f46b54ea))
+* **readme:** show the example image above its source ([9f1f5fe](https://github.com/8gears/svgmark/commit/9f1f5fe71b444ef92b3e2229ec6141eee58ccf97))
+* **readme:** use the homepage example ([79633ce](https://github.com/8gears/svgmark/commit/79633ce56735dfa734b1ced238a6d11700d3c718))
+* **site:** add the SVGMARK block-letter logo ([81b199b](https://github.com/8gears/svgmark/commit/81b199beded45626fcfdde5b712a7ad36331022f))
+* **site:** build the site with Hugo for Cloudflare Pages ([8e337ec](https://github.com/8gears/svgmark/commit/8e337ec6e1d85f516f76328ae9780d7a19b62d9c))
+* **site:** show the svgmark flow as the hero, hand-drawn ([fd936bd](https://github.com/8gears/svgmark/commit/fd936bd46220f6fac9f3bd50436c50355f36deea))
+* **skill:** add Venn, heatmap, radar and line chart patterns ([ffc4faf](https://github.com/8gears/svgmark/commit/ffc4faf4b38a7ed76388a701035ca15d724ff9a1))
+
 ## 0.7.2
 - update to sauron 0.60
 - fix: [issue#89](https://github.com/ivanceras/svgbob/issues/89)
