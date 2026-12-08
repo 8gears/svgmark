@@ -61,8 +61,9 @@ Read it before your first diagram.
    - every tag colored what you meant
    Fix the `.bob` and repeat from step 3.
 
-Patterns for sequence diagrams, state machines, arrows into boxes and color keys are at the
-end of [reference.md](reference.md). Worked diagrams: [examples/](examples/).
+Patterns for sequence diagrams, state machines, arrows into boxes, color keys, Venn diagrams,
+heatmaps, radar and line charts are at the end of [reference.md](reference.md). Worked
+diagrams: [examples/](examples/).
 
 ## Starting point
 

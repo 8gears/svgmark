@@ -123,6 +123,18 @@ sizes exist, but these cover most needs:
                               `._.'          `.__.'
 ```
 
+A bigger circle holds a label:
+
+```bob
+    ______
+  ,'      `.
+ /          \
+|   label    |
+|            |
+ \          /
+  `.______.'
+```
+
 ### Diamonds, hexagons, parallelograms
 
 ```bob
@@ -543,4 +555,87 @@ with `'` corners; one tag colors all of it.
 # Legend:
 f = royalblue
 b = chocolate
+```
+
+### Venn diagram, two sets
+
+Two of the 7-row circles, exactly 10 columns apart, overlap as true circles. Closer, one
+of them breaks into arcs; a third circle that touches another breaks too. The overlap is
+narrow, so its label goes below the circles.
+
+```bob
+      ______    ______
+    ,'      `.,'      `.
+   /         /\         \
+  |   dev   |  |   ops   |
+  |         |  |         |
+   \         \/         /
+    `.______.'`.______.'
+
+         DevOps
+```
+
+### Heatmap
+
+A tag in each cell fills that cell. One legend entry per value band.
+
+```bob
+         Mon   Tue   Wed   Thu
+       +-----+-----+-----+-----+
+  9:00 | {l}2| {m}5| {h}9| {m}6|
+       +-----+-----+-----+-----+
+ 12:00 | {m}4| {h}8| {h}9| {h}7|
+       +-----+-----+-----+-----+
+ 15:00 | {l}1| {m}4| {m}5| {l}2|
+       +-----+-----+-----+-----+
+
+# Legend:
+l = lightsteelblue
+m = orange
+h = crimson
+```
+
+### Radar
+
+The values are one closed shape with a tag inside, which fills it. The axes stop one
+column short of the shape: an axis that touches it joins the shape to the outer ring, and
+the fill floods the ring instead.
+
+```bob
+                          speed
+           .----------------+----------------.
+          /                 |                 \
+         /                  |                  \
+        /                  /\                   \
+       /                  /  \                   \
+      /       .----------'    '---------.         \
+cost +------ |          {v}              | ------+ scale
+      \       '------.          .-------'         /
+       \              \        /                 /
+        \              '------'                 /
+         \                  |                  /
+          '-----------------+-----------------'
+                          safety
+
+# Legend:
+v = crimson
+```
+
+### Line chart
+
+Join the points with `/`, `\` and `-`. A slope drawn with `.'` renders as broken dashes.
+
+```bob
+  ^
+  |                                       *
+  |                          *           /
+  |                         / \         /
+  |                  *     /   \       /
+  |                 / \   /     *-----*
+  |                /   \ /
+  |         *-----*     *
+  |        /
+  |  *----*
+  +------------------------------------------->
+     Jan   Feb   Mar   Apr   May   Jun   Jul
 ```
