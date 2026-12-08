@@ -21,7 +21,7 @@ cd svgmark &amp;&amp; cargo build --release
 </section>
 
 <section id="how">
-  <h2>How it works</h2>
+  <h2>How It Works</h2>
   <p>Every character sits in a cell of a grid. Each cell turns into small drawing
   fragments, chosen by looking at its neighbours. Fragments merge into lines, lines are
   promoted to shapes, and the result is written as SVG. svgmark adds two passes: color
@@ -68,12 +68,12 @@ cd svgmark &amp;&amp; cargo build --release
   Unicode box drawing characters work too.</p>
   <div class="spec"><pre class="ascii">{{< bob-source syntax-lines >}}</pre><div class="render">{{< bob-img syntax-lines >}}</div></div>
 
-  <h3>Corners and junctions</h3>
+  <h3>Corners and Junctions</h3>
   <p><code>+</code> is a sharp corner or junction. <code>.</code> <code>,</code>
   <code>'</code> <code>`</code> are rounded corners. Corners decide which lines join.</p>
   <div class="spec"><pre class="ascii">{{< bob-source syntax-corners >}}</pre><div class="render">{{< bob-img syntax-corners >}}</div></div>
 
-  <h3>Arrows and markers</h3>
+  <h3>Arrows and Markers</h3>
   <p><code>&gt;</code> <code>&lt;</code> <code>^</code> <code>v</code> <code>V</code>
   at the end of a line become arrow heads, also on diagonals. <code>o</code>
   <code>O</code> <code>*</code> <code>#</code> <code>◆</code> mark line ends.</p>
@@ -86,14 +86,14 @@ cd svgmark &amp;&amp; cargo build --release
   as in upstream svgbob. Use the forms shown here.</p>
   <div class="spec"><pre class="ascii">{{< bob-source syntax-shapes >}}</pre><div class="render">{{< bob-img syntax-shapes >}}</div></div>
 
-  <h3>Text and escapes</h3>
+  <h3>Text and Escapes</h3>
   <p>Letters and digits are text. A line character between letters is still drawn, so
   <code>SYN-ACK</code> gets a line through the dash. Wrap such text in double quotes to
   keep it literal; the quotes are not rendered. Inside quotes, braces are not color
   tags.</p>
   <div class="spec"><pre class="ascii">{{< bob-source syntax-text >}}</pre><div class="render">{{< bob-img syntax-text >}}</div></div>
 
-  <h3 id="colors">Color tags</h3>
+  <h3 id="colors">Color Tags</h3>
   <p>A tag is a class name in braces, <code>{name}</code>, written into the diagram. Names
   start with a letter or <code>_</code> and contain letters, digits and <code>_</code>.
   <code>{a,b}</code> applies several classes. Braces that do not match this, such as
@@ -145,7 +145,7 @@ db = royalblue/lavender/animate: draw 3s   # what is tagged {db}, box or arrow, 
   jpeg and webp output, get the static drawing. <code>animate: reveal</code> draws the
   whole diagram once, stroke by stroke.</p>
 
-  <h3 id="animation-per-class">Per class</h3>
+  <h3 id="animation-per-class">Per Class</h3>
   <p>A color entry's own <code>animate:</code> moves what its class is on, boxes included,
   and wins over the diagram's <code>animate:</code> there. A box that draws itself is drawn
   as one pen stroke, then its fill and text appear. Below, the arrows flow, <em>test</em>
@@ -189,59 +189,59 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
 </section>
 
 <section id="types">
-  <h2>Supported diagram types</h2>
+  <h2>Supported Diagram Types</h2>
   <p>svgmark draws these 48 types from plain text that stays readable at 80 to 100
   columns. Sankey diagrams, polar charts and axonometric views are out of reach: they need
   bands of varying width or angles other than 45 degrees.</p>
   <ul class="types">
     <li><a href="#type-architecture">Architecture</a></li>
-    <li>IT current-state</li>
+    <li>IT Current-State</li>
     <li>High-level</li>
     <li>Deployment</li>
     <li>Medallion</li>
-    <li><a href="#type-data-flow">Data flow</a></li>
-    <li>DP integration</li>
-    <li>Architecture delta</li>
+    <li><a href="#type-data-flow">Data Flow</a></li>
+    <li>DP Integration</li>
+    <li>Architecture Delta</li>
     <li><a href="#type-flowchart">Flowchart</a></li>
     <li><a href="#type-process">Process</a></li>
     <li>Swimlane</li>
-    <li>Service blueprint</li>
-    <li>Event modeling</li>
+    <li>Service Blueprint</li>
+    <li>Event Modeling</li>
     <li>Steps</li>
-    <li><a href="#type-state-machine">State machine</a></li>
+    <li><a href="#type-state-machine">State Machine</a></li>
     <li><a href="#type-sequence">Sequence</a></li>
-    <li><a href="#type-loop">Loop / flywheel</a></li>
+    <li><a href="#type-loop">Loop / Flywheel</a></li>
     <li><a href="#type-nested">Nested</a></li>
     <li><a href="#type-tree">Tree</a></li>
-    <li>Org chart</li>
-    <li><a href="#type-layer-stack">Layer stack</a></li>
-    <li><a href="#type-pyramid">Pyramid / funnel</a></li>
+    <li>Org Chart</li>
+    <li><a href="#type-layer-stack">Layer Stack</a></li>
+    <li><a href="#type-pyramid">Pyramid / Funnel</a></li>
     <li>Fishbone</li>
     <li><a href="#type-er-data-model">ER</a></li>
-    <li>UML class</li>
-    <li>DB schema</li>
+    <li>UML Class</li>
+    <li>DB Schema</li>
     <li><a href="#type-timeline">Timeline</a></li>
     <li>Gantt</li>
     <li>Kanban</li>
-    <li>Story map</li>
-    <li>Schedule network</li>
-    <li>Requirement traceability</li>
-    <li>Dependency graph</li>
-    <li><a href="#type-git-graph">Git graph</a></li>
-    <li>Security matrix</li>
-    <li>Unit grid</li>
-    <li><a href="#type-packet-structure">Packet structure</a></li>
+    <li>Story Map</li>
+    <li>Schedule Network</li>
+    <li>Requirement Traceability</li>
+    <li>Dependency Graph</li>
+    <li><a href="#type-git-graph">Git Graph</a></li>
+    <li>Security Matrix</li>
+    <li>Unit Grid</li>
+    <li><a href="#type-packet-structure">Packet Structure</a></li>
     <li><a href="#type-quadrant">Quadrant</a></li>
-    <li><a href="#type-scatter-plot">Scatter plot</a></li>
-    <li><a href="#type-bar-chart">Bar chart</a></li>
+    <li><a href="#type-scatter-plot">Scatter Plot</a></li>
+    <li><a href="#type-bar-chart">Bar Chart</a></li>
     <li>Waterfall</li>
     <li>Treemap</li>
-    <li><a href="#type-line-chart">Line chart</a></li>
+    <li><a href="#type-line-chart">Line Chart</a></li>
     <li><a href="#type-radar">Radar</a></li>
     <li><a href="#type-heatmap">Heatmap</a></li>
-    <li>Wardley map</li>
-    <li>User journey</li>
-    <li><a href="#type-venn-two-sets">Venn (two sets)</a></li>
+    <li>Wardley Map</li>
+    <li>User Journey</li>
+    <li><a href="#type-venn-two-sets">Venn (Two Sets)</a></li>
   </ul>
   <p>Each example below is a real diagram. Switch it between its source and the rendering
   styles; click it to open the SVG at full size.</p>
@@ -268,13 +268,13 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
   </article>
 
   <article class="card" id="type-state-machine">
-    <h3>State machine</h3>
+    <h3>State Machine</h3>
     <p>Kubernetes pod phases</p>
 {{< bob-figure pod-lifecycle >}}
   </article>
 
   <article class="card" id="type-er-data-model">
-    <h3>ER / data model</h3>
+    <h3>ER / Data Model</h3>
     <p>Users, posts and comments of a blog</p>
 {{< bob-figure blog-er >}}
   </article>
@@ -286,7 +286,7 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
   </article>
 
   <article class="card" id="type-layer-stack">
-    <h3>Layer stack</h3>
+    <h3>Layer Stack</h3>
     <p>OSI and TCP/IP layers</p>
 {{< bob-figure osi-layers >}}
   </article>
@@ -310,13 +310,13 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
   </article>
 
   <article class="card" id="type-data-flow">
-    <h3>Data flow</h3>
+    <h3>Data Flow</h3>
     <p>Unix pipeline, stdout and stderr</p>
 {{< bob-figure unix-pipeline >}}
   </article>
 
   <article class="card" id="type-git-graph">
-    <h3>Git graph</h3>
+    <h3>Git Graph</h3>
     <p>Branch and merge</p>
 {{< bob-figure git-branching >}}
   </article>
@@ -340,31 +340,31 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
   </article>
 
   <article class="card" id="type-bar-chart">
-    <h3>Bar chart</h3>
+    <h3>Bar Chart</h3>
     <p>Header sizes in bytes</p>
 {{< bob-figure header-sizes >}}
   </article>
 
   <article class="card" id="type-line-chart">
-    <h3>Line chart</h3>
+    <h3>Line Chart</h3>
     <p>TCP congestion window</p>
 {{< bob-figure tcp-cwnd >}}
   </article>
 
   <article class="card" id="type-scatter-plot">
-    <h3>Scatter plot</h3>
+    <h3>Scatter Plot</h3>
     <p>Moore's law, transistors per chip</p>
 {{< bob-figure moores-law >}}
   </article>
 
   <article class="card" id="type-packet-structure">
-    <h3>Packet structure</h3>
+    <h3>Packet Structure</h3>
     <p>TCP header, as in RFC 9293</p>
 {{< bob-figure tcp-header >}}
   </article>
 
   <article class="card" id="type-venn-two-sets">
-    <h3>Venn, two sets</h3>
+    <h3>Venn, Two Sets</h3>
     <p>Dev and ops</p>
 {{< bob-figure venn-devops >}}
   </article>
@@ -387,25 +387,25 @@ svgmark diagram.bob --strict -o diagram.svg   # fail CI on misplaced tags</pre>
   <p>More well-known diagrams from software and networking, drawn from scratch for this page.</p>
 
   <article class="card">
-    <h3>TCP three-way handshake</h3>
+    <h3>TCP Three-Way Handshake</h3>
     <p>SYN, SYN+ACK, ACK, with the connection states on each side.</p>
 {{< bob-figure tcp-handshake >}}
   </article>
 
   <article class="card">
-    <h3>OAuth 2.0 authorization code flow with PKCE</h3>
+    <h3>OAuth 2.0 Authorization Code Flow with PKCE</h3>
     <p>The browser carries the code; the token exchange happens server to server.</p>
 {{< bob-figure oauth2-code-flow >}}
   </article>
 
   <article class="card">
-    <h3>DNS resolution</h3>
+    <h3>DNS Resolution</h3>
     <p>A recursive resolver walks from the root to the authoritative server.</p>
 {{< bob-figure dns-resolution >}}
   </article>
 
   <article class="card">
-    <h3>CAP theorem</h3>
+    <h3>CAP Theorem</h3>
     <p>Partitions happen, so the real choice is between consistency and availability.</p>
 {{< bob-figure cap-theorem >}}
   </article>

@@ -1,6 +1,6 @@
 baseURL = "https://svgmark.dev/"
 locale = "en"
-title = "svgmark: ASCII diagrams to SVG, with colors and a hand-drawn mode"
+title = "svgmark: ASCII Diagrams to SVG, with Colors and a Hand-Drawn Mode"
 disableKinds = ["taxonomy", "term", "RSS"]
 
 # the homepage is HTML, not Markdown, so its indented markup is not read as code blocks
