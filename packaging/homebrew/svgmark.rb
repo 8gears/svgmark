@@ -1,29 +1,33 @@
 # Template: packaging/release.py formula fills the @...@ placeholders from a release's
 # SHA256SUMS and the workflow pushes the result to 8gears/homebrew-tap.
+#
+# The URLs are OCI blobs. The registry serves blobs of a public project to anyone, but only
+# if some Authorization header is present; "QQ==" is what Homebrew itself sends to ghcr.io.
 class Svgmark < Formula
   desc "Turn ASCII diagrams into SVG, with color tags and hand-drawn rendering"
   homepage "https://github.com/8gears/svgmark"
+  version "@VERSION@"
   # The binary embeds Excalifont, licensed OFL-1.1; its licence ships next to it.
   license all_of: ["Apache-2.0", "OFL-1.1"]
 
   on_macos do
     on_arm do
-      url "@URL_BASE@/svgmark-v@VERSION@-aarch64-apple-darwin.tar.gz"
+      url "@URL_aarch64-apple-darwin@", header: "Authorization: Bearer QQ=="
       sha256 "@SHA256_aarch64-apple-darwin@"
     end
     on_intel do
-      url "@URL_BASE@/svgmark-v@VERSION@-x86_64-apple-darwin.tar.gz"
+      url "@URL_x86_64-apple-darwin@", header: "Authorization: Bearer QQ=="
       sha256 "@SHA256_x86_64-apple-darwin@"
     end
   end
 
   on_linux do
     on_arm do
-      url "@URL_BASE@/svgmark-v@VERSION@-aarch64-unknown-linux-musl.tar.gz"
+      url "@URL_aarch64-unknown-linux-musl@", header: "Authorization: Bearer QQ=="
       sha256 "@SHA256_aarch64-unknown-linux-musl@"
     end
     on_intel do
-      url "@URL_BASE@/svgmark-v@VERSION@-x86_64-unknown-linux-musl.tar.gz"
+      url "@URL_x86_64-unknown-linux-musl@", header: "Authorization: Bearer QQ=="
       sha256 "@SHA256_x86_64-unknown-linux-musl@"
     end
   end

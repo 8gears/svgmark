@@ -369,9 +369,10 @@ Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `
 - Hand-drawn output is seeded from the shapes, so the same input gives the same svg.
 - Text is fitted to its cells, so any font keeps the alignment.
 
-Install: `cargo install svgmark` (once released), `cargo install --git
-https://github.com/8gears/svgmark svgmark`, or `brew install
-8gears/tap/svgmark`.
+Install: `brew install 8gears/tap/svgmark`, `cargo install --index
+sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark` (the crates are not on
+crates.io), or run the image `8gears.container-registry.com/svgmark/svgmark`. From source:
+`cargo install --git https://github.com/8gears/svgmark svgmark`.
 
 ## 9. Common mistakes
 

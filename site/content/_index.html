@@ -15,9 +15,27 @@ title: svgmark
 {{< bob-render hero sketch >}}
     </div>
   </div>
-  <pre class="cmd">git clone https://github.com/8gears/svgmark
-cd svgmark &amp;&amp; cargo build --release
-./target/release/svgmark diagram.bob -o diagram.svg</pre>
+  <pre class="cmd">brew install 8gears/tap/svgmark
+svgmark diagram.bob -o diagram.svg</pre>
+</section>
+
+<section id="install">
+  <h2>Install</h2>
+  <p>Binaries, container images and crates are hosted on
+  <a href="https://8gears.container-registry.com">8gears.container-registry.com</a>. No login is needed.</p>
+  <h3>Homebrew</h3>
+  <p>macOS and Linux, arm64 and x86_64.</p>
+  <pre class="cmd">brew install 8gears/tap/svgmark</pre>
+  <h3>Cargo</h3>
+  <p>Any platform with Rust. The crates are not on crates.io, so name the registry.</p>
+  <pre class="cmd">cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark</pre>
+  <h3>Container Image</h3>
+  <p>linux/amd64 and linux/arm64. Without arguments it runs the HTTP service, with
+  arguments the CLI.</p>
+  <pre class="cmd">docker run --rm -p 3000:3000 8gears.container-registry.com/svgmark/svgmark
+docker run --rm -i 8gears.container-registry.com/svgmark/svgmark --format png &lt; diagram.bob &gt; diagram.png</pre>
+  <p>Archives for macOS, Linux and Windows are also attached to each
+  <a href="https://github.com/8gears/svgmark/releases">GitHub release</a>.</p>
 </section>
 
 <section id="how">

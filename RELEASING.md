@@ -1,29 +1,47 @@
 # Releasing svgmark
 
-Two crates are published to crates.io:
+Release artifacts are hosted on `8gears.container-registry.com`, in the public project `svgmark`:
+
+| Artifact | Location |
+|---|---|
+| Container image | `8gears.container-registry.com/svgmark/svgmark:<version>` and `:latest` |
+| Release archives | `8gears.container-registry.com/svgmark/dist:<version>`, an OCI artifact |
+| Crates | `sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/` |
+
+The Homebrew formula lives in the GitHub repository `8gears/homebrew-tap`, because a tap has to
+be a git repository and the registry cannot host formulae. It downloads the archives from
+`svgmark/dist`. The GitHub release carries the archives too, with SBOMs and attestations.
+
+Two crates are published:
 
 | Crate | Directory | Content |
 |---|---|---|
 | `svgmark-core` | `crates/svgbob` | the library (Rust import name `svgmark_core`) |
 | `svgmark` | `crates/svgbob_cli` | the `svgmark` binary: CLI and `svgmark --service` |
 
-The HTTP service is a module of the `svgmark` crate, not a crate of its own. The
-container image (`Dockerfile`) is not built by the release workflow. The bundled
+They cannot go to crates.io as well: `svgmark` depends on `svgmark-core` from this registry, and
+crates.io rejects dependencies on other registries. `publish = ["svgmark"]` in both manifests
+stops an accidental `cargo publish` there.
+
+The HTTP service is a module of the `svgmark` crate, not a crate of its own. The bundled
 Excalifont is part of `svgmark-core` and compiled into the binary; its license,
 `crates/svgbob/fonts/Excalifont-LICENSE.txt`, is shipped in every archive.
 
 ## One-time setup
 
-1. crates.io: log in with the GitHub account that should own the crates, create an API
-   token with the `publish-new` and `publish-update` scopes, and add it to
-   8gears/svgmark as the Actions secret `CARGO_REGISTRY_TOKEN`:
+1. Registry: on `8gears.container-registry.com` create the **public** project `svgmark`, and in it a
+   robot account with push and pull on repositories. Store its full name (with the prefix) and
+   its secret:
 
    ```sh
-   gh secret set CARGO_REGISTRY_TOKEN -R 8gears/svgmark
+   gh secret set REGISTRY_USERNAME -R 8gears/svgmark
+   gh secret set REGISTRY_PASSWORD -R 8gears/svgmark
    ```
 
-   After the first release, restrict the token to the crates `svgmark` and `svgmark-core`
-   and add co-owners with `cargo owner --add github:8gears:<team> svgmark`.
+   The registry has to write an unset dependency `target` and `registry` as null in the Cargo
+   index. A version that writes `""` accepts the crates, but cargo cannot resolve them;
+   `publish-crates` then fails after `svgmark-core`, before `svgmark`. Upgrade the registry and
+   re-run the job.
 
 2. Homebrew tap: create the public repository `8gears/homebrew-tap` with a
    README so it has an initial commit (the workflow clones it and pushes
@@ -59,8 +77,9 @@ Excalifont is part of `svgmark-core` and compiled into the binary; its license,
 5. Settings → Actions → General: allow GitHub Actions to create and approve pull requests, or
    release-please cannot open its pull request.
 
-Without `CARGO_REGISTRY_TOKEN` or `HOMEBREW_TAP_TOKEN` the respective job logs a notice
-and succeeds without publishing, so binaries can be released before either is set up.
+Without the registry secrets or `HOMEBREW_TAP_TOKEN` the respective jobs log a notice and succeed
+without publishing, so a GitHub release can be made before either is set up. The formula is only
+pushed after the archives it downloads are in the registry.
 
 ## How a release happens
 
@@ -86,13 +105,16 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
    3. writes an SPDX SBOM per archive with syft, from the dependency list cargo-auditable embedded
       in the binary, then `SHA256SUMS` over archives and SBOMs;
    4. attests build provenance for the archives and SBOMs, and uploads everything to the release;
-   5. publishes `svgmark-core`, then `svgmark`, skipping versions already on crates.io, so a
+   5. pushes the archives to `svgmark/dist` with oras, then builds the amd64 and arm64 image from
+      the Linux archives, so it contains the released binaries, and pushes it to `svgmark/svgmark`;
+   6. publishes `svgmark-core`, then `svgmark`, skipping versions already in the registry, so a
       failed run can be re-run;
-   6. renders `packaging/homebrew/svgmark.rb` with the release checksums and pushes it to the tap.
+   7. renders `packaging/homebrew/svgmark.rb` with the release checksums and pushes it to the tap.
 
 release.yml is called rather than triggered by the tag: release-please creates the tag through
 the API, and a tag created with `GITHUB_TOKEN` starts no workflow. A tag pushed by hand releases
-nothing. To re-run a failed release: Actions → Release → Run workflow, with the existing tag.
+nothing. To re-run a failed release: Actions → Release → Run workflow, with the existing tag. Only
+re-run the newest one: it also moves the image's `latest` tag and the formula.
 
 | Commit type | Bump |
 |---|---|
@@ -132,12 +154,21 @@ gh attestation verify svgmark-vX.Y.Z-x86_64-unknown-linux-musl.tar.gz -R 8gears/
 
 The `.spdx.json` next to each archive lists the crates compiled into that binary.
 
+Check what users install, without logging in:
+
+```sh
+docker run --rm 8gears.container-registry.com/svgmark/svgmark:X.Y.Z --version
+cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark@X.Y.Z --root /tmp/svgmark
+brew install 8gears/tap/svgmark && brew test svgmark
+```
+
 ## Checking the packaging locally
 
 ```sh
 task dist                             # host build, packaged as release.yml does
 python3 packaging/release.py check-version v0.1.0
-cargo package -p svgmark-core -p svgmark
+cargo package -p svgmark-core -p svgmark --registry svgmark \
+  --config 'registries.svgmark.index="sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/"'
 ```
 
 ## Testing the formula locally

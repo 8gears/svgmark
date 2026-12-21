@@ -28,7 +28,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: svgmark
-          image: registry.example.com/svgmark/svgmark:latest
+          image: 8gears.container-registry.com/svgmark/svgmark:latest
           args: ["--service"]
           ports:
             - name: http

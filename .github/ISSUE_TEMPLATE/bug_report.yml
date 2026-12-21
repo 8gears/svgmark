@@ -57,6 +57,7 @@ body:
       options:
         - Homebrew
         - cargo install
+        - Container image
         - GitHub release binary
         - As a library (svgmark-core)
         - Built from source

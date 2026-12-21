@@ -5,6 +5,7 @@ Standard library only, so it runs unchanged on the Linux, macOS and Windows runn
 """
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -23,7 +24,14 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BIN = "svgmark"
 REPO_URL = "https://github.com/8gears/svgmark"
-# Order matters: svgmark depends on svgmark-core, which must be on crates.io first.
+# The `svgmark` project of the 8gears registry: images, release archives and crates.
+REGISTRY = "8gears.container-registry.com"
+PROJECT = "svgmark"
+IMAGE = f"{REGISTRY}/{PROJECT}/{BIN}"
+DIST_REPO = f"{PROJECT}/dist"
+CARGO_INDEX = f"https://{REGISTRY}/pkg/cargo/{PROJECT}/"
+IMAGE_TARGETS = {"amd64": "x86_64-unknown-linux-musl", "arm64": "aarch64-unknown-linux-musl"}
+# Order matters: svgmark depends on svgmark-core, which must be in the registry first.
 CRATES = [("svgmark-core", "crates/svgbob"), ("svgmark", "crates/svgbob_cli")]
 FORMULA_TARGETS = [
     "aarch64-apple-darwin",
@@ -144,13 +152,16 @@ def formula(args):
     version = args.version.removeprefix("v")
     digests = read_sums(args.sums)
     template = (ROOT / "packaging/homebrew/svgmark.rb").read_text().splitlines()
-    text = "\n".join(line for line in template if not line.startswith("# ")) + "\n"
-    text = text.replace("@URL_BASE@", args.url_base or f"{REPO_URL}/releases/download/v{version}")
+    text = "\n".join(line for line in template if not line.startswith("#")) + "\n"
     text = text.replace("@VERSION@", version)
     for target in FORMULA_TARGETS:
         name = archive_name(version, target)
         if name not in digests:
             sys.exit(f"{name} missing from {args.sums}")
+        # push-binaries stores each archive as a blob, so its checksum is its address
+        url = (f"{args.url_base}/{name}" if args.url_base
+               else f"https://{REGISTRY}/v2/{DIST_REPO}/blobs/sha256:{digests[name]}")
+        text = text.replace(f"@URL_{target}@", url)
         text = text.replace(f"@SHA256_{target}@", digests[name])
     leftover = re.findall(r"@[A-Za-z0-9_-]+@", text)
     if leftover:
@@ -159,33 +170,87 @@ def formula(args):
     print(f"wrote {args.out}")
 
 
-def published(name, version):
-    req = urllib.request.Request(
-        f"https://crates.io/api/v1/crates/{name}/{version}",
-        headers={"User-Agent": f"{BIN}-release ({REPO_URL})"})
+def push_binaries(args):
+    version = args.version.removeprefix("v")
+    d = pathlib.Path(args.dir)
+    archives = sorted(p.name for p in d.iterdir() if p.name.endswith((".tar.gz", ".zip")))
+    if not archives:
+        sys.exit(f"no archives in {d}")
+    files = [f"{n}:application/{'zip' if n.endswith('.zip') else 'gzip'}" for n in archives]
+    # Run inside the directory: oras records the path it is given as the file name.
+    subprocess.run(["oras", "push", f"{REGISTRY}/{DIST_REPO}:{version}",
+                    "--artifact-type", "application/vnd.svgmark.release.v1",
+                    "--annotation", f"org.opencontainers.image.source={REPO_URL}",
+                    "--annotation", f"org.opencontainers.image.version={version}",
+                    *files], check=True, cwd=d)
+
+
+def push_image(args):
+    version = args.version.removeprefix("v")
+    with tempfile.TemporaryDirectory() as tmp:
+        for arch, target in IMAGE_TARGETS.items():
+            name = archive_name(version, target)
+            with tarfile.open(pathlib.Path(args.dir) / name) as t:
+                member = t.getmember(f"{name.removesuffix('.tar.gz')}/{BIN}")
+                member.name = f"{BIN}-{arch}"
+                t.extract(member, tmp, filter="data")
+        cmd = ["docker", "buildx", "build", "--build-context", f"build={tmp}",
+               "--platform", args.platform,
+               "--label", f"org.opencontainers.image.source={REPO_URL}",
+               "--label", f"org.opencontainers.image.version={version}",
+               "--tag", f"{IMAGE}:{version}", "--tag", f"{IMAGE}:latest",
+               "--load" if args.load else "--push", str(ROOT)]
+        print("+", " ".join(cmd), flush=True)
+        subprocess.run(cmd, check=True)
+
+
+def index_entry(index, name, version):
+    """The sparse index entry of one version, or None if it is not published."""
+    req = urllib.request.Request(f"{index}{name[:2]}/{name[2:4]}/{name}",
+                                 headers={"User-Agent": f"{BIN}-release ({REPO_URL})"})
     try:
         with urllib.request.urlopen(req) as resp:
-            return json.load(resp).get("version") is not None
+            entries = [json.loads(line) for line in resp.read().splitlines() if line]
     except urllib.error.HTTPError as e:
         if e.code == 404:
-            return False
+            return None
         raise
+    return next((e for e in entries if e["vers"] == version), None)
+
+
+def check_index_entry(entry):
+    # An unset target or registry must be null. Cargo reads "" as a platform that never
+    # matches and as an invalid registry URL, so the crate uploads but cannot be installed.
+    broken = [d["name"] for d in entry["deps"] if d.get("target") == "" or d.get("registry") == ""]
+    if broken:
+        sys.exit(f"{entry['name']} {entry['vers']}: the registry index has an empty target or "
+                 f"registry for {', '.join(broken)}; cargo cannot resolve it. "
+                 "Upgrade the registry, then re-run this job.")
 
 
 def publish_crates(args):
-    if not os.environ.get("CARGO_REGISTRY_TOKEN"):
-        print("CARGO_REGISTRY_TOKEN not set, skipping crates.io publish")
+    user, password = (os.environ.get(k) for k in ("REGISTRY_USERNAME", "REGISTRY_PASSWORD"))
+    if not (user and password):
+        print("REGISTRY_USERNAME or REGISTRY_PASSWORD not set, skipping the crates")
         return
+    # Cargo sends the token verbatim as the Authorization header. Robot accounts are only
+    # recognised as Basic credentials, so the scheme has to be part of the token.
+    token = "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()
+    env = {**os.environ, "CARGO_REGISTRIES_SVGMARK_INDEX": f"sparse+{args.index}",
+           "CARGO_REGISTRIES_SVGMARK_TOKEN": token}
     for name, crate_dir in CRATES:
         version = crate_version(crate_dir)
-        if published(name, version):
-            print(f"{name} {version} already on crates.io, skipping")
-            continue
-        cmd = ["cargo", "publish", "--locked", "-p", name]
-        if args.dry_run:
-            cmd.append("--dry-run")
-        print("+", " ".join(cmd), flush=True)
-        subprocess.run(cmd, check=True, cwd=ROOT)
+        entry = index_entry(args.index, name, version)
+        if entry:
+            print(f"{name} {version} already published, skipping")
+        else:
+            cmd = ["cargo", "publish", "--locked", "--registry", "svgmark", "-p", name]
+            print("+", " ".join(cmd), flush=True)
+            subprocess.run(cmd, check=True, cwd=ROOT, env=env)
+            entry = index_entry(args.index, name, version)
+            if not entry:
+                sys.exit(f"{name} {version} was uploaded but is not in the index")
+        check_index_entry(entry)
 
 
 def update_tap(args):
@@ -233,8 +298,20 @@ def main():
     s.add_argument("--url-base", help="override the download URL prefix, e.g. file:///tmp/dist")
     s.set_defaults(func=formula)
 
-    s = sub.add_parser("publish-crates", help="cargo publish every crate not yet on crates.io")
-    s.add_argument("--dry-run", action="store_true")
+    s = sub.add_parser("push-binaries", help="push the archives to the registry with oras")
+    s.add_argument("version")
+    s.add_argument("dir")
+    s.set_defaults(func=push_binaries)
+
+    s = sub.add_parser("push-image", help="build the image from the Linux archives and push it")
+    s.add_argument("version")
+    s.add_argument("dir")
+    s.add_argument("--platform", default=",".join(f"linux/{a}" for a in IMAGE_TARGETS))
+    s.add_argument("--load", action="store_true", help="load into the local Docker, do not push")
+    s.set_defaults(func=push_image)
+
+    s = sub.add_parser("publish-crates", help="cargo publish every crate not yet in the registry")
+    s.add_argument("--index", default=CARGO_INDEX, help="sparse index URL, for a local test")
     s.set_defaults(func=publish_crates)
 
     s = sub.add_parser("update-tap", help="commit and push the formula into a tap checkout")
