@@ -1486,6 +1486,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "svgmark-wasm"
+version = "0.0.0"
+dependencies = [
+ "svgmark-core",
+]
+
+[[package]]
 name = "svgtypes"
 version = "0.16.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"

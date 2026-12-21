@@ -59,6 +59,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup
       - run: task examples:check
+      - run: task wasm:check
 
   deny:
     name: cargo-deny

@@ -1,0 +1,16 @@
+[package]
+name = "svgmark-wasm"
+version = "0.0.0"
+description = "svgmark-core as a WebAssembly module, for the editor on svgmark.dev"
+license = "Apache-2.0 AND OFL-1.1"
+edition = "2021"
+publish = false
+
+[lib]
+name = "svgmark_wasm"
+crate-type = ["cdylib", "rlib"]
+# the exports are called through raw pointers, there is no API to document or doctest
+doctest = false
+
+[dependencies]
+svgmark-core = { path = "../../crates/svgbob" }

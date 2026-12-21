@@ -33,6 +33,7 @@ e = royalblue
 ```
 
 [Homepage and gallery](https://svgmark.dev/) ·
+[Online editor](https://svgmark.dev/editor/) ·
 [Color syntax](https://github.com/8gears/svgmark/blob/master/examples/colors/README.md) ·
 [Full reference](https://github.com/8gears/svgmark/blob/master/llms-full.txt)
 

@@ -1,0 +1,92 @@
+body.editor { height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+.editor main { flex: 1; min-height: 0; width: 100%; max-width: none; padding: 0; display: flex; flex-direction: column; }
+.editor h1 { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  padding: 0.5rem 1.25rem;
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.toolbar label { display: flex; gap: 0.4rem; align-items: center; color: var(--muted); }
+.toolbar .actions { display: flex; gap: 0.4rem; margin-left: auto; }
+
+.toolbar select, .toolbar button {
+  font: 13px var(--mono);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 0.3rem 0.6rem;
+}
+
+.toolbar button { cursor: pointer; }
+.toolbar button:disabled { opacity: 0.5; cursor: default; }
+.toolbar :focus-visible, #divider:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+#split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, var(--left, 50%)) 9px minmax(0, 1fr);
+}
+
+#source {
+  resize: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  padding: 1rem 1.25rem;
+  color: var(--ink);
+  background: var(--paper);
+  font: 14px/1.25 var(--mono);
+  font-variant-ligatures: none;
+  white-space: pre;
+  overflow: auto;
+}
+
+#source:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+
+#divider {
+  cursor: col-resize;
+  touch-action: none;
+  background: var(--tint);
+  border: solid var(--line);
+  border-width: 0 1px;
+}
+
+#divider:hover { background: var(--line); }
+
+/* The SVGs carry their own white backdrop, so the pane is white in dark mode too. */
+.result { min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--drawing); }
+.canvas { flex: 1; min-height: 0; overflow: auto; padding: 1rem; }
+.canvas img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.canvas img[hidden] { display: none; }
+
+#status {
+  max-height: 30%;
+  overflow: auto;
+  padding: 0.5rem 1.25rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: 13px/1.4 var(--mono);
+  color: #92400e;
+  background: #fffbeb;
+  border-top: 1px solid #fde68a;
+}
+
+#status:empty { display: none; }
+#status.error { color: #991b1b; background: #fef2f2; border-color: #fecaca; }
+
+@media (max-width: 700px) {
+  #split { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  #divider { display: none; }
+  #source { border-bottom: 1px solid var(--line); font-size: 16px; }
+  .toolbar { padding: 0.5rem 0.85rem; }
+  .toolbar .actions { margin-left: 0; }
+}

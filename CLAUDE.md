@@ -26,9 +26,13 @@ The directory names predate the rename, the crate names do not:
 |---|---|---|
 | `crates/svgbob` | `svgmark-core` | `svgmark_core` |
 | `crates/svgbob_cli` | `svgmark` (binary `svgmark`, CLI and `svgmark --service`) | |
+| `site/wasm` | `svgmark-wasm` (unpublished, the editor on the site) | |
 
 `examples/**/*.bob` have committed SVG renders. `task examples:check` (in CI) fails when one is
 stale; after an intended rendering change run `task examples` and commit the SVGs.
+
+`site/static/editor/svgmark.wasm` is committed too, because Cloudflare Pages only runs Hugo.
+`task wasm:check` (in CI) fails when it renders unlike the CLI; run `task wasm` and commit it.
 
 ## Commits and pull requests
 

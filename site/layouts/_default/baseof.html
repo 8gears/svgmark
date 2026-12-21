@@ -9,8 +9,9 @@
 <link rel="stylesheet" href="/style.css">
 <meta name="color-scheme" content="light dark">
 <script src="/site.js" defer></script>
+{{- block "head" . }}{{ end }}
 </head>
-<body>
+<body{{ with .Layout }} class="{{ . }}"{{ end }}>
 <header class="top">
   <nav>
     <a class="brand" href="/"><picture><source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo.svg" alt="svgmark"></picture></a>
@@ -19,6 +20,7 @@
     <a href="/#cli">CLI</a>
     <a href="/#types">Diagram Types</a>
     <a href="/#gallery">Gallery</a>
+    <a href="/editor/">Editor</a>
     <a href="https://github.com/8gears/svgmark">GitHub</a>
   </nav>
 </header>
@@ -27,12 +29,12 @@
 {{ block "main" . }}{{ end }}
 </main>
 
-<footer>
+{{ if ne .Layout "editor" }}<footer>
   <p>svgmark, Apache-2.0.
   <a href="https://github.com/8gears/svgmark">Source</a> ·
   <a href="/llms.txt">llms.txt</a> ·
   <a href="/llms-full.txt">llms-full.txt</a> ·
   <a href="/skill/SKILL.md">Agent skill</a></p>
-</footer>
+</footer>{{ end }}
 </body>
 </html>

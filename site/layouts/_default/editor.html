@@ -1,0 +1,49 @@
+{{ define "head" }}
+<link rel="stylesheet" href="/editor/editor.css">
+<script src="/editor/editor.mjs" type="module"></script>
+{{ end }}
+{{ define "main" }}
+<h1>svgmark {{ .Title }}</h1>
+<div class="toolbar">
+  <label>Example
+    <select id="example" autocomplete="off">
+      <option value="">Choose</option>
+      {{- range readDir "static/examples" }}{{ if strings.HasSuffix .Name ".bob" }}
+      {{- $name := strings.TrimSuffix ".bob" .Name }}
+      <option>{{ $name }}</option>
+      {{- end }}{{ end }}
+    </select>
+  </label>
+  <label>Style
+    <select id="style" autocomplete="off">
+      <option value="">From legend</option>
+      {{- range hugo.Data.views.styles }}
+      <option value="{{ .key }}">{{ .label }}</option>
+      {{- end }}
+    </select>
+  </label>
+  <label>Animation
+    <select id="animate" autocomplete="off">
+      <option value="">From legend</option>
+      <option value="none">None</option>
+      {{- range hugo.Data.views.animations }}
+      <option value="{{ .key }}">{{ .label }}</option>
+      {{- end }}
+      <option value="reveal">Reveal</option>
+    </select>
+  </label>
+  <div class="actions">
+    <button type="button" id="copy-link">Copy Link</button>
+    <button type="button" id="copy-svg" disabled>Copy SVG</button>
+    <button type="button" id="download" disabled>Download SVG</button>
+  </div>
+</div>
+<div id="split">
+  <textarea id="source" aria-label="ASCII diagram" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off">{{ readFile "static/examples/hero.bob" }}</textarea>
+  <div id="divider" role="separator" tabindex="0" aria-label="Resize the panes" aria-orientation="vertical" aria-controls="source" aria-valuemin="15" aria-valuemax="85" aria-valuenow="50"></div>
+  <div class="result">
+    <div class="canvas"><img id="preview" alt="Rendered diagram" hidden></div>
+    <div id="status" role="status"><noscript>The editor needs JavaScript and WebAssembly.</noscript></div>
+  </div>
+</div>
+{{ end }}
