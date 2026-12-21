@@ -236,17 +236,21 @@ def publish_crates(args):
     # Cargo sends the token verbatim as the Authorization header. Robot accounts are only
     # recognised as Basic credentials, so the scheme has to be part of the token.
     token = "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()
-    env = {**os.environ, "CARGO_REGISTRIES_SVGMARK_INDEX": f"sparse+{args.index}",
-           "CARGO_REGISTRIES_SVGMARK_TOKEN": token}
+    # Packaging compiles the crate and so runs the build scripts of every dependency; it gets
+    # no credentials. The upload has them and compiles nothing.
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("REGISTRY_")}
+    clean["CARGO_REGISTRIES_SVGMARK_INDEX"] = f"sparse+{args.index}"
+    upload = {**clean, "CARGO_REGISTRIES_SVGMARK_TOKEN": token}
     for name, crate_dir in CRATES:
         version = crate_version(crate_dir)
         entry = index_entry(args.index, name, version)
         if entry:
             print(f"{name} {version} already published, skipping")
         else:
-            cmd = ["cargo", "publish", "--locked", "--registry", "svgmark", "-p", name]
-            print("+", " ".join(cmd), flush=True)
-            subprocess.run(cmd, check=True, cwd=ROOT, env=env)
+            for step, env in (["package"], clean), (["publish", "--no-verify"], upload):
+                cmd = ["cargo", *step, "--locked", "--registry", "svgmark", "-p", name]
+                print("+", " ".join(cmd), flush=True)
+                subprocess.run(cmd, check=True, cwd=ROOT, env=env)
             entry = index_entry(args.index, name, version)
             if not entry:
                 sys.exit(f"{name} {version} was uploaded but is not in the index")
@@ -307,11 +311,12 @@ def main():
     s.add_argument("version")
     s.add_argument("dir")
     s.add_argument("--platform", default=",".join(f"linux/{a}" for a in IMAGE_TARGETS))
-    s.add_argument("--load", action="store_true", help="load into the local Docker, do not push")
+    s.add_argument("--load", action="store_true", help="load into the local Docker, do not push; needs a single --platform")
     s.set_defaults(func=push_image)
 
     s = sub.add_parser("publish-crates", help="cargo publish every crate not yet in the registry")
-    s.add_argument("--index", default=CARGO_INDEX, help="sparse index URL, for a local test")
+    s.add_argument("--index", default=CARGO_INDEX, help="sparse index URL, for a local test; "
+                   "change registry-index in crates/svgbob_cli/Cargo.toml to match")
     s.set_defaults(func=publish_crates)
 
     s = sub.add_parser("update-tap", help="commit and push the formula into a tap checkout")

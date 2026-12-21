@@ -114,7 +114,9 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
 release.yml is called rather than triggered by the tag: release-please creates the tag through
 the API, and a tag created with `GITHUB_TOKEN` starts no workflow. A tag pushed by hand releases
 nothing. To re-run a failed release: Actions → Release → Run workflow, with the existing tag. Only
-re-run the newest one: it also moves the image's `latest` tag and the formula.
+re-run the newest one: it also moves the image's `latest` tag and the formula. `v0.1.0` cannot be
+re-run, because the jobs use the scripts of the tag and it predates the registry; release a new
+version instead.
 
 | Commit type | Bump |
 |---|---|
