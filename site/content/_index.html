@@ -32,15 +32,16 @@ svgmark diagram.bob -o diagram.svg</pre>
     </tbody>
   </table>
   <p>The registry project is not live yet, so the Homebrew, Cargo registry and image commands below
-  do not work yet. Until then, build from source:</p>
+  fail for now. Until then, take an archive from a <a href="https://github.com/8gears/svgmark/releases">GitHub
+  release</a> that has one for your platform, or build from source:</p>
   <pre class="cmd">cargo install --git https://github.com/8gears/svgmark svgmark</pre>
   <h3>Homebrew</h3>
   <p>macOS and Linux, arm64 and x86_64. The formula is in the git repository
   <code>8gears/homebrew-tap</code> and downloads the binaries from the registry.</p>
   <pre class="cmd">brew install 8gears/tap/svgmark</pre>
   <h3>Cargo</h3>
-  <p>Any platform with Rust. svgmark is not published on crates.io, so always pass
-  <code>--index</code>; without it, Cargo looks for the name on crates.io.</p>
+  <p>Any platform with Rust. svgmark is not distributed on crates.io, so name the registry with
+  <code>--index</code>.</p>
   <pre class="cmd">cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark</pre>
   <h3>Container Image</h3>
   <p>linux/amd64 and linux/arm64. Without arguments it runs the HTTP service, with

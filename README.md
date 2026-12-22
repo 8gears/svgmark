@@ -50,8 +50,10 @@ Everything is hosted in the public project `svgmark` on
 The Homebrew formula is in the git repository `8gears/homebrew-tap` and downloads the binaries
 from the registry.
 
-The registry project is not live yet, so the Homebrew, Cargo registry and image commands below
-do not work yet. Until then, build from source:
+The registry project is not live yet, so `brew` and every command that names
+8gears.container-registry.com fail for now. Until then, take an archive from a
+[GitHub release](https://github.com/8gears/svgmark/releases) that has one for your platform, or build
+from source:
 
 ```sh
 cargo install --git https://github.com/8gears/svgmark svgmark
@@ -63,8 +65,8 @@ Homebrew, on macOS and Linux:
 brew install 8gears/tap/svgmark
 ```
 
-Cargo, on any platform with Rust. svgmark is not published on crates.io, so always pass
-`--index`; without it, Cargo looks for the name on crates.io:
+Cargo, on any platform with Rust. svgmark is not distributed on crates.io, so name the
+registry with `--index`:
 
 ```sh
 cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark
@@ -282,6 +284,12 @@ index = "sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/"
 
 ```sh
 cargo add svgmark-core --registry svgmark
+```
+
+The registry project is not live yet; until then, use the git repository:
+
+```sh
+cargo add svgmark-core --git https://github.com/8gears/svgmark
 ```
 
 ```rust

@@ -113,8 +113,8 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
 
 release.yml is called rather than triggered by the tag: release-please creates the tag through
 the API, and a tag created with `GITHUB_TOKEN` starts no workflow. A tag pushed by hand releases
-nothing. To re-run a failed release: Actions → Release → Run workflow, with the existing tag. Only
-re-run the newest one: it also moves the image's `latest` tag and the formula. `v0.1.0` cannot be
+nothing. To re-run a release that failed before it uploaded archives: Actions → Release → Run
+workflow, with the existing tag. Only re-run the newest one: it also moves the image's `latest` tag and the formula. `v0.1.0` cannot be
 re-run, because the jobs use the scripts of the tag and it predates the registry; release a new
 version instead.
 
@@ -165,9 +165,13 @@ brew install 8gears/tap/svgmark && brew test svgmark
 ```
 
 Once a release passes these checks, remove the notes that say the registry is not live yet:
-`grep -rn "not live yet" README.md docs site/content skills llms-full.txt`. A release that ran
-before the registry secrets or the tap existed does not need a new version: set them up, then
-re-run it as described above.
+`grep -rn "not live yet" README.md docs site/content skills llms-full.txt`.
+
+To publish a release that ran before the registry secrets or the tap existed, set them up and
+re-run only the `registry` and `crates` jobs of its original run (`homebrew` follows `registry`).
+GitHub allows that for 30 days, and they reuse the archives of that run. Do not use Run workflow
+for a release that already has archives: it rebuilds them and replaces the published files with
+ones that have other checksums. After 30 days, release a new version.
 
 ## Checking the packaging locally
 
