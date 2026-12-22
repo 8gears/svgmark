@@ -10,7 +10,7 @@ Release artifacts are hosted on `8gears.container-registry.com`, in the public p
 
 The Homebrew formula lives in the GitHub repository `8gears/homebrew-tap`, because a tap has to
 be a git repository and the registry cannot host formulae. It downloads the archives from
-`svgmark/dist`. The GitHub release carries a copy, with attestations.
+`svgmark/dist`. The GitHub release carries the same files, with attestations.
 
 Two crates are published:
 
@@ -165,7 +165,8 @@ brew install 8gears/tap/svgmark && brew test svgmark
 ```
 
 Once a release passes these checks, remove the notes that say the registry is not live yet:
-`grep -rn "not live yet" README.md docs site/content skills llms-full.txt`.
+`grep -rn "not live yet" README.md docs site/content skills llms-full.txt`, and the
+"From the first registry release on" in `README.md` and `site/content/_index.html`.
 
 To publish a release that ran before the registry secrets or the tap existed, set them up and
 re-run only the `registry` and `crates` jobs of its original run (`homebrew` follows `registry`).

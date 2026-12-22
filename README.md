@@ -38,7 +38,7 @@ e = royalblue
 
 ## Install
 
-Everything is hosted in the public project `svgmark` on
+From the first registry release on, everything is hosted in the public project `svgmark` on
 [8gears.container-registry.com](https://8gears.container-registry.com). No login is needed.
 
 | Artifact | Location |
@@ -87,7 +87,7 @@ version instead of `latest` to pin one:
 oras pull 8gears.container-registry.com/svgmark/dist:latest
 ```
 
-Each [GitHub release](https://github.com/8gears/svgmark/releases) carries a copy.
+Each [GitHub release](https://github.com/8gears/svgmark/releases) carries the same files.
 
 ## Usage
 
