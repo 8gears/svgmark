@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.0](https://github.com/8gears/svgmark/compare/v0.1.0...v0.2.0) (2026-12-22)
+
+
+### Features
+
+* publish images, binaries and crates to 8gears.container-registry.com ([#7](https://github.com/8gears/svgmark/issues/7)) ([b0a4dc1](https://github.com/8gears/svgmark/commit/b0a4dc1917266946f0cd5a6f8ab492c7e4c59dc6))
+
+
+### Bug Fixes
+
+* **deps:** bump serde to 1.0.230 ([9a45b0f](https://github.com/8gears/svgmark/commit/9a45b0f5f229dd9d83a903d325174917c40ba47a))
+
+
+### Documentation
+
+* **site:** add a split-screen editor that renders in the browser ([bb75562](https://github.com/8gears/svgmark/commit/bb7556210f5d778bb576ff690c8022b8ed6d61b6))
+
 ## 0.1.0 (2026-12-08)
 
 
