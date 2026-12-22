@@ -18,6 +18,7 @@ import tarfile
 import tempfile
 import tomllib
 import urllib.error
+import urllib.parse
 import urllib.request
 import zipfile
 
@@ -30,6 +31,8 @@ PROJECT = "svgmark"
 IMAGE = f"{REGISTRY}/{PROJECT}/{BIN}"
 DIST_REPO = f"{PROJECT}/dist"
 CARGO_INDEX = f"https://{REGISTRY}/pkg/cargo/{PROJECT}/"
+# Has to equal the audience of the registry's trusted issuer `github`, scheme included.
+OIDC_AUDIENCE = f"https://{REGISTRY}"
 IMAGE_TARGETS = {"amd64": "x86_64-unknown-linux-musl", "arm64": "aarch64-unknown-linux-musl"}
 # Order matters: svgmark depends on svgmark-core, which must be in the registry first.
 CRATES = [("svgmark-core", "crates/svgbob"), ("svgmark", "crates/svgbob_cli")]
@@ -231,27 +234,45 @@ def check_index_entry(entry):
                  "Upgrade the registry, then re-run this job.")
 
 
+def oidc_token():
+    """A short-lived GitHub token that the registry maps to its federated robot account."""
+    url, bearer = (os.environ.get(f"ACTIONS_ID_TOKEN_REQUEST_{k}") for k in ("URL", "TOKEN"))
+    if not (url and bearer):
+        sys.exit("no OIDC token available: run in a GitHub Actions job with `id-token: write`")
+    req = urllib.request.Request(f"{url}&audience={urllib.parse.quote(OIDC_AUDIENCE, safe='')}",
+                                 headers={"Authorization": f"Bearer {bearer}"})
+    with urllib.request.urlopen(req) as resp:
+        token = json.load(resp)["value"]
+    print(f"::add-mask::{token}", flush=True)
+    return token
+
+
+def registry_login(args):
+    # The registry ignores the user name and picks the robot account from the token's claims.
+    subprocess.run(["docker", "login", REGISTRY, "--username", "jwt", "--password-stdin"],
+                   input=oidc_token(), text=True, check=True)
+
+
 def publish_crates(args):
-    user, password = (os.environ.get(k) for k in ("REGISTRY_USERNAME", "REGISTRY_PASSWORD"))
-    if not (user and password):
-        print("REGISTRY_USERNAME or REGISTRY_PASSWORD not set, skipping the crates")
-        return
-    # Cargo sends the token verbatim as the Authorization header. Robot accounts are only
-    # recognised as Basic credentials, so the scheme has to be part of the token.
-    token = "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()
     # Packaging runs the build scripts of every dependency, so keep the credentials out of its
     # environment. That stops accidental leaks; it does not isolate a hostile build script,
     # which runs as the same user.
-    clean = {k: v for k, v in os.environ.items() if not k.startswith("REGISTRY_")}
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("ACTIONS_ID_TOKEN_")}
     clean["CARGO_REGISTRIES_SVGMARK_INDEX"] = f"sparse+{args.index}"
-    upload = {**clean, "CARGO_REGISTRIES_SVGMARK_TOKEN": token}
     for name, crate_dir in CRATES:
         version = crate_version(crate_dir)
         entry = index_entry(args.index, name, version)
         if entry:
             print(f"{name} {version} already published, skipping")
         else:
-            for step, env in (["package"], clean), (["publish", "--no-verify"], upload):
+            for step in ["package"], ["publish", "--no-verify"]:
+                env = dict(clean)
+                if step[0] == "publish":
+                    # Requested only now, because packaging can outlast the token. Cargo sends
+                    # it verbatim as the Authorization header, so the scheme is part of it.
+                    basic = base64.b64encode(f"jwt:{oidc_token()}".encode()).decode()
+                    print(f"::add-mask::{basic}", flush=True)
+                    env["CARGO_REGISTRIES_SVGMARK_TOKEN"] = f"Basic {basic}"
                 cmd = ["cargo", *step, "--locked", "--registry", "svgmark", "-p", name]
                 print("+", " ".join(cmd), flush=True)
                 subprocess.run(cmd, check=True, cwd=ROOT, env=env)
@@ -289,6 +310,9 @@ def main():
     s.add_argument("target")
     s.add_argument("--out-dir", default="dist")
     s.set_defaults(func=package)
+
+    s = sub.add_parser("registry-login", help="docker login with the job's OIDC token")
+    s.set_defaults(func=registry_login)
 
     s = sub.add_parser("sums", help="write SHA256SUMS for every archive in a directory")
     s.add_argument("dir")
