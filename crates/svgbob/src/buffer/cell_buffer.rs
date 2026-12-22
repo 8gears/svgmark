@@ -778,8 +778,29 @@ fn legend_contrast_warnings(entries: &[(String, LegendValue)]) -> Vec<String> {
         .collect()
 }
 
+/// The input without the characters XML forbids even when escaped, which would make the
+/// whole SVG unreadable. Terminal color sequences go as a whole: they take up no columns
+/// on screen, so what they leave behind would push the diagram out of line.
+fn strip_control_chars(input: &str) -> String {
+    let mut stripped = String::with_capacity(input.len());
+    let mut chars = input.chars().peekable();
+    while let Some(ch) = chars.next() {
+        match ch {
+            '\u{1b}' if chars.next_if_eq(&'[').is_some() => {
+                while chars.next_if(|c| matches!(c, ' '..='?')).is_some() {}
+                chars.next_if(|c| matches!(c, '@'..='~'));
+            }
+            '\t' | '\n' | '\r' => stripped.push(ch),
+            '\0'..='\u{1f}' | '\u{fffe}' | '\u{ffff}' => {}
+            _ => stripped.push(ch),
+        }
+    }
+    stripped
+}
+
 impl From<&str> for CellBuffer {
     fn from(input: &str) -> Self {
+        let input = &strip_control_chars(input);
         let mut setting_lines = vec![];
         let legend = find_section(input, "# Legend:").and_then(|loc| {
             let (settings, entries) = split_settings(&legend_source(&input[loc..]));
@@ -877,6 +898,14 @@ impl From<&CellBuffer> for Vec<Span> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn control_characters_do_not_reach_the_svg() {
+        let dirty = "+--+\r\n|\u{1b}[1;31mhi\u{1b}[0m|\n+--+\n\u{1}x \"q\u{2}\" \u{ffff}\u{1b}\n# Legend:\na = {fill:\u{3}red}\n";
+        let clean = "+--+\r\n|hi|\n+--+\nx \"q\" \n# Legend:\na = {fill:red}\n";
+        assert_eq!(crate::to_svg(dirty), crate::to_svg(clean));
+        assert_eq!(strip_control_chars("a\tb\u{1b}[31"), "a\tb");
+    }
 
     #[test]
     fn test_escape_line() {
