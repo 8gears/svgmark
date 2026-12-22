@@ -31,8 +31,8 @@ svgmark diagram.bob -o diagram.svg</pre>
       <tr><td>Crates</td><td><code>8gears.container-registry.com/pkg/cargo/svgmark/</code></td></tr>
     </tbody>
   </table>
-  <p>The registry project is not live yet, so the Homebrew, Cargo registry and image commands below
-  fail for now. Until then, take an archive from a <a href="https://github.com/8gears/svgmark/releases">GitHub
+  <p>The registry project is not live yet, so the Homebrew, Cargo registry, image and
+  <code>oras</code> commands below fail for now. Until then, take an archive from a <a href="https://github.com/8gears/svgmark/releases">GitHub
   release</a> that has one for your platform, or build from source:</p>
   <pre class="cmd">cargo install --git https://github.com/8gears/svgmark svgmark</pre>
   <h3>Homebrew</h3>
@@ -48,8 +48,11 @@ svgmark diagram.bob -o diagram.svg</pre>
   arguments the CLI.</p>
   <pre class="cmd">docker run --rm -p 3000:3000 8gears.container-registry.com/svgmark/svgmark
 docker run --rm -i 8gears.container-registry.com/svgmark/svgmark --format png &lt; diagram.bob &gt; diagram.png</pre>
-  <p>Archives for macOS, Linux and Windows are also attached to each
-  <a href="https://github.com/8gears/svgmark/releases">GitHub release</a>.</p>
+  <h3>Binaries</h3>
+  <p>macOS, Linux and Windows archives with checksums, downloaded with
+  <a href="https://oras.land">oras</a>. Each
+  <a href="https://github.com/8gears/svgmark/releases">GitHub release</a> carries a copy.</p>
+  <pre class="cmd">oras pull 8gears.container-registry.com/svgmark/dist:latest</pre>
 </section>
 
 <section id="how">

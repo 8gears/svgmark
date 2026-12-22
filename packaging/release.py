@@ -176,9 +176,12 @@ def push_binaries(args):
     archives = sorted(p.name for p in d.iterdir() if p.name.endswith((".tar.gz", ".zip")))
     if not archives:
         sys.exit(f"no archives in {d}")
+    if not (d / "SHA256SUMS").is_file():
+        sys.exit(f"no SHA256SUMS in {d}")
     files = [f"{n}:application/{'zip' if n.endswith('.zip') else 'gzip'}" for n in archives]
+    files.append("SHA256SUMS:text/plain")
     # Run inside the directory: oras records the path it is given as the file name.
-    subprocess.run(["oras", "push", f"{REGISTRY}/{DIST_REPO}:{version}",
+    subprocess.run(["oras", "push", f"{REGISTRY}/{DIST_REPO}:{version},latest",
                     "--artifact-type", "application/vnd.svgmark.release.v1",
                     "--annotation", f"org.opencontainers.image.source={REPO_URL}",
                     "--annotation", f"org.opencontainers.image.version={version}",

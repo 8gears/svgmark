@@ -380,8 +380,8 @@ cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svg
 cargo install --git https://github.com/8gears/svgmark svgmark   # from source
 ```
 
-Or run the image `8gears.container-registry.com/svgmark/svgmark`. The binaries are at
-`8gears.container-registry.com/svgmark/dist`.
+Or run the image `8gears.container-registry.com/svgmark/svgmark`. For the binaries, run
+`oras pull 8gears.container-registry.com/svgmark/dist:latest`.
 
 ## 9. Common mistakes
 

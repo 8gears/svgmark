@@ -5,12 +5,12 @@ Release artifacts are hosted on `8gears.container-registry.com`, in the public p
 | Artifact | Location |
 |---|---|
 | Container image | `8gears.container-registry.com/svgmark/svgmark:<version>` and `:latest` |
-| Release archives | `8gears.container-registry.com/svgmark/dist:<version>`, an OCI artifact |
+| Release archives | `8gears.container-registry.com/svgmark/dist:<version>` and `:latest`, an OCI artifact with `SHA256SUMS` |
 | Crates | `sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/` |
 
 The Homebrew formula lives in the GitHub repository `8gears/homebrew-tap`, because a tap has to
 be a git repository and the registry cannot host formulae. It downloads the archives from
-`svgmark/dist`. The GitHub release carries the archives too, with SBOMs and attestations.
+`svgmark/dist`. The GitHub release carries a copy, with SBOMs and attestations.
 
 Two crates are published:
 
@@ -114,7 +114,7 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
 release.yml is called rather than triggered by the tag: release-please creates the tag through
 the API, and a tag created with `GITHUB_TOKEN` starts no workflow. A tag pushed by hand releases
 nothing. To re-run a release that failed before it uploaded archives: Actions → Release → Run
-workflow, with the existing tag. Only re-run the newest one: it also moves the image's `latest` tag and the formula. `v0.1.0` cannot be
+workflow, with the existing tag. Only re-run the newest one: it also moves the `latest` tags and the formula. `v0.1.0` cannot be
 re-run, because the jobs use the scripts of the tag and it predates the registry; release a new
 version instead.
 

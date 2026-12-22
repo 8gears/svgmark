@@ -61,7 +61,7 @@ Problems that svgbob shares, in code svgmark did not change, are also reported t
 - Archives for every platform with `SHA256SUMS`.
 - An SPDX SBOM per archive, read from the dependency list cargo-auditable embeds in the binary.
 - GitHub build provenance attestations for the archives and SBOMs.
-- The same archives on `8gears.container-registry.com/svgmark/dist`, which Homebrew installs from,
+- The same archives and `SHA256SUMS` on `8gears.container-registry.com/svgmark/dist`, which Homebrew installs from,
   and an image with the Linux binaries from those archives.
 
 Verify a download:
