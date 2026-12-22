@@ -164,8 +164,10 @@ cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svg
 brew install 8gears/tap/svgmark && brew test svgmark
 ```
 
-Once the first release after 0.1.0 passes these checks, remove the notes that say the commands
-only work from then on: `grep -rn "first release after 0.1.0" README.md docs site skills llms-full.txt`.
+Once a release passes these checks, remove the notes that say the registry is not live yet:
+`grep -rn "not live yet" README.md docs site/content skills llms-full.txt`. A release that ran
+before the registry secrets or the tap existed does not need a new version: set them up, then
+re-run it as described above.
 
 ## Checking the packaging locally
 
