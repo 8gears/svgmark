@@ -47,7 +47,8 @@ svgmark turns untrusted text into SVG, and the output is often embedded in web p
 - output that injects markup or script into the SVG: text, color tags and the legend's raw CSS
   must not escape their element
 - the HTTP service, `svgmark --service` (`crates/svgbob_cli/src/service`)
-- the build and release pipeline and the published artifacts (binaries, crates, Homebrew formula)
+- the build and release pipeline and the published artifacts (binaries, container image, crates,
+  Homebrew formula)
 
 Out of scope: vulnerabilities in dependencies with no exploitable path through svgmark (report those
 upstream; `cargo deny` tracks RustSec advisories), and issues that need an already-compromised host.
@@ -60,6 +61,8 @@ Problems that svgbob shares, in code svgmark did not change, are also reported t
 - Archives for every platform with `SHA256SUMS`.
 - An SPDX SBOM per archive, read from the dependency list cargo-auditable embeds in the binary.
 - GitHub build provenance attestations for the archives and SBOMs.
+- The same archives on `8gears.container-registry.com/svgmark/dist`, which Homebrew installs from,
+  and an image with the Linux binaries from those archives.
 
 Verify a download:
 

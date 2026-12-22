@@ -1,4 +1,5 @@
-# Example only. Image name and namespace are placeholders.
+# Example only. The namespace is a placeholder; replace `latest` with a release version, or the
+# replicas can run different builds after a release.
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -28,7 +29,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: svgmark
-          image: registry.example.com/svgmark/svgmark:latest
+          image: 8gears.container-registry.com/svgmark/svgmark:latest
           args: ["--service"]
           ports:
             - name: http

@@ -1,7 +1,6 @@
 <h1><picture><source media="(prefers-color-scheme: dark)" srcset="site/logo-dark.svg"><img alt="svgmark" src="site/logo.svg" width="420"></picture></h1>
 
-[![crates.io](https://img.shields.io/crates/v/svgmark.svg)](https://crates.io/crates/svgmark)
-[![docs.rs](https://img.shields.io/docsrs/svgmark-core)](https://docs.rs/svgmark-core)
+[![Release](https://img.shields.io/github/v/release/8gears/svgmark)](https://github.com/8gears/svgmark/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](https://github.com/8gears/svgmark/blob/master/LICENSE)
 
 **Beautiful Diagrams for Humans and AI Who Prefer Plain Text for Everything.**
@@ -39,22 +38,39 @@ e = royalblue
 
 ## Install
 
-```sh
-brew install 8gears/tap/svgmark   # macOS, Linux
-cargo install svgmark                         # any platform with Rust
-```
+Binaries, container images and crates are hosted on
+[8gears.container-registry.com](https://8gears.container-registry.com). No login is needed.
 
-Binaries for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and Windows
-(x86_64) are attached to each [release](https://github.com/8gears/svgmark/releases)
-with a `SHA256SUMS` file.
-
-Docker (no published image yet, build it from the repository):
+The Homebrew, registry and image commands work from the first release after 0.1.0. Until then,
+build from source:
 
 ```sh
-docker build -t svgmark https://github.com/8gears/svgmark.git
-docker run --rm -p 3000:3000 svgmark                            # HTTP service
-docker run --rm -i svgmark --format png < diagram.bob > diagram.png  # CLI
+cargo install --git https://github.com/8gears/svgmark svgmark
 ```
+
+Homebrew, on macOS and Linux:
+
+```sh
+brew install 8gears/tap/svgmark
+```
+
+Cargo, on any platform with Rust. The crates are not on crates.io, so name the registry:
+
+```sh
+cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark
+```
+
+Container image, for linux/amd64 and linux/arm64:
+
+```sh
+docker run --rm -p 3000:3000 8gears.container-registry.com/svgmark/svgmark          # HTTP service
+docker run --rm -i 8gears.container-registry.com/svgmark/svgmark --format png < diagram.bob > diagram.png  # CLI
+```
+
+Archives for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and Windows
+(x86_64) are also attached to each [release](https://github.com/8gears/svgmark/releases)
+with a `SHA256SUMS` file, or fetch them all with
+`oras pull 8gears.container-registry.com/svgmark/dist:<version>`.
 
 ## Usage
 
@@ -246,10 +262,16 @@ not part of a shape stays text.
 
 ## Library
 
-The renderer is the `svgmark-core` crate, imported as `svgmark_core`.
+The renderer is the `svgmark-core` crate, imported as `svgmark_core`. Add the registry to
+`.cargo/config.toml` in your project:
+
+```toml
+[registries.svgmark]
+index = "sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/"
+```
 
 ```sh
-cargo add svgmark-core
+cargo add svgmark-core --registry svgmark
 ```
 
 ```rust
