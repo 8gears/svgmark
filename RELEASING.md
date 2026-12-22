@@ -101,7 +101,8 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
    changelog entry as notes, then calls `.github/workflows/release.yml` with the tag, which:
    1. checks out the tag, fails if it does not match both crate versions, runs the tests;
    2. builds `svgmark` with `cargo auditable` for `aarch64-apple-darwin`, `x86_64-apple-darwin`,
-      `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl` and `x86_64-pc-windows-msvc`;
+      `x86_64-unknown-linux-musl`, `aarch64-unknown-linux-musl` and `x86_64-pc-windows-msvc`,
+      with both macOS targets in one job because macOS runners are scarce;
    3. writes an SPDX SBOM per archive with syft, from the dependency list cargo-auditable embedded
       in the binary, then `SHA256SUMS` over archives and SBOMs;
    4. attests build provenance for the archives and SBOMs, and uploads everything to the release;
