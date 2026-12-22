@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.1](https://github.com/8gears/svgmark/compare/v0.2.0...v0.2.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **core:** drop control characters that made the SVG invalid ([21fc11f](https://github.com/8gears/svgmark/commit/21fc11f30974ebb18c6579fbc6db68ec5487cd97))
+* **release:** serve the binaries with checksums from the registry ([#8](https://github.com/8gears/svgmark/issues/8)) ([d9cbe9a](https://github.com/8gears/svgmark/commit/d9cbe9a25b5975f5067922c2bfa59df868571149))
+
 ## [0.2.0](https://github.com/8gears/svgmark/compare/v0.1.0...v0.2.0) (2026-12-22)
 
 
