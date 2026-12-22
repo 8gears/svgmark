@@ -29,57 +29,46 @@ Excalifont is part of `svgmark-core` and compiled into the binary; its license,
 
 ## One-time setup
 
-1. Registry: on `8gears.container-registry.com` create the **public** project `svgmark`, and in it a
-   robot account with push and pull on repositories. Store its full name (with the prefix) and
-   its secret:
+Publishing needs no stored secret. The release jobs request a short-lived OIDC token from GitHub
+and log in to the registry with it
+([how it works](https://container-registry.com/posts/keyless-harbor-workload-identity-federation/)).
 
-   ```sh
-   gh secret set REGISTRY_USERNAME -R 8gears/svgmark
-   gh secret set REGISTRY_PASSWORD -R 8gears/svgmark
-   ```
+1. Registry: on `8gears.container-registry.com` the **public** project `svgmark`, and the system
+   robot account `gh-svgmark-push` with pull and push on repositories of that project only. It is
+   a federated robot account on the trusted issuer `github`, whose audience is
+   `https://8gears.container-registry.com`. All of its claim rules have to match:
+
+   | Claim | Value |
+   |---|---|
+   | `repository_id` | `1480787404` |
+   | `job_workflow_ref` | `8gears/svgmark/.github/workflows/release.yml@refs/heads/master` |
+   | `ref` | `refs/heads/master` |
+
+   Renaming the repository, `release.yml` or `master` breaks the login until the rules are
+   updated. Dispatch `release.yml` from `master`; from any other branch the registry refuses it.
 
    The registry has to write an unset dependency `target` and `registry` as null in the Cargo
    index. A version that writes `""` accepts the crates, but cargo cannot resolve them;
    `publish-crates` then fails after `svgmark-core`, before `svgmark`. Upgrade the registry and
    re-run the job.
 
-2. Homebrew tap: create the public repository `8gears/homebrew-tap` with a
-   README so it has an initial commit (the workflow clones it and pushes
-   `Formula/svgmark.rb`):
+2. Homebrew tap: the public repository `8gears/homebrew-tap`. A token of this repository cannot
+   write to another one, so the tap updates itself: its `update.yml` runs every hour, reads the
+   newest version from `svgmark/dist:latest`, renders the formula with `packaging/release.py` of
+   that tag and commits it with its own `GITHUB_TOKEN`. To publish without waiting:
 
    ```sh
-   gh repo create 8gears/homebrew-tap --public --add-readme \
-     --description "Homebrew formulae for 8gears tools"
+   gh workflow run update.yml -R 8gears/homebrew-tap
    ```
 
-3. Create a fine-grained personal access token (or a GitHub App token) limited to
-   `8gears/homebrew-tap` with `Contents: read and write`, and store it as
-   `HOMEBREW_TAP_TOKEN`:
+3. Release pull requests: GitHub holds every workflow run on a pull request that
+   `github-actions[bot]` pushed at "action required" until a maintainer approves it, so the
+   `required-checks` context on a release pull request never passes on its own. Approve the held
+   runs from its checks panel. `release-please.yml` can use a GitHub App instead
+   (`RELEASE_APP_ID`, `RELEASE_APP_PRIVATE_KEY`), but that key is a stored secret.
 
-   ```sh
-   gh secret set HOMEBREW_TAP_TOKEN -R 8gears/svgmark
-   ```
-
-4. Release pull requests: GitHub holds every workflow run on a pull request that
-   `github-actions[bot]` pushed at "action required" until a maintainer approves it, so with
-   `GITHUB_TOKEN` the `required-checks` context on a release pull request never passes on its
-   own. Create a GitHub App with **Contents**, **Pull requests** and **Issues** read and write,
-   install it on 8gears/svgmark, and store its ID and key:
-
-   ```sh
-   gh variable set RELEASE_APP_ID -R 8gears/svgmark --body <app id>
-   gh secret set RELEASE_APP_PRIVATE_KEY -R 8gears/svgmark < app.private-key.pem
-   ```
-
-   Without them `release-please.yml` falls back to `GITHUB_TOKEN`; approve the held runs on each
-   release pull request from its checks panel.
-
-5. Settings → Actions → General: allow GitHub Actions to create and approve pull requests, or
+4. Settings → Actions → General: allow GitHub Actions to create and approve pull requests, or
    release-please cannot open its pull request.
-
-Without the registry secrets or `HOMEBREW_TAP_TOKEN` the respective jobs log a notice and succeed
-without publishing, so a GitHub release can be made before either is set up. The formula is only
-pushed after the archives it downloads are in the registry.
 
 ## How a release happens
 
@@ -110,7 +99,8 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
       the Linux archives, so it contains the released binaries, and pushes it to `svgmark/svgmark`;
    6. publishes `svgmark-core`, then `svgmark`, skipping versions already in the registry, so a
       failed run can be re-run;
-   7. renders `packaging/homebrew/svgmark.rb` with the release checksums and pushes it to the tap.
+
+   The tap then renders `packaging/homebrew/svgmark.rb` with the release checksums, within the hour.
 
 release.yml is called rather than triggered by the tag: release-please creates the tag through
 the API, and a tag created with `GITHUB_TOKEN` starts no workflow. A tag pushed by hand releases
@@ -169,12 +159,11 @@ Once a release passes these checks, remove the notes that say the registry is no
 `grep -rn "not live yet" README.md docs site/content skills llms-full.txt`, and the
 "From the first registry release on" in `README.md` and `site/content/_index.html`.
 
-To publish a release that ran before the registry secrets or the tap existed, set them up and
-re-run only the `registry` and `crates` jobs of its original run (`homebrew` follows `registry`).
-GitHub allows that for 30 days, and they reuse the archives of that run. Do not use Run workflow
-for a release that already has archives: it rebuilds them and replaces the published files with
-ones that have other checksums. After 30 days, release a new version. Do that for `v0.2.0` too:
-its scripts push neither `dist:latest` nor `SHA256SUMS`, which the documented download needs.
+If the `registry` or `crates` job fails, fix the cause and re-run only that job. GitHub allows
+that for 30 days, and it reuses the archives of the run. Do not use Run workflow for a release
+that already has archives: it rebuilds them and replaces the published files with ones that have
+other checksums. After 30 days, release a new version. `v0.2.0` and older cannot be published to
+the registry at all: their scripts expect a stored password.
 
 ## Checking the packaging locally
 

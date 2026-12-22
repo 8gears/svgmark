@@ -2,11 +2,11 @@ name: Release
 
 # What: Builds svgmark for every target, attaches archives, SBOMs, checksums and build
 #   provenance to the GitHub release, then publishes the archives, the container image and
-#   the crates to 8gears.container-registry.com, and the Homebrew formula to the tap.
+#   the crates to 8gears.container-registry.com. The Homebrew tap picks the release up from there.
 # Fires on: a call from release-please.yml after it created the vX.Y.Z tag and release,
 #   or a manual dispatch with an existing tag (to re-run a failed release).
-# Needs: REGISTRY_USERNAME and REGISTRY_PASSWORD (a robot account), and HOMEBREW_TAP_TOKEN;
-#   without them the jobs that use them log a notice and succeed. See RELEASING.md.
+# Needs: no secrets. The registry trusts the OIDC token of this workflow on master and maps it
+#   to a federated robot account. Renaming this file or the branch breaks that. See RELEASING.md.
 #
 # Not triggered by `push: tags`: release-please creates the tag through the API, and a
 # tag created with GITHUB_TOKEN fires no workflow. Calling this workflow works with
@@ -19,13 +19,6 @@ on:
         description: Release tag, vX.Y.Z
         required: true
         type: string
-    secrets:
-      REGISTRY_USERNAME:
-        required: false
-      REGISTRY_PASSWORD:
-        required: false
-      HOMEBREW_TAP_TOKEN:
-        required: false
   workflow_dispatch:
     inputs:
       tag_name:
@@ -183,50 +176,33 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-    env:
-      HAS_REGISTRY: ${{ secrets.REGISTRY_USERNAME != '' && secrets.REGISTRY_PASSWORD != '' }}
-    outputs:
-      pushed: ${{ steps.binaries.outputs.pushed }}
+      id-token: write
     steps:
-      - name: Skip without the registry secrets
-        if: env.HAS_REGISTRY != 'true'
-        run: echo "::notice::REGISTRY_USERNAME or REGISTRY_PASSWORD not set, archives, image and Homebrew formula not published"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: env.HAS_REGISTRY == 'true'
         with:
           ref: refs/tags/${{ inputs.tag_name }}
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-        if: env.HAS_REGISTRY == 'true'
         with:
           pattern: dist-*
           path: dist
           merge-multiple: true
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-        if: env.HAS_REGISTRY == 'true'
         with:
           name: sha256sums
           path: dist
       - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
-        if: env.HAS_REGISTRY == 'true'
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
-        if: env.HAS_REGISTRY == 'true'
+      # Log in before each push: the OIDC token is valid for a few minutes only.
       # oras reads the same credentials file as docker.
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
-        if: env.HAS_REGISTRY == 'true'
-        with:
-          registry: 8gears.container-registry.com
-          username: ${{ secrets.REGISTRY_USERNAME }}
-          password: ${{ secrets.REGISTRY_PASSWORD }}
       - name: Push the archives
-        id: binaries
-        if: env.HAS_REGISTRY == 'true'
         run: |
+          python3 packaging/release.py registry-login
           python3 packaging/release.py push-binaries "$TAG" dist
-          echo "pushed=true" >> "$GITHUB_OUTPUT"
       - name: Build and push the image
-        if: env.HAS_REGISTRY == 'true'
-        run: python3 packaging/release.py push-image "$TAG" dist
+        run: |
+          python3 packaging/release.py registry-login
+          python3 packaging/release.py push-image "$TAG" dist
 
   crates:
     needs: release
@@ -234,6 +210,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -242,46 +219,4 @@ jobs:
       - name: Install Rust
         run: rustup toolchain install stable --profile minimal && rustup default stable
       - name: Publish svgmark-core and svgmark
-        env:
-          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
-          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
         run: python3 packaging/release.py publish-crates
-
-  homebrew:
-    needs: registry
-    # The formula needs the archives in the registry, not the image, so a failed image build
-    # must not hold it back.
-    if: ${{ !cancelled() && needs.registry.outputs.pushed == 'true' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    env:
-      HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-    steps:
-      - name: Skip without HOMEBREW_TAP_TOKEN
-        if: env.HOMEBREW_TAP_TOKEN == ''
-        run: echo "::notice::HOMEBREW_TAP_TOKEN not set, formula not published"
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: env.HOMEBREW_TAP_TOKEN != ''
-        with:
-          ref: refs/tags/${{ inputs.tag_name }}
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-        if: env.HOMEBREW_TAP_TOKEN != ''
-        with:
-          name: sha256sums
-          path: dist
-      # Credentials stay on disk on purpose: update-tap pushes the formula with them.
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: env.HOMEBREW_TAP_TOKEN != ''
-        with:
-          repository: 8gears/homebrew-tap
-          token: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-          path: tap
-          persist-credentials: true  # zizmor: ignore[artipacked]
-      - name: Render and push formula
-        if: env.HOMEBREW_TAP_TOKEN != ''
-        run: |
-          python3 packaging/release.py formula "$TAG" dist/SHA256SUMS svgmark.rb
-          python3 packaging/release.py update-tap tap svgmark.rb "$TAG"
