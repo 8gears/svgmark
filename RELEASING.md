@@ -5,12 +5,12 @@ Release artifacts are hosted on `8gears.container-registry.com`, in the public p
 | Artifact | Location |
 |---|---|
 | Container image | `8gears.container-registry.com/svgmark/svgmark:<version>` and `:latest` |
-| Release archives | `8gears.container-registry.com/svgmark/dist:<version>` and `:latest`, an OCI artifact with `SHA256SUMS` |
+| Release archives | `8gears.container-registry.com/svgmark/dist:<version>` and `:latest`, an OCI artifact with SBOMs and `SHA256SUMS` |
 | Crates | `sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/` |
 
 The Homebrew formula lives in the GitHub repository `8gears/homebrew-tap`, because a tap has to
 be a git repository and the registry cannot host formulae. It downloads the archives from
-`svgmark/dist`. The GitHub release carries a copy, with SBOMs and attestations.
+`svgmark/dist`. The GitHub release carries a copy, with attestations.
 
 Two crates are published:
 
@@ -171,7 +171,8 @@ To publish a release that ran before the registry secrets or the tap existed, se
 re-run only the `registry` and `crates` jobs of its original run (`homebrew` follows `registry`).
 GitHub allows that for 30 days, and they reuse the archives of that run. Do not use Run workflow
 for a release that already has archives: it rebuilds them and replaces the published files with
-ones that have other checksums. After 30 days, release a new version.
+ones that have other checksums. After 30 days, release a new version. Do that for `v0.2.0` too:
+its scripts push neither `dist:latest` nor `SHA256SUMS`, which the documented download needs.
 
 ## Checking the packaging locally
 

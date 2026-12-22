@@ -80,15 +80,14 @@ docker run --rm -i 8gears.container-registry.com/svgmark/svgmark --format png < 
 ```
 
 Binaries for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and Windows (x86_64),
-with a `SHA256SUMS` file. This downloads all platforms with [oras](https://oras.land); use a
+with an SBOM per archive and a `SHA256SUMS` file. This downloads all platforms with [oras](https://oras.land); use a
 version instead of `latest` to pin one:
 
 ```sh
 oras pull 8gears.container-registry.com/svgmark/dist:latest
 ```
 
-Each [GitHub release](https://github.com/8gears/svgmark/releases) carries a copy, plus an SBOM per
-archive.
+Each [GitHub release](https://github.com/8gears/svgmark/releases) carries a copy.
 
 ## Usage
 
