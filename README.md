@@ -38,11 +38,22 @@ e = royalblue
 
 ## Install
 
-Binaries, container images and crates are hosted on
+From the first registry release on, everything is hosted in the public project `svgmark` on
 [8gears.container-registry.com](https://8gears.container-registry.com). No login is needed.
 
-The Homebrew, registry and image commands work from the first release after 0.1.0. Until then,
-build from source:
+| Artifact | Location |
+|---|---|
+| Container image | `8gears.container-registry.com/svgmark/svgmark` |
+| Binaries | `8gears.container-registry.com/svgmark/dist` |
+| Crates | `8gears.container-registry.com/pkg/cargo/svgmark/` |
+
+The Homebrew formula is in the git repository `8gears/homebrew-tap` and downloads the binaries
+from the registry.
+
+The registry project is not live yet, so `brew` and every command that names
+8gears.container-registry.com fail for now. Until then, take an archive from a
+[GitHub release](https://github.com/8gears/svgmark/releases) that has one for your platform, or build
+from source:
 
 ```sh
 cargo install --git https://github.com/8gears/svgmark svgmark
@@ -54,7 +65,8 @@ Homebrew, on macOS and Linux:
 brew install 8gears/tap/svgmark
 ```
 
-Cargo, on any platform with Rust. The crates are not on crates.io, so name the registry:
+Cargo, on any platform with Rust. svgmark is not distributed on crates.io, so name the
+registry with `--index`:
 
 ```sh
 cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark
@@ -67,10 +79,15 @@ docker run --rm -p 3000:3000 8gears.container-registry.com/svgmark/svgmark      
 docker run --rm -i 8gears.container-registry.com/svgmark/svgmark --format png < diagram.bob > diagram.png  # CLI
 ```
 
-Archives for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and Windows
-(x86_64) are also attached to each [release](https://github.com/8gears/svgmark/releases)
-with a `SHA256SUMS` file, or fetch them all with
-`oras pull 8gears.container-registry.com/svgmark/dist:<version>`.
+Binaries for macOS (arm64, x86_64), Linux (x86_64, aarch64, static musl) and Windows (x86_64),
+with an SBOM per archive and a `SHA256SUMS` file. This downloads all platforms with [oras](https://oras.land); use a
+version instead of `latest` to pin one:
+
+```sh
+oras pull 8gears.container-registry.com/svgmark/dist:latest
+```
+
+Each [GitHub release](https://github.com/8gears/svgmark/releases) carries the same files.
 
 ## Usage
 
@@ -272,6 +289,12 @@ index = "sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/"
 
 ```sh
 cargo add svgmark-core --registry svgmark
+```
+
+The registry project is not live yet; until then, use the git repository:
+
+```sh
+cargo add svgmark-core --git https://github.com/8gears/svgmark
 ```
 
 ```rust

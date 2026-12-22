@@ -173,12 +173,15 @@ def formula(args):
 def push_binaries(args):
     version = args.version.removeprefix("v")
     d = pathlib.Path(args.dir)
-    archives = sorted(p.name for p in d.iterdir() if p.name.endswith((".tar.gz", ".zip")))
-    if not archives:
-        sys.exit(f"no archives in {d}")
-    files = [f"{n}:application/{'zip' if n.endswith('.zip') else 'gzip'}" for n in archives]
+    # Everything SHA256SUMS lists, or `sha256sum -c` fails on a complete download.
+    names = [line.split()[1] for line in (d / "SHA256SUMS").read_text().splitlines()]
+    missing = [n for n in names if not (d / n).is_file()]
+    if missing or not any(n.endswith((".tar.gz", ".zip")) for n in names):
+        sys.exit(f"missing in {d}: {', '.join(missing) or 'archives'}")
+    types = {".gz": "application/gzip", ".zip": "application/zip", ".json": "application/spdx+json"}
+    files = [f"{n}:{types[pathlib.Path(n).suffix]}" for n in names] + ["SHA256SUMS:text/plain"]
     # Run inside the directory: oras records the path it is given as the file name.
-    subprocess.run(["oras", "push", f"{REGISTRY}/{DIST_REPO}:{version}",
+    subprocess.run(["oras", "push", f"{REGISTRY}/{DIST_REPO}:{version},latest",
                     "--artifact-type", "application/vnd.svgmark.release.v1",
                     "--annotation", f"org.opencontainers.image.source={REPO_URL}",
                     "--annotation", f"org.opencontainers.image.version={version}",

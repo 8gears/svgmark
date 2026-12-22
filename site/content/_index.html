@@ -21,23 +21,38 @@ svgmark diagram.bob -o diagram.svg</pre>
 
 <section id="install">
   <h2>Install</h2>
-  <p>Binaries, container images and crates are hosted on
+  <p>From the first registry release on, everything is hosted in the public project <code>svgmark</code> on
   <a href="https://8gears.container-registry.com">8gears.container-registry.com</a>. No login is needed.</p>
-  <p>The Homebrew, registry and image commands work from the first release after 0.1.0. Until then, build from source:</p>
+  <table>
+    <thead><tr><th>Artifact</th><th>Location</th></tr></thead>
+    <tbody>
+      <tr><td>Container image</td><td><code>8gears.container-registry.com/svgmark/svgmark</code></td></tr>
+      <tr><td>Binaries</td><td><code>8gears.container-registry.com/svgmark/dist</code></td></tr>
+      <tr><td>Crates</td><td><code>8gears.container-registry.com/pkg/cargo/svgmark/</code></td></tr>
+    </tbody>
+  </table>
+  <p>The registry project is not live yet, so the Homebrew, Cargo registry, image and
+  <code>oras</code> commands below fail for now. Until then, take an archive from a <a href="https://github.com/8gears/svgmark/releases">GitHub
+  release</a> that has one for your platform, or build from source:</p>
   <pre class="cmd">cargo install --git https://github.com/8gears/svgmark svgmark</pre>
   <h3>Homebrew</h3>
-  <p>macOS and Linux, arm64 and x86_64.</p>
+  <p>macOS and Linux, arm64 and x86_64. The formula is in the git repository
+  <code>8gears/homebrew-tap</code> and downloads the binaries from the registry.</p>
   <pre class="cmd">brew install 8gears/tap/svgmark</pre>
   <h3>Cargo</h3>
-  <p>Any platform with Rust. The crates are not on crates.io, so name the registry.</p>
+  <p>Any platform with Rust. svgmark is not distributed on crates.io, so name the registry with
+  <code>--index</code>.</p>
   <pre class="cmd">cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark</pre>
   <h3>Container Image</h3>
   <p>linux/amd64 and linux/arm64. Without arguments it runs the HTTP service, with
   arguments the CLI.</p>
   <pre class="cmd">docker run --rm -p 3000:3000 8gears.container-registry.com/svgmark/svgmark
 docker run --rm -i 8gears.container-registry.com/svgmark/svgmark --format png &lt; diagram.bob &gt; diagram.png</pre>
-  <p>Archives for macOS, Linux and Windows are also attached to each
-  <a href="https://github.com/8gears/svgmark/releases">GitHub release</a>.</p>
+  <h3>Binaries</h3>
+  <p>macOS, Linux and Windows archives with checksums, downloaded with
+  <a href="https://oras.land">oras</a>. Each
+  <a href="https://github.com/8gears/svgmark/releases">GitHub release</a> carries a copy.</p>
+  <pre class="cmd">oras pull 8gears.container-registry.com/svgmark/dist:latest</pre>
 </section>
 
 <section id="how">

@@ -5,12 +5,12 @@ Release artifacts are hosted on `8gears.container-registry.com`, in the public p
 | Artifact | Location |
 |---|---|
 | Container image | `8gears.container-registry.com/svgmark/svgmark:<version>` and `:latest` |
-| Release archives | `8gears.container-registry.com/svgmark/dist:<version>`, an OCI artifact |
+| Release archives | `8gears.container-registry.com/svgmark/dist:<version>` and `:latest`, an OCI artifact with SBOMs and `SHA256SUMS` |
 | Crates | `sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/` |
 
 The Homebrew formula lives in the GitHub repository `8gears/homebrew-tap`, because a tap has to
 be a git repository and the registry cannot host formulae. It downloads the archives from
-`svgmark/dist`. The GitHub release carries the archives too, with SBOMs and attestations.
+`svgmark/dist`. The GitHub release carries the same files, with attestations.
 
 Two crates are published:
 
@@ -113,8 +113,8 @@ conventional commits on `master`. Nobody bumps a version, edits the changelog or
 
 release.yml is called rather than triggered by the tag: release-please creates the tag through
 the API, and a tag created with `GITHUB_TOKEN` starts no workflow. A tag pushed by hand releases
-nothing. To re-run a failed release: Actions → Release → Run workflow, with the existing tag. Only
-re-run the newest one: it also moves the image's `latest` tag and the formula. `v0.1.0` cannot be
+nothing. To re-run a release that failed before it uploaded archives: Actions → Release → Run
+workflow, with the existing tag. Only re-run the newest one: it also moves the `latest` tags and the formula. `v0.1.0` cannot be
 re-run, because the jobs use the scripts of the tag and it predates the registry; release a new
 version instead.
 
@@ -164,8 +164,16 @@ cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svg
 brew install 8gears/tap/svgmark && brew test svgmark
 ```
 
-Once the first release after 0.1.0 passes these checks, remove the notes that say the commands
-only work from then on: `grep -rn "first release after 0.1.0" README.md docs site skills llms-full.txt`.
+Once a release passes these checks, remove the notes that say the registry is not live yet:
+`grep -rn "not live yet" README.md docs site/content skills llms-full.txt`, and the
+"From the first registry release on" in `README.md` and `site/content/_index.html`.
+
+To publish a release that ran before the registry secrets or the tap existed, set them up and
+re-run only the `registry` and `crates` jobs of its original run (`homebrew` follows `registry`).
+GitHub allows that for 30 days, and they reuse the archives of that run. Do not use Run workflow
+for a release that already has archives: it rebuilds them and replaces the published files with
+ones that have other checksums. After 30 days, release a new version. Do that for `v0.2.0` too:
+its scripts push neither `dist:latest` nor `SHA256SUMS`, which the documented download needs.
 
 ## Checking the packaging locally
 
