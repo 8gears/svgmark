@@ -236,8 +236,9 @@ def publish_crates(args):
     # Cargo sends the token verbatim as the Authorization header. Robot accounts are only
     # recognised as Basic credentials, so the scheme has to be part of the token.
     token = "Basic " + base64.b64encode(f"{user}:{password}".encode()).decode()
-    # Packaging compiles the crate and so runs the build scripts of every dependency; it gets
-    # no credentials. The upload has them and compiles nothing.
+    # Packaging runs the build scripts of every dependency, so keep the credentials out of its
+    # environment. That stops accidental leaks; it does not isolate a hostile build script,
+    # which runs as the same user.
     clean = {k: v for k, v in os.environ.items() if not k.startswith("REGISTRY_")}
     clean["CARGO_REGISTRIES_SVGMARK_INDEX"] = f"sparse+{args.index}"
     upload = {**clean, "CARGO_REGISTRIES_SVGMARK_TOKEN": token}

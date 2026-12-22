@@ -369,7 +369,8 @@ Exit codes: 0 ok, 1 input error, 2 usage or write error, 3 warnings (only with `
 - Hand-drawn output is seeded from the shapes, so the same input gives the same svg.
 - Text is fitted to its cells, so any font keeps the alignment.
 
-Install with one of these; the crates are not on crates.io:
+Install with one of these; the crates are not on crates.io. Only the build from source works
+before the first release after 0.1.0:
 
 ```sh
 brew install 8gears/tap/svgmark

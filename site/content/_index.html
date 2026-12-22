@@ -15,7 +15,7 @@ title: svgmark
 {{< bob-render hero sketch >}}
     </div>
   </div>
-  <pre class="cmd">brew install 8gears/tap/svgmark
+  <pre class="cmd">cargo install --git https://github.com/8gears/svgmark svgmark
 svgmark diagram.bob -o diagram.svg</pre>
 </section>
 
@@ -23,6 +23,8 @@ svgmark diagram.bob -o diagram.svg</pre>
   <h2>Install</h2>
   <p>Binaries, container images and crates are hosted on
   <a href="https://8gears.container-registry.com">8gears.container-registry.com</a>. No login is needed.</p>
+  <p>The Homebrew, registry and image commands work from the first release after 0.1.0. Until then, build from source:</p>
+  <pre class="cmd">cargo install --git https://github.com/8gears/svgmark svgmark</pre>
   <h3>Homebrew</h3>
   <p>macOS and Linux, arm64 and x86_64.</p>
   <pre class="cmd">brew install 8gears/tap/svgmark</pre>

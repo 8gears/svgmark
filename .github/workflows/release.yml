@@ -176,44 +176,43 @@ jobs:
     permissions:
       contents: read
     env:
-      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
-      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+      HAS_REGISTRY: ${{ secrets.REGISTRY_USERNAME != '' && secrets.REGISTRY_PASSWORD != '' }}
     outputs:
       pushed: ${{ steps.binaries.outputs.pushed }}
     steps:
       - name: Skip without the registry secrets
-        if: env.REGISTRY_USERNAME == '' || env.REGISTRY_PASSWORD == ''
-        run: echo "::notice::REGISTRY_USERNAME or REGISTRY_PASSWORD not set, archives and image not pushed"
+        if: env.HAS_REGISTRY != 'true'
+        run: echo "::notice::REGISTRY_USERNAME or REGISTRY_PASSWORD not set, archives, image and Homebrew formula not published"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        if: env.HAS_REGISTRY == 'true'
         with:
           ref: refs/tags/${{ inputs.tag_name }}
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
-        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        if: env.HAS_REGISTRY == 'true'
         with:
           pattern: dist-*
           path: dist
           merge-multiple: true
       - uses: oras-project/setup-oras@7aaaa39a92a58d993bf61fb110ec1fe52ce4b965  # v2.0.5
-        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        if: env.HAS_REGISTRY == 'true'
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
-        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        if: env.HAS_REGISTRY == 'true'
       # oras reads the same credentials file as docker.
       - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
-        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        if: env.HAS_REGISTRY == 'true'
         with:
           registry: 8gears.container-registry.com
           username: ${{ secrets.REGISTRY_USERNAME }}
           password: ${{ secrets.REGISTRY_PASSWORD }}
       - name: Push the archives
         id: binaries
-        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        if: env.HAS_REGISTRY == 'true'
         run: |
           python3 packaging/release.py push-binaries "$TAG" dist
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       - name: Build and push the image
-        if: env.REGISTRY_USERNAME != '' && env.REGISTRY_PASSWORD != ''
+        if: env.HAS_REGISTRY == 'true'
         run: python3 packaging/release.py push-image "$TAG" dist
 
   crates:
@@ -222,9 +221,6 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
-    env:
-      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
-      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -233,12 +229,16 @@ jobs:
       - name: Install Rust
         run: rustup toolchain install stable --profile minimal && rustup default stable
       - name: Publish svgmark-core and svgmark
+        env:
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
         run: python3 packaging/release.py publish-crates
 
   homebrew:
     needs: registry
-    # The formula downloads the archives from the registry.
-    if: needs.registry.outputs.pushed == 'true'
+    # The formula needs the archives in the registry, not the image, so a failed image build
+    # must not hold it back.
+    if: ${{ !cancelled() && needs.registry.outputs.pushed == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

@@ -164,6 +164,9 @@ cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svg
 brew install 8gears/tap/svgmark && brew test svgmark
 ```
 
+Once the first release after 0.1.0 passes these checks, remove the notes that say the commands
+only work from then on: `grep -rn "first release after 0.1.0" README.md docs site skills llms-full.txt`.
+
 ## Checking the packaging locally
 
 ```sh

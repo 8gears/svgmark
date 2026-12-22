@@ -7,7 +7,7 @@ timeout, and the number of renders at once is capped.
 
 ```sh
 svgmark --service --port 3000 --bind 127.0.0.1
-# or
+# or, from the first release after 0.1.0; before that, `docker build -t svgmark .` and run that
 docker run --rm -p 3000:3000 8gears.container-registry.com/svgmark/svgmark
 ```
 

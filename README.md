@@ -40,6 +40,13 @@ e = royalblue
 Binaries, container images and crates are hosted on
 [8gears.container-registry.com](https://8gears.container-registry.com). No login is needed.
 
+The Homebrew, registry and image commands work from the first release after 0.1.0. Until then,
+build from source:
+
+```sh
+cargo install --git https://github.com/8gears/svgmark svgmark
+```
+
 Homebrew, on macOS and Linux:
 
 ```sh
