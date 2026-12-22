@@ -162,8 +162,8 @@ Once a release passes these checks, remove the notes that say the registry is no
 If the `registry` or `crates` job fails, fix the cause and re-run only that job. GitHub allows
 that for 30 days, and it reuses the archives of the run. Do not use Run workflow for a release
 that already has archives: it rebuilds them and replaces the published files with ones that have
-other checksums. After 30 days, release a new version. `v0.2.0` and older cannot be published to
-the registry at all: their scripts expect a stored password.
+other checksums. After 30 days, release a new version. `v0.2.0` and older cannot be published
+this way: their scripts expect a stored registry password, which no longer exists.
 
 ## Checking the packaging locally
 
