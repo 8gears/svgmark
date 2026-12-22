@@ -75,6 +75,7 @@ function show(result) {
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   objectUrl = URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" }));
   // an <img> never runs scripts or loads anything a shared diagram might carry
+  preview.onerror = () => showStatus("The browser could not display this SVG.", true);
   preview.src = objectUrl;
   preview.hidden = false;
   for (const id of ["copy-svg", "download"]) $(id).disabled = false;
@@ -119,6 +120,8 @@ async function saveToUrl() {
 const initial = source.value;
 
 async function loadFromUrl() {
+  // before any await: a pending edit would be saved over the entry just navigated to
+  clearTimeout(debounce);
   const current = ++revision;
   const params = new URLSearchParams(location.hash.slice(1));
   let text = initial;
@@ -131,7 +134,6 @@ async function loadFromUrl() {
     }
   }
   if (current !== revision) return;
-  clearTimeout(debounce);
   for (const [name, select] of Object.entries(options)) {
     select.value = params.get(name) ?? "";
     // a value this page does not offer, such as `draw 3s`
@@ -191,7 +193,9 @@ function copyButton(id, text) {
   const label = button.textContent;
   button.addEventListener("click", async () => {
     try {
-      await navigator.clipboard.writeText(await text());
+      // Safari only allows a write that starts within the click, so it gets a promise
+      const content = Promise.resolve(text()).then((value) => new Blob([value], { type: "text/plain" }));
+      await navigator.clipboard.write([new ClipboardItem({ "text/plain": content })]);
       button.textContent = "Copied";
     } catch {
       button.textContent = "Copy failed";
