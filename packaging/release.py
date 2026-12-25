@@ -16,6 +16,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 import tomllib
 import urllib.error
 import urllib.parse
@@ -31,6 +32,7 @@ PROJECT = "svgmark"
 IMAGE = f"{REGISTRY}/{PROJECT}/{BIN}"
 DIST_REPO = f"{PROJECT}/dist"
 CARGO_INDEX = f"https://{REGISTRY}/pkg/cargo/{PROJECT}/"
+CRATES_IO_INDEX = "https://index.crates.io/"
 # Has to equal the audience of the registry's trusted issuer `github`, scheme included.
 OIDC_AUDIENCE = f"https://{REGISTRY}"
 IMAGE_TARGETS = {"amd64": "x86_64-unknown-linux-musl", "arm64": "aarch64-unknown-linux-musl"}
@@ -253,33 +255,61 @@ def registry_login(args):
                    input=oidc_token(), text=True, check=True)
 
 
-def publish_crates(args):
+def registry_token():
+    # Requested per upload, because packaging can outlast the token. Cargo sends it verbatim as
+    # the Authorization header, so the scheme is part of it.
+    basic = base64.b64encode(f"jwt:{oidc_token()}".encode()).decode()
+    print(f"::add-mask::{basic}", flush=True)
+    return f"Basic {basic}"
+
+
+def cargo_publish(root, registry, index, token_var, get_token):
     # Packaging runs the build scripts of every dependency, so keep the credentials out of its
     # environment. That stops accidental leaks; it does not isolate a hostile build script,
     # which runs as the same user.
-    clean = {k: v for k, v in os.environ.items() if not k.startswith("ACTIONS_ID_TOKEN_")}
-    clean["CARGO_REGISTRIES_SVGMARK_INDEX"] = f"sparse+{args.index}"
+    clean = {k: v for k, v in os.environ.items()
+             if not k.startswith("ACTIONS_ID_TOKEN_") and k != token_var}
+    clean["CARGO_REGISTRIES_SVGMARK_INDEX"] = f"sparse+{index}"
     for name, crate_dir in CRATES:
         version = crate_version(crate_dir)
-        entry = index_entry(args.index, name, version)
+        entry = index_entry(index, name, version)
         if entry:
             print(f"{name} {version} already published, skipping")
         else:
             for step in ["package"], ["publish", "--no-verify"]:
-                env = dict(clean)
-                if step[0] == "publish":
-                    # Requested only now, because packaging can outlast the token. Cargo sends
-                    # it verbatim as the Authorization header, so the scheme is part of it.
-                    basic = base64.b64encode(f"jwt:{oidc_token()}".encode()).decode()
-                    print(f"::add-mask::{basic}", flush=True)
-                    env["CARGO_REGISTRIES_SVGMARK_TOKEN"] = f"Basic {basic}"
-                cmd = ["cargo", *step, "--locked", "--registry", "svgmark", "-p", name]
+                env = {**clean, token_var: get_token()} if step[0] == "publish" else clean
+                cmd = ["cargo", *step, "--locked", "--registry", registry, "-p", name]
                 print("+", " ".join(cmd), flush=True)
-                subprocess.run(cmd, check=True, cwd=ROOT, env=env)
-            entry = index_entry(args.index, name, version)
-            if not entry:
+                subprocess.run(cmd, check=True, cwd=root, env=env)
+            for _ in range(12):
+                entry = index_entry(index, name, version)
+                if entry:
+                    break
+                time.sleep(5)
+            else:
                 sys.exit(f"{name} {version} was uploaded but is not in the index")
         check_index_entry(entry)
+
+
+def publish_crates(args):
+    cargo_publish(ROOT, "svgmark", args.index, "CARGO_REGISTRIES_SVGMARK_TOKEN", registry_token)
+
+
+def crates_io_tree(dest):
+    """Export HEAD with manifests for crates.io, which rejects dependencies on other registries."""
+    archive = subprocess.run(["git", "archive", "HEAD"], cwd=ROOT, check=True, stdout=subprocess.PIPE)
+    subprocess.run(["tar", "-x", "-C", str(dest)], input=archive.stdout, check=True)
+    for _, crate_dir in CRATES:
+        manifest = dest / crate_dir / "Cargo.toml"
+        text = manifest.read_text().replace('publish = ["svgmark"]', 'publish = ["crates-io"]')
+        manifest.write_text(text.replace(f', registry-index = "sparse+{CARGO_INDEX}"', ""))
+
+
+def publish_crates_io(args):
+    token = os.environ.get("CARGO_REGISTRY_TOKEN") or sys.exit("CARGO_REGISTRY_TOKEN is not set")
+    with tempfile.TemporaryDirectory() as tmp:
+        crates_io_tree(pathlib.Path(tmp))
+        cargo_publish(tmp, "crates-io", CRATES_IO_INDEX, "CARGO_REGISTRY_TOKEN", lambda: token)
 
 
 def update_tap(args):
@@ -346,6 +376,9 @@ def main():
     s.add_argument("--index", default=CARGO_INDEX, help="sparse index URL, for a local test; "
                    "change registry-index in crates/svgbob_cli/Cargo.toml to match")
     s.set_defaults(func=publish_crates)
+
+    s = sub.add_parser("publish-crates-io", help="the same for crates.io, with CARGO_REGISTRY_TOKEN")
+    s.set_defaults(func=publish_crates_io)
 
     s = sub.add_parser("update-tap", help="commit and push the formula into a tap checkout")
     s.add_argument("tap_dir")
