@@ -7,7 +7,7 @@ timeout, and the number of renders at once is capped.
 
 ```sh
 svgmark --service --port 3000 --bind 127.0.0.1
-# or the published image; the registry project is not live yet, so build it as below until then
+# or the published image
 docker run --rm -p 3000:3000 8gears.container-registry.com/svgmark/svgmark
 # or, built from the repository
 docker build -t svgmark . && docker run --rm -p 3000:3000 svgmark
