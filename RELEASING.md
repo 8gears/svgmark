@@ -155,10 +155,6 @@ cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svg
 brew install 8gears/tap/svgmark && brew test svgmark
 ```
 
-Once a release passes these checks, remove the notes that say the registry is not live yet:
-`grep -rn "not live yet" README.md docs site/content skills llms-full.txt`, and the
-"From the first registry release on" in `README.md` and `site/content/_index.html`.
-
 If the `registry` or `crates` job fails, fix the cause and re-run only that job. GitHub allows
 that for 30 days, and it reuses the archives of the run. Do not use Run workflow for a release
 that already has archives: it rebuilds them and replaces the published files with ones that have
