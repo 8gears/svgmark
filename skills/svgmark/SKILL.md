@@ -39,9 +39,9 @@ Read it before your first diagram.
    svgmark --check diagram.bob                 # no output; exit 3 if any warning
    svgmark --strict diagram.bob -o diagram.svg # writes the svg; exit 3 if any warning
    ```
-   If `svgmark` is not installed, install it with `cargo install --git
-   https://github.com/8gears/svgmark svgmark`. `brew install 8gears/tap/svgmark` does not
-   work yet: the registry project it downloads from is not live yet.
+   If `svgmark` is not installed, install it with `brew install 8gears/tap/svgmark`,
+   or with `cargo install --index
+   sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/ svgmark`.
    Hand-drawn: add `--style sketch` (or `comic`), or put `style: sketch` in the legend.
    Animated: add `--animate flow` (dashes march along the arrows), `draw` (each arrow draws
    itself) or `pulse` (arrows fade), or put `animate: flow` in the legend. To move one box
