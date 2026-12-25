@@ -1,6 +1,6 @@
 [package]
 name = "svgmark-core"
-version = "0.2.0"
+version = "0.2.1"
 authors = [
     "Jovansonlee Cesar <ivanceras@gmail.com>",
     "Vadim Bauer <vb@container-registry.com>",
