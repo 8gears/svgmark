@@ -19,9 +19,10 @@ Two crates are published:
 | `svgmark-core` | `crates/svgbob` | the library (Rust import name `svgmark_core`) |
 | `svgmark` | `crates/svgbob_cli` | the `svgmark` binary: CLI and `svgmark --service` |
 
-They cannot go to crates.io as well: `svgmark` depends on `svgmark-core` from this registry, and
-crates.io rejects dependencies on other registries. `publish = ["svgmark"]` in both manifests
-stops an accidental `cargo publish` there.
+The release also publishes both to crates.io, so that the names stay ours and carry the current
+version. The user docs name only our registry. crates.io rejects dependencies on other registries,
+so `publish-crates-io` works on a copy whose `svgmark-core` dependency has no `registry-index`.
+`publish = ["svgmark"]` in both manifests stops an accidental `cargo publish` there.
 
 The HTTP service is a module of the `svgmark` crate, not a crate of its own. The bundled
 Excalifont is part of `svgmark-core` and compiled into the binary; its license,
@@ -61,13 +62,18 @@ and log in to the registry with it
    gh workflow run update.yml -R 8gears/homebrew-tap
    ```
 
-3. Release pull requests: GitHub holds every workflow run on a pull request that
+3. crates.io: on both crates, Settings → Trusted Publishing has two GitHub publishers for
+   `8gears/svgmark`, without an environment: `release-please.yml` and `release.yml`. crates.io
+   checks the workflow that started the run, which is `release-please.yml` for a release and
+   `release.yml` for a manual dispatch.
+
+4. Release pull requests: GitHub holds every workflow run on a pull request that
    `github-actions[bot]` pushed at "action required" until a maintainer approves it, so the
    `required-checks` context on a release pull request never passes on its own. Approve the held
    runs from its checks panel. `release-please.yml` can use a GitHub App instead
    (`RELEASE_APP_ID`, `RELEASE_APP_PRIVATE_KEY`), but that key is a stored secret.
 
-4. Settings → Actions → General: allow GitHub Actions to create and approve pull requests, or
+5. Settings → Actions → General: allow GitHub Actions to create and approve pull requests, or
    release-please cannot open its pull request.
 
 ## How a release happens
@@ -155,7 +161,7 @@ cargo install --index sparse+https://8gears.container-registry.com/pkg/cargo/svg
 brew install 8gears/tap/svgmark && brew test svgmark
 ```
 
-If the `registry` or `crates` job fails, fix the cause and re-run only that job. GitHub allows
+If the `registry`, `crates` or `crates-io` job fails, fix the cause and re-run only that job. GitHub allows
 that for 30 days, and it reuses the archives of the run. Do not use Run workflow for a release
 that already has archives: it rebuilds them and replaces the published files with ones that have
 other checksums. After 30 days, release a new version. `v0.2.0` and older cannot be published
