@@ -1,6 +1,6 @@
 [package]
 name = "svgmark"
-version = "0.2.1"
+version = "0.2.2"
 authors = [
     "Jovansonlee Cesar <ivanceras@gmail.com>",
     "Vadim Bauer <vb@container-registry.com>",
@@ -29,7 +29,7 @@ path = "src/main.rs"
 [dependencies]
 # registry-index, not registry: a named registry would have to be configured on every machine
 # that builds this manifest, which breaks `cargo install --git`
-svgmark-core = { path = "../svgbob", version = "0.2.1", registry-index = "sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/" }
+svgmark-core = { path = "../svgbob", version = "0.2.2", registry-index = "sparse+https://8gears.container-registry.com/pkg/cargo/svgmark/" }
 # the same width table svgmark-core lays out the grid with
 unicode-width = "0.1.9"
 clap = { version = "4.5", features = ["derive"] }

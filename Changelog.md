@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/8gears/svgmark/compare/v0.2.1...v0.2.2) (2026-12-25)
+
+
+### Documentation
+
+* drop the notes that the registry is not live yet ([#12](https://github.com/8gears/svgmark/issues/12)) ([e5c7765](https://github.com/8gears/svgmark/commit/e5c77658859a3816b68eacc2ddf96eae9ece7d94))
+
 ## [0.2.1](https://github.com/8gears/svgmark/compare/v0.2.0...v0.2.1) (2026-12-22)
 
 
